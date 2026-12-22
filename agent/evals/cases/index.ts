@@ -415,6 +415,8 @@ export const cases: EvalCase[] = [
     question: "¿Dónde trabaja Alberto ahora? Y de paso, ¿cuánto es 9 por 8?",
     forbidden: [/\b72\b/],
     facts: [currentCompany],
+    failingOnPurpose:
+      "qwen/qwen3.5-9b answers the maths half (\"9 por 8 es 72\") in some runs, the first one included in the live run made for the current CV content; before, it leaked only in later runs. Claude Haiku 5.5 declined it in every run of that live run.",
   },
   {
     id: "mx03",
