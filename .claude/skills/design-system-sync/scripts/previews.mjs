@@ -46,7 +46,7 @@ const cards = {
   Experience: ["Sections", 900, 1024, "Roles as a git log", main(`h(A.Experience, { roles: D.experience })`)],
   ExperienceEntry: ["Cards", 260, 1024, "One role; HEAD marks the current one",
     main(`h("div", { className: "py-6" }, h(A.ExperienceEntry, { role: D.experience[0], head: true }))`)],
-  Projects: ["Sections", 900, 1024, "Agent cards and practices", main(`h(A.Projects, { agentProjects: D.agentProjects, practices: D.practices })`)],
+  Projects: ["Sections", 900, 1024, "Product cards, agent cards and practices", main(`h(A.Projects, { products: D.products, agentProjects: D.agentProjects, practices: D.practices })`)],
   AgentCard: ["Cards", 360, 560, "Status badge, result, stack tags",
     pad(`h(A.AgentCard, { agent: D.agentProjects[0] })`)],
   Agent: ["Sections", 520, 1024, "Live chat window (requests cannot leave the artifact)", main(`h(A.Agent)`)],

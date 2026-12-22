@@ -27,7 +27,14 @@ import { ExternalLink, Section, Tag, TerminalButton, Window } from "@/components
 import { agentEndpoints } from "@/lib/agent-endpoint";
 import { withEvalResults } from "@/lib/eval-results";
 import { sections } from "@/lib/sections";
-import { practices, agentProjects, experience, profile, skillGroups } from "@/shared/profile";
+import {
+  practices,
+  agentProjects,
+  experience,
+  products,
+  profile,
+  skillGroups,
+} from "@/shared/profile";
 import { heroStatus } from "@/shared/site-copy";
 
 declare const __EVAL_SUMMARY__: string;
@@ -42,6 +49,7 @@ const data = {
   experience,
   skillGroups,
   practices,
+  products,
   agentProjects: withEvalResults(agentProjects, __EVAL_SUMMARY__),
   sections,
   endpoints,
