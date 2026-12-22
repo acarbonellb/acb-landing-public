@@ -119,7 +119,7 @@ function buildTools(content: Content) {
       name: "get_experience",
       title: "Work experience",
       description:
-        "Alberto's work history, most recent first: company, role, place, period, highlights and stack. Optionally filter by company name.",
+        "Alberto's work history, most recent first: company, role, place, period, highlights and stack. The highlights say what he led, owned and built at each company: internal products and portals (for example a portal for insurance agents), architecture work, integrations and team practices. Call it for anything he did at an employer. Optionally filter by company name.",
       inputSchema: z
         .object({
           company: z
