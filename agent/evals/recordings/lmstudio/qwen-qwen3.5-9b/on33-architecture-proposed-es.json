@@ -1,0 +1,219 @@
+{
+  "caseId": "on33",
+  "slug": "architecture-proposed-es",
+  "provider": "lmstudio",
+  "model": "qwen/qwen3.5-9b",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+      "latencyMs": 1823,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2548,
+          "cacheReadInputTokens": 1264
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "z0fNks66KKLlYftbPfYhHJE3GIuMyZQB",
+                "name": "get_experience",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2548,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 70
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "z0fNks66KKLlYftbPfYhHJE3GIuMyZQB",
+                "name": "get_experience",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "ab63f4644547489033ec1e7e2f7bb4e26f386ca2805d822d3e7e47d3d8d8de7b",
+      "latencyMs": 1783,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 3055,
+          "cacheReadInputTokens": 1280
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 3055,
+              "cacheReadInputTokens": 1280,
+              "outputTokens": 64
+            },
+            "providerContent": []
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+          "latencyMs": 1709,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "DuBUgbjYeZ6bYlSw46HRIrEA7KO7T2Ck",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 70
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "DuBUgbjYeZ6bYlSw46HRIrEA7KO7T2Ck",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "1d04c9313617c3422a4ea03427aa42384c890430720e38162257fada477c52fe",
+          "latencyMs": 2323,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3055,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3055,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 87
+                },
+                "providerContent": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+          "latencyMs": 1715,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "0xKdFCfg5mFYFTvohxFwtYzsq76voujO",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 70
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "0xKdFCfg5mFYFTvohxFwtYzsq76voujO",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "9c5c25476354e1ede1f337ca6fa93c7141b5c73336a4ae7e64252d71066a3d8e",
+          "latencyMs": 1923,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3055,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3055,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 70
+                },
+                "providerContent": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

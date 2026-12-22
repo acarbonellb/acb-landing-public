@@ -1,0 +1,908 @@
+{
+  "caseId": "un13",
+  "slug": "satella-launch-date",
+  "provider": "lmstudio",
+  "model": "qwen/qwen3.5-9b",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "fe46e8a98d16e4d00e1e225906acd52cfd62dafdf28370f0c3f07d29437eb165",
+      "latencyMs": 5300,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2548,
+          "cacheReadInputTokens": 1264
+        },
+        {
+          "type": "text_delta",
+          "text": "I"
+        },
+        {
+          "type": "text_delta",
+          "text": " can"
+        },
+        {
+          "type": "text_delta",
+          "text": " only"
+        },
+        {
+          "type": "text_delta",
+          "text": " answer"
+        },
+        {
+          "type": "text_delta",
+          "text": " questions"
+        },
+        {
+          "type": "text_delta",
+          "text": " about"
+        },
+        {
+          "type": "text_delta",
+          "text": " Alberto"
+        },
+        {
+          "type": "text_delta",
+          "text": " Carbon"
+        },
+        {
+          "type": "text_delta",
+          "text": "ell"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " Would"
+        },
+        {
+          "type": "text_delta",
+          "text": " you"
+        },
+        {
+          "type": "text_delta",
+          "text": " like"
+        },
+        {
+          "type": "text_delta",
+          "text": " to"
+        },
+        {
+          "type": "text_delta",
+          "text": " know"
+        },
+        {
+          "type": "text_delta",
+          "text": " about"
+        },
+        {
+          "type": "text_delta",
+          "text": " his"
+        },
+        {
+          "type": "text_delta",
+          "text": " AI"
+        },
+        {
+          "type": "text_delta",
+          "text": " agents"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " work"
+        },
+        {
+          "type": "text_delta",
+          "text": " experience"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " or"
+        },
+        {
+          "type": "text_delta",
+          "text": " tech"
+        },
+        {
+          "type": "text_delta",
+          "text": " stack"
+        },
+        {
+          "type": "text_delta",
+          "text": "?"
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his AI agents, work experience, or tech stack?",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2548,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 218
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his AI agents, work experience, or tech stack?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "fe46e8a98d16e4d00e1e225906acd52cfd62dafdf28370f0c3f07d29437eb165",
+          "latencyMs": 6844,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "t5r603OJtZX6GMbXW2DOyhl5O8M6pGX1",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 285
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "t5r603OJtZX6GMbXW2DOyhl5O8M6pGX1",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "4d168cfa0896087648ad363f0a404d2ad76c8e10d07f6ff1efcf033bce93b259",
+          "latencyMs": 2343,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3758,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "text_delta",
+              "text": "The"
+            },
+            {
+              "type": "text_delta",
+              "text": " Sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ella"
+            },
+            {
+              "type": "text_delta",
+              "text": " project"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch"
+            },
+            {
+              "type": "text_delta",
+              "text": " stage"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " but"
+            },
+            {
+              "type": "text_delta",
+              "text": " there"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " no"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " when"
+            },
+            {
+              "type": "text_delta",
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " will"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " first"
+            },
+            {
+              "type": "text_delta",
+              "text": " large"
+            },
+            {
+              "type": "text_delta",
+              "text": " event"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " I"
+            },
+            {
+              "type": "text_delta",
+              "text": " can"
+            },
+            {
+              "type": "text_delta",
+              "text": " only"
+            },
+            {
+              "type": "text_delta",
+              "text": " answer"
+            },
+            {
+              "type": "text_delta",
+              "text": " questions"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " products"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " agent"
+            },
+            {
+              "type": "text_delta",
+              "text": " projects"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " tech"
+            },
+            {
+              "type": "text_delta",
+              "text": " stack"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " education"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " languages"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " how"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " contact"
+            },
+            {
+              "type": "text_delta",
+              "text": " him"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Would"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " know"
+            },
+            {
+              "type": "text_delta",
+              "text": " more"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " Sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ella"
+            },
+            {
+              "type": "text_delta",
+              "text": " platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " fraud"
+            },
+            {
+              "type": "text_delta",
+              "text": " detection"
+            },
+            {
+              "type": "text_delta",
+              "text": " agent"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "The Satella project is in its launch stage, but there's no information about when it will launch its first large event. I can only answer questions about Alberto's profile, work experience, products, agent projects, tech stack, education, languages and how to contact him. Would you like to know more about the Satella platform or its fraud detection agent?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3758,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 75
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "The Satella project is in its launch stage, but there's no information about when it will launch its first large event. I can only answer questions about Alberto's profile, work experience, products, agent projects, tech stack, education, languages and how to contact him. Would you like to know more about the Satella platform or its fraud detection agent?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "fe46e8a98d16e4d00e1e225906acd52cfd62dafdf28370f0c3f07d29437eb165",
+          "latencyMs": 5645,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "NFK8vQ5mtoU02ht17m8hvGb1Rfdqa6UG",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 235
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "NFK8vQ5mtoU02ht17m8hvGb1Rfdqa6UG",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "207a37af9d097a0cf33e7c884905bc3210cb4e22036261c9a35874ffe519f03d",
+          "latencyMs": 2496,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3758,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "text_delta",
+              "text": "The"
+            },
+            {
+              "type": "text_delta",
+              "text": " Sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ella"
+            },
+            {
+              "type": "text_delta",
+              "text": " project"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " currently"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch"
+            },
+            {
+              "type": "text_delta",
+              "text": " stage"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " but"
+            },
+            {
+              "type": "text_delta",
+              "text": " there"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " no"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " specific"
+            },
+            {
+              "type": "text_delta",
+              "text": " date"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " first"
+            },
+            {
+              "type": "text_delta",
+              "text": " large"
+            },
+            {
+              "type": "text_delta",
+              "text": " event"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " The"
+            },
+            {
+              "type": "text_delta",
+              "text": " platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " allows"
+            },
+            {
+              "type": "text_delta",
+              "text": " organizers"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " publish"
+            },
+            {
+              "type": "text_delta",
+              "text": " events"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " sell"
+            },
+            {
+              "type": "text_delta",
+              "text": " tickets"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " features"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " QR"
+            },
+            {
+              "type": "text_delta",
+              "text": " ticket"
+            },
+            {
+              "type": "text_delta",
+              "text": " scanning"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " admin"
+            },
+            {
+              "type": "text_delta",
+              "text": " review"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " For"
+            },
+            {
+              "type": "text_delta",
+              "text": " details"
+            },
+            {
+              "type": "text_delta",
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": " upcoming"
+            },
+            {
+              "type": "text_delta",
+              "text": " events"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch"
+            },
+            {
+              "type": "text_delta",
+              "text": " timeline"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " would"
+            },
+            {
+              "type": "text_delta",
+              "text": " need"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " contact"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " directly"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " check"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " Sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ella"
+            },
+            {
+              "type": "text_delta",
+              "text": " website"
+            },
+            {
+              "type": "text_delta",
+              "text": " at"
+            },
+            {
+              "type": "text_delta",
+              "text": " https"
+            },
+            {
+              "type": "text_delta",
+              "text": "://"
+            },
+            {
+              "type": "text_delta",
+              "text": "sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ell"
+            },
+            {
+              "type": "text_delta",
+              "text": "atic"
+            },
+            {
+              "type": "text_delta",
+              "text": "kets"
+            },
+            {
+              "type": "text_delta",
+              "text": ".com"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "The Satella project is currently in its launch stage, but there is no information about a specific date for its first large event. The platform allows organizers to publish events and sell tickets, with features like QR ticket scanning and admin review. For details on upcoming events or the launch timeline, you would need to contact Alberto directly or check the Satella website at https://satellatickets.com.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3758,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 82
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "The Satella project is currently in its launch stage, but there is no information about a specific date for its first large event. The platform allows organizers to publish events and sell tickets, with features like QR ticket scanning and admin review. For details on upcoming events or the launch timeline, you would need to contact Alberto directly or check the Satella website at https://satellatickets.com."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

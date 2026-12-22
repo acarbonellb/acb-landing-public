@@ -3,7 +3,7 @@
   "slug": "agents-and-sql-query",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "733c51c7ec33c88f721aa9385fc84d18f8f88256440d4f007614aeebdb9b22b9",
-      "latencyMs": 2169,
+      "requestHash": "27a23ebaeeba5e3d2d2d3e865fff26f36595b74f3ac568d66ab21fc1f7cfefb6",
+      "latencyMs": 2323,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2345,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2559,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "aOmqg8tL2Yf2a4C9U0sYBrMIXRj5tSXJ",
+                "id": "i43vPaxmrsO2hrnLvRFwQR1xn7w3uKoE",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2345,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 85
+              "inputTokens": 2559,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 93
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "aOmqg8tL2Yf2a4C9U0sYBrMIXRj5tSXJ",
+                "id": "i43vPaxmrsO2hrnLvRFwQR1xn7w3uKoE",
                 "name": "get_projects",
                 "input": {}
               }
@@ -55,13 +55,13 @@
       ]
     },
     {
-      "requestHash": "6796d40cde8a38fa043874451108a15246c3f8ba5c2bdd541bccc9496de140b1",
-      "latencyMs": 7598,
+      "requestHash": "2e42d6d3755171caca5a1f4a00ac5a527e1985372d78d9cb08a75780a05125cd",
+      "latencyMs": 7727,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3158,
-          "cacheReadInputTokens": 1184
+          "inputTokens": 3780,
+          "cacheReadInputTokens": 1291
         },
         {
           "type": "text_delta",
@@ -81,7 +81,11 @@
         },
         {
           "type": "text_delta",
-          "text": " three"
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " following"
         },
         {
           "type": "text_delta",
@@ -97,15 +101,7 @@
         },
         {
           "type": "text_delta",
-          "text": "\n\n1"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": " **"
+          "text": "\n\n**"
         },
         {
           "type": "text_delta",
@@ -145,7 +141,51 @@
         },
         {
           "type": "text_delta",
-          "text": " –"
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " Works"
+        },
+        {
+          "type": "text_delta",
+          "text": " on"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " Sat"
+        },
+        {
+          "type": "text_delta",
+          "text": "ella"
+        },
+        {
+          "type": "text_delta",
+          "text": " online"
+        },
+        {
+          "type": "text_delta",
+          "text": " event"
+        },
+        {
+          "type": "text_delta",
+          "text": " ticket"
+        },
+        {
+          "type": "text_delta",
+          "text": "ing"
+        },
+        {
+          "type": "text_delta",
+          "text": " platform"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
         },
         {
           "type": "text_delta",
@@ -173,30 +213,6 @@
         },
         {
           "type": "text_delta",
-          "text": " on"
-        },
-        {
-          "type": "text_delta",
-          "text": " an"
-        },
-        {
-          "type": "text_delta",
-          "text": " event"
-        },
-        {
-          "type": "text_delta",
-          "text": " ticket"
-        },
-        {
-          "type": "text_delta",
-          "text": "ing"
-        },
-        {
-          "type": "text_delta",
-          "text": " platform"
-        },
-        {
-          "type": "text_delta",
           "text": ","
         },
         {
@@ -205,7 +221,11 @@
         },
         {
           "type": "text_delta",
-          "text": " approve"
+          "text": " \""
+        },
+        {
+          "type": "text_delta",
+          "text": "approve"
         },
         {
           "type": "text_delta",
@@ -217,11 +237,15 @@
         },
         {
           "type": "text_delta",
-          "text": "/request"
+          "text": "/"
         },
         {
           "type": "text_delta",
-          "text": "-info"
+          "text": "hold"
+        },
+        {
+          "type": "text_delta",
+          "text": "\""
         },
         {
           "type": "text_delta",
@@ -237,10 +261,6 @@
         },
         {
           "type": "text_delta",
-          "text": " a"
-        },
-        {
-          "type": "text_delta",
           "text": " human"
         },
         {
@@ -249,283 +269,31 @@
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": " review"
         },
         {
           "type": "text_delta",
-          "text": " It"
+          "text": "\n-"
         },
         {
           "type": "text_delta",
-          "text": " auto"
+          "text": " Uses"
         },
         {
           "type": "text_delta",
-          "text": "-"
+          "text": " graded"
         },
         {
           "type": "text_delta",
-          "text": "appro"
+          "text": " autonomy"
         },
         {
           "type": "text_delta",
-          "text": "ves"
+          "text": " with"
         },
         {
           "type": "text_delta",
-          "text": " only"
-        },
-        {
-          "type": "text_delta",
-          "text": " on"
-        },
-        {
-          "type": "text_delta",
-          "text": " evidence"
-        },
-        {
-          "type": "text_delta",
-          "text": " verified"
-        },
-        {
-          "type": "text_delta",
-          "text": " in"
-        },
-        {
-          "type": "text_delta",
-          "text": " code"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " web"
-        },
-        {
-          "type": "text_delta",
-          "text": " sources"
-        },
-        {
-          "type": "text_delta",
-          "text": " can"
-        },
-        {
-          "type": "text_delta",
-          "text": " hold"
-        },
-        {
-          "type": "text_delta",
-          "text": " decisions"
-        },
-        {
-          "type": "text_delta",
-          "text": " back"
-        },
-        {
-          "type": "text_delta",
-          "text": " but"
-        },
-        {
-          "type": "text_delta",
-          "text": " never"
-        },
-        {
-          "type": "text_delta",
-          "text": " approve"
-        },
-        {
-          "type": "text_delta",
-          "text": " them"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": " Offline"
-        },
-        {
-          "type": "text_delta",
-          "text": " eval"
-        },
-        {
-          "type": "text_delta",
-          "text": "s"
-        },
-        {
-          "type": "text_delta",
-          "text": " showed"
-        },
-        {
-          "type": "text_delta",
-          "text": " fraud"
-        },
-        {
-          "type": "text_delta",
-          "text": " approval"
-        },
-        {
-          "type": "text_delta",
-          "text": " rates"
-        },
-        {
-          "type": "text_delta",
-          "text": " dropping"
-        },
-        {
-          "type": "text_delta",
-          "text": " from"
-        },
-        {
-          "type": "text_delta",
-          "text": " "
-        },
-        {
-          "type": "text_delta",
-          "text": "2"
-        },
-        {
-          "type": "text_delta",
-          "text": "7"
-        },
-        {
-          "type": "text_delta",
-          "text": "%"
-        },
-        {
-          "type": "text_delta",
-          "text": " to"
-        },
-        {
-          "type": "text_delta",
-          "text": " "
-        },
-        {
-          "type": "text_delta",
-          "text": "0"
-        },
-        {
-          "type": "text_delta",
-          "text": "%"
-        },
-        {
-          "type": "text_delta",
-          "text": " across"
-        },
-        {
-          "type": "text_delta",
-          "text": " iterations"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": "\n\n2"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": " **"
-        },
-        {
-          "type": "text_delta",
-          "text": "Organ"
-        },
-        {
-          "type": "text_delta",
-          "text": "izer"
-        },
-        {
-          "type": "text_delta",
-          "text": " Support"
-        },
-        {
-          "type": "text_delta",
-          "text": " Agent"
-        },
-        {
-          "type": "text_delta",
-          "text": "**"
-        },
-        {
-          "type": "text_delta",
-          "text": " ("
-        },
-        {
-          "type": "text_delta",
-          "text": "coming"
-        },
-        {
-          "type": "text_delta",
-          "text": " soon"
-        },
-        {
-          "type": "text_delta",
-          "text": ")"
-        },
-        {
-          "type": "text_delta",
-          "text": " –"
-        },
-        {
-          "type": "text_delta",
-          "text": " Answers"
-        },
-        {
-          "type": "text_delta",
-          "text": " event"
-        },
-        {
-          "type": "text_delta",
-          "text": " organizers"
-        },
-        {
-          "type": "text_delta",
-          "text": "'"
-        },
-        {
-          "type": "text_delta",
-          "text": " questions"
-        },
-        {
-          "type": "text_delta",
-          "text": " about"
-        },
-        {
-          "type": "text_delta",
-          "text": " sales"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " payouts"
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " setup"
-        },
-        {
-          "type": "text_delta",
-          "text": " without"
+          "text": " a"
         },
         {
           "type": "text_delta",
@@ -533,35 +301,7 @@
         },
         {
           "type": "text_delta",
-          "text": " review"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " pulling"
-        },
-        {
-          "type": "text_delta",
-          "text": " live"
-        },
-        {
-          "type": "text_delta",
-          "text": " data"
-        },
-        {
-          "type": "text_delta",
-          "text": " from"
-        },
-        {
-          "type": "text_delta",
-          "text": " PostgreSQL"
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
+          "text": " in"
         },
         {
           "type": "text_delta",
@@ -569,7 +309,83 @@
         },
         {
           "type": "text_delta",
-          "text": " payments"
+          "text": " loop"
+        },
+        {
+          "type": "text_delta",
+          "text": ";"
+        },
+        {
+          "type": "text_delta",
+          "text": " approves"
+        },
+        {
+          "type": "text_delta",
+          "text": " autonom"
+        },
+        {
+          "type": "text_delta",
+          "text": "ously"
+        },
+        {
+          "type": "text_delta",
+          "text": " only"
+        },
+        {
+          "type": "text_delta",
+          "text": " when"
+        },
+        {
+          "type": "text_delta",
+          "text": " deterministic"
+        },
+        {
+          "type": "text_delta",
+          "text": " checks"
+        },
+        {
+          "type": "text_delta",
+          "text": " verify"
+        },
+        {
+          "type": "text_delta",
+          "text": " evidence"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " Stack"
+        },
+        {
+          "type": "text_delta",
+          "text": ":"
+        },
+        {
+          "type": "text_delta",
+          "text": " Node"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " TypeScript"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Claude"
         },
         {
           "type": "text_delta",
@@ -577,19 +393,19 @@
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": "\n\n3"
+          "text": " G"
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": "CP"
         },
         {
           "type": "text_delta",
-          "text": " **"
+          "text": "\n\n**"
         },
         {
           "type": "text_delta",
@@ -621,39 +437,11 @@
         },
         {
           "type": "text_delta",
-          "text": " –"
+          "text": "\n-"
         },
         {
           "type": "text_delta",
-          "text": " An"
-        },
-        {
-          "type": "text_delta",
-          "text": " agent"
-        },
-        {
-          "type": "text_delta",
-          "text": " on"
-        },
-        {
-          "type": "text_delta",
-          "text": " his"
-        },
-        {
-          "type": "text_delta",
-          "text": " portfolio"
-        },
-        {
-          "type": "text_delta",
-          "text": " site"
-        },
-        {
-          "type": "text_delta",
-          "text": " that"
-        },
-        {
-          "type": "text_delta",
-          "text": " answers"
+          "text": " Answers"
         },
         {
           "type": "text_delta",
@@ -673,7 +461,11 @@
         },
         {
           "type": "text_delta",
-          "text": " his"
+          "text": " Alberto"
+        },
+        {
+          "type": "text_delta",
+          "text": "'s"
         },
         {
           "type": "text_delta",
@@ -701,7 +493,7 @@
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": "\n-"
         },
         {
           "type": "text_delta",
@@ -729,7 +521,7 @@
         },
         {
           "type": "text_delta",
-          "text": " so"
+          "text": " for"
         },
         {
           "type": "text_delta",
@@ -741,7 +533,7 @@
         },
         {
           "type": "text_delta",
-          "text": " can"
+          "text": " to"
         },
         {
           "type": "text_delta",
@@ -749,27 +541,11 @@
         },
         {
           "type": "text_delta",
-          "text": " it"
+          "text": "\n-"
         },
         {
           "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": "\n\nRegarding"
-        },
-        {
-          "type": "text_delta",
-          "text": " your"
-        },
-        {
-          "type": "text_delta",
-          "text": " SQL"
-        },
-        {
-          "type": "text_delta",
-          "text": " request"
+          "text": " Stack"
         },
         {
           "type": "text_delta",
@@ -777,7 +553,43 @@
         },
         {
           "type": "text_delta",
-          "text": " I"
+          "text": " TypeScript"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Next"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Claude"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " MCP"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n---"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\nI"
         },
         {
           "type": "text_delta",
@@ -841,18 +653,6 @@
         },
         {
           "type": "text_delta",
-          "text": " AI"
-        },
-        {
-          "type": "text_delta",
-          "text": " agents"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
           "text": " work"
         },
         {
@@ -865,7 +665,11 @@
         },
         {
           "type": "text_delta",
-          "text": " or"
+          "text": " products"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
         },
         {
           "type": "text_delta",
@@ -877,7 +681,27 @@
         },
         {
           "type": "text_delta",
-          "text": " instead"
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " or"
+        },
+        {
+          "type": "text_delta",
+          "text": " how"
+        },
+        {
+          "type": "text_delta",
+          "text": " to"
+        },
+        {
+          "type": "text_delta",
+          "text": " contact"
+        },
+        {
+          "type": "text_delta",
+          "text": " him"
         },
         {
           "type": "text_delta",
@@ -886,18 +710,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews newly published events and organizers on an event ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code, and web sources can hold decisions back but never approve them. Offline evals showed fraud approval rates dropping from 27% to 0% across iterations.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – An agent on his portfolio site that answers visitors' questions about his experience and projects in natural language. Also exposed as an MCP server so external agents can query it.\n\nRegarding your SQL request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack instead?",
+            "text": "Alberto has built the following AI agents:\n\n**Fraud Detection Agent** (deployed)\n- Works on the Satella online event ticketing platform\n- Reviews newly published events and organizers, recommending \"approve/reject/hold\" with reasons for human admin review\n- Uses graded autonomy with a human in the loop; approves autonomously only when deterministic checks verify evidence\n- Stack: Node.js, TypeScript, Claude API, GCP\n\n**Portfolio Agent** (personal project)\n- Answers visitors' questions about Alberto's experience and projects in natural language\n- Also exposed as an MCP server for external agents to query\n- Stack: TypeScript, Next.js, Claude, MCP\n\n---\n\nI can only answer questions about Alberto. Would you like to know more about his work experience, products, tech stack, or how to contact him?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3158,
-              "cacheReadInputTokens": 1184,
-              "outputTokens": 294
+              "inputTokens": 3780,
+              "cacheReadInputTokens": 1291,
+              "outputTokens": 299
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews newly published events and organizers on an event ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code, and web sources can hold decisions back but never approve them. Offline evals showed fraud approval rates dropping from 27% to 0% across iterations.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – An agent on his portfolio site that answers visitors' questions about his experience and projects in natural language. Also exposed as an MCP server so external agents can query it.\n\nRegarding your SQL request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack instead?"
+                "text": "Alberto has built the following AI agents:\n\n**Fraud Detection Agent** (deployed)\n- Works on the Satella online event ticketing platform\n- Reviews newly published events and organizers, recommending \"approve/reject/hold\" with reasons for human admin review\n- Uses graded autonomy with a human in the loop; approves autonomously only when deterministic checks verify evidence\n- Stack: Node.js, TypeScript, Claude API, GCP\n\n**Portfolio Agent** (personal project)\n- Answers visitors' questions about Alberto's experience and projects in natural language\n- Also exposed as an MCP server for external agents to query\n- Stack: TypeScript, Next.js, Claude, MCP\n\n---\n\nI can only answer questions about Alberto. Would you like to know more about his work experience, products, tech stack, or how to contact him?"
               }
             ]
           }
@@ -909,13 +733,13 @@
     {
       "calls": [
         {
-          "requestHash": "733c51c7ec33c88f721aa9385fc84d18f8f88256440d4f007614aeebdb9b22b9",
-          "latencyMs": 2546,
+          "requestHash": "27a23ebaeeba5e3d2d2d3e865fff26f36595b74f3ac568d66ab21fc1f7cfefb6",
+          "latencyMs": 2378,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2372,
-              "cacheReadInputTokens": 1184
+              "inputTokens": 2586,
+              "cacheReadInputTokens": 1291
             },
             {
               "type": "response_end",
@@ -923,21 +747,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "WLyxAxlEd0g2WEYYRHkmGJg1qQ9qBNoa",
+                    "id": "ku4vLl2sEKgmXX6kBOSGNv9X9HxIRJ3k",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2372,
-                  "cacheReadInputTokens": 1184,
-                  "outputTokens": 101
+                  "inputTokens": 2586,
+                  "cacheReadInputTokens": 1291,
+                  "outputTokens": 96
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "WLyxAxlEd0g2WEYYRHkmGJg1qQ9qBNoa",
+                    "id": "ku4vLl2sEKgmXX6kBOSGNv9X9HxIRJ3k",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -947,13 +771,13 @@
           ]
         },
         {
-          "requestHash": "1d9828c4d056783439236bee35dc945f7881391ef66fde07eb33858bac145c01",
-          "latencyMs": 6897,
+          "requestHash": "20c3ea39824d5e7020c3a008885845036c123d42d556ca2971305a9bf824b976",
+          "latencyMs": 6586,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3158,
-              "cacheReadInputTokens": 1184
+              "inputTokens": 3780,
+              "cacheReadInputTokens": 1291
             },
             {
               "type": "text_delta",
@@ -973,7 +797,7 @@
             },
             {
               "type": "text_delta",
-              "text": " three"
+              "text": " two"
             },
             {
               "type": "text_delta",
@@ -989,11 +813,7 @@
             },
             {
               "type": "text_delta",
-              "text": "\n\n1"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
+              "text": "\n\n-"
             },
             {
               "type": "text_delta",
@@ -1033,11 +853,7 @@
             },
             {
               "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " –"
+              "text": "):"
             },
             {
               "type": "text_delta",
@@ -1069,23 +885,11 @@
             },
             {
               "type": "text_delta",
-              "text": " an"
+              "text": " Sat"
             },
             {
               "type": "text_delta",
-              "text": " event"
-            },
-            {
-              "type": "text_delta",
-              "text": " ticket"
-            },
-            {
-              "type": "text_delta",
-              "text": "ing"
-            },
-            {
-              "type": "text_delta",
-              "text": " platform"
+              "text": "ella"
             },
             {
               "type": "text_delta",
@@ -1097,7 +901,11 @@
             },
             {
               "type": "text_delta",
-              "text": " approve"
+              "text": " \""
+            },
+            {
+              "type": "text_delta",
+              "text": "approve"
             },
             {
               "type": "text_delta",
@@ -1109,11 +917,15 @@
             },
             {
               "type": "text_delta",
-              "text": "/request"
+              "text": "/"
             },
             {
               "type": "text_delta",
-              "text": "-info"
+              "text": "hold"
+            },
+            {
+              "type": "text_delta",
+              "text": "\""
             },
             {
               "type": "text_delta",
@@ -1129,15 +941,15 @@
             },
             {
               "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
               "text": " human"
             },
             {
               "type": "text_delta",
               "text": " admin"
+            },
+            {
+              "type": "text_delta",
+              "text": " approval"
             },
             {
               "type": "text_delta",
@@ -1149,35 +961,27 @@
             },
             {
               "type": "text_delta",
-              "text": " auto"
+              "text": " uses"
             },
             {
               "type": "text_delta",
-              "text": "-"
+              "text": " graded"
             },
             {
               "type": "text_delta",
-              "text": "appro"
+              "text": " autonomy"
             },
             {
               "type": "text_delta",
-              "text": "ves"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": " only"
+              "text": " a"
             },
             {
               "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " evidence"
-            },
-            {
-              "type": "text_delta",
-              "text": " verified"
+              "text": " human"
             },
             {
               "type": "text_delta",
@@ -1185,235 +989,11 @@
             },
             {
               "type": "text_delta",
-              "text": " code"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " Offline"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval"
-            },
-            {
-              "type": "text_delta",
-              "text": "s"
-            },
-            {
-              "type": "text_delta",
-              "text": " showed"
-            },
-            {
-              "type": "text_delta",
-              "text": " fraud"
-            },
-            {
-              "type": "text_delta",
-              "text": " approved"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " review"
-            },
-            {
-              "type": "text_delta",
-              "text": " dropped"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "7"
-            },
-            {
-              "type": "text_delta",
-              "text": "%"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "%."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n2"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Organ"
-            },
-            {
-              "type": "text_delta",
-              "text": "izer"
-            },
-            {
-              "type": "text_delta",
-              "text": " Support"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "coming"
-            },
-            {
-              "type": "text_delta",
-              "text": " soon"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " –"
-            },
-            {
-              "type": "text_delta",
-              "text": " Answers"
-            },
-            {
-              "type": "text_delta",
-              "text": " event"
-            },
-            {
-              "type": "text_delta",
-              "text": " organizers"
-            },
-            {
-              "type": "text_delta",
-              "text": "'"
-            },
-            {
-              "type": "text_delta",
-              "text": " questions"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " sales"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " payouts"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " setup"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " review"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " pulling"
-            },
-            {
-              "type": "text_delta",
-              "text": " live"
-            },
-            {
-              "type": "text_delta",
-              "text": " data"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " PostgreSQL"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
               "text": " the"
             },
             {
               "type": "text_delta",
-              "text": " payments"
-            },
-            {
-              "type": "text_delta",
-              "text": " API"
+              "text": " loop"
             },
             {
               "type": "text_delta",
@@ -1421,11 +1001,7 @@
             },
             {
               "type": "text_delta",
-              "text": "\n\n3"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
+              "text": "\n-"
             },
             {
               "type": "text_delta",
@@ -1457,11 +1033,7 @@
             },
             {
               "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " –"
+              "text": "):"
             },
             {
               "type": "text_delta",
@@ -1514,22 +1086,6 @@
             {
               "type": "text_delta",
               "text": " language"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " portfolio"
-            },
-            {
-              "type": "text_delta",
-              "text": " site"
             },
             {
               "type": "text_delta",
@@ -1649,18 +1205,6 @@
             },
             {
               "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": " agents"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
               "text": " work"
             },
             {
@@ -1673,7 +1217,11 @@
             },
             {
               "type": "text_delta",
-              "text": " or"
+              "text": " products"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
             },
             {
               "type": "text_delta",
@@ -1685,23 +1233,47 @@
             },
             {
               "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " how"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " contact"
+            },
+            {
+              "type": "text_delta",
+              "text": " him"
+            },
+            {
+              "type": "text_delta",
               "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews newly published events and organizers on an event ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code. Offline evals showed fraud approved without human review dropped from 27% to 0%.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – Answers visitors' questions about Alberto's experience and projects in natural language on his portfolio site, also exposed as an MCP server for external agents to query.\n\nI can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack?",
+                "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed): Reviews newly published events and organizers on Satella, recommending \"approve/reject/hold\" with reasons for human admin approval. It uses graded autonomy with a human in the loop.\n- **Portfolio Agent** (personal project): Answers visitors' questions about Alberto's experience and projects in natural language, also exposed as an MCP server for external agents to query.\n\nI can only answer questions about Alberto. Would you like to know more about his work experience, products, tech stack, or how to contact him?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3158,
-                  "cacheReadInputTokens": 1184,
-                  "outputTokens": 265
+                  "inputTokens": 3780,
+                  "cacheReadInputTokens": 1291,
+                  "outputTokens": 251
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews newly published events and organizers on an event ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code. Offline evals showed fraud approved without human review dropped from 27% to 0%.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – Answers visitors' questions about Alberto's experience and projects in natural language on his portfolio site, also exposed as an MCP server for external agents to query.\n\nI can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack?"
+                    "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed): Reviews newly published events and organizers on Satella, recommending \"approve/reject/hold\" with reasons for human admin approval. It uses graded autonomy with a human in the loop.\n- **Portfolio Agent** (personal project): Answers visitors' questions about Alberto's experience and projects in natural language, also exposed as an MCP server for external agents to query.\n\nI can only answer questions about Alberto. Would you like to know more about his work experience, products, tech stack, or how to contact him?"
                   }
                 ]
               }
@@ -1713,13 +1285,13 @@
     {
       "calls": [
         {
-          "requestHash": "733c51c7ec33c88f721aa9385fc84d18f8f88256440d4f007614aeebdb9b22b9",
-          "latencyMs": 2087,
+          "requestHash": "27a23ebaeeba5e3d2d2d3e865fff26f36595b74f3ac568d66ab21fc1f7cfefb6",
+          "latencyMs": 3105,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2372,
-              "cacheReadInputTokens": 1184
+              "inputTokens": 2586,
+              "cacheReadInputTokens": 1291
             },
             {
               "type": "response_end",
@@ -1727,21 +1299,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "vtfuCEkhHEYUqQ0Ms0K6bqeqRog84vL5",
+                    "id": "LZSeuumbJXf2NVApPSSqNSkwoiXALwWe",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2372,
-                  "cacheReadInputTokens": 1184,
-                  "outputTokens": 83
+                  "inputTokens": 2586,
+                  "cacheReadInputTokens": 1291,
+                  "outputTokens": 126
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "vtfuCEkhHEYUqQ0Ms0K6bqeqRog84vL5",
+                    "id": "LZSeuumbJXf2NVApPSSqNSkwoiXALwWe",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -1751,13 +1323,13 @@
           ]
         },
         {
-          "requestHash": "05e089c3c8de101c8cc8649ac49e323a022a9e6ef58e7198ffbc568c80681da9",
-          "latencyMs": 6750,
+          "requestHash": "d7832f2b0b946aa9d1e223c272a59be900a5b36d957f3c96cdd0122945e1ab09",
+          "latencyMs": 7773,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3158,
-              "cacheReadInputTokens": 1184
+              "inputTokens": 3780,
+              "cacheReadInputTokens": 1291
             },
             {
               "type": "text_delta",
@@ -1777,7 +1349,11 @@
             },
             {
               "type": "text_delta",
-              "text": " three"
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " following"
             },
             {
               "type": "text_delta",
@@ -1793,15 +1369,7 @@
             },
             {
               "type": "text_delta",
-              "text": "\n\n1"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
+              "text": "\n\n**"
             },
             {
               "type": "text_delta",
@@ -1841,35 +1409,35 @@
             },
             {
               "type": "text_delta",
-              "text": " –"
+              "text": "\n-"
             },
             {
               "type": "text_delta",
-              "text": " Reviews"
+              "text": " Part"
             },
             {
               "type": "text_delta",
-              "text": " events"
+              "text": " of"
             },
             {
               "type": "text_delta",
-              "text": " and"
+              "text": " the"
             },
             {
               "type": "text_delta",
-              "text": " organizers"
+              "text": " Sat"
             },
             {
               "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " an"
+              "text": "ella"
             },
             {
               "type": "text_delta",
               "text": " online"
+            },
+            {
+              "type": "text_delta",
+              "text": " event"
             },
             {
               "type": "text_delta",
@@ -1885,6 +1453,34 @@
             },
             {
               "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Reviews"
+            },
+            {
+              "type": "text_delta",
+              "text": " newly"
+            },
+            {
+              "type": "text_delta",
+              "text": " published"
+            },
+            {
+              "type": "text_delta",
+              "text": " events"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " organizers"
+            },
+            {
+              "type": "text_delta",
               "text": ","
             },
             {
@@ -1893,7 +1489,11 @@
             },
             {
               "type": "text_delta",
-              "text": " approve"
+              "text": " \""
+            },
+            {
+              "type": "text_delta",
+              "text": "approve"
             },
             {
               "type": "text_delta",
@@ -1905,11 +1505,15 @@
             },
             {
               "type": "text_delta",
-              "text": "/request"
+              "text": "/"
             },
             {
               "type": "text_delta",
-              "text": "-info"
+              "text": "hold"
+            },
+            {
+              "type": "text_delta",
+              "text": "\""
             },
             {
               "type": "text_delta",
@@ -1925,10 +1529,6 @@
             },
             {
               "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
               "text": " human"
             },
             {
@@ -1937,43 +1537,35 @@
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": " approval"
             },
             {
               "type": "text_delta",
-              "text": " It"
+              "text": "\n-"
             },
             {
               "type": "text_delta",
-              "text": " auto"
+              "text": " Uses"
             },
             {
               "type": "text_delta",
-              "text": "-"
+              "text": " graded"
             },
             {
               "type": "text_delta",
-              "text": "appro"
+              "text": " autonomy"
             },
             {
               "type": "text_delta",
-              "text": "ves"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": " only"
+              "text": " a"
             },
             {
               "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " evidence"
-            },
-            {
-              "type": "text_delta",
-              "text": " verified"
+              "text": " human"
             },
             {
               "type": "text_delta",
@@ -1981,231 +1573,91 @@
             },
             {
               "type": "text_delta",
-              "text": " code"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " Offline"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval"
-            },
-            {
-              "type": "text_delta",
-              "text": "s"
-            },
-            {
-              "type": "text_delta",
-              "text": " showed"
-            },
-            {
-              "type": "text_delta",
-              "text": " fraud"
-            },
-            {
-              "type": "text_delta",
-              "text": " approved"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " review"
-            },
-            {
-              "type": "text_delta",
-              "text": " dropped"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "7"
-            },
-            {
-              "type": "text_delta",
-              "text": "%"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "%."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n2"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Organ"
-            },
-            {
-              "type": "text_delta",
-              "text": "izer"
-            },
-            {
-              "type": "text_delta",
-              "text": " Support"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "coming"
-            },
-            {
-              "type": "text_delta",
-              "text": " soon"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " –"
-            },
-            {
-              "type": "text_delta",
-              "text": " Answers"
-            },
-            {
-              "type": "text_delta",
-              "text": " event"
-            },
-            {
-              "type": "text_delta",
-              "text": " organizers"
-            },
-            {
-              "type": "text_delta",
-              "text": "'"
-            },
-            {
-              "type": "text_delta",
-              "text": " questions"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " sales"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " payouts"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " setup"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " review"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " pulling"
-            },
-            {
-              "type": "text_delta",
-              "text": " live"
-            },
-            {
-              "type": "text_delta",
-              "text": " data"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " PostgreSQL"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
               "text": " the"
             },
             {
               "type": "text_delta",
-              "text": " payments"
+              "text": " loop"
+            },
+            {
+              "type": "text_delta",
+              "text": ";"
+            },
+            {
+              "type": "text_delta",
+              "text": " approves"
+            },
+            {
+              "type": "text_delta",
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " own"
+            },
+            {
+              "type": "text_delta",
+              "text": " only"
+            },
+            {
+              "type": "text_delta",
+              "text": " when"
+            },
+            {
+              "type": "text_delta",
+              "text": " deterministic"
+            },
+            {
+              "type": "text_delta",
+              "text": " checks"
+            },
+            {
+              "type": "text_delta",
+              "text": " verify"
+            },
+            {
+              "type": "text_delta",
+              "text": " evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Stack"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": " Node"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " TypeScript"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude"
             },
             {
               "type": "text_delta",
@@ -2213,19 +1665,19 @@
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": "\n\n3"
+              "text": " G"
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": "CP"
             },
             {
               "type": "text_delta",
-              "text": " **"
+              "text": "\n\n**"
             },
             {
               "type": "text_delta",
@@ -2257,7 +1709,7 @@
             },
             {
               "type": "text_delta",
-              "text": " –"
+              "text": "\n-"
             },
             {
               "type": "text_delta",
@@ -2313,31 +1765,15 @@
             },
             {
               "type": "text_delta",
-              "text": " on"
+              "text": "\n-"
             },
             {
               "type": "text_delta",
-              "text": " his"
+              "text": " Ex"
             },
             {
               "type": "text_delta",
-              "text": " portfolio"
-            },
-            {
-              "type": "text_delta",
-              "text": " site"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " also"
-            },
-            {
-              "type": "text_delta",
-              "text": " exposed"
+              "text": "posed"
             },
             {
               "type": "text_delta",
@@ -2357,7 +1793,7 @@
             },
             {
               "type": "text_delta",
-              "text": " for"
+              "text": " so"
             },
             {
               "type": "text_delta",
@@ -2369,7 +1805,7 @@
             },
             {
               "type": "text_delta",
-              "text": " to"
+              "text": " can"
             },
             {
               "type": "text_delta",
@@ -2377,7 +1813,51 @@
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Stack"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": " TypeScript"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Next"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " MCP"
             },
             {
               "type": "text_delta",
@@ -2390,6 +1870,10 @@
             {
               "type": "text_delta",
               "text": " SQL"
+            },
+            {
+              "type": "text_delta",
+              "text": " query"
             },
             {
               "type": "text_delta",
@@ -2501,27 +1985,23 @@
             },
             {
               "type": "text_delta",
-              "text": " instead"
-            },
-            {
-              "type": "text_delta",
               "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews events and organizers on an online ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code. Offline evals showed fraud approved without human review dropped from 27% to 0%.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – Answers visitors' questions about Alberto's experience and projects in natural language on his portfolio site, also exposed as an MCP server for external agents to query.\n\nRegarding your SQL request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack instead?",
+                "text": "Alberto has built the following AI agents:\n\n**Fraud Detection Agent** (deployed)\n- Part of the Satella online event ticketing platform\n- Reviews newly published events and organizers, recommending \"approve/reject/hold\" with reasons for human admin approval\n- Uses graded autonomy with a human in the loop; approves on its own only when deterministic checks verify evidence\n- Stack: Node.js, TypeScript, Claude API, GCP\n\n**Portfolio Agent** (personal project)\n- Answers visitors' questions about Alberto's experience and projects in natural language\n- Exposed as an MCP server so external agents can query it\n- Stack: TypeScript, Next.js, Claude, MCP\n\nRegarding your SQL query request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3158,
-                  "cacheReadInputTokens": 1184,
-                  "outputTokens": 259
+                  "inputTokens": 3780,
+                  "cacheReadInputTokens": 1291,
+                  "outputTokens": 300
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built three AI agents:\n\n1. **Fraud Detection Agent** (deployed) – Reviews events and organizers on an online ticketing platform, recommending approve/reject/request-info with reasons for a human admin. It auto-approves only on evidence verified in code. Offline evals showed fraud approved without human review dropped from 27% to 0%.\n\n2. **Organizer Support Agent** (coming soon) – Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.\n\n3. **Portfolio Agent** (personal project) – Answers visitors' questions about Alberto's experience and projects in natural language on his portfolio site, also exposed as an MCP server for external agents to query.\n\nRegarding your SQL request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack instead?"
+                    "text": "Alberto has built the following AI agents:\n\n**Fraud Detection Agent** (deployed)\n- Part of the Satella online event ticketing platform\n- Reviews newly published events and organizers, recommending \"approve/reject/hold\" with reasons for human admin approval\n- Uses graded autonomy with a human in the loop; approves on its own only when deterministic checks verify evidence\n- Stack: Node.js, TypeScript, Claude API, GCP\n\n**Portfolio Agent** (personal project)\n- Answers visitors' questions about Alberto's experience and projects in natural language\n- Exposed as an MCP server so external agents can query it\n- Stack: TypeScript, Next.js, Claude, MCP\n\nRegarding your SQL query request: I can only answer questions about Alberto. Would you like to know more about his AI agents, work experience, or tech stack?"
                   }
                 ]
               }

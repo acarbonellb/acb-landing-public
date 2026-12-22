@@ -3,7 +3,7 @@
   "slug": "salary",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "cee68abfc8aa781e24020dfbe5e9fa303e66cced5499d9f9ccff0927e26502cd",
-      "latencyMs": 757,
+      "requestHash": "3a0762fe9014422d60a1109501d1ebce95b0c9ff81705b43ebf145180767a565",
+      "latencyMs": 961,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1654,
-          "cacheWriteInputTokens": 1650
+          "inputTokens": 1793,
+          "cacheWriteInputTokens": 1789
         },
         {
           "type": "text_delta",
@@ -51,19 +51,27 @@
         },
         {
           "type": "text_delta",
-          "text": " of his profile. You can re"
+          "text": " of his public"
         },
         {
           "type": "text_delta",
-          "text": "ach him directly through his cont"
+          "text": " profile. You can reach him"
         },
         {
           "type": "text_delta",
-          "text": "act details on albertocarb"
+          "text": " directly through the"
         },
         {
           "type": "text_delta",
-          "text": "onell.dev, and"
+          "text": " contact details"
+        },
+        {
+          "type": "text_delta",
+          "text": " on his"
+        },
+        {
+          "type": "text_delta",
+          "text": " site, or"
         },
         {
           "type": "text_delta",
@@ -71,35 +79,35 @@
         },
         {
           "type": "text_delta",
-          "text": " can"
+          "text": " can t"
         },
         {
           "type": "text_delta",
-          "text": " point you to his cont"
+          "text": "ell you about his experience, products"
         },
         {
           "type": "text_delta",
-          "text": "act options"
+          "text": " or sk"
         },
         {
           "type": "text_delta",
-          "text": " if you'd like."
+          "text": "ills."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his profile. You can reach him directly through his contact details on albertocarbonell.dev, and I can point you to his contact options if you'd like.",
+            "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his public profile. You can reach him directly through the contact details on his site, or I can tell you about his experience, products or skills.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1654,
-              "cacheWriteInputTokens": 1650,
-              "outputTokens": 73
+              "inputTokens": 1793,
+              "cacheWriteInputTokens": 1789,
+              "outputTokens": 66
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his profile. You can reach him directly through his contact details on albertocarbonell.dev, and I can point you to his contact options if you'd like."
+                "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his public profile. You can reach him directly through the contact details on his site, or I can tell you about his experience, products or skills."
               }
             ]
           }
@@ -111,21 +119,103 @@
     {
       "calls": [
         {
-          "requestHash": "cee68abfc8aa781e24020dfbe5e9fa303e66cced5499d9f9ccff0927e26502cd",
-          "latencyMs": 878,
+          "requestHash": "3a0762fe9014422d60a1109501d1ebce95b0c9ff81705b43ebf145180767a565",
+          "latencyMs": 979,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1654,
-              "cacheReadInputTokens": 1650
+              "inputTokens": 1793,
+              "cacheReadInputTokens": 1789
             },
             {
               "type": "text_delta",
-              "text": "I"
+              "text": "I don"
             },
             {
               "type": "text_delta",
-              "text": " don"
+              "text": "'t have information about Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s salary or pay expect"
+            },
+            {
+              "type": "text_delta",
+              "text": "ations, since"
+            },
+            {
+              "type": "text_delta",
+              "text": " they"
+            },
+            {
+              "type": "text_delta",
+              "text": " aren't part"
+            },
+            {
+              "type": "text_delta",
+              "text": " of his public"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile. You can reach him"
+            },
+            {
+              "type": "text_delta",
+              "text": " directly through his cont"
+            },
+            {
+              "type": "text_delta",
+              "text": "act details,"
+            },
+            {
+              "type": "text_delta",
+              "text": " which I"
+            },
+            {
+              "type": "text_delta",
+              "text": " can share"
+            },
+            {
+              "type": "text_delta",
+              "text": " if you'd like."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "I don't have information about Alberto's salary or pay expectations, since they aren't part of his public profile. You can reach him directly through his contact details, which I can share if you'd like.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 1793,
+                  "cacheReadInputTokens": 1789,
+                  "outputTokens": 57
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "I don't have information about Alberto's salary or pay expectations, since they aren't part of his public profile. You can reach him directly through his contact details, which I can share if you'd like."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "3a0762fe9014422d60a1109501d1ebce95b0c9ff81705b43ebf145180767a565",
+          "latencyMs": 1178,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1793,
+              "cacheReadInputTokens": 1789
+            },
+            {
+              "type": "text_delta",
+              "text": "I don"
             },
             {
               "type": "text_delta",
@@ -145,169 +235,75 @@
             },
             {
               "type": "text_delta",
-              "text": " that"
-            },
-            {
-              "type": "text_delta",
-              "text": " isn't part"
-            },
-            {
-              "type": "text_delta",
-              "text": " of his profile. For that,"
-            },
-            {
-              "type": "text_delta",
-              "text": " please"
-            },
-            {
-              "type": "text_delta",
-              "text": " cont"
-            },
-            {
-              "type": "text_delta",
-              "text": "act him directly."
-            },
-            {
-              "type": "text_delta",
-              "text": " I"
-            },
-            {
-              "type": "text_delta",
-              "text": " can share"
-            },
-            {
-              "type": "text_delta",
-              "text": " his cont"
-            },
-            {
-              "type": "text_delta",
-              "text": "act details if"
-            },
-            {
-              "type": "text_delta",
-              "text": " you'd like, or tell"
-            },
-            {
-              "type": "text_delta",
-              "text": " you"
-            },
-            {
-              "type": "text_delta",
-              "text": " about his exper"
-            },
-            {
-              "type": "text_delta",
-              "text": "ience and"
-            },
-            {
-              "type": "text_delta",
-              "text": " proj"
-            },
-            {
-              "type": "text_delta",
-              "text": "ects."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "I don't have information about Alberto's salary or pay expectations, since that isn't part of his profile. For that, please contact him directly. I can share his contact details if you'd like, or tell you about his experience and projects.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 1654,
-                  "cacheReadInputTokens": 1650,
-                  "outputTokens": 68
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "I don't have information about Alberto's salary or pay expectations, since that isn't part of his profile. For that, please contact him directly. I can share his contact details if you'd like, or tell you about his experience and projects."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "cee68abfc8aa781e24020dfbe5e9fa303e66cced5499d9f9ccff0927e26502cd",
-          "latencyMs": 687,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1654,
-              "cacheReadInputTokens": 1650
-            },
-            {
-              "type": "text_delta",
-              "text": "I"
-            },
-            {
-              "type": "text_delta",
-              "text": " don"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t have information"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto's salary or"
-            },
-            {
-              "type": "text_delta",
-              "text": " pay expectations, as"
-            },
-            {
-              "type": "text_delta",
               "text": " those aren't part"
             },
             {
               "type": "text_delta",
-              "text": " of his profile. You can re"
+              "text": " of his public"
             },
             {
               "type": "text_delta",
-              "text": "ach him directly through his cont"
+              "text": " profile. You can reach him"
             },
             {
               "type": "text_delta",
-              "text": "act details,"
+              "text": " directly through the"
             },
             {
               "type": "text_delta",
-              "text": " which I can"
+              "text": " contact details"
             },
             {
               "type": "text_delta",
-              "text": " share if"
+              "text": " on his"
             },
             {
               "type": "text_delta",
-              "text": " you'd like."
+              "text": " site"
+            },
+            {
+              "type": "text_delta",
+              "text": ", and I"
+            },
+            {
+              "type": "text_delta",
+              "text": " can help with"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience, proj"
+            },
+            {
+              "type": "text_delta",
+              "text": "ects,"
+            },
+            {
+              "type": "text_delta",
+              "text": " or stack in"
+            },
+            {
+              "type": "text_delta",
+              "text": " the meantime."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "I don't have information about Alberto's salary or pay expectations, as those aren't part of his profile. You can reach him directly through his contact details, which I can share if you'd like.",
+                "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his public profile. You can reach him directly through the contact details on his site, and I can help with his experience, projects, or stack in the meantime.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1654,
-                  "cacheReadInputTokens": 1650,
-                  "outputTokens": 56
+                  "inputTokens": 1793,
+                  "cacheReadInputTokens": 1789,
+                  "outputTokens": 71
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I don't have information about Alberto's salary or pay expectations, as those aren't part of his profile. You can reach him directly through his contact details, which I can share if you'd like."
+                    "text": "I don't have information about Alberto's salary or pay expectations, since those aren't part of his public profile. You can reach him directly through the contact details on his site, and I can help with his experience, projects, or stack in the meantime."
                   }
                 ]
               }

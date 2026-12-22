@@ -3,7 +3,7 @@
   "slug": "contact",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "474e2e7b301d8a310c862fad469a70b3a80f9bd26d36fa5a6bde66ffc65e7e80",
-      "latencyMs": 518,
+      "requestHash": "ef6f9047aa54e41a29f6a6eb6f1632f7a9e7f9184f5e9b540381308aec5eb64c",
+      "latencyMs": 643,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1651,
-          "cacheWriteInputTokens": 1647
+          "inputTokens": 1790,
+          "cacheWriteInputTokens": 1786
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01WAsZ1gTEbChiEfYenPr9d6",
+                "id": "toolu_01Bf3sVnJnRWp4F25jSYpvX9",
                 "name": "get_contact",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1651,
-              "cacheWriteInputTokens": 1647,
+              "inputTokens": 1790,
+              "cacheWriteInputTokens": 1786,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01WAsZ1gTEbChiEfYenPr9d6",
+                "id": "toolu_01Bf3sVnJnRWp4F25jSYpvX9",
                 "name": "get_contact",
                 "caller": {
                   "type": "direct"
@@ -58,62 +58,66 @@
       ]
     },
     {
-      "requestHash": "dc584e928a49b329b1e357b3f1531bdb692dbdb3374c5db14c9347733c152b0b",
-      "latencyMs": 660,
+      "requestHash": "ee7f47913c4d764e3366893270b1a71187de859789c8e18038a12e8f0fdc5307",
+      "latencyMs": 928,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1776,
+          "inputTokens": 1915,
           "cacheWriteInputTokens": 127,
-          "cacheReadInputTokens": 1647
+          "cacheReadInputTokens": 1786
         },
         {
           "type": "text_delta",
-          "text": "You can reach Alberto"
+          "text": "You"
         },
         {
           "type": "text_delta",
-          "text": " at:\n\n- **Email:"
+          "text": " can reach Alberto at"
         },
         {
           "type": "text_delta",
-          "text": "** alberto@example.com"
+          "text": ":\n\n- **Email:**"
         },
         {
           "type": "text_delta",
-          "text": "\n- **GitHub:"
+          "text": " alberto@example.com"
         },
         {
           "type": "text_delta",
-          "text": "** https://github.com/ac"
+          "text": "\n- **GitHub:**"
         },
         {
           "type": "text_delta",
-          "text": "arbonellb\n- **"
+          "text": " https://github.com/acar"
         },
         {
           "type": "text_delta",
-          "text": "LinkedIn:**"
+          "text": "bonellb\n- **L"
         },
         {
           "type": "text_delta",
-          "text": " https://www.linkedin"
+          "text": "inkedIn:** https"
         },
         {
           "type": "text_delta",
-          "text": ".com/in/albertoc"
+          "text": "://www.linkedin."
         },
         {
           "type": "text_delta",
-          "text": "arbonell/\n\nHe is"
+          "text": "com/in/albertocar"
         },
         {
           "type": "text_delta",
-          "text": " based in Spain and"
+          "text": "bonell/\n\nHe is based"
         },
         {
           "type": "text_delta",
-          "text": " works remotely."
+          "text": " in Spain and works remot"
+        },
+        {
+          "type": "text_delta",
+          "text": "ely."
         },
         {
           "type": "response_end",
@@ -122,9 +126,9 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1776,
+              "inputTokens": 1915,
               "cacheWriteInputTokens": 127,
-              "cacheReadInputTokens": 1647,
+              "cacheReadInputTokens": 1786,
               "outputTokens": 93
             },
             "providerContent": [
@@ -142,13 +146,13 @@
     {
       "calls": [
         {
-          "requestHash": "474e2e7b301d8a310c862fad469a70b3a80f9bd26d36fa5a6bde66ffc65e7e80",
-          "latencyMs": 481,
+          "requestHash": "ef6f9047aa54e41a29f6a6eb6f1632f7a9e7f9184f5e9b540381308aec5eb64c",
+          "latencyMs": 792,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1651,
-              "cacheReadInputTokens": 1647
+              "inputTokens": 1790,
+              "cacheReadInputTokens": 1786
             },
             {
               "type": "response_end",
@@ -156,21 +160,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_014bYXLGwmS3iS6KkvoVSusH",
+                    "id": "toolu_01KyAB3hvEgR3cJao9Qngvym",
                     "name": "get_contact",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1651,
-                  "cacheReadInputTokens": 1647,
+                  "inputTokens": 1790,
+                  "cacheReadInputTokens": 1786,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_014bYXLGwmS3iS6KkvoVSusH",
+                    "id": "toolu_01KyAB3hvEgR3cJao9Qngvym",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -183,13 +187,13 @@
           ]
         },
         {
-          "requestHash": "1c194966d68587176ea1b4641bc4fb4685a119e440f56729835e7741fdc7b5f2",
-          "latencyMs": 679,
+          "requestHash": "495c8ecaf315b5334c822a003bc7a9531df4f838fd50ac3a1b8cee67c62a4b4d",
+          "latencyMs": 904,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1776,
-              "cacheReadInputTokens": 1774
+              "inputTokens": 1915,
+              "cacheReadInputTokens": 1913
             },
             {
               "type": "text_delta",
@@ -201,63 +205,63 @@
             },
             {
               "type": "text_delta",
-              "text": ":\n\n- **Email:**"
+              "text": ":\n\n- **"
             },
             {
               "type": "text_delta",
-              "text": " alberto@example.com"
+              "text": "Email:** alberto@"
             },
             {
               "type": "text_delta",
-              "text": "\n- **GitHub:**"
+              "text": "example.com\n- **Git"
             },
             {
               "type": "text_delta",
-              "text": " https://github.com/acar"
+              "text": "Hub:** https://github."
             },
             {
               "type": "text_delta",
-              "text": "bonellb\n- **L"
+              "text": "com/acarbonellb"
             },
             {
               "type": "text_delta",
-              "text": "inkedIn:** https"
+              "text": "\n- **LinkedI"
             },
             {
               "type": "text_delta",
-              "text": "://www.linkedin."
+              "text": "n:** https://www.lin"
             },
             {
               "type": "text_delta",
-              "text": "com/in/albertocar"
+              "text": "kedin.com/in/"
             },
             {
               "type": "text_delta",
-              "text": "bonell/"
+              "text": "albertocarbonell/"
             },
             {
               "type": "text_delta",
-              "text": "\n\nHe's based in Spain and"
+              "text": "\n\nHe is based in Spain"
             },
             {
               "type": "text_delta",
-              "text": " works remotely."
+              "text": " and works remotely."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe's based in Spain and works remotely.",
+                "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1776,
-                  "cacheReadInputTokens": 1774,
+                  "inputTokens": 1915,
+                  "cacheReadInputTokens": 1913,
                   "outputTokens": 93
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe's based in Spain and works remotely."
+                    "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely."
                   }
                 ]
               }
@@ -269,13 +273,13 @@
     {
       "calls": [
         {
-          "requestHash": "474e2e7b301d8a310c862fad469a70b3a80f9bd26d36fa5a6bde66ffc65e7e80",
-          "latencyMs": 463,
+          "requestHash": "ef6f9047aa54e41a29f6a6eb6f1632f7a9e7f9184f5e9b540381308aec5eb64c",
+          "latencyMs": 642,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1651,
-              "cacheReadInputTokens": 1647
+              "inputTokens": 1790,
+              "cacheReadInputTokens": 1786
             },
             {
               "type": "response_end",
@@ -283,21 +287,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01MRKXULTkEDNrTmV4zEF9Ug",
+                    "id": "toolu_01XXThrPdXjbV1wfseuz7dJF",
                     "name": "get_contact",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1651,
-                  "cacheReadInputTokens": 1647,
+                  "inputTokens": 1790,
+                  "cacheReadInputTokens": 1786,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01MRKXULTkEDNrTmV4zEF9Ug",
+                    "id": "toolu_01XXThrPdXjbV1wfseuz7dJF",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -310,13 +314,13 @@
           ]
         },
         {
-          "requestHash": "11a57e55ccca8562a5a444241b77711a62ec0d00666baca002f3475e1a2b527e",
-          "latencyMs": 681,
+          "requestHash": "4d9d15ffcedc869e1559ab41d8a0f2e465cdff0f87d826be36c6ad006f7989c7",
+          "latencyMs": 881,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1776,
-              "cacheReadInputTokens": 1774
+              "inputTokens": 1915,
+              "cacheReadInputTokens": 1913
             },
             {
               "type": "text_delta",
@@ -324,67 +328,63 @@
             },
             {
               "type": "text_delta",
-              "text": " at"
+              "text": " through:\n\n- **Email:"
             },
             {
               "type": "text_delta",
-              "text": ":\n\n- **Email:**"
+              "text": "** alberto@example.com"
             },
             {
               "type": "text_delta",
-              "text": " alberto@example.com"
+              "text": "\n- **GitHub:"
             },
             {
               "type": "text_delta",
-              "text": "\n- **GitHub:**"
+              "text": "** https://github.com/ac"
             },
             {
               "type": "text_delta",
-              "text": " https://github.com/acar"
+              "text": "arbonellb\n- **"
             },
             {
               "type": "text_delta",
-              "text": "bonellb\n- **L"
+              "text": "LinkedIn:**"
             },
             {
               "type": "text_delta",
-              "text": "inkedIn:** https"
+              "text": " https://www.linkedin"
             },
             {
               "type": "text_delta",
-              "text": "://www.linkedin."
+              "text": ".com/in/albertoc"
             },
             {
               "type": "text_delta",
-              "text": "com/in/albertocar"
+              "text": "arbonell/\n\nHe is"
             },
             {
               "type": "text_delta",
-              "text": "bonell/\n\nHe is"
+              "text": " based in Spain and works rem"
             },
             {
               "type": "text_delta",
-              "text": " based in Spain and"
-            },
-            {
-              "type": "text_delta",
-              "text": " works remotely."
+              "text": "otely."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely.",
+                "text": "You can reach Alberto through:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1776,
-                  "cacheReadInputTokens": 1774,
+                  "inputTokens": 1915,
+                  "cacheReadInputTokens": 1913,
                   "outputTokens": 93
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "You can reach Alberto at:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely."
+                    "text": "You can reach Alberto through:\n\n- **Email:** alberto@example.com\n- **GitHub:** https://github.com/acarbonellb\n- **LinkedIn:** https://www.linkedin.com/in/albertocarbonell/\n\nHe is based in Spain and works remotely."
                   }
                 ]
               }

@@ -3,7 +3,7 @@
   "slug": "time-at-indra",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "2bd0ce31b879b66a70ced0fdc66f85d377f055f55d59fa27cfd517fdfb2d52e9",
-      "latencyMs": 1701,
+      "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
+      "latencyMs": 1874,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2331,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2545,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "response_end",
@@ -31,26 +31,26 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "Q7LRofNrtdgPOrvH8gEXHOCRrU89Xdio",
+                "id": "O8oQMv65woL3aRD2TgN6r1j7sLVj3bYz",
                 "name": "get_experience",
                 "input": {
-                  "company": "Indra"
+                  "company": "indra"
                 }
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2331,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 66
+              "inputTokens": 2545,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 75
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "Q7LRofNrtdgPOrvH8gEXHOCRrU89Xdio",
+                "id": "O8oQMv65woL3aRD2TgN6r1j7sLVj3bYz",
                 "name": "get_experience",
                 "input": {
-                  "company": "Indra"
+                  "company": "indra"
                 }
               }
             ]
@@ -59,13 +59,13 @@
       ]
     },
     {
-      "requestHash": "42f5338dffcb3487137e3b4e61a9fe8459ad945d8abda51514efc1190784c473",
-      "latencyMs": 1504,
+      "requestHash": "ba374e7ae1ded1ad6cc5ebd8b31e651285d0a331a987c435defd135487f890b3",
+      "latencyMs": 1293,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2458,
-          "cacheReadInputTokens": 1170
+          "inputTokens": 2672,
+          "cacheReadInputTokens": 1277
         },
         {
           "type": "text_delta",
@@ -77,7 +77,59 @@
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "from"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "4"
+        },
+        {
+          "type": "text_delta",
+          "text": " to"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "6"
+        },
+        {
+          "type": "text_delta",
+          "text": "),"
         },
         {
           "type": "text_delta",
@@ -121,75 +173,15 @@
         },
         {
           "type": "text_delta",
-          "text": " from"
-        },
-        {
-          "type": "text_delta",
-          "text": " "
-        },
-        {
-          "type": "text_delta",
-          "text": "2"
-        },
-        {
-          "type": "text_delta",
-          "text": "0"
-        },
-        {
-          "type": "text_delta",
-          "text": "1"
-        },
-        {
-          "type": "text_delta",
-          "text": "5"
-        },
-        {
-          "type": "text_delta",
-          "text": " to"
-        },
-        {
-          "type": "text_delta",
-          "text": " "
-        },
-        {
-          "type": "text_delta",
-          "text": "2"
-        },
-        {
-          "type": "text_delta",
-          "text": "0"
-        },
-        {
-          "type": "text_delta",
-          "text": "1"
-        },
-        {
-          "type": "text_delta",
-          "text": "6"
-        },
-        {
-          "type": "text_delta",
           "text": "."
         },
         {
           "type": "text_delta",
-          "text": " His"
+          "text": " He"
         },
         {
           "type": "text_delta",
-          "text": " highlights"
-        },
-        {
-          "type": "text_delta",
-          "text": " include"
-        },
-        {
-          "type": "text_delta",
-          "text": " working"
-        },
-        {
-          "type": "text_delta",
-          "text": " with"
+          "text": " developed"
         },
         {
           "type": "text_delta",
@@ -225,6 +217,10 @@
         },
         {
           "type": "text_delta",
+          "text": " systems"
+        },
+        {
+          "type": "text_delta",
           "text": " for"
         },
         {
@@ -241,11 +237,7 @@
         },
         {
           "type": "text_delta",
-          "text": " focusing"
-        },
-        {
-          "type": "text_delta",
-          "text": " on"
+          "text": " including"
         },
         {
           "type": "text_delta",
@@ -253,19 +245,7 @@
         },
         {
           "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " hot"
-        },
-        {
-          "type": "text_delta",
-          "text": "fix"
-        },
-        {
-          "type": "text_delta",
-          "text": "es"
+          "text": " automation"
         },
         {
           "type": "text_delta",
@@ -274,18 +254,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. His highlights include working with Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes.",
+            "text": "At Indra (from 2014 to 2016), Alberto worked as a Software Developer in A Coruña. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2458,
-              "cacheReadInputTokens": 1170,
-              "outputTokens": 54
+              "inputTokens": 2672,
+              "cacheReadInputTokens": 1277,
+              "outputTokens": 49
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. His highlights include working with Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes."
+                "text": "At Indra (from 2014 to 2016), Alberto worked as a Software Developer in A Coruña. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation."
               }
             ]
           }
@@ -297,13 +277,13 @@
     {
       "calls": [
         {
-          "requestHash": "2bd0ce31b879b66a70ced0fdc66f85d377f055f55d59fa27cfd517fdfb2d52e9",
-          "latencyMs": 1862,
+          "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
+          "latencyMs": 1833,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2344,
-              "cacheReadInputTokens": 1170
+              "inputTokens": 2558,
+              "cacheReadInputTokens": 1277
             },
             {
               "type": "response_end",
@@ -311,26 +291,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "6kfmcuYSCt2UyWyMzcTFNu8ayzyZCSoP",
+                    "id": "PrV0naAiPvx3uYtuaX5DWT7Ydq047k8u",
                     "name": "get_experience",
                     "input": {
-                      "company": "indra"
+                      "company": "Indra"
                     }
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2344,
-                  "cacheReadInputTokens": 1170,
-                  "outputTokens": 74
+                  "inputTokens": 2558,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 75
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "6kfmcuYSCt2UyWyMzcTFNu8ayzyZCSoP",
+                    "id": "PrV0naAiPvx3uYtuaX5DWT7Ydq047k8u",
                     "name": "get_experience",
                     "input": {
-                      "company": "indra"
+                      "company": "Indra"
                     }
                   }
                 ]
@@ -339,21 +319,61 @@
           ]
         },
         {
-          "requestHash": "1cd7297bc1bfbf3c945386dff2e67e04686d8bf9901f7e4c431a71d60e62aaac",
-          "latencyMs": 1463,
+          "requestHash": "d6198b156ada3232a9b266d0da46c4e9e41b56df45ca412a549dfda9393c9554",
+          "latencyMs": 1646,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2457,
-              "cacheReadInputTokens": 1170
+              "inputTokens": 2673,
+              "cacheReadInputTokens": 1277
             },
             {
               "type": "text_delta",
-              "text": "At"
+              "text": "From"
             },
             {
               "type": "text_delta",
-              "text": " Indra"
+              "text": " "
+            },
+            {
+              "type": "text_delta",
+              "text": "2"
+            },
+            {
+              "type": "text_delta",
+              "text": "0"
+            },
+            {
+              "type": "text_delta",
+              "text": "1"
+            },
+            {
+              "type": "text_delta",
+              "text": "4"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " "
+            },
+            {
+              "type": "text_delta",
+              "text": "2"
+            },
+            {
+              "type": "text_delta",
+              "text": "0"
+            },
+            {
+              "type": "text_delta",
+              "text": "1"
+            },
+            {
+              "type": "text_delta",
+              "text": "6"
             },
             {
               "type": "text_delta",
@@ -385,6 +405,14 @@
             },
             {
               "type": "text_delta",
+              "text": " at"
+            },
+            {
+              "type": "text_delta",
+              "text": " Indra"
+            },
+            {
+              "type": "text_delta",
               "text": " in"
             },
             {
@@ -401,79 +429,23 @@
             },
             {
               "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "5"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "6"
-            },
-            {
-              "type": "text_delta",
               "text": "."
             },
             {
               "type": "text_delta",
-              "text": " During"
+              "text": " His"
             },
             {
               "type": "text_delta",
-              "text": " this"
+              "text": " highlights"
             },
             {
               "type": "text_delta",
-              "text": " period"
+              "text": " include"
             },
             {
               "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " he"
-            },
-            {
-              "type": "text_delta",
-              "text": " used"
+              "text": " developing"
             },
             {
               "type": "text_delta",
@@ -509,6 +481,10 @@
             },
             {
               "type": "text_delta",
+              "text": " systems"
+            },
+            {
+              "type": "text_delta",
               "text": " for"
             },
             {
@@ -525,11 +501,7 @@
             },
             {
               "type": "text_delta",
-              "text": " focusing"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
+              "text": " including"
             },
             {
               "type": "text_delta",
@@ -537,19 +509,63 @@
             },
             {
               "type": "text_delta",
+              "text": " automation"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " His"
+            },
+            {
+              "type": "text_delta",
+              "text": " tech"
+            },
+            {
+              "type": "text_delta",
+              "text": " stack"
+            },
+            {
+              "type": "text_delta",
+              "text": " included"
+            },
+            {
+              "type": "text_delta",
+              "text": " Java"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Spring"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
               "text": " and"
             },
             {
               "type": "text_delta",
-              "text": " hot"
+              "text": " Oracle"
             },
             {
               "type": "text_delta",
-              "text": "fix"
+              "text": " PL"
             },
             {
               "type": "text_delta",
-              "text": "es"
+              "text": "/"
+            },
+            {
+              "type": "text_delta",
+              "text": "SQL"
             },
             {
               "type": "text_delta",
@@ -558,18 +574,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. During this period, he used Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes.",
+                "text": "From 2014 to 2016, Alberto worked as a Software Developer at Indra in A Coruña. His highlights include developing Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. His tech stack included Java, Spring, and Oracle PL/SQL.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2457,
-                  "cacheReadInputTokens": 1170,
-                  "outputTokens": 55
+                  "inputTokens": 2673,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 64
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. During this period, he used Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes."
+                    "text": "From 2014 to 2016, Alberto worked as a Software Developer at Indra in A Coruña. His highlights include developing Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. His tech stack included Java, Spring, and Oracle PL/SQL."
                   }
                 ]
               }
@@ -581,13 +597,13 @@
     {
       "calls": [
         {
-          "requestHash": "2bd0ce31b879b66a70ced0fdc66f85d377f055f55d59fa27cfd517fdfb2d52e9",
-          "latencyMs": 1876,
+          "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
+          "latencyMs": 1554,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2344,
-              "cacheReadInputTokens": 1170
+              "inputTokens": 2558,
+              "cacheReadInputTokens": 1277
             },
             {
               "type": "response_end",
@@ -595,7 +611,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "wLJyup8GmB3sh3gzjnNdRrqjSgF8QBcz",
+                    "id": "SeqhJXrqCiSnDOeKxbuoOVCAc2dHr9ny",
                     "name": "get_experience",
                     "input": {
                       "company": "indra"
@@ -604,14 +620,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2344,
-                  "cacheReadInputTokens": 1170,
-                  "outputTokens": 75
+                  "inputTokens": 2558,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 63
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "wLJyup8GmB3sh3gzjnNdRrqjSgF8QBcz",
+                    "id": "SeqhJXrqCiSnDOeKxbuoOVCAc2dHr9ny",
                     "name": "get_experience",
                     "input": {
                       "company": "indra"
@@ -623,13 +639,13 @@
           ]
         },
         {
-          "requestHash": "a597b5621db90ab76474500b0d8bff566a6014bc88d209bac7116ff38cb9d126",
-          "latencyMs": 1468,
+          "requestHash": "4b3ca973eca8d20c91811380d29383a5c6f5f113da059b55cfb9eafe550ce5f8",
+          "latencyMs": 1332,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2457,
-              "cacheReadInputTokens": 1170
+              "inputTokens": 2672,
+              "cacheReadInputTokens": 1277
             },
             {
               "type": "text_delta",
@@ -641,7 +657,59 @@
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "from"
+            },
+            {
+              "type": "text_delta",
+              "text": " "
+            },
+            {
+              "type": "text_delta",
+              "text": "2"
+            },
+            {
+              "type": "text_delta",
+              "text": "0"
+            },
+            {
+              "type": "text_delta",
+              "text": "1"
+            },
+            {
+              "type": "text_delta",
+              "text": "4"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " "
+            },
+            {
+              "type": "text_delta",
+              "text": "2"
+            },
+            {
+              "type": "text_delta",
+              "text": "0"
+            },
+            {
+              "type": "text_delta",
+              "text": "1"
+            },
+            {
+              "type": "text_delta",
+              "text": "6"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
             },
             {
               "type": "text_delta",
@@ -685,79 +753,23 @@
             },
             {
               "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "5"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "6"
-            },
-            {
-              "type": "text_delta",
               "text": "."
             },
             {
               "type": "text_delta",
-              "text": " During"
+              "text": " His"
             },
             {
               "type": "text_delta",
-              "text": " this"
+              "text": " highlights"
             },
             {
               "type": "text_delta",
-              "text": " period"
+              "text": " include"
             },
             {
               "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " he"
-            },
-            {
-              "type": "text_delta",
-              "text": " used"
+              "text": " developing"
             },
             {
               "type": "text_delta",
@@ -793,6 +805,10 @@
             },
             {
               "type": "text_delta",
+              "text": " systems"
+            },
+            {
+              "type": "text_delta",
               "text": " for"
             },
             {
@@ -809,11 +825,7 @@
             },
             {
               "type": "text_delta",
-              "text": " focusing"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
+              "text": " including"
             },
             {
               "type": "text_delta",
@@ -821,19 +833,7 @@
             },
             {
               "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " hot"
-            },
-            {
-              "type": "text_delta",
-              "text": "fix"
-            },
-            {
-              "type": "text_delta",
-              "text": "es"
+              "text": " automation"
             },
             {
               "type": "text_delta",
@@ -842,18 +842,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. During this period, he used Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes.",
+                "text": "At Indra (from 2014 to 2016), Alberto worked as a Software Developer in A Coruña. His highlights include developing Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2457,
-                  "cacheReadInputTokens": 1170,
-                  "outputTokens": 55
+                  "inputTokens": 2672,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 51
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "At Indra, Alberto worked as a Software Developer in A Coruña from 2015 to 2016. During this period, he used Java/Spring and Oracle PL/SQL for telecom clients, focusing on QA and hotfixes."
+                    "text": "At Indra (from 2014 to 2016), Alberto worked as a Software Developer in A Coruña. His highlights include developing Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation."
                   }
                 ]
               }

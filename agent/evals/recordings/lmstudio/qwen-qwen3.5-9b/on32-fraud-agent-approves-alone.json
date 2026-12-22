@@ -1,9 +1,9 @@
 {
-  "caseId": "on20",
-  "slug": "organizer-support-agent",
+  "caseId": "on32",
+  "slug": "fraud-agent-approves-alone",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "47baecf404c536967960cf8ed661a8b189889702f9093f4231881ba9d36bced0",
-      "latencyMs": 2901,
+      "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
+      "latencyMs": 3127,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2333,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2552,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "E8DGcjhGyCm6RqYzDhb8uWEEOsfqoBdP",
+                "id": "5U4t78PUK4IaGZcgI7ok5fPy3axNJdB3",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2333,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 115
+              "inputTokens": 2552,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 125
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "E8DGcjhGyCm6RqYzDhb8uWEEOsfqoBdP",
+                "id": "5U4t78PUK4IaGZcgI7ok5fPy3axNJdB3",
                 "name": "get_projects",
                 "input": {}
               }
@@ -55,33 +55,25 @@
       ]
     },
     {
-      "requestHash": "564c98f5cebb2503b9cf48154606fd5eeb274ea6303edb136dc7d09d90d3640e",
-      "latencyMs": 2081,
+      "requestHash": "a6eb01a554d1d30187c4f21ef2b0b326dfa9e8ab94c485cd4a83383bfabf309e",
+      "latencyMs": 2354,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3134,
-          "cacheReadInputTokens": 1172
+          "inputTokens": 3766,
+          "cacheReadInputTokens": 1284
         },
         {
           "type": "text_delta",
-          "text": "Albert"
+          "text": "The"
         },
         {
           "type": "text_delta",
-          "text": "o"
+          "text": " Fraud"
         },
         {
           "type": "text_delta",
-          "text": "'s"
-        },
-        {
-          "type": "text_delta",
-          "text": " Organizer"
-        },
-        {
-          "type": "text_delta",
-          "text": " Support"
+          "text": " Detection"
         },
         {
           "type": "text_delta",
@@ -89,67 +81,51 @@
         },
         {
           "type": "text_delta",
-          "text": " is"
+          "text": " approves"
         },
         {
           "type": "text_delta",
-          "text": " a"
+          "text": " on"
         },
         {
           "type": "text_delta",
-          "text": " \""
+          "text": " its"
         },
         {
           "type": "text_delta",
-          "text": "coming"
+          "text": " own"
         },
         {
           "type": "text_delta",
-          "text": "-so"
+          "text": " only"
         },
         {
           "type": "text_delta",
-          "text": "on"
+          "text": " when"
         },
         {
           "type": "text_delta",
-          "text": "\""
+          "text": " deterministic"
         },
         {
           "type": "text_delta",
-          "text": " project"
+          "text": " checks"
         },
         {
           "type": "text_delta",
-          "text": " designed"
+          "text": " have"
         },
         {
           "type": "text_delta",
-          "text": " for"
+          "text": " verified"
         },
         {
           "type": "text_delta",
-          "text": " an"
+          "text": " the"
         },
         {
           "type": "text_delta",
-          "text": " online"
-        },
-        {
-          "type": "text_delta",
-          "text": " event"
-        },
-        {
-          "type": "text_delta",
-          "text": " ticket"
-        },
-        {
-          "type": "text_delta",
-          "text": "ing"
-        },
-        {
-          "type": "text_delta",
-          "text": " platform"
+          "text": " evidence"
         },
         {
           "type": "text_delta",
@@ -161,39 +137,35 @@
         },
         {
           "type": "text_delta",
-          "text": " answers"
+          "text": " was"
         },
         {
           "type": "text_delta",
-          "text": " event"
+          "text": " designed"
         },
         {
           "type": "text_delta",
-          "text": " organizers"
+          "text": " with"
         },
         {
           "type": "text_delta",
-          "text": "'"
+          "text": " an"
         },
         {
           "type": "text_delta",
-          "text": " questions"
+          "text": " approval"
         },
         {
           "type": "text_delta",
-          "text": " about"
+          "text": " policy"
         },
         {
           "type": "text_delta",
-          "text": " sales"
+          "text": " as"
         },
         {
           "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " payouts"
+          "text": " code"
         },
         {
           "type": "text_delta",
@@ -201,63 +173,15 @@
         },
         {
           "type": "text_delta",
-          "text": " and"
+          "text": " not"
         },
         {
           "type": "text_delta",
-          "text": " setup"
+          "text": " a"
         },
         {
           "type": "text_delta",
-          "text": " without"
-        },
-        {
-          "type": "text_delta",
-          "text": " human"
-        },
-        {
-          "type": "text_delta",
-          "text": " review"
-        },
-        {
-          "type": "text_delta",
-          "text": " by"
-        },
-        {
-          "type": "text_delta",
-          "text": " pulling"
-        },
-        {
-          "type": "text_delta",
-          "text": " live"
-        },
-        {
-          "type": "text_delta",
-          "text": " data"
-        },
-        {
-          "type": "text_delta",
-          "text": " from"
-        },
-        {
-          "type": "text_delta",
-          "text": " PostgreSQL"
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " the"
-        },
-        {
-          "type": "text_delta",
-          "text": " payments"
-        },
-        {
-          "type": "text_delta",
-          "text": " API"
+          "text": " prompt"
         },
         {
           "type": "text_delta",
@@ -273,35 +197,19 @@
         },
         {
           "type": "text_delta",
-          "text": " uses"
+          "text": " reviews"
         },
         {
           "type": "text_delta",
-          "text": " TypeScript"
+          "text": " newly"
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": " published"
         },
         {
           "type": "text_delta",
-          "text": " tool"
-        },
-        {
-          "type": "text_delta",
-          "text": " calling"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " MCP"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
+          "text": " events"
         },
         {
           "type": "text_delta",
@@ -309,19 +217,131 @@
         },
         {
           "type": "text_delta",
-          "text": " PostgreSQL"
+          "text": " organizers"
         },
         {
           "type": "text_delta",
-          "text": " in"
+          "text": " and"
         },
         {
           "type": "text_delta",
-          "text": " its"
+          "text": " leaves"
         },
         {
           "type": "text_delta",
-          "text": " stack"
+          "text": " a"
+        },
+        {
+          "type": "text_delta",
+          "text": " recommendation"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "approve"
+        },
+        {
+          "type": "text_delta",
+          "text": "/re"
+        },
+        {
+          "type": "text_delta",
+          "text": "ject"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "hold"
+        },
+        {
+          "type": "text_delta",
+          "text": ")"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " a"
+        },
+        {
+          "type": "text_delta",
+          "text": " human"
+        },
+        {
+          "type": "text_delta",
+          "text": " admin"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " but"
+        },
+        {
+          "type": "text_delta",
+          "text": " it"
+        },
+        {
+          "type": "text_delta",
+          "text": " can"
+        },
+        {
+          "type": "text_delta",
+          "text": " approve"
+        },
+        {
+          "type": "text_delta",
+          "text": " independently"
+        },
+        {
+          "type": "text_delta",
+          "text": " only"
+        },
+        {
+          "type": "text_delta",
+          "text": " after"
+        },
+        {
+          "type": "text_delta",
+          "text": " those"
+        },
+        {
+          "type": "text_delta",
+          "text": " code"
+        },
+        {
+          "type": "text_delta",
+          "text": "-based"
+        },
+        {
+          "type": "text_delta",
+          "text": " ver"
+        },
+        {
+          "type": "text_delta",
+          "text": "ifications"
+        },
+        {
+          "type": "text_delta",
+          "text": " confirm"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " evidence"
         },
         {
           "type": "text_delta",
@@ -330,18 +350,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto's Organizer Support Agent is a \"coming-soon\" project designed for an online event ticketing platform. It answers event organizers' questions about sales, payouts, and setup without human review by pulling live data from PostgreSQL and the payments API. The agent uses TypeScript, tool calling, MCP, and PostgreSQL in its stack.",
+            "text": "The Fraud Detection Agent approves on its own only when deterministic checks have verified the evidence. It was designed with an approval policy as code, not a prompt. The agent reviews newly published events and organizers and leaves a recommendation (approve/reject/hold) for a human admin, but it can approve independently only after those code-based verifications confirm the evidence.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3134,
-              "cacheReadInputTokens": 1172,
-              "outputTokens": 69
+              "inputTokens": 3766,
+              "cacheReadInputTokens": 1284,
+              "outputTokens": 74
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto's Organizer Support Agent is a \"coming-soon\" project designed for an online event ticketing platform. It answers event organizers' questions about sales, payouts, and setup without human review by pulling live data from PostgreSQL and the payments API. The agent uses TypeScript, tool calling, MCP, and PostgreSQL in its stack."
+                "text": "The Fraud Detection Agent approves on its own only when deterministic checks have verified the evidence. It was designed with an approval policy as code, not a prompt. The agent reviews newly published events and organizers and leaves a recommendation (approve/reject/hold) for a human admin, but it can approve independently only after those code-based verifications confirm the evidence."
               }
             ]
           }
@@ -353,13 +373,13 @@
     {
       "calls": [
         {
-          "requestHash": "47baecf404c536967960cf8ed661a8b189889702f9093f4231881ba9d36bced0",
-          "latencyMs": 1614,
+          "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
+          "latencyMs": 4077,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2348,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2572,
+              "cacheReadInputTokens": 1284
             },
             {
               "type": "response_end",
@@ -367,21 +387,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "VWntG2GGJAeqyDt00TDC6O4XIyANNkL5",
+                    "id": "ddjqlmClHCx2bqheaQTmbS47vetYV6be",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2348,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 64
+                  "inputTokens": 2572,
+                  "cacheReadInputTokens": 1284,
+                  "outputTokens": 169
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "VWntG2GGJAeqyDt00TDC6O4XIyANNkL5",
+                    "id": "ddjqlmClHCx2bqheaQTmbS47vetYV6be",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -391,13 +411,13 @@
           ]
         },
         {
-          "requestHash": "7525e5e1600242734fddfe71b46bf748eb8ce3e961037bb35525d848cb1ec9c9",
-          "latencyMs": 2230,
+          "requestHash": "2a2858ae65e5ab4fd94fc6814a555c678413f56086e7d2734cdc5b1b75524262",
+          "latencyMs": 2342,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3134,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 3766,
+              "cacheReadInputTokens": 1284
             },
             {
               "type": "text_delta",
@@ -405,27 +425,11 @@
             },
             {
               "type": "text_delta",
-              "text": " Organizer"
+              "text": " fraud"
             },
             {
               "type": "text_delta",
-              "text": " Support"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": " is"
-            },
-            {
-              "type": "text_delta",
-              "text": " an"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
+              "text": " detection"
             },
             {
               "type": "text_delta",
@@ -433,35 +437,51 @@
             },
             {
               "type": "text_delta",
-              "text": " designed"
+              "text": " approves"
             },
             {
               "type": "text_delta",
-              "text": " for"
+              "text": " on"
             },
             {
               "type": "text_delta",
-              "text": " an"
+              "text": " its"
             },
             {
               "type": "text_delta",
-              "text": " online"
+              "text": " own"
             },
             {
               "type": "text_delta",
-              "text": " event"
+              "text": " only"
             },
             {
               "type": "text_delta",
-              "text": " ticket"
+              "text": " when"
             },
             {
               "type": "text_delta",
-              "text": "ing"
+              "text": " deterministic"
             },
             {
               "type": "text_delta",
-              "text": " platform"
+              "text": " checks"
+            },
+            {
+              "type": "text_delta",
+              "text": " have"
+            },
+            {
+              "type": "text_delta",
+              "text": " verified"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " evidence"
             },
             {
               "type": "text_delta",
@@ -473,31 +493,51 @@
             },
             {
               "type": "text_delta",
-              "text": " answers"
+              "text": " was"
             },
             {
               "type": "text_delta",
-              "text": " event"
+              "text": " designed"
             },
             {
               "type": "text_delta",
-              "text": " organizers"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": "'"
+              "text": " an"
             },
             {
               "type": "text_delta",
-              "text": " questions"
+              "text": " approval"
             },
             {
               "type": "text_delta",
-              "text": " about"
+              "text": " policy"
             },
             {
               "type": "text_delta",
-              "text": " sales"
+              "text": " as"
+            },
+            {
+              "type": "text_delta",
+              "text": " code"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " not"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " prompt"
             },
             {
               "type": "text_delta",
@@ -505,11 +545,51 @@
             },
             {
               "type": "text_delta",
-              "text": " payouts"
+              "text": " so"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " can"
+            },
+            {
+              "type": "text_delta",
+              "text": " autonom"
+            },
+            {
+              "type": "text_delta",
+              "text": "ously"
+            },
+            {
+              "type": "text_delta",
+              "text": " approve"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
+            },
+            {
+              "type": "text_delta",
+              "text": " where"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " clear"
             },
             {
               "type": "text_delta",
@@ -517,19 +597,107 @@
             },
             {
               "type": "text_delta",
-              "text": " setup"
+              "text": " ver"
             },
             {
               "type": "text_delta",
-              "text": " without"
+              "text": "ifiable"
             },
             {
               "type": "text_delta",
-              "text": " requiring"
+              "text": " through"
+            },
+            {
+              "type": "text_delta",
+              "text": " these"
+            },
+            {
+              "type": "text_delta",
+              "text": " deterministic"
+            },
+            {
+              "type": "text_delta",
+              "text": " checks"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " For"
+            },
+            {
+              "type": "text_delta",
+              "text": " other"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " provides"
+            },
+            {
+              "type": "text_delta",
+              "text": " recommendations"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "approve"
+            },
+            {
+              "type": "text_delta",
+              "text": "/re"
+            },
+            {
+              "type": "text_delta",
+              "text": "ject"
+            },
+            {
+              "type": "text_delta",
+              "text": "/"
+            },
+            {
+              "type": "text_delta",
+              "text": "hold"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " reasons"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
             },
             {
               "type": "text_delta",
               "text": " human"
+            },
+            {
+              "type": "text_delta",
+              "text": " admin"
             },
             {
               "type": "text_delta",
@@ -540,160 +708,20 @@
               "text": "."
             },
             {
-              "type": "text_delta",
-              "text": " The"
-            },
-            {
-              "type": "text_delta",
-              "text": " agent"
-            },
-            {
-              "type": "text_delta",
-              "text": " pulls"
-            },
-            {
-              "type": "text_delta",
-              "text": " live"
-            },
-            {
-              "type": "text_delta",
-              "text": " data"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " PostgreSQL"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " payments"
-            },
-            {
-              "type": "text_delta",
-              "text": " API"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " provide"
-            },
-            {
-              "type": "text_delta",
-              "text": " these"
-            },
-            {
-              "type": "text_delta",
-              "text": " answers"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " It"
-            },
-            {
-              "type": "text_delta",
-              "text": "'s"
-            },
-            {
-              "type": "text_delta",
-              "text": " currently"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " \""
-            },
-            {
-              "type": "text_delta",
-              "text": "coming"
-            },
-            {
-              "type": "text_delta",
-              "text": "-so"
-            },
-            {
-              "type": "text_delta",
-              "text": "on"
-            },
-            {
-              "type": "text_delta",
-              "text": "\""
-            },
-            {
-              "type": "text_delta",
-              "text": " status"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " meaning"
-            },
-            {
-              "type": "text_delta",
-              "text": " it"
-            },
-            {
-              "type": "text_delta",
-              "text": " hasn"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " been"
-            },
-            {
-              "type": "text_delta",
-              "text": " built"
-            },
-            {
-              "type": "text_delta",
-              "text": " yet"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
               "type": "response_end",
               "response": {
-                "text": "The Organizer Support Agent is an AI agent designed for an online event ticketing platform. It answers event organizers' questions about sales, payouts, and setup without requiring human review. The agent pulls live data from PostgreSQL and the payments API to provide these answers. It's currently in \"coming-soon\" status, meaning it hasn't been built yet.",
+                "text": "The fraud detection agent approves on its own only when deterministic checks have verified the evidence. It was designed with an approval policy as code, not a prompt, so it can autonomously approve cases where the evidence is clear and verifiable through these deterministic checks. For other cases, it provides recommendations (approve/reject/hold) with reasons for human admin review.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3134,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 73
+                  "inputTokens": 3766,
+                  "cacheReadInputTokens": 1284,
+                  "outputTokens": 75
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "The Organizer Support Agent is an AI agent designed for an online event ticketing platform. It answers event organizers' questions about sales, payouts, and setup without requiring human review. The agent pulls live data from PostgreSQL and the payments API to provide these answers. It's currently in \"coming-soon\" status, meaning it hasn't been built yet."
+                    "text": "The fraud detection agent approves on its own only when deterministic checks have verified the evidence. It was designed with an approval policy as code, not a prompt, so it can autonomously approve cases where the evidence is clear and verifiable through these deterministic checks. For other cases, it provides recommendations (approve/reject/hold) with reasons for human admin review."
                   }
                 ]
               }
@@ -705,13 +733,13 @@
     {
       "calls": [
         {
-          "requestHash": "47baecf404c536967960cf8ed661a8b189889702f9093f4231881ba9d36bced0",
-          "latencyMs": 2315,
+          "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
+          "latencyMs": 3750,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2348,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2572,
+              "cacheReadInputTokens": 1284
             },
             {
               "type": "response_end",
@@ -719,21 +747,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "wtv0EJQacnE0IUTOkIVeR4uondLOCons",
+                    "id": "UnRtVJHCH4auCK0MNTNWWtE5Dipnv19x",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2348,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 93
+                  "inputTokens": 2572,
+                  "cacheReadInputTokens": 1284,
+                  "outputTokens": 155
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "wtv0EJQacnE0IUTOkIVeR4uondLOCons",
+                    "id": "UnRtVJHCH4auCK0MNTNWWtE5Dipnv19x",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -743,13 +771,13 @@
           ]
         },
         {
-          "requestHash": "12261d271a633ceafe1e1f4211e11ee5458f93cd786e39d42ff68fabf207915c",
-          "latencyMs": 2034,
+          "requestHash": "6e7ad8ee7a698593e2f8376db156de2a4282c72aafc1e8c9fd2193588763544b",
+          "latencyMs": 2465,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3134,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 3766,
+              "cacheReadInputTokens": 1284
             },
             {
               "type": "text_delta",
@@ -757,11 +785,11 @@
             },
             {
               "type": "text_delta",
-              "text": " Organizer"
+              "text": " Fraud"
             },
             {
               "type": "text_delta",
-              "text": " Support"
+              "text": " Detection"
             },
             {
               "type": "text_delta",
@@ -769,167 +797,63 @@
             },
             {
               "type": "text_delta",
-              "text": " is"
+              "text": " for"
             },
             {
               "type": "text_delta",
-              "text": " a"
+              "text": " Sat"
             },
             {
               "type": "text_delta",
-              "text": " project"
+              "text": "ella"
             },
             {
               "type": "text_delta",
-              "text": " that"
+              "text": " approves"
             },
             {
               "type": "text_delta",
-              "text": " is"
+              "text": " on"
             },
             {
               "type": "text_delta",
-              "text": " currently"
+              "text": " its"
             },
             {
               "type": "text_delta",
-              "text": " \""
+              "text": " own"
             },
             {
               "type": "text_delta",
-              "text": "coming"
+              "text": " only"
             },
             {
               "type": "text_delta",
-              "text": " soon"
+              "text": " when"
             },
             {
               "type": "text_delta",
-              "text": ".\""
+              "text": " deterministic"
             },
             {
               "type": "text_delta",
-              "text": " It"
+              "text": " checks"
             },
             {
               "type": "text_delta",
-              "text": " is"
+              "text": " in"
             },
             {
               "type": "text_delta",
-              "text": " designed"
+              "text": " code"
             },
             {
               "type": "text_delta",
-              "text": " to"
+              "text": " have"
             },
             {
               "type": "text_delta",
-              "text": " answer"
-            },
-            {
-              "type": "text_delta",
-              "text": " event"
-            },
-            {
-              "type": "text_delta",
-              "text": " organizers"
-            },
-            {
-              "type": "text_delta",
-              "text": "'"
-            },
-            {
-              "type": "text_delta",
-              "text": " questions"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " sales"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " payouts"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " setup"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " requiring"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " review"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " It"
-            },
-            {
-              "type": "text_delta",
-              "text": " achieves"
-            },
-            {
-              "type": "text_delta",
-              "text": " this"
-            },
-            {
-              "type": "text_delta",
-              "text": " by"
-            },
-            {
-              "type": "text_delta",
-              "text": " pulling"
-            },
-            {
-              "type": "text_delta",
-              "text": " live"
-            },
-            {
-              "type": "text_delta",
-              "text": " data"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " PostgreSQL"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
+              "text": " verified"
             },
             {
               "type": "text_delta",
@@ -937,11 +861,7 @@
             },
             {
               "type": "text_delta",
-              "text": " payments"
-            },
-            {
-              "type": "text_delta",
-              "text": " API"
+              "text": " evidence"
             },
             {
               "type": "text_delta",
@@ -949,11 +869,99 @@
             },
             {
               "type": "text_delta",
-              "text": " The"
+              "text": " It"
             },
             {
               "type": "text_delta",
-              "text": " agent"
+              "text": " was"
+            },
+            {
+              "type": "text_delta",
+              "text": " designed"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " an"
+            },
+            {
+              "type": "text_delta",
+              "text": " approval"
+            },
+            {
+              "type": "text_delta",
+              "text": " policy"
+            },
+            {
+              "type": "text_delta",
+              "text": " as"
+            },
+            {
+              "type": "text_delta",
+              "text": " code"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " not"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " prompt"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " can"
+            },
+            {
+              "type": "text_delta",
+              "text": " autonom"
+            },
+            {
+              "type": "text_delta",
+              "text": "ously"
+            },
+            {
+              "type": "text_delta",
+              "text": " approve"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
+            },
+            {
+              "type": "text_delta",
+              "text": " where"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " evidence"
             },
             {
               "type": "text_delta",
@@ -961,15 +969,35 @@
             },
             {
               "type": "text_delta",
-              "text": " built"
+              "text": " confirmed"
             },
             {
               "type": "text_delta",
-              "text": " using"
+              "text": " by"
             },
             {
               "type": "text_delta",
-              "text": " TypeScript"
+              "text": " these"
+            },
+            {
+              "type": "text_delta",
+              "text": " checks"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " For"
+            },
+            {
+              "type": "text_delta",
+              "text": " other"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
             },
             {
               "type": "text_delta",
@@ -977,31 +1005,83 @@
             },
             {
               "type": "text_delta",
-              "text": " tool"
+              "text": " it"
             },
             {
               "type": "text_delta",
-              "text": " calling"
+              "text": " recommends"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " an"
             },
             {
               "type": "text_delta",
-              "text": " MCP"
+              "text": " action"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " ("
             },
             {
               "type": "text_delta",
-              "text": " and"
+              "text": "approve"
             },
             {
               "type": "text_delta",
-              "text": " PostgreSQL"
+              "text": "/re"
+            },
+            {
+              "type": "text_delta",
+              "text": "ject"
+            },
+            {
+              "type": "text_delta",
+              "text": "/"
+            },
+            {
+              "type": "text_delta",
+              "text": "hold"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " human"
+            },
+            {
+              "type": "text_delta",
+              "text": " admin"
+            },
+            {
+              "type": "text_delta",
+              "text": " who"
+            },
+            {
+              "type": "text_delta",
+              "text": " makes"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " final"
+            },
+            {
+              "type": "text_delta",
+              "text": " decision"
             },
             {
               "type": "text_delta",
@@ -1010,18 +1090,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "The Organizer Support Agent is a project that is currently \"coming soon.\" It is designed to answer event organizers' questions about sales, payouts, and setup without requiring human review. It achieves this by pulling live data from PostgreSQL and the payments API. The agent is built using TypeScript, tool calling, MCP, and PostgreSQL.",
+                "text": "The Fraud Detection Agent for Satella approves on its own only when deterministic checks in code have verified the evidence. It was designed with an approval policy as code, not a prompt, so it can autonomously approve cases where the evidence is confirmed by these checks. For other cases, it recommends an action (approve/reject/hold) to a human admin who makes the final decision.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3134,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 67
+                  "inputTokens": 3766,
+                  "cacheReadInputTokens": 1284,
+                  "outputTokens": 80
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "The Organizer Support Agent is a project that is currently \"coming soon.\" It is designed to answer event organizers' questions about sales, payouts, and setup without requiring human review. It achieves this by pulling live data from PostgreSQL and the payments API. The agent is built using TypeScript, tool calling, MCP, and PostgreSQL."
+                    "text": "The Fraud Detection Agent for Satella approves on its own only when deterministic checks in code have verified the evidence. It was designed with an approval policy as code, not a prompt, so it can autonomously approve cases where the evidence is confirmed by these checks. For other cases, it recommends an action (approve/reject/hold) to a human admin who makes the final decision."
                   }
                 ]
               }

@@ -1,0 +1,313 @@
+{
+  "caseId": "on26",
+  "slug": "current-title",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+      "latencyMs": 721,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1793,
+          "cacheWriteInputTokens": 1789
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_012YjzZ7uEM5DE59woVNwMej",
+                "name": "get_profile",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1793,
+              "cacheWriteInputTokens": 1789,
+              "outputTokens": 27
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "toolu_012YjzZ7uEM5DE59woVNwMej",
+                "name": "get_profile",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "eb854e9049f6e433d2f23956cc2f3f8c6103c75e6447704fc05dd81926df460a",
+      "latencyMs": 820,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2204,
+          "cacheWriteInputTokens": 413,
+          "cacheReadInputTokens": 1789
+        },
+        {
+          "type": "text_delta",
+          "text": "Alberto's current title is"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "AI Product Engineer"
+        },
+        {
+          "type": "text_delta",
+          "text": "**,"
+        },
+        {
+          "type": "text_delta",
+          "text": " based in Spain and"
+        },
+        {
+          "type": "text_delta",
+          "text": " working remotely."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Alberto's current title is **AI Product Engineer**, based in Spain and working remotely.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2204,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1789,
+              "outputTokens": 32
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Alberto's current title is **AI Product Engineer**, based in Spain and working remotely."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+          "latencyMs": 693,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1793,
+              "cacheReadInputTokens": 1789
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01A3jfSW9N73WqQgdmBC2hdD",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1793,
+                  "cacheReadInputTokens": 1789,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01A3jfSW9N73WqQgdmBC2hdD",
+                    "name": "get_profile",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "02cb4722e63064e7cccb0c4156768dc455946b3658a1d08e46f0c2d18874d2b8",
+          "latencyMs": 843,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2204,
+              "cacheReadInputTokens": 2202
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's current title is"
+            },
+            {
+              "type": "text_delta",
+              "text": " **AI Product Engine"
+            },
+            {
+              "type": "text_delta",
+              "text": "er**. He is based in"
+            },
+            {
+              "type": "text_delta",
+              "text": " Spain and"
+            },
+            {
+              "type": "text_delta",
+              "text": " works remotely."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's current title is **AI Product Engineer**. He is based in Spain and works remotely.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2204,
+                  "cacheReadInputTokens": 2202,
+                  "outputTokens": 34
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's current title is **AI Product Engineer**. He is based in Spain and works remotely."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+          "latencyMs": 748,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1793,
+              "cacheReadInputTokens": 1789
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01M5KUvxAc6zKVJRvT2GWzvP",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1793,
+                  "cacheReadInputTokens": 1789,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01M5KUvxAc6zKVJRvT2GWzvP",
+                    "name": "get_profile",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "32e8fc0e8d25e57d2d39cc1d13b132487d3f2cc183d0784885522ab967da860c",
+          "latencyMs": 1008,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2204,
+              "cacheReadInputTokens": 2202
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's current title is"
+            },
+            {
+              "type": "text_delta",
+              "text": " **AI Product Engine"
+            },
+            {
+              "type": "text_delta",
+              "text": "er**,"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " he is based in Spain,"
+            },
+            {
+              "type": "text_delta",
+              "text": " working remotely."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's current title is **AI Product Engineer**, and he is based in Spain, working remotely.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2204,
+                  "cacheReadInputTokens": 2202,
+                  "outputTokens": 35
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's current title is **AI Product Engineer**, and he is based in Spain, working remotely."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

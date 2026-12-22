@@ -1,0 +1,358 @@
+{
+  "caseId": "on26",
+  "slug": "current-title",
+  "provider": "lmstudio",
+  "model": "qwen/qwen3.5-9b",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+      "latencyMs": 1416,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2545,
+          "cacheReadInputTokens": 1264
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "a5TUtLAl0c25ayzYyNp0s3OSfUn1j461",
+                "name": "get_profile",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2545,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 56
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "a5TUtLAl0c25ayzYyNp0s3OSfUn1j461",
+                "name": "get_profile",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "bae32cc41f3bf9e2d4f8f1c2aa4f7ae1f2f73981e93c442f0eb41d7b962eaffa",
+      "latencyMs": 1029,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2819,
+          "cacheReadInputTokens": 1277
+        },
+        {
+          "type": "text_delta",
+          "text": "Albert"
+        },
+        {
+          "type": "text_delta",
+          "text": "o"
+        },
+        {
+          "type": "text_delta",
+          "text": "'s"
+        },
+        {
+          "type": "text_delta",
+          "text": " current"
+        },
+        {
+          "type": "text_delta",
+          "text": " title"
+        },
+        {
+          "type": "text_delta",
+          "text": " is"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "AI"
+        },
+        {
+          "type": "text_delta",
+          "text": " Product"
+        },
+        {
+          "type": "text_delta",
+          "text": " Engineer"
+        },
+        {
+          "type": "text_delta",
+          "text": "**."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Alberto's current title is **AI Product Engineer**.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2819,
+              "cacheReadInputTokens": 1277,
+              "outputTokens": 36
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Alberto's current title is **AI Product Engineer**."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+          "latencyMs": 1378,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2558,
+              "cacheReadInputTokens": 1277
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "4t82qdTznV3vHzHWtjoegIw22Uqwcj3B",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2558,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 56
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "4t82qdTznV3vHzHWtjoegIw22Uqwcj3B",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "77fa602787603e2132bff3bebc174f1527c9d6386788bfb3d86337a16a5c3fb9",
+          "latencyMs": 480,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2819,
+              "cacheReadInputTokens": 1277
+            },
+            {
+              "type": "text_delta",
+              "text": "Albert"
+            },
+            {
+              "type": "text_delta",
+              "text": "o"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " current"
+            },
+            {
+              "type": "text_delta",
+              "text": " title"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " AI"
+            },
+            {
+              "type": "text_delta",
+              "text": " Product"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's current title is AI Product Engineer.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2819,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 13
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's current title is AI Product Engineer."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "639c24a14a8a9fa20559df0f27c193439a8cbb6d0d55ffd3905fccc5fc4895e2",
+          "latencyMs": 1411,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2558,
+              "cacheReadInputTokens": 1277
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "ybiPgDA62RXHct8oHaVeBP5puAHrBlGW",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2558,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 57
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "ybiPgDA62RXHct8oHaVeBP5puAHrBlGW",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "385c431df6be4ee8f1c7360343dff2a7439334dd822a7786281de164fd2e8f68",
+          "latencyMs": 477,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2819,
+              "cacheReadInputTokens": 1277
+            },
+            {
+              "type": "text_delta",
+              "text": "Albert"
+            },
+            {
+              "type": "text_delta",
+              "text": "o"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " current"
+            },
+            {
+              "type": "text_delta",
+              "text": " title"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " AI"
+            },
+            {
+              "type": "text_delta",
+              "text": " Product"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's current title is AI Product Engineer.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2819,
+                  "cacheReadInputTokens": 1277,
+                  "outputTokens": 13
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's current title is AI Product Engineer."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

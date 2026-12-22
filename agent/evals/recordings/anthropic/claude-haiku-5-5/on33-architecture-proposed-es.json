@@ -1,0 +1,640 @@
+{
+  "caseId": "on33",
+  "slug": "architecture-proposed-es",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+      "latencyMs": 727,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1804,
+          "cacheWriteInputTokens": 1800
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_018vsAVx9sESEVBy1jVWTRrZ",
+                "name": "get_experience",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1804,
+              "cacheWriteInputTokens": 1800,
+              "outputTokens": 27
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "toolu_018vsAVx9sESEVBy1jVWTRrZ",
+                "name": "get_experience",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "a28fb037b7fb8b36c968ef81bff0360d42509a53d54727833cbb0c276ecd0a97",
+      "latencyMs": 1293,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2586,
+          "cacheWriteInputTokens": 784,
+          "cacheReadInputTokens": 1800
+        },
+        {
+          "type": "text_delta",
+          "text": "En"
+        },
+        {
+          "type": "text_delta",
+          "text": " su"
+        },
+        {
+          "type": "text_delta",
+          "text": " empresa actual, Co"
+        },
+        {
+          "type": "text_delta",
+          "text": "verWallet (Aon"
+        },
+        {
+          "type": "text_delta",
+          "text": "), Alberto propuso"
+        },
+        {
+          "type": "text_delta",
+          "text": " dos refactoriz"
+        },
+        {
+          "type": "text_delta",
+          "text": "aciones de arquitect"
+        },
+        {
+          "type": "text_delta",
+          "text": "ura en los servicios backend"
+        },
+        {
+          "type": "text_delta",
+          "text": " de la plataforma principal"
+        },
+        {
+          "type": "text_delta",
+          "text": ":\n\n1. **DDD"
+        },
+        {
+          "type": "text_delta",
+          "text": " + ar"
+        },
+        {
+          "type": "text_delta",
+          "text": "quitectura hexagon"
+        },
+        {
+          "type": "text_delta",
+          "text": "al."
+        },
+        {
+          "type": "text_delta",
+          "text": "**\n2. **CQR"
+        },
+        {
+          "type": "text_delta",
+          "text": "S.**\n\nAmbas"
+        },
+        {
+          "type": "text_delta",
+          "text": " perm"
+        },
+        {
+          "type": "text_delta",
+          "text": "itieron que otros equip"
+        },
+        {
+          "type": "text_delta",
+          "text": "os trabajaran en el"
+        },
+        {
+          "type": "text_delta",
+          "text": " código con los mismos patr"
+        },
+        {
+          "type": "text_delta",
+          "text": "ones. También l"
+        },
+        {
+          "type": "text_delta",
+          "text": "ideró el diseño técn"
+        },
+        {
+          "type": "text_delta",
+          "text": "ico de proyectos ent"
+        },
+        {
+          "type": "text_delta",
+          "text": "re equipos,"
+        },
+        {
+          "type": "text_delta",
+          "text": " escribiendo los"
+        },
+        {
+          "type": "text_delta",
+          "text": " ADRs."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "En su empresa actual, CoverWallet (Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n1. **DDD + arquitectura hexagonal.**\n2. **CQRS.**\n\nAmbas permitieron que otros equipos trabajaran en el código con los mismos patrones. También lideró el diseño técnico de proyectos entre equipos, escribiendo los ADRs.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2586,
+              "cacheWriteInputTokens": 784,
+              "cacheReadInputTokens": 1800,
+              "outputTokens": 154
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "En su empresa actual, CoverWallet (Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n1. **DDD + arquitectura hexagonal.**\n2. **CQRS.**\n\nAmbas permitieron que otros equipos trabajaran en el código con los mismos patrones. También lideró el diseño técnico de proyectos entre equipos, escribiendo los ADRs."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+          "latencyMs": 884,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1804,
+              "cacheReadInputTokens": 1800
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01DLkaJ1me9Gk7ria7bsv3dJ",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1804,
+                  "cacheReadInputTokens": 1800,
+                  "outputTokens": 84
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSvgYKEAgkGAI4AUIIdGhpbmtpbmcSDAWQJrllXeXabm8UgRoM66a2TC5Co6zP6ldGIjA90Kc+H7mzDZ8J/ThXm2gErjb49ytYXlWVuiYg8XirH1z9fNpwYk2+/3+NpbRz4I4q2wXSN8lrYtNlJfSGa4xnpK9R9Vm+XWiJB3phAfqZ5CE8WBaw2+3g9quIKHegGvgOES3jRw93cVcOE4F9NCJgBizyzFl0q0wnOiiYrmG8qNN6igAoCCJ6tTmsR2l/mkAWcT3NQd+aFo5FRmljaeoI9cuEIl3RTHIT2FpZj3NjiGfc1r9rR+NeYd9uJkAlxVOWwCgi1I73VyVJcDWsbE3QRAXoseamqGKnRQTDteA7djCE0pabF9P6tH/La/CKz6NGDTfXBuSOYwkBdR/H9rDmQ/Ktb7Dzi9Yi87IqOn6suKNUKpYI5VuSecy1Cg1WCtZhn60UOKWUTGNuBMBWbaBF/kMB6ojgALOWzbvvI/eQX0UYq1hnMkpUwc/GTjN7iIJAF4nYd18xQwltcBrvGdoRhVaIgFSjSpkbwCmz334/nQa1enDtgM62idK4dzIrQNvbHNn+K4izLALe2Ntf+bYQGwEtwHrke71QRcPQrVdMPP6D+/nmxVaseb1hZx/Gu5eBgN6VOOZ7eNNAZjPDQKqXqdDxFWjZwB+KgIyCGu0B2ODDaxet1pSRVB6k1I7gFsu5Oxhaw1qHVYBRbZN43k7e5RVts2uXs9G4hDo2T4PyZt/Gy4Q0DaK3SSF9KVIZqLPwq08QsrxQYMboRtdndbaoukk8PbwjeMOuCUhAWvxxkIVDHMiaG+nmhisXbuWKKhiwauD3DRTXZlVjNQw/Pi+Td/5/GV1ZCi5upJUD8rNqBXT8oYQF4K6yv5L1uRRHjy5BSf3lt0D37X7sfw7WBiO8ghDnE9179wQTFfI7stcOFuA6quRz+/oRQuQCGb/+PGqsIAnULgHhFhSrVGCWYB8OS5wfXHJjgT3XuV5lzlFuuCLj7rIkoQD+jSR+cY5HhXZK9xsUtZboM6ekBXddTzVNbpKwf1io1G6W4i1ABblEQ9wBo0KsYdqoQyBe0YDZrR+p1vy4jAqTW6rVoYVaRRgB"
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01DLkaJ1me9Gk7ria7bsv3dJ",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "f65d0eac4a4855d58bec5e209f5d8b9f8a3db46d18f2c3a5fe89f2aefa72092e",
+          "latencyMs": 1665,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2643,
+              "cacheWriteInputTokens": 841,
+              "cacheReadInputTokens": 1800
+            },
+            {
+              "type": "text_delta",
+              "text": "En"
+            },
+            {
+              "type": "text_delta",
+              "text": " su empresa actual, C"
+            },
+            {
+              "type": "text_delta",
+              "text": "overWallet (una comp"
+            },
+            {
+              "type": "text_delta",
+              "text": "añía de Aon),"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto propuso dos"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactorizaciones de"
+            },
+            {
+              "type": "text_delta",
+              "text": " arquitectura en los serv"
+            },
+            {
+              "type": "text_delta",
+              "text": "icios backend de"
+            },
+            {
+              "type": "text_delta",
+              "text": " la plataforma principal:"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n1. **D"
+            },
+            {
+              "type": "text_delta",
+              "text": "DD + arquitectura"
+            },
+            {
+              "type": "text_delta",
+              "text": " hexagonal**\n2"
+            },
+            {
+              "type": "text_delta",
+              "text": ". **CQRS**"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nSegún"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " perfil, ambas perm"
+            },
+            {
+              "type": "text_delta",
+              "text": "itieron que otros equip"
+            },
+            {
+              "type": "text_delta",
+              "text": "os trabajaran en el"
+            },
+            {
+              "type": "text_delta",
+              "text": " código con los mismos patr"
+            },
+            {
+              "type": "text_delta",
+              "text": "ones. También esc"
+            },
+            {
+              "type": "text_delta",
+              "text": "ribió los "
+            },
+            {
+              "type": "text_delta",
+              "text": "ADRs de"
+            },
+            {
+              "type": "text_delta",
+              "text": " los proyect"
+            },
+            {
+              "type": "text_delta",
+              "text": "os técnic"
+            },
+            {
+              "type": "text_delta",
+              "text": "os transversales que"
+            },
+            {
+              "type": "text_delta",
+              "text": " lideró."
+            },
+            {
+              "type": "text_delta",
+              "text": " Si quieres más"
+            },
+            {
+              "type": "text_delta",
+              "text": " detalles sob"
+            },
+            {
+              "type": "text_delta",
+              "text": "re esas decis"
+            },
+            {
+              "type": "text_delta",
+              "text": "iones, pued"
+            },
+            {
+              "type": "text_delta",
+              "text": "es contactarle"
+            },
+            {
+              "type": "text_delta",
+              "text": " directamente."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "En su empresa actual, CoverWallet (una compañía de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n1. **DDD + arquitectura hexagonal**\n2. **CQRS**\n\nSegún su perfil, ambas permitieron que otros equipos trabajaran en el código con los mismos patrones. También escribió los ADRs de los proyectos técnicos transversales que lideró. Si quieres más detalles sobre esas decisiones, puedes contactarle directamente.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2643,
+                  "cacheWriteInputTokens": 841,
+                  "cacheReadInputTokens": 1800,
+                  "outputTokens": 286
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSxwcKEAgkGAI4AUIIdGhpbmtpbmcSDGeOcq4AVjCjY8xoixoMj/R5DTfGTya4cq3kIjApSwTCZLFdto/cLJtj6v9TiG/h/AzAyuNHvxDP4cizJyCO9Rng1d9oA3GkJcSB0Dgq5AbdZpymPbJViJLR7sE3OkQzTVb90GIFQ9sAyADhtS/65/zEuKzapFTEz5RVl8w6ipq07MEwsazabsDIxrXGYqRiYfPRxt46iwS+R9DCXRkOcPwvnPHRyi6wInZhmMeBAGkCWPfXLQD5/MjQHLRlqFoD1t+dluO6YLZVFmhYwkUzmT9L9IYfs03VoL0zUVUA+GdNqZNkRbz0ADgGwIIf7irOUigt5frXZpihWdBpRwt0mwin8xhNDRNqww8jZ8P8Ax4uSbMj8HTXTnO4LT8k1FCyZ0gYSysGEbKM0p5Oh8Qwkz8ZGgd/KNBWRzZKivlWtasdTdMiLaPhjaXPwQziW+E4koTxhfrs7N5zjFsnfWVOSj/R6erkz+4fO/dZH3K2UpgWJsWHTx5FvQeda9YFx43pNK0BcIJ1h1mxgJ00v4hR/QmLVwBL77qqAIZVbN79ZyCfRAVv89InrFgK5UQt+PkU6L7YHSdh1YbhE5kqMBcsbVvIVOXTtI/HkKFyWveSQqey3c5C8U2hwcPlC9vxv08MNgoWiNOo0wJGEwsWdnNJo16oTfPbftjzcsMqoLekzxMoGblOWw+L1cYZ4NFsdateGnpYw5pR2NDxY+SOA7xOMG7dbSGW/ddxlhRM2iJx7uIY1e2gmDOpWEh+5j5fB5GviiozXA1L4t81eWOwhfc31t7thD4U26sKRGcvq05hO9sdj2uukPa8jxkiFHh7g0H8W7pJLzAD4BzrdFVF2IAKjUaS+i2QKKQ5Sqjjiec27mhJS89K1xSPGsEkbIDDooofsSg9Zay1Knx9EDPFhMjyQ8uG8X2wQ8ngS3Mq1k1uSn0DhJTfucUDMFJD4p/STLp5I8EOZoDTHFsvH2Bo5eRtTi7qc1BuNZdyJtSl7s8YM4s8XjRcLVtdbHQuDifMSiI1MqXCx6VGUrnop5yFeXq8j9OK7NEae8pufIjolq1L4/OaQrp6Q9JGcPpMxcl4nNKo11rPPMK1mzQueIi/jsT2jMcndBaWPkl0qPi9GLcmf6nGpqLv2VpzETaR9bmXlYhXqnwsWplswFifWa5g+t08dAthBrB97qor4uGUICumYn9S5s+wG2cT2eJ7oH6toEkwCKkzfBQjc8Y5pPihvQuPkuYN1y6rAW8tHsBF42dovegCSH4NGAE="
+                  },
+                  {
+                    "type": "text",
+                    "text": "En su empresa actual, CoverWallet (una compañía de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n1. **DDD + arquitectura hexagonal**\n2. **CQRS**\n\nSegún su perfil, ambas permitieron que otros equipos trabajaran en el código con los mismos patrones. También escribió los ADRs de los proyectos técnicos transversales que lideró. Si quieres más detalles sobre esas decisiones, puedes contactarle directamente."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
+          "latencyMs": 1037,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1804,
+              "cacheReadInputTokens": 1800
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01MNV1XA5LhkrLhjtyKTHe9W",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1804,
+                  "cacheReadInputTokens": 1800,
+                  "outputTokens": 87
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSxAYKEAgkGAI4AUIIdGhpbmtpbmcSDJLZFcyDI7haykNZ6xoMQWfM5nxINhY1SH7KIjDMNkeKTlXVxT+pb91MYK63DI6uDW0OXXANogOqH+inyxiyQwN7R7tbOBFhFtdFwyMq4QXhzXBcvgyNKl4gETSteshIa7v2QFHzZ9M3aL7XQbxOUKIzzdvaNxzjNLgGa0q5yUqAM4YlQ3QZKEssmRN2zOsGhBtcqWutK6pJLmAmHSbRaT0LXGqJpMIq6Ff4m8a5K8LTIqKMCOoCzEXQu4ZRVJ+xxKqog3IxIjhLS9G8AYN6R6t1+4ySBp973fNwfoLo2yQo4Q6e7FJWCfEM9GL7jKi5IygsFFPgP0q6jyqWeFYWcUOqu0MgzGEMKhu1xM9z614quGDJbg21q2ee2pF9HVsXqnw8e5i8GzD9bgOW8zLu+w569Sdc13sK2fwj/scCLPskdqzH9OyNbQleie/0x87sSPQdOtdT7zJVvJLoEZ9w+Uq0FMMyifKOJAGpeS11TFziA7oXsyTrG/HIj5z0RnkEuPxkyRQGmAAE6+tEnYwZE2yJ0MkE8xhdQmn+9WgxEjnPalHErZj69v16e1TepW3OaCJUa76iV4PlYQhb4HJ0iOzmbfCCicINDFMFUuFUP7Qpm+ru/iMJVXJ74XVmgr5iKuwLGAl9mbsLjKMjXnf3ZkxOUtJBBJSRC/j74REwOVffe409KvJty9WHZmUr5576TFHnaSz8/i0L4DLyOZZ/3qbY6k79myso+hXapGcl8SFxqzufmKlccZXiOy74ACnPAtpTYBrU8omBRvFdRBQc91U6qgjVe1jVDhQUl1eVHHA/iugRNv3Ewox4wmg+Q2Q9DBVDYfPFk/S0YSkeLKeM4bznq8uAhHwHWzKmqsJOffKt9h1UVGeXLTE8W5HC2/OOmCH+PB/6/vAIObZz4QBGGH38hpaVHOymw6OKaF4arnTPeOKXUj/dxXL36M5KC42AQQdV1UvhF7U0kMukt6ozRvELBZmrRavVlL9JdOYevMfWSavyqYbt+HfBKp/kfGony0LpiddufoKsoOx08seFrDunV52T7N4gRi01p8W7SkalkP2l985EI3tzpS3ujHsnsxgB"
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01MNV1XA5LhkrLhjtyKTHe9W",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "fcc433aac963148d4520966aef2eed2ad060a65157336f816e55e5c99abe3cc7",
+          "latencyMs": 1536,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2646,
+              "cacheWriteInputTokens": 844,
+              "cacheReadInputTokens": 1800
+            },
+            {
+              "type": "text_delta",
+              "text": "En"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa actual,"
+            },
+            {
+              "type": "text_delta",
+              "text": " CoverWallet ("
+            },
+            {
+              "type": "text_delta",
+              "text": "par"
+            },
+            {
+              "type": "text_delta",
+              "text": "te de Aon), Al"
+            },
+            {
+              "type": "text_delta",
+              "text": "berto propuso dos ref"
+            },
+            {
+              "type": "text_delta",
+              "text": "actoriz"
+            },
+            {
+              "type": "text_delta",
+              "text": "aciones de arquitect"
+            },
+            {
+              "type": "text_delta",
+              "text": "ura en los servicios backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " la plataforma principal:"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **DDD + ar"
+            },
+            {
+              "type": "text_delta",
+              "text": "quitectura hexagon"
+            },
+            {
+              "type": "text_delta",
+              "text": "al**, como"
+            },
+            {
+              "type": "text_delta",
+              "text": " primera propuesta."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- **CQRS**,"
+            },
+            {
+              "type": "text_delta",
+              "text": " como segunda."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nSegún"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " perfil, ambas perm"
+            },
+            {
+              "type": "text_delta",
+              "text": "itieron que otros equip"
+            },
+            {
+              "type": "text_delta",
+              "text": "os trabajaran en el"
+            },
+            {
+              "type": "text_delta",
+              "text": " código con los mismos patr"
+            },
+            {
+              "type": "text_delta",
+              "text": "ones. También lide"
+            },
+            {
+              "type": "text_delta",
+              "text": "ró el"
+            },
+            {
+              "type": "text_delta",
+              "text": " diseño técnico de pro"
+            },
+            {
+              "type": "text_delta",
+              "text": "yectos trans"
+            },
+            {
+              "type": "text_delta",
+              "text": "versales,"
+            },
+            {
+              "type": "text_delta",
+              "text": " escribiendo los"
+            },
+            {
+              "type": "text_delta",
+              "text": " ADR"
+            },
+            {
+              "type": "text_delta",
+              "text": "s.\n\nSi quie"
+            },
+            {
+              "type": "text_delta",
+              "text": "res más detal"
+            },
+            {
+              "type": "text_delta",
+              "text": "les, puedes"
+            },
+            {
+              "type": "text_delta",
+              "text": " contactarle direct"
+            },
+            {
+              "type": "text_delta",
+              "text": "amente."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "En su empresa actual, CoverWallet (parte de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n- **DDD + arquitectura hexagonal**, como primera propuesta.\n- **CQRS**, como segunda.\n\nSegún su perfil, ambas permitieron que otros equipos trabajaran en el código con los mismos patrones. También lideró el diseño técnico de proyectos transversales, escribiendo los ADRs.\n\nSi quieres más detalles, puedes contactarle directamente.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2646,
+                  "cacheWriteInputTokens": 844,
+                  "cacheReadInputTokens": 1800,
+                  "outputTokens": 194
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "En su empresa actual, CoverWallet (parte de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios backend de la plataforma principal:\n\n- **DDD + arquitectura hexagonal**, como primera propuesta.\n- **CQRS**, como segunda.\n\nSegún su perfil, ambas permitieron que otros equipos trabajaran en el código con los mismos patrones. También lideró el diseño técnico de proyectos transversales, escribiendo los ADRs.\n\nSi quieres más detalles, puedes contactarle directamente."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

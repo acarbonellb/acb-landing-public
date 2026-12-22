@@ -1,0 +1,1176 @@
+{
+  "caseId": "on30",
+  "slug": "satella",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "0d97e1c2c8212180a5e7bba4e550cc6dffa446fd0bf84e2e6c5723714495cb23",
+      "latencyMs": 1434,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1795,
+          "cacheWriteInputTokens": 1791
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_01BMYJ1Cjx4ZTpqL6vRyjYwN",
+                "name": "get_experience",
+                "input": {
+                  "company": "satella"
+                }
+              },
+              {
+                "id": "toolu_01Gynz8atRVaroSPanbUPgWx",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1795,
+              "cacheWriteInputTokens": 1791,
+              "outputTokens": 180
+            },
+            "providerContent": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQS1wcKEAgkGAI4AUIIdGhpbmtpbmcSDPdLmU7HnMjanc2aBhoMIz/Ompd12VbQDrrQIjCNegsT315Egas2PJ1w690aznUUtqxFAI2xwk4Zp26AttZe03Qql4J9m6585h6HPhEq9Abhag3qLgh/v2OkHziNnTJyfYxbKYpzXgeoqSzTeZB4lWonyEHal81Yo3w0ECxGMN1cvqRZSA6+3vQ6Oqj8EdzcvISgwJF3Hl8P4yiTRS+bmm2OuMTRxNPP9ZSRT+DiO26x30Bhj39K/zZI5bJvhzrxHjdwyMsoSbO8lDUegB/wi5unHbqLPKadBhycYlImr7ScNNPbNnpMRayz1trSBBIUiDNOaUS/1EK/bQLMbz6AWsqVXu7xr5sbG+ZDRNgajSKvEtSAp/Z1TbyzMb9EI5L4KMR6gKTTlnTtV61v1GSIWl+EQU3y2Ct0+lZP8+LATRPwERAa6RfvH0LOLrJk9ZGs/XIBUiYIcq/2GC409iLiucyR0g4AMzpLe5QgOMPlk/ofD6cH05+hVznAGYBNhOacukPAql7G6qwAa3W7FPAsQYJlR6o1S5BuUlKMLbioWCxIiN+CFPvzE0Ufq5LmqwH4war/k9hoPdJElBD5x+EcTaoFkl68zPse32ZyOHXkZ1RZErhByeUNNTP3NHi8ciWDN5cKuVszqLUGap0iA1X+siyDqfI0gPUm6ZNsBhqhi+7BuNkfcP1Mi7uMkxZaFdurg4bGC22YOdWd4NjZgiyvWD6DqJmT9vGC+17AJwuDfBtFNhZ5ecMnXaB7T0bKJ7Gb3glsKxnAaefjART0kyyT6TGZCKaWH3f8Hc2obB9nSaTY2tEhde6pbtB62oDHZ0uBg+IRge3kYVtIheqdhWUGNC6OhLT/yXs04/LB/EE8E07tpffyBe1XFsyVjfvYZVpnnD8gFPWFth2tLBPW1cYe4obvn0x8cVA58GIS87lWq6YxNW963XOLTUgmtwlnXDpxYdHYscnHYIOk2uH+CExoq5YpH/RpAN8oh/WEotq6l1TgNfe040dcLF0hVEQrHwBYYDaLFXzei/iBl9YCSw5tPAQz9WBWBU9K+Sxh1tslYVwecYgVkgkC39eZTZa9xWjq/WzIb6zuXvAn3Ncib/MXa27pJ8UeFT8dCbrS1zc9lOX9blVeoHMPVSJLt+LLZ2Ojm0mpQ4Nl52asXUql9eW87ABxhh2ZbgDIlKCEgi/MulkpVwUHCNGDcbFmSXVrHJEuz6+vPZOX63l5yM1Zh+fjTlJ069FmktDsP/p8a5hzr9qoQ+65QloSfWi0wHWsDRGJBsxAdRgB"
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_01BMYJ1Cjx4ZTpqL6vRyjYwN",
+                "name": "get_experience",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {
+                  "company": "satella"
+                }
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_01Gynz8atRVaroSPanbUPgWx",
+                "name": "get_projects",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "c56f8ce3c7a304495da9409d66616478b28f23e9312bc11cd447d07874c4a22f",
+      "latencyMs": 2043,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 3890,
+          "cacheWriteInputTokens": 2097,
+          "cacheReadInputTokens": 1791
+        },
+        {
+          "type": "text_delta",
+          "text": "Satella is an online event "
+        },
+        {
+          "type": "text_delta",
+          "text": "ticketing platform that"
+        },
+        {
+          "type": "text_delta",
+          "text": " Alberto built, and"
+        },
+        {
+          "type": "text_delta",
+          "text": " it's still at"
+        },
+        {
+          "type": "text_delta",
+          "text": " launch stage. Organiz"
+        },
+        {
+          "type": "text_delta",
+          "text": "ers publish events and sell t"
+        },
+        {
+          "type": "text_delta",
+          "text": "ickets through"
+        },
+        {
+          "type": "text_delta",
+          "text": " it"
+        },
+        {
+          "type": "text_delta",
+          "text": ", with an organizer panel"
+        },
+        {
+          "type": "text_delta",
+          "text": ", QR ticket scan"
+        },
+        {
+          "type": "text_delta",
+          "text": "ning, and admin review of new"
+        },
+        {
+          "type": "text_delta",
+          "text": " events and organizers.\n\nWhat"
+        },
+        {
+          "type": "text_delta",
+          "text": " he built"
+        },
+        {
+          "type": "text_delta",
+          "text": " there:\n- **Product and"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture:** He designed"
+        },
+        {
+          "type": "text_delta",
+          "text": " the product and its"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture, including at"
+        },
+        {
+          "type": "text_delta",
+          "text": "omic ticket holds in"
+        },
+        {
+          "type": "text_delta",
+          "text": " Redis, the"
+        },
+        {
+          "type": "text_delta",
+          "text": " money paths and"
+        },
+        {
+          "type": "text_delta",
+          "text": " customer refunds.\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **Stripe Connect"
+        },
+        {
+          "type": "text_delta",
+          "text": " on"
+        },
+        {
+          "type": "text_delta",
+          "text": "boarding:** He designed"
+        },
+        {
+          "type": "text_delta",
+          "text": " the integration so organizers can"
+        },
+        {
+          "type": "text_delta",
+          "text": " start"
+        },
+        {
+          "type": "text_delta",
+          "text": " quickly. The platform cre"
+        },
+        {
+          "type": "text_delta",
+          "text": "ates each organizer's connected"
+        },
+        {
+          "type": "text_delta",
+          "text": " account, they"
+        },
+        {
+          "type": "text_delta",
+          "text": " can publish events before finishing"
+        },
+        {
+          "type": "text_delta",
+          "text": " verification, and their only manual"
+        },
+        {
+          "type": "text_delta",
+          "text": " step is KYC.\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **Full-stack build"
+        },
+        {
+          "type": "text_delta",
+          "text": " with coding agents:"
+        },
+        {
+          "type": "text_delta",
+          "text": "** He built the platform"
+        },
+        {
+          "type": "text_delta",
+          "text": " using coding agents,"
+        },
+        {
+          "type": "text_delta",
+          "text": " with repo skills and"
+        },
+        {
+          "type": "text_delta",
+          "text": " docs written for them,"
+        },
+        {
+          "type": "text_delta",
+          "text": " guard hooks that"
+        },
+        {
+          "type": "text_delta",
+          "text": " block risky git and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Stripe commands,"
+        },
+        {
+          "type": "text_delta",
+          "text": " automated code review in C"
+        },
+        {
+          "type": "text_delta",
+          "text": "I, and on-demand"
+        },
+        {
+          "type": "text_delta",
+          "text": " preview deployments."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n- **Fraud"
+        },
+        {
+          "type": "text_delta",
+          "text": " Detection Agent:"
+        },
+        {
+          "type": "text_delta",
+          "text": "** An AI agent"
+        },
+        {
+          "type": "text_delta",
+          "text": " that reviews new events"
+        },
+        {
+          "type": "text_delta",
+          "text": " and organizers and rec"
+        },
+        {
+          "type": "text_delta",
+          "text": "ommends approve, re"
+        },
+        {
+          "type": "text_delta",
+          "text": "ject, or hold to"
+        },
+        {
+          "type": "text_delta",
+          "text": " a human admin. It"
+        },
+        {
+          "type": "text_delta",
+          "text": " only approves on its own when"
+        },
+        {
+          "type": "text_delta",
+          "text": " deterministic checks have"
+        },
+        {
+          "type": "text_delta",
+          "text": " verified the evidence."
+        },
+        {
+          "type": "text_delta",
+          "text": " It's deployed."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\nStack: Type"
+        },
+        {
+          "type": "text_delta",
+          "text": "Script, Next."
+        },
+        {
+          "type": "text_delta",
+          "text": "js, React, T"
+        },
+        {
+          "type": "text_delta",
+          "text": "ailwind CSS"
+        },
+        {
+          "type": "text_delta",
+          "text": ", PostgreS"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL, Neon"
+        },
+        {
+          "type": "text_delta",
+          "text": ", Vercel and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Railway. Website: sat"
+        },
+        {
+          "type": "text_delta",
+          "text": "ellatickets.com."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Satella is an online event ticketing platform that Alberto built, and it's still at launch stage. Organizers publish events and sell tickets through it, with an organizer panel, QR ticket scanning, and admin review of new events and organizers.\n\nWhat he built there:\n- **Product and architecture:** He designed the product and its architecture, including atomic ticket holds in Redis, the money paths and customer refunds.\n- **Stripe Connect onboarding:** He designed the integration so organizers can start quickly. The platform creates each organizer's connected account, they can publish events before finishing verification, and their only manual step is KYC.\n- **Full-stack build with coding agents:** He built the platform using coding agents, with repo skills and docs written for them, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** An AI agent that reviews new events and organizers and recommends approve, reject, or hold to a human admin. It only approves on its own when deterministic checks have verified the evidence. It's deployed.\n\nStack: TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway. Website: satellatickets.com.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 3890,
+              "cacheWriteInputTokens": 2097,
+              "cacheReadInputTokens": 1791,
+              "outputTokens": 411
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Satella is an online event ticketing platform that Alberto built, and it's still at launch stage. Organizers publish events and sell tickets through it, with an organizer panel, QR ticket scanning, and admin review of new events and organizers.\n\nWhat he built there:\n- **Product and architecture:** He designed the product and its architecture, including atomic ticket holds in Redis, the money paths and customer refunds.\n- **Stripe Connect onboarding:** He designed the integration so organizers can start quickly. The platform creates each organizer's connected account, they can publish events before finishing verification, and their only manual step is KYC.\n- **Full-stack build with coding agents:** He built the platform using coding agents, with repo skills and docs written for them, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** An AI agent that reviews new events and organizers and recommends approve, reject, or hold to a human admin. It only approves on its own when deterministic checks have verified the evidence. It's deployed.\n\nStack: TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway. Website: satellatickets.com."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "0d97e1c2c8212180a5e7bba4e550cc6dffa446fd0bf84e2e6c5723714495cb23",
+          "latencyMs": 1450,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1795,
+              "cacheReadInputTokens": 1791
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01MDvHmaC5WWkAf4EujFzn6v",
+                    "name": "get_experience",
+                    "input": {
+                      "company": "satella"
+                    }
+                  },
+                  {
+                    "id": "toolu_01MNXE2Bq2ePWacRQ7hXN9mo",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1795,
+                  "cacheReadInputTokens": 1791,
+                  "outputTokens": 166
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSqAcKEAgkGAI4AUIIdGhpbmtpbmcSDMxA0/EV0o0Gl0l/fxoMh6vrAFVxZ8xgcK0tIjCaPtqcdu7asubLWdttNU9OFmApGtNCtY7tGx31vXrppx8ibG0pkbD4cAUyzr1BVPcqxQaG3lAHaKght7u5ZzZ3IWHt7WAQHXnDkv6W1MnjTX9M+X1aPip2aqHPys1JVkOpehamSDqPvRJwWRkFnWPoGer83fYlACGkkeHilIpehn0OJKsTUclB4BO4Ll41C3kfU2NecrQwwDvC10j2ZckJYRpUNqDRReTRe2Z3osV9GNhl36/Wx5Htzh25Hb0TX/eSEqwromEVsMYGdxl5UDfHvGqNRoOgc9A6MWvJkUeTWNgm+pf6E3uhZdsVeA91bWOKSWMzpKMAe3NrmjP3MQqAxXEOw4myB4BNioGsvRGQzmis4k/yewgHW53saZtIUk1PfItnGXCOfas0ie3STz1jSfHpgN2ZTEwhs0k6245Wp3o5lU//PHu+AlyInjBmK4Jnqooz5ooa9YwZ2CoDi2F1YvDgxQ/jRdoJtOOj9/4KDLtz0VYn6f7Ce5COHoRW5LGj1hrngWlUCB88vsxz+Q+s5MtYSEymaPdmGJwgorG9fZ36BSoRV2/5EGTUW28pUZv1/vENPFJ+tKdjfvrl1J0Oy7ZKa/5S2G7tQS7aitCCHe3wBJR5IfqcvoQsaYkWDOPkNPwSLkwkv1b/kwUVNAsqgTmQGfGEN+R4IKjok6hT83ex5Kj34RtkCkm4vebdaFaG9I2UgysoZ3K6KIeAZDBh34LDS1zG3zQmzavJZZs+avKUjx4w1OP0OSJNeEhwKdkYQtgq8X2JPm3gd+y2TN6VS/DPPs5PeT2fAzpfP7R0lh3kVnk7TjBXlU2N0mtO9E1XgZicnvFvInXqqRj05f/a44rUnt63EhR8Ub83ajrJUiOjtg9pfekmziAKCEHiMzx8BlAjLJydhs66PEU70pvoIyhPdQiASUmh9e/dhv2vvQI20CflJKSt/TVR3y9Y8tVs123PiHfrz/dTyKs0u58sUFPrhAr8Q8vTP5o0tFXmITTJg+tpCnZQDxaHADvzUQjoYCfmdaKdwTARVF5HfFaHwWA+HYs/0agI7CoHXR4kZ9vNvMSWhwGJHjF8gHrRMZq45ra70A7GFn9iX/2W6POE1YjDcqA0UAA2mm14Dx72U8B1h9BLmZAP7c9W4heBMMJZnFj4hjSpIbscRPG1lw2zlELO1XkfHcwYAQ=="
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01MDvHmaC5WWkAf4EujFzn6v",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {
+                      "company": "satella"
+                    }
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01MNXE2Bq2ePWacRQ7hXN9mo",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "751a4256c85ae869ac216c719d889aa746a08423370d56795564392c0b0c97ca",
+          "latencyMs": 2804,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3876,
+              "cacheWriteInputTokens": 2083,
+              "cacheReadInputTokens": 1791
+            },
+            {
+              "type": "text_delta",
+              "text": "Satella is one"
+            },
+            {
+              "type": "text_delta",
+              "text": " of Alberto's own products"
+            },
+            {
+              "type": "text_delta",
+              "text": ", not"
+            },
+            {
+              "type": "text_delta",
+              "text": " an employer. It's an online"
+            },
+            {
+              "type": "text_delta",
+              "text": " event ticketing platform in"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch stage,"
+            },
+            {
+              "type": "text_delta",
+              "text": " where organizers publish events,"
+            },
+            {
+              "type": "text_delta",
+              "text": " sell tickets, and sc"
+            },
+            {
+              "type": "text_delta",
+              "text": "an Q"
+            },
+            {
+              "type": "text_delta",
+              "text": "R codes at"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " door,"
+            },
+            {
+              "type": "text_delta",
+              "text": " with an admin panel for re"
+            },
+            {
+              "type": "text_delta",
+              "text": "viewing new events and organiz"
+            },
+            {
+              "type": "text_delta",
+              "text": "ers."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nAlberto built it in"
+            },
+            {
+              "type": "text_delta",
+              "text": " these"
+            },
+            {
+              "type": "text_delta",
+              "text": " ways:\n\n- **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Product and architecture"
+            },
+            {
+              "type": "text_delta",
+              "text": ":** He designed it"
+            },
+            {
+              "type": "text_delta",
+              "text": ", including atomic "
+            },
+            {
+              "type": "text_delta",
+              "text": "ticket holds in"
+            },
+            {
+              "type": "text_delta",
+              "text": " Redis, the payment"
+            },
+            {
+              "type": "text_delta",
+              "text": " flows and customer ref"
+            },
+            {
+              "type": "text_delta",
+              "text": "unds.\n- **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Stripe Conn"
+            },
+            {
+              "type": "text_delta",
+              "text": "ect onboarding:"
+            },
+            {
+              "type": "text_delta",
+              "text": "** He designed it so"
+            },
+            {
+              "type": "text_delta",
+              "text": " organizers can publish events"
+            },
+            {
+              "type": "text_delta",
+              "text": " before finishing ver"
+            },
+            {
+              "type": "text_delta",
+              "text": "ification. The platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " creates their connected"
+            },
+            {
+              "type": "text_delta",
+              "text": " account, and the only"
+            },
+            {
+              "type": "text_delta",
+              "text": " manual step left is"
+            },
+            {
+              "type": "text_delta",
+              "text": " KYC.\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **Full-stack"
+            },
+            {
+              "type": "text_delta",
+              "text": " build with coding agents"
+            },
+            {
+              "type": "text_delta",
+              "text": ":** He set up the"
+            },
+            {
+              "type": "text_delta",
+              "text": " repo with skills,"
+            },
+            {
+              "type": "text_delta",
+              "text": " docs, guard h"
+            },
+            {
+              "type": "text_delta",
+              "text": "ooks that block risky"
+            },
+            {
+              "type": "text_delta",
+              "text": " git and Stripe comm"
+            },
+            {
+              "type": "text_delta",
+              "text": "ands, automated code review in"
+            },
+            {
+              "type": "text_delta",
+              "text": " CI, and on-dem"
+            },
+            {
+              "type": "text_delta",
+              "text": "and preview deployments."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- **Fraud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Detection Agent:"
+            },
+            {
+              "type": "text_delta",
+              "text": "** Satella's AI"
+            },
+            {
+              "type": "text_delta",
+              "text": " agent reviews new events"
+            },
+            {
+              "type": "text_delta",
+              "text": " and organizers and recomm"
+            },
+            {
+              "type": "text_delta",
+              "text": "ends approve, reject or"
+            },
+            {
+              "type": "text_delta",
+              "text": " hold, with reasons"
+            },
+            {
+              "type": "text_delta",
+              "text": ", for a human admin to"
+            },
+            {
+              "type": "text_delta",
+              "text": " decide. It"
+            },
+            {
+              "type": "text_delta",
+              "text": " only approves on"
+            },
+            {
+              "type": "text_delta",
+              "text": " its own when de"
+            },
+            {
+              "type": "text_delta",
+              "text": "terministic chec"
+            },
+            {
+              "type": "text_delta",
+              "text": "ks have verified"
+            },
+            {
+              "type": "text_delta",
+              "text": " the evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": ". On a re"
+            },
+            {
+              "type": "text_delta",
+              "text": "ference set, Cla"
+            },
+            {
+              "type": "text_delta",
+              "text": "ude Haiku"
+            },
+            {
+              "type": "text_delta",
+              "text": " scored 92%"
+            },
+            {
+              "type": "text_delta",
+              "text": " accuracy vers"
+            },
+            {
+              "type": "text_delta",
+              "text": "us 68% for"
+            },
+            {
+              "type": "text_delta",
+              "text": " a local model, and"
+            },
+            {
+              "type": "text_delta",
+              "text": " approved no fra"
+            },
+            {
+              "type": "text_delta",
+              "text": "ud, at about $"
+            },
+            {
+              "type": "text_delta",
+              "text": "0.002 per"
+            },
+            {
+              "type": "text_delta",
+              "text": " review.\n\nThe st"
+            },
+            {
+              "type": "text_delta",
+              "text": "ack is Type"
+            },
+            {
+              "type": "text_delta",
+              "text": "Script, Next"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js, React,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Tailwind"
+            },
+            {
+              "type": "text_delta",
+              "text": " CSS, P"
+            },
+            {
+              "type": "text_delta",
+              "text": "ostgreSQL"
+            },
+            {
+              "type": "text_delta",
+              "text": ", Neon,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Vercel and Railway"
+            },
+            {
+              "type": "text_delta",
+              "text": ". You can visit it at"
+            },
+            {
+              "type": "text_delta",
+              "text": " satellatickets.com"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Satella is one of Alberto's own products, not an employer. It's an online event ticketing platform in its launch stage, where organizers publish events, sell tickets, and scan QR codes at the door, with an admin panel for reviewing new events and organizers.\n\nAlberto built it in these ways:\n\n- **Product and architecture:** He designed it, including atomic ticket holds in Redis, the payment flows and customer refunds.\n- **Stripe Connect onboarding:** He designed it so organizers can publish events before finishing verification. The platform creates their connected account, and the only manual step left is KYC.\n- **Full-stack build with coding agents:** He set up the repo with skills, docs, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** Satella's AI agent reviews new events and organizers and recommends approve, reject or hold, with reasons, for a human admin to decide. It only approves on its own when deterministic checks have verified the evidence. On a reference set, Claude Haiku scored 92% accuracy versus 68% for a local model, and approved no fraud, at about $0.002 per review.\n\nThe stack is TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway. You can visit it at satellatickets.com.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3876,
+                  "cacheWriteInputTokens": 2083,
+                  "cacheReadInputTokens": 1791,
+                  "outputTokens": 515
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS/wYKEAgkGAI4AUIIdGhpbmtpbmcSDJfZ7o4rj8f9qYSOCRoMx0kmqlzpWz6qonIaIjDxpCPYoBbGqVf3qt8KM2EtbgM//4CxM2yWvsqneTkCnmPvSyMRm/3IYgdslVv6xYIqnAadl5NIcEbRdqsBTKCyKBckGBiezOzjfa4V4jy+9Kolh/Onvj+Hx5JuZC56/nQw+0l9G8g0X+TC8yP9yDjeH6RTtzRe4wMEm52cilvpH0JwqNgNKmWODTjLj8Tybq954Va8VeWsjmSY99JEstrQWVYjcbgQBKHC8n7afH+nJje0MK2vNH5ZGlK5ZbuY3MVLYZy0aEjK68enfMuQTgpjvtvKObGekZ3/Yf5cVNCU421b8cP6GgdtqFEzjAXJXDHaXkkIKJ6veH8PVeLuiPWSEBVnqhEoxHpcmOLFlGk4cL96UK3j2k4colY0S9qzXMiJ+MdLf4qbd5OxqyLpMrugj+hJmxEnDiSD0xg+x8pWAVwSWQYaXkM6oIoxY0RjhaXDvP+e36lPVvRafr7yQdfKItxJ8+2eVHyUaCJkQgfQDLfNLNLIdZBviuxZnsh02OGMgjxocIA8yRjCJHZDEQ/+5HACjEEbVCWeTZrF9cutmQ2lY1GWv8MuMc3+n9eJDSms9KznDOH3HMvf1tlbWkuONypofc7UJs6RATgdaiZlc7SUryCkjqSWj5AXecA+I3DdsHJqt7y41JHbq7VjD5btzooHXtCA19WD39MrIHIwhlebcfWYIJEsYGe1iwG+r1atHnEIIRr/1r949sDfkeRoQE5xDbhmehIWHLzGoFkGrNQzAvEQxAaNWOQgXuXH8f2kODG64vQfqa6zlxUYqRMuKjyjaZWFuYLwn4YChQX7r/0V9cRrZTYAhwa3hhuJnN1a5hLaRpWOnnLD57HC8CdiB4TGMWQ+udDD1mXavhbyWs1vv5dqqPg3rWwWKP4JWtBJeVt7XdcJRtiq5N5oeUaC53PvWby+dnKRr6HtffL+lDrVC0iKOgL67Ie9HUIr3UbTue7DgKhgskeJB0AgDfDbDz3Lv/d3sT0J1hDfLtYeZpIZmM8C6crwKEmwqeN4RrjigOrcXScbXX4/JCs3I+mdEv5Z5LTiD0apOzAMdh5jUIxPGOV1/2IEPX8zodApYhYsWBzrU1nD2yCxSaH+HEMZ/4GQu5D1mvDkCFpHHIlFGAE="
+                  },
+                  {
+                    "type": "text",
+                    "text": "Satella is one of Alberto's own products, not an employer. It's an online event ticketing platform in its launch stage, where organizers publish events, sell tickets, and scan QR codes at the door, with an admin panel for reviewing new events and organizers.\n\nAlberto built it in these ways:\n\n- **Product and architecture:** He designed it, including atomic ticket holds in Redis, the payment flows and customer refunds.\n- **Stripe Connect onboarding:** He designed it so organizers can publish events before finishing verification. The platform creates their connected account, and the only manual step left is KYC.\n- **Full-stack build with coding agents:** He set up the repo with skills, docs, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** Satella's AI agent reviews new events and organizers and recommends approve, reject or hold, with reasons, for a human admin to decide. It only approves on its own when deterministic checks have verified the evidence. On a reference set, Claude Haiku scored 92% accuracy versus 68% for a local model, and approved no fraud, at about $0.002 per review.\n\nThe stack is TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway. You can visit it at satellatickets.com."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "0d97e1c2c8212180a5e7bba4e550cc6dffa446fd0bf84e2e6c5723714495cb23",
+          "latencyMs": 1352,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1795,
+              "cacheReadInputTokens": 1791
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01D4TuSBXEo5qqKkaXvW6U9C",
+                    "name": "get_experience",
+                    "input": {
+                      "company": "satella"
+                    }
+                  },
+                  {
+                    "id": "toolu_01Peh88LxuY79X45ck4eQBXY",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1795,
+                  "cacheReadInputTokens": 1791,
+                  "outputTokens": 152
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS/AYKEAgkGAI4AUIIdGhpbmtpbmcSDMScSXFyGt+L75dm+hoMOB6eoLpC5v1yj6D+IjCx9PXlcH3J+2QW64ieDG2+2l3O7mL0/53iU5uaz3sWjDpUM9vgj55mhJB0kdgzBkQqmQb37uNMIe2+UaMF23ClqyEzFnVVIUEL6hkskpjTgn6jD4+d3p60X1AsN/zYk3ZVB97S6V9Y72nBcnaLuVaS6ZfXLmjWsWnh+oUM1kcdo7NTWX4TJyBTT/97ugdb/6+ZB6kmi86NdtFtsvq98tq0PDgumpZA5fB5akNs3cY4xxDr84wq46DpWKgXgfQMZ7f0ZVDVmQldYDhGaHspkAwKLw/Hx9WlxD9/E43edUlUhEk+d2lquAPMEel6rQ0K0GJvUjAGcETo4ukTnQlDnwmykoBjKaqTQXgTzCZhrp2yasxzfYD6cw07YqP8ZCJk45qCDi1BVLv3lsiuy//SA/Fsi1pAr97adozly9FnWd7Kz+vZSbIU0yHkwsZAQZajEaRvkkZB2FVcPkh11ryCKB6eRDrkxspniDx5zrCXr9dPoSN4WAtm99qIIXdymLWFjIXnv/nIa+QiRLjrWNWODMFMPqPB28Cp9WrAVzpU4XALg8jfdX7OkoyKKMO+Cz9e2SsltM1X+nNB6DK8/gbJp1cgmMRqrp6jgZzt9Oa+YW75PhYf3Di5HWpjsaslsYHYuD53IvFXuxpE2jzw5fxV5kOS2PuuPxYMDd6MF2yESvApbJ4LQdxkMzioS5TopmX46vBu8dygkZHtFS07Y0DMh8cv5N3Oqet8jFy2C1xlTn+VQtjLWKLHfIXeELqHCv7fcVDmljHwdo7Du3JoJicFcATW6PDUQ5j1oMlqL+bp6mTQgw63knu/9Fh4AOUnGNeaFL18ZtnxGUKaZFaJK9vPs0EV0J318orFMu9TU3ZvIwKT5hQJi2f78aUKp2OR4+m9tU9COH+tq5vHh/lDAcnz78Cj4tefsOMYewSFoMEqx4a/8uf7wR/5Rjjq5ekhoWAvrKKCPnomq62E8pewyOQe1f19Nd3WOybv24eAY3NdXMBTeI3iI9rgAJvquWAmFr5VKbxeEdot3FA/CD3tZdBXSg3y4hN78lTafid79x9az5ZdDRXlkB3PI/iejEqfEMRpwpMXoBVTuLXxF1A928rlnB++Fk9jv5UQj95qRQwbGAE="
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01D4TuSBXEo5qqKkaXvW6U9C",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {
+                      "company": "satella"
+                    }
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01Peh88LxuY79X45ck4eQBXY",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ed0492c7ceb72fba5b9b4e484b7782d4ad6a5f59e5751246571d81117787150d",
+          "latencyMs": 2340,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3862,
+              "cacheWriteInputTokens": 2069,
+              "cacheReadInputTokens": 1791
+            },
+            {
+              "type": "text_delta",
+              "text": "Satella is"
+            },
+            {
+              "type": "text_delta",
+              "text": " not"
+            },
+            {
+              "type": "text_delta",
+              "text": " an"
+            },
+            {
+              "type": "text_delta",
+              "text": " employer."
+            },
+            {
+              "type": "text_delta",
+              "text": " It's an"
+            },
+            {
+              "type": "text_delta",
+              "text": " online event ticketing platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " that Alberto built him"
+            },
+            {
+              "type": "text_delta",
+              "text": "self."
+            },
+            {
+              "type": "text_delta",
+              "text": " It's at the"
+            },
+            {
+              "type": "text_delta",
+              "text": " launch stage,"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " its public"
+            },
+            {
+              "type": "text_delta",
+              "text": " site is sat"
+            },
+            {
+              "type": "text_delta",
+              "text": "ellatick"
+            },
+            {
+              "type": "text_delta",
+              "text": "ets.com.\n\nWhat he built"
+            },
+            {
+              "type": "text_delta",
+              "text": " there:\n- **Product and"
+            },
+            {
+              "type": "text_delta",
+              "text": " architecture:** He designed"
+            },
+            {
+              "type": "text_delta",
+              "text": " the product and its"
+            },
+            {
+              "type": "text_delta",
+              "text": " critical pieces, including at"
+            },
+            {
+              "type": "text_delta",
+              "text": "omic ticket holds in"
+            },
+            {
+              "type": "text_delta",
+              "text": " Redis, the"
+            },
+            {
+              "type": "text_delta",
+              "text": " money paths and customer refun"
+            },
+            {
+              "type": "text_delta",
+              "text": "ds.\n- **Organ"
+            },
+            {
+              "type": "text_delta",
+              "text": "izer onboarding:**"
+            },
+            {
+              "type": "text_delta",
+              "text": " He designed the Stripe"
+            },
+            {
+              "type": "text_delta",
+              "text": " Connect integration. The"
+            },
+            {
+              "type": "text_delta",
+              "text": " platform creates each organizer"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s connected account, organ"
+            },
+            {
+              "type": "text_delta",
+              "text": "izers can publish events before fin"
+            },
+            {
+              "type": "text_delta",
+              "text": "ishing verification, and their"
+            },
+            {
+              "type": "text_delta",
+              "text": " only manual step is KYC"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n- **Full-"
+            },
+            {
+              "type": "text_delta",
+              "text": "stack build"
+            },
+            {
+              "type": "text_delta",
+              "text": " with coding agents:** He"
+            },
+            {
+              "type": "text_delta",
+              "text": " set up"
+            },
+            {
+              "type": "text_delta",
+              "text": " the repo with skills and doc"
+            },
+            {
+              "type": "text_delta",
+              "text": "s for"
+            },
+            {
+              "type": "text_delta",
+              "text": " coding agents, guard h"
+            },
+            {
+              "type": "text_delta",
+              "text": "ooks that block risky git and"
+            },
+            {
+              "type": "text_delta",
+              "text": " Stripe commands, autom"
+            },
+            {
+              "type": "text_delta",
+              "text": "ated code review in CI,"
+            },
+            {
+              "type": "text_delta",
+              "text": " and on-demand preview de"
+            },
+            {
+              "type": "text_delta",
+              "text": "ployments.\n- **F"
+            },
+            {
+              "type": "text_delta",
+              "text": "raud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Detection Agent:** This"
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": "I agent re"
+            },
+            {
+              "type": "text_delta",
+              "text": "views new events and organizers"
+            },
+            {
+              "type": "text_delta",
+              "text": " and rec"
+            },
+            {
+              "type": "text_delta",
+              "text": "ommends appro"
+            },
+            {
+              "type": "text_delta",
+              "text": "ve, reject or hold to"
+            },
+            {
+              "type": "text_delta",
+              "text": " a human admin,"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " re"
+            },
+            {
+              "type": "text_delta",
+              "text": "asons. It approves on its"
+            },
+            {
+              "type": "text_delta",
+              "text": " own only when deterministic chec"
+            },
+            {
+              "type": "text_delta",
+              "text": "ks have verified the evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n\nThe"
+            },
+            {
+              "type": "text_delta",
+              "text": " st"
+            },
+            {
+              "type": "text_delta",
+              "text": "ack is TypeScript,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Next.js, React,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Tailwind CSS,"
+            },
+            {
+              "type": "text_delta",
+              "text": " PostgreSQL,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Neon, Vercel"
+            },
+            {
+              "type": "text_delta",
+              "text": " and Railway."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Satella is not an employer. It's an online event ticketing platform that Alberto built himself. It's at the launch stage, and its public site is satellatickets.com.\n\nWhat he built there:\n- **Product and architecture:** He designed the product and its critical pieces, including atomic ticket holds in Redis, the money paths and customer refunds.\n- **Organizer onboarding:** He designed the Stripe Connect integration. The platform creates each organizer's connected account, organizers can publish events before finishing verification, and their only manual step is KYC.\n- **Full-stack build with coding agents:** He set up the repo with skills and docs for coding agents, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** This AI agent reviews new events and organizers and recommends approve, reject or hold to a human admin, with reasons. It approves on its own only when deterministic checks have verified the evidence.\n\nThe stack is TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3862,
+                  "cacheWriteInputTokens": 2069,
+                  "cacheReadInputTokens": 1791,
+                  "outputTokens": 403
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQStQYKEAgkGAI4AUIIdGhpbmtpbmcSDCctUhzhgPO1XfQqNhoMA9ld60DoZ2wfqUlKIjAgViddObIzCi19dDmzN5R25URMXStWePNAXzKhDwWqwH1q5CmLH/zAtmU8p49IfN4q0gWPpl4ZRxPA5syDRgAxN7rabDjSwQ6jczLYpLUQoGmajB+XBnZg2jRflQEWxPnbEpoFJlzzG8lGtOkTTgMJD7xYU6IAHwmqlO4c/rr3XLTxGzsTOs0l3MRvl7wxisAf/fNuv4AQuvqrOEq0ovtcbKR2p1GNKCcAuGpK0Jv549aB8/wSJrdPewBwEXKbSiPlamTHm8zwirvVUsoaYLkn+kBoFmHMGvIY5YYZde/S11yMTAceSZWYc1wPxwKaR/fsgwT8yhp2o1gaRirWaooMBPoSBONmOoX8d70vdxgW6WL15GxlFg0vS6eyP0LXBzuMvfsqe7eA9Ggm5yxTirMO7STwpyltaBSKvExHLgcMjabfdt44xuzh78a/Jq0oX+XRxaWOenGW/muTzAa3LuDN72hIl+uaMTLIIfU+wCGd2ocPOC3lfHe8pVHL/+YnKLYmfdas9lYnNza5UUtfxi0o8G5D6TJ2d63j0oVERXDqpWMqeLAI8TV46LeogEBJYtMCTSXdIj2cOWHt1Vjh4CJTAhpHzpU13toTC6+7mGkcaZPDVUzaAGtFCNuXZKuAl8fhErR5+kncgdv1CG2AaBMG2h09OA8b3uet+FO4nkVnJKjwKUwi6umupxwEEITk050OmLxS3sGfc9G4o0JK/vRVbFIUCDUvwm2eVEIzBVA8pdlPhNH0hiOtl7/B7GY/e2fjK5Ktn6bWG2UFA3TUBGW31Sgx6T/V+1zWhorOBnEhVHWcpe4Ykd+We1bZBiTGxez2AjDLFPAAiIwFqLyurlExmvYSefMzm5Vii0gY37AzISvV3L1v/tfn7QT5h9cixD+ofudOfNBNDFDPQIsnyD7AWYEdZGJk9TUMQeWJqrR+oRpXR24hsIKLnFqLI061u+R3i0fREV1jgVQwRW3+gLEEjBE6typoIphRo6DlGM4B/y5IFwpj1y5P8CMxlTKraBnbihehbRgB"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Satella is not an employer. It's an online event ticketing platform that Alberto built himself. It's at the launch stage, and its public site is satellatickets.com.\n\nWhat he built there:\n- **Product and architecture:** He designed the product and its critical pieces, including atomic ticket holds in Redis, the money paths and customer refunds.\n- **Organizer onboarding:** He designed the Stripe Connect integration. The platform creates each organizer's connected account, organizers can publish events before finishing verification, and their only manual step is KYC.\n- **Full-stack build with coding agents:** He set up the repo with skills and docs for coding agents, guard hooks that block risky git and Stripe commands, automated code review in CI, and on-demand preview deployments.\n- **Fraud Detection Agent:** This AI agent reviews new events and organizers and recommends approve, reject or hold to a human admin, with reasons. It approves on its own only when deterministic checks have verified the evidence.\n\nThe stack is TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Neon, Vercel and Railway."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

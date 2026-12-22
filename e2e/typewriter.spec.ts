@@ -2,13 +2,13 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { profile } from "../src/shared/profile";
 
-const finalText = `❯ whoami\n${profile.tagline}\n\n❯ cat status.json\n{ "open_to_work": true, "focus": "AI agents" }`;
+const finalText = `❯ whoami\n${profile.tagline}\n\n❯ cat status.json\n{ "open_to_work": true, "focus": "AI Agents, Backend & Cool Stuff™" }`;
 
 // Pieces of the on-screen terminal, as a sighted visitor reads them.
 const command = (page: Page) => page.getByText("whoami", { exact: true });
 const tagline = (page: Page) => page.getByText(profile.tagline, { exact: true });
 const lastOutput = (page: Page) =>
-  page.getByText('"AI agents"', { exact: true });
+  page.getByText('"AI Agents, Backend & Cool Stuff™"', { exact: true });
 
 async function expectAllShown(page: Page) {
   await expect(command(page)).toBeVisible();

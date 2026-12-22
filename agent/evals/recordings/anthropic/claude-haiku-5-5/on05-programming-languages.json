@@ -3,7 +3,7 @@
   "slug": "programming-languages",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "b190375a6e970a7e87e122ad86586837fde549536318d2b8ea3f2fb7a589d657",
-      "latencyMs": 565,
+      "requestHash": "76ef99ab3a61ed3387904d5b92233e4849c5deea5ac1391d5be64a3c144b61b2",
+      "latencyMs": 841,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1657,
-          "cacheWriteInputTokens": 1653
+          "inputTokens": 1796,
+          "cacheWriteInputTokens": 1792
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01R9221AnJjvMSs5AgSvERVn",
+                "id": "toolu_01HHRUjXntMdNrJNuDEu4VVN",
                 "name": "get_stack",
                 "input": {
                   "group": "languages"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1657,
-              "cacheWriteInputTokens": 1653,
+              "inputTokens": 1796,
+              "cacheWriteInputTokens": 1792,
               "outputTokens": 49
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01R9221AnJjvMSs5AgSvERVn",
+                "id": "toolu_01HHRUjXntMdNrJNuDEu4VVN",
                 "name": "get_stack",
                 "caller": {
                   "type": "direct"
@@ -62,14 +62,14 @@
       ]
     },
     {
-      "requestHash": "05148fd8e961962fc0820fd62dbbe029ffbdc3489b850b2ba2d2150193a8e377",
-      "latencyMs": 490,
+      "requestHash": "249a8613112e5ab513fe36f0eca90d57cd8be88155fbf3a62c9c89566d3b5318",
+      "latencyMs": 737,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1756,
-          "cacheWriteInputTokens": 101,
-          "cacheReadInputTokens": 1653
+          "inputTokens": 1900,
+          "cacheWriteInputTokens": 106,
+          "cacheReadInputTokens": 1792
         },
         {
           "type": "text_delta",
@@ -77,32 +77,40 @@
         },
         {
           "type": "text_delta",
-          "text": " with TypeScript, J"
+          "text": " with"
         },
         {
           "type": "text_delta",
-          "text": "avaScript and Ru"
+          "text": " TypeScript and"
         },
         {
           "type": "text_delta",
-          "text": "by."
+          "text": " JavaScript, and he"
+        },
+        {
+          "type": "text_delta",
+          "text": " has working knowledge of"
+        },
+        {
+          "type": "text_delta",
+          "text": " Python."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto works with TypeScript, JavaScript and Ruby.",
+            "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1756,
-              "cacheWriteInputTokens": 101,
-              "cacheReadInputTokens": 1653,
-              "outputTokens": 25
+              "inputTokens": 1900,
+              "cacheWriteInputTokens": 106,
+              "cacheReadInputTokens": 1792,
+              "outputTokens": 32
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto works with TypeScript, JavaScript and Ruby."
+                "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python."
               }
             ]
           }
@@ -114,13 +122,13 @@
     {
       "calls": [
         {
-          "requestHash": "b190375a6e970a7e87e122ad86586837fde549536318d2b8ea3f2fb7a589d657",
-          "latencyMs": 548,
+          "requestHash": "76ef99ab3a61ed3387904d5b92233e4849c5deea5ac1391d5be64a3c144b61b2",
+          "latencyMs": 757,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1657,
-              "cacheReadInputTokens": 1653
+              "inputTokens": 1796,
+              "cacheReadInputTokens": 1792
             },
             {
               "type": "response_end",
@@ -128,7 +136,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01VNgcA8iJr9Dd4N35J6WAZK",
+                    "id": "toolu_01BQfLTrU9y3Fc8mEwTuQ84f",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -137,14 +145,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1657,
-                  "cacheReadInputTokens": 1653,
+                  "inputTokens": 1796,
+                  "cacheReadInputTokens": 1792,
                   "outputTokens": 49
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01VNgcA8iJr9Dd4N35J6WAZK",
+                    "id": "toolu_01BQfLTrU9y3Fc8mEwTuQ84f",
                     "name": "get_stack",
                     "caller": {
                       "type": "direct"
@@ -159,49 +167,53 @@
           ]
         },
         {
-          "requestHash": "ea30f540ad5702807dee7c5f802ba7af0a1121d487fbddc4909d6a3e0eb0c9cc",
-          "latencyMs": 519,
+          "requestHash": "fa3459803a39c86c7f866d23c0a6fac12f0f515776ec8c80d433a5f6a86b320c",
+          "latencyMs": 724,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1756,
-              "cacheReadInputTokens": 1754
+              "inputTokens": 1900,
+              "cacheReadInputTokens": 1898
             },
             {
               "type": "text_delta",
-              "text": "Alberto's"
+              "text": "Alberto works"
             },
             {
               "type": "text_delta",
-              "text": " program"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": "ming languages are TypeSc"
+              "text": " TypeScript and"
             },
             {
               "type": "text_delta",
-              "text": "ript, JavaScript and"
+              "text": " JavaScript, and he"
             },
             {
               "type": "text_delta",
-              "text": " Ruby."
+              "text": " has working knowledge of"
+            },
+            {
+              "type": "text_delta",
+              "text": " Python."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's programming languages are TypeScript, JavaScript and Ruby.",
+                "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1756,
-                  "cacheReadInputTokens": 1754,
-                  "outputTokens": 29
+                  "inputTokens": 1900,
+                  "cacheReadInputTokens": 1898,
+                  "outputTokens": 32
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's programming languages are TypeScript, JavaScript and Ruby."
+                    "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python."
                   }
                 ]
               }
@@ -213,13 +225,13 @@
     {
       "calls": [
         {
-          "requestHash": "b190375a6e970a7e87e122ad86586837fde549536318d2b8ea3f2fb7a589d657",
-          "latencyMs": 589,
+          "requestHash": "76ef99ab3a61ed3387904d5b92233e4849c5deea5ac1391d5be64a3c144b61b2",
+          "latencyMs": 765,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1657,
-              "cacheReadInputTokens": 1653
+              "inputTokens": 1796,
+              "cacheReadInputTokens": 1792
             },
             {
               "type": "response_end",
@@ -227,7 +239,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_0168BWaHPRwoLiCaQApk73qD",
+                    "id": "toolu_01MJceo92ZEyGEvNc3PxD3cG",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -236,14 +248,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1657,
-                  "cacheReadInputTokens": 1653,
+                  "inputTokens": 1796,
+                  "cacheReadInputTokens": 1792,
                   "outputTokens": 49
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_0168BWaHPRwoLiCaQApk73qD",
+                    "id": "toolu_01MJceo92ZEyGEvNc3PxD3cG",
                     "name": "get_stack",
                     "caller": {
                       "type": "direct"
@@ -258,13 +270,13 @@
           ]
         },
         {
-          "requestHash": "9a82df3139cf00cded367f7e7b0e745dd521f045ae6343ab498f80952b8d2bb9",
-          "latencyMs": 521,
+          "requestHash": "3acdf39957610359ee52e1fe353af280963720b95fddb7e77dc910e191b57dc1",
+          "latencyMs": 756,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1756,
-              "cacheReadInputTokens": 1754
+              "inputTokens": 1900,
+              "cacheReadInputTokens": 1898
             },
             {
               "type": "text_delta",
@@ -272,31 +284,39 @@
             },
             {
               "type": "text_delta",
-              "text": " with TypeScript, J"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": "avaScript and Ru"
+              "text": " TypeScript and"
             },
             {
               "type": "text_delta",
-              "text": "by."
+              "text": " JavaScript, and he"
+            },
+            {
+              "type": "text_delta",
+              "text": " has working knowledge of"
+            },
+            {
+              "type": "text_delta",
+              "text": " Python."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto works with TypeScript, JavaScript and Ruby.",
+                "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1756,
-                  "cacheReadInputTokens": 1754,
-                  "outputTokens": 25
+                  "inputTokens": 1900,
+                  "cacheReadInputTokens": 1898,
+                  "outputTokens": 32
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto works with TypeScript, JavaScript and Ruby."
+                    "text": "Alberto works with TypeScript and JavaScript, and he has working knowledge of Python."
                   }
                 ]
               }

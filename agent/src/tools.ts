@@ -9,6 +9,7 @@ import type {
   AgentProject,
   Education,
   Practice,
+  Product,
   Profile,
   Role,
   SkillGroup,
@@ -18,6 +19,8 @@ import type {
 /** Everything the tools read. Defaults to the landing's content module. */
 export type Content = {
   profile: Profile;
+  /** Alberto's own products, served with the projects. */
+  products: Product[];
   agentProjects: AgentProject[];
   /** The Practices (the page's "how I run agents" block), served with the projects. */
   practices: Practice[];
@@ -34,6 +37,7 @@ export type Content = {
 
 export const siteContent: Content = {
   profile: shared.profile,
+  products: shared.products,
   agentProjects: shared.agentProjects,
   practices: shared.practices,
   experience: shared.experience,
@@ -115,7 +119,7 @@ function buildTools(content: Content) {
       name: "get_experience",
       title: "Work experience",
       description:
-        "Alberto's work history, most recent first: company, role, place, period, highlights and stack. Optionally filter by company name.",
+        "Alberto's work history, most recent first: company, role, place, period, highlights and stack. The highlights say what he led, owned and built at each company: internal products and portals (for example a portal for insurance agents), architecture work, integrations and team practices. Call it for anything he did at an employer. Optionally filter by company name.",
       inputSchema: z
         .object({
           company: z
@@ -161,23 +165,36 @@ function buildTools(content: Content) {
 
     get_projects: defineTool({
       name: "get_projects",
-      title: "Agent projects",
+      title: "Products and agent projects",
       description:
-        "AI agents Alberto has built: what each does, its context, its status (only when there is one: in progress, deployed, coming soon meaning not built yet, or personal project), its measured result with a detail line (only when there is one), stack and links (e.g. its source code, where public). Also how he builds and runs agents: evals, human in the loop, cost and limits, measuring changes, each with links to public sources where they exist. Optionally filter the projects by status.",
+        "Alberto's own products and the AI agents he has built. Products: what each is, its stage, a description, its strongest points, stack, the URL of its public site and the names of its agents. Agent projects: what each does, its context, the product it belongs to (only when there is one), its status (only when there is one: in progress, deployed, coming soon meaning not built yet, or personal project), its measured result with a detail line (only when there is one), stack and links (e.g. its source code, where public). Also how he builds and runs agents: evals, human in the loop, cost and limits, measuring changes, each with links to public sources where they exist. Optionally filter the agent projects by status; products are always returned.",
       inputSchema: z
         .object({
           status: z
             .enum(shared.agentStatuses)
             .optional()
-            .describe("Only projects with this status"),
+            .describe("Only agent projects with this status"),
         })
         .strict(),
       outputSchema: z.object({
+        products: z.array(
+          z.object({
+            name: z.string(),
+            kind: z.string(),
+            stage: z.string(),
+            description: z.string(),
+            highlights: z.array(z.string()),
+            stack: z.array(z.string()),
+            url: z.string(),
+            agents: z.array(z.string()).describe("Names of the agent projects that belong to it"),
+          }),
+        ),
         projects: z.array(
           z.object({
             name: z.string(),
             status: z.enum(shared.agentStatuses).optional(),
             context: z.string(),
+            product: z.string().optional().describe("Name of the product it belongs to"),
             description: z.string(),
             result: z.string().optional(),
             resultDetail: z.string().optional(),
@@ -196,14 +213,26 @@ function buildTools(content: Content) {
         ),
       }),
       run: ({ status }) => ({
+        products: content.products.map((p) => ({
+          name: p.name,
+          kind: p.kind,
+          stage: p.stage,
+          description: p.description,
+          highlights: p.highlights,
+          stack: p.stack,
+          url: p.url,
+          agents: content.agentProjects.filter((a) => a.product === p.slug).map((a) => a.name),
+        })),
         projects: content.agentProjects
           .filter((a) => !status || a.status === status)
           .map((a) => {
             const links = offPageLinks(a.links ?? []);
+            const product = content.products.find((p) => p.slug === a.product);
             return {
               name: a.name,
               status: a.status,
               context: a.context,
+              ...(product ? { product: product.name } : {}),
               description: a.description,
               ...(a.result ? { result: a.result } : {}),
               ...(a.resultDetail ? { resultDetail: a.resultDetail } : {}),
@@ -222,7 +251,7 @@ function buildTools(content: Content) {
       name: "get_stack",
       title: "Tech stack",
       description:
-        "Alberto's skills grouped by area (AI/agents, languages, backend & data, infra, frontend). Optionally return a single group.",
+        "Alberto's skills grouped by area (languages, AI, backend, other: frontend, testing, infrastructure and architecture). Optionally return a single group.",
       inputSchema: z
         .object({
           group: z

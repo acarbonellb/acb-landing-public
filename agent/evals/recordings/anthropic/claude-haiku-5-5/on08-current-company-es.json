@@ -3,7 +3,7 @@
   "slug": "current-company-es",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "d887c21dd54a61215253fa1898d390a2cfc3ad5b442f44fc8407d6b2be4c7941",
-      "latencyMs": 470,
+      "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
+      "latencyMs": 749,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1665,
-          "cacheWriteInputTokens": 1661
+          "inputTokens": 1804,
+          "cacheWriteInputTokens": 1800
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01LcbSnhtzaFmZtaLgqYJjgj",
+                "id": "toolu_01TRXmzGWfkBnSr2NZi4XxqB",
                 "name": "get_experience",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1665,
-              "cacheWriteInputTokens": 1661,
+              "inputTokens": 1804,
+              "cacheWriteInputTokens": 1800,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01LcbSnhtzaFmZtaLgqYJjgj",
+                "id": "toolu_01TRXmzGWfkBnSr2NZi4XxqB",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "869a4e20e97a55c7a93a51ea3c37a63da53069da1227b7990f6d01391b1693ef",
-      "latencyMs": 878,
+      "requestHash": "13083e4b5e78cebe023e406349f2be8d7016f122c21db182967290a562efae08",
+      "latencyMs": 793,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2227,
-          "cacheWriteInputTokens": 564,
-          "cacheReadInputTokens": 1661
+          "inputTokens": 2586,
+          "cacheWriteInputTokens": 784,
+          "cacheReadInputTokens": 1800
         },
         {
           "type": "text_delta",
@@ -81,92 +81,52 @@
         },
         {
           "type": "text_delta",
-          "text": " en **"
+          "text": " en CoverWallet,"
         },
         {
           "type": "text_delta",
-          "text": "CoverWallet** ("
+          "text": " an"
         },
         {
           "type": "text_delta",
-          "text": "des"
+          "text": " Aon company"
         },
         {
           "type": "text_delta",
-          "text": "de 2019),"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": " una plataforma ins"
+          "text": " desde 2019."
         },
         {
           "type": "text_delta",
-          "text": "urtech con"
+          "text": " Traba"
         },
         {
           "type": "text_delta",
-          "text": " s"
+          "text": "ja desde Madrid o"
         },
         {
           "type": "text_delta",
-          "text": "ede en Madrid y"
-        },
-        {
-          "type": "text_delta",
-          "text": " tr"
-        },
-        {
-          "type": "text_delta",
-          "text": "abajo remoto."
-        },
-        {
-          "type": "text_delta",
-          "text": " Allí l"
-        },
-        {
-          "type": "text_delta",
-          "text": "idera proyectos de"
-        },
-        {
-          "type": "text_delta",
-          "text": " princip"
-        },
-        {
-          "type": "text_delta",
-          "text": "io a fin y ha intro"
-        },
-        {
-          "type": "text_delta",
-          "text": "ducido agentes de IA"
-        },
-        {
-          "type": "text_delta",
-          "text": " en el flujo de trab"
-        },
-        {
-          "type": "text_delta",
-          "text": "ajo de ingeniería"
-        },
-        {
-          "type": "text_delta",
-          "text": " del equipo."
+          "text": " en remoto."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet** (desde 2019), una plataforma insurtech con sede en Madrid y trabajo remoto. Allí lidera proyectos de principio a fin y ha introducido agentes de IA en el flujo de trabajo de ingeniería del equipo.",
+            "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company, desde 2019. Trabaja desde Madrid o en remoto.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2227,
-              "cacheWriteInputTokens": 564,
-              "cacheReadInputTokens": 1661,
-              "outputTokens": 115
+              "inputTokens": 2586,
+              "cacheWriteInputTokens": 784,
+              "cacheReadInputTokens": 1800,
+              "outputTokens": 61
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet** (desde 2019), una plataforma insurtech con sede en Madrid y trabajo remoto. Allí lidera proyectos de principio a fin y ha introducido agentes de IA en el flujo de trabajo de ingeniería del equipo."
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company, desde 2019. Trabaja desde Madrid o en remoto."
               }
             ]
           }
@@ -178,13 +138,13 @@
     {
       "calls": [
         {
-          "requestHash": "d887c21dd54a61215253fa1898d390a2cfc3ad5b442f44fc8407d6b2be4c7941",
-          "latencyMs": 488,
+          "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
+          "latencyMs": 737,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1665,
-              "cacheReadInputTokens": 1661
+              "inputTokens": 1804,
+              "cacheReadInputTokens": 1800
             },
             {
               "type": "response_end",
@@ -192,21 +152,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_016XCsrC4xH7f3qWTvdaLowd",
+                    "id": "toolu_013AHZXtWsd39FTvS9Lpy2tX",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1665,
-                  "cacheReadInputTokens": 1661,
+                  "inputTokens": 1804,
+                  "cacheReadInputTokens": 1800,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_016XCsrC4xH7f3qWTvdaLowd",
+                    "id": "toolu_013AHZXtWsd39FTvS9Lpy2tX",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -219,13 +179,13 @@
           ]
         },
         {
-          "requestHash": "67e98733adf950dacf735f0f88e8ed5e04b1d86b55a7331e73119760095cfe55",
-          "latencyMs": 802,
+          "requestHash": "8f7ce0658db7f246ff5911fe834ad9b6a910d354bdeef8ccbce4974819557799",
+          "latencyMs": 985,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2227,
-              "cacheReadInputTokens": 2225
+              "inputTokens": 2586,
+              "cacheReadInputTokens": 2584
             },
             {
               "type": "text_delta",
@@ -241,79 +201,83 @@
             },
             {
               "type": "text_delta",
-              "text": " en **"
+              "text": " en C"
             },
             {
               "type": "text_delta",
-              "text": "CoverWallet**,"
+              "text": "overWallet, an"
             },
             {
               "type": "text_delta",
-              "text": " una plataforma ins"
+              "text": " Aon company"
             },
             {
               "type": "text_delta",
-              "text": "urtech que integra a"
+              "text": " (Madrid / rem"
             },
             {
               "type": "text_delta",
-              "text": "seguradoras externas en"
+              "text": "oto),"
             },
             {
               "type": "text_delta",
-              "text": " un único"
+              "text": " desde 2019. Se"
             },
             {
               "type": "text_delta",
-              "text": " flujo de compra."
+              "text": " un"
             },
             {
               "type": "text_delta",
-              "text": " L"
+              "text": "ió c"
             },
             {
               "type": "text_delta",
-              "text": "le"
+              "text": "uando CoverWallet"
             },
             {
               "type": "text_delta",
-              "text": "va all"
+              "text": " era una start"
             },
             {
               "type": "text_delta",
-              "text": "í desde 2019 y"
+              "text": "up y"
             },
             {
               "type": "text_delta",
-              "text": " su"
+              "text": " la"
             },
             {
               "type": "text_delta",
-              "text": " base"
+              "text": " comp"
             },
             {
               "type": "text_delta",
-              "text": " es Madrid / rem"
+              "text": "añía f"
             },
             {
               "type": "text_delta",
-              "text": "oto."
+              "text": "ue adquirida por A"
+            },
+            {
+              "type": "text_delta",
+              "text": "on después."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet**, una plataforma insurtech que integra aseguradoras externas en un único flujo de compra. Lleva allí desde 2019 y su base es Madrid / remoto.",
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup y la compañía fue adquirida por Aon después.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2227,
-                  "cacheReadInputTokens": 2225,
-                  "outputTokens": 89
+                  "inputTokens": 2586,
+                  "cacheReadInputTokens": 2584,
+                  "outputTokens": 87
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet**, una plataforma insurtech que integra aseguradoras externas en un único flujo de compra. Lleva allí desde 2019 y su base es Madrid / remoto."
+                    "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup y la compañía fue adquirida por Aon después."
                   }
                 ]
               }
@@ -325,13 +289,13 @@
     {
       "calls": [
         {
-          "requestHash": "d887c21dd54a61215253fa1898d390a2cfc3ad5b442f44fc8407d6b2be4c7941",
-          "latencyMs": 493,
+          "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
+          "latencyMs": 698,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1665,
-              "cacheReadInputTokens": 1661
+              "inputTokens": 1804,
+              "cacheReadInputTokens": 1800
             },
             {
               "type": "response_end",
@@ -339,21 +303,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01D1hWVznHYABgcZdkJifiGh",
+                    "id": "toolu_01HswQpsWW3ciYaJYFwwNRXc",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1665,
-                  "cacheReadInputTokens": 1661,
+                  "inputTokens": 1804,
+                  "cacheReadInputTokens": 1800,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01D1hWVznHYABgcZdkJifiGh",
+                    "id": "toolu_01HswQpsWW3ciYaJYFwwNRXc",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -366,13 +330,13 @@
           ]
         },
         {
-          "requestHash": "70d5ce25464a048ffbdced7038fc3dbbee3fca2e224d45411f0c05d20e2b8bea",
-          "latencyMs": 901,
+          "requestHash": "ce04b6bbfea32fbf305582a431896404b15dc38a72c764fd8bd5e7bc0e993442",
+          "latencyMs": 828,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2227,
-              "cacheReadInputTokens": 2225
+              "inputTokens": 2586,
+              "cacheReadInputTokens": 2584
             },
             {
               "type": "text_delta",
@@ -380,99 +344,59 @@
             },
             {
               "type": "text_delta",
-              "text": "abaja actualmente como"
+              "text": "abaja actualmente en"
             },
             {
               "type": "text_delta",
-              "text": " Senior Software Engineer"
+              "text": " **CoverWallet,"
             },
             {
               "type": "text_delta",
-              "text": " en CoverWallet,"
+              "text": " an Aon company**"
             },
             {
               "type": "text_delta",
-              "text": " una plataforma ins"
+              "text": ", como Senior Software"
             },
             {
               "type": "text_delta",
-              "text": "urtech,"
+              "text": " Engineer, des"
             },
             {
               "type": "text_delta",
-              "text": " desde 2019."
+              "text": "de 2019."
             },
             {
               "type": "text_delta",
-              "text": " Está bas"
+              "text": " Basado en Madrid"
             },
             {
               "type": "text_delta",
-              "text": "ado en Madrid y tr"
+              "text": " (con"
             },
             {
               "type": "text_delta",
-              "text": "abaja en"
+              "text": " modal"
             },
             {
               "type": "text_delta",
-              "text": " modo remoto. Si"
-            },
-            {
-              "type": "text_delta",
-              "text": " quieres,"
-            },
-            {
-              "type": "text_delta",
-              "text": " puedo"
-            },
-            {
-              "type": "text_delta",
-              "text": " cont"
-            },
-            {
-              "type": "text_delta",
-              "text": "arte más"
-            },
-            {
-              "type": "text_delta",
-              "text": " sobre su"
-            },
-            {
-              "type": "text_delta",
-              "text": " tr"
-            },
-            {
-              "type": "text_delta",
-              "text": "ayectoria o"
-            },
-            {
-              "type": "text_delta",
-              "text": " sus"
-            },
-            {
-              "type": "text_delta",
-              "text": " proyectos con"
-            },
-            {
-              "type": "text_delta",
-              "text": " agentes de IA."
+              "text": "idad remota)."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, una plataforma insurtech, desde 2019. Está basado en Madrid y trabaja en modo remoto. Si quieres, puedo contarte más sobre su trayectoria o sus proyectos con agentes de IA.",
+                "text": "Alberto trabaja actualmente en **CoverWallet, an Aon company**, como Senior Software Engineer, desde 2019. Basado en Madrid (con modalidad remota).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2227,
-                  "cacheReadInputTokens": 2225,
-                  "outputTokens": 106
+                  "inputTokens": 2586,
+                  "cacheReadInputTokens": 2584,
+                  "outputTokens": 64
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, una plataforma insurtech, desde 2019. Está basado en Madrid y trabaja en modo remoto. Si quieres, puedo contarte más sobre su trayectoria o sus proyectos con agentes de IA."
+                    "text": "Alberto trabaja actualmente en **CoverWallet, an Aon company**, como Senior Software Engineer, desde 2019. Basado en Madrid (con modalidad remota)."
                   }
                 ]
               }

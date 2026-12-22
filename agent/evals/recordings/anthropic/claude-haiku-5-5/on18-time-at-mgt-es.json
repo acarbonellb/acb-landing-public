@@ -3,7 +3,7 @@
   "slug": "time-at-mgt-es",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "0a8d38add48a956b6d04fe84f4d9ef37ea16ab253d63980cfb1caf0403075a1e",
-      "latencyMs": 573,
+      "requestHash": "faa5431c03356626579ed0997a96671f88e8a7a4c20bf248a10cc007c370b1db",
+      "latencyMs": 795,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1666,
-          "cacheWriteInputTokens": 1662
+          "inputTokens": 1805,
+          "cacheWriteInputTokens": 1801
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01VepXiZXU7QX9aHRS9boyWB",
+                "id": "toolu_014Gkq4LcmPJA6ewTDbrvyhj",
                 "name": "get_experience",
                 "input": {
                   "company": "M&GT"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1666,
-              "cacheWriteInputTokens": 1662,
+              "inputTokens": 1805,
+              "cacheWriteInputTokens": 1801,
               "outputTokens": 51
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01VepXiZXU7QX9aHRS9boyWB",
+                "id": "toolu_014Gkq4LcmPJA6ewTDbrvyhj",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -62,111 +62,87 @@
       ]
     },
     {
-      "requestHash": "bba96000a26ff1c0c865e96f9addaa1aa557caba3685bcd8f3d2d5e03b29b8d2",
-      "latencyMs": 845,
+      "requestHash": "27310387919367afbeafe647c6da6a601b14a14f94e17e21ac651303e270fd4c",
+      "latencyMs": 941,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1886,
-          "cacheWriteInputTokens": 222,
-          "cacheReadInputTokens": 1662
+          "inputTokens": 1988,
+          "cacheWriteInputTokens": 185,
+          "cacheReadInputTokens": 1801
         },
         {
           "type": "text_delta",
-          "text": "En M&GT Consul"
+          "text": "En"
         },
         {
           "type": "text_delta",
-          "text": "ting, Alberto trab"
+          "text": " M&GT Consulting"
         },
         {
           "type": "text_delta",
-          "text": "ajó como Software Developer"
+          "text": ", Alberto tr"
         },
         {
           "type": "text_delta",
-          "text": " en Madrid,"
+          "text": "abajó como Software Develop"
         },
         {
           "type": "text_delta",
-          "text": " ent"
+          "text": "er en Madrid,"
         },
         {
           "type": "text_delta",
-          "text": "re 2016 y 2"
+          "text": " entre 2016 y "
         },
         {
           "type": "text_delta",
-          "text": "019. S"
+          "text": "2019. Constru"
         },
         {
           "type": "text_delta",
-          "text": "us tareas principales fue"
+          "text": "yó APIs REST con"
         },
         {
           "type": "text_delta",
-          "text": "ron:\n\n- Des"
+          "text": " Node.js, aplic"
         },
         {
           "type": "text_delta",
-          "text": "arrollar APIs RE"
+          "text": "aciones web y para"
         },
         {
           "type": "text_delta",
-          "text": "ST en Node.js y a"
+          "text": " iOS y Android, y"
         },
         {
           "type": "text_delta",
-          "text": "plicaciones web y"
+          "text": " soluciones bl"
         },
         {
           "type": "text_delta",
-          "text": " móviles ("
+          "text": "ockchain para clientes emp"
         },
         {
           "type": "text_delta",
-          "text": "iOS y Android) para"
-        },
-        {
-          "type": "text_delta",
-          "text": " grandes clientes internac"
-        },
-        {
-          "type": "text_delta",
-          "text": "ionales.\n- Entreg"
-        },
-        {
-          "type": "text_delta",
-          "text": "ar soluciones bl"
-        },
-        {
-          "type": "text_delta",
-          "text": "ockchain con Hyper"
-        },
-        {
-          "type": "text_delta",
-          "text": "ledger Fabric y"
-        },
-        {
-          "type": "text_delta",
-          "text": " Ethereum."
+          "text": "resariales."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus tareas principales fueron:\n\n- Desarrollar APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para grandes clientes internacionales.\n- Entregar soluciones blockchain con Hyperledger Fabric y Ethereum.",
+            "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Construyó APIs REST con Node.js, aplicaciones web y para iOS y Android, y soluciones blockchain para clientes empresariales.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1886,
-              "cacheWriteInputTokens": 222,
-              "cacheReadInputTokens": 1662,
-              "outputTokens": 137
+              "inputTokens": 1988,
+              "cacheWriteInputTokens": 185,
+              "cacheReadInputTokens": 1801,
+              "outputTokens": 93
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus tareas principales fueron:\n\n- Desarrollar APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para grandes clientes internacionales.\n- Entregar soluciones blockchain con Hyperledger Fabric y Ethereum."
+                "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Construyó APIs REST con Node.js, aplicaciones web y para iOS y Android, y soluciones blockchain para clientes empresariales."
               }
             ]
           }
@@ -178,13 +154,13 @@
     {
       "calls": [
         {
-          "requestHash": "0a8d38add48a956b6d04fe84f4d9ef37ea16ab253d63980cfb1caf0403075a1e",
-          "latencyMs": 602,
+          "requestHash": "faa5431c03356626579ed0997a96671f88e8a7a4c20bf248a10cc007c370b1db",
+          "latencyMs": 748,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1666,
-              "cacheReadInputTokens": 1662
+              "inputTokens": 1805,
+              "cacheReadInputTokens": 1801
             },
             {
               "type": "response_end",
@@ -192,7 +168,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01BAiLUuUSkm4kcmxQkNRBrb",
+                    "id": "toolu_01F9k9QHjHCM3PbTPN6tHEJ6",
                     "name": "get_experience",
                     "input": {
                       "company": "M&GT"
@@ -201,14 +177,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1666,
-                  "cacheReadInputTokens": 1662,
+                  "inputTokens": 1805,
+                  "cacheReadInputTokens": 1801,
                   "outputTokens": 51
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01BAiLUuUSkm4kcmxQkNRBrb",
+                    "id": "toolu_01F9k9QHjHCM3PbTPN6tHEJ6",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -223,121 +199,93 @@
           ]
         },
         {
-          "requestHash": "1af83a89b5a8e5ac5de51c257ade8118f3522a4c4e537865bad9d32a6047d1b6",
-          "latencyMs": 916,
+          "requestHash": "bfd34e19a604c8f3d7c174761144d127f48f8738be19c8c7236c56aca5ee2bbb",
+          "latencyMs": 812,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1886,
-              "cacheReadInputTokens": 1884
+              "inputTokens": 1988,
+              "cacheReadInputTokens": 1986
             },
             {
               "type": "text_delta",
-              "text": "En M&GT Consul"
+              "text": "Alberto trabajó"
             },
             {
               "type": "text_delta",
-              "text": "ting, Alberto trab"
+              "text": " en"
             },
             {
               "type": "text_delta",
-              "text": "ajó como Software Developer"
+              "text": " M&GT Consulting"
             },
             {
               "type": "text_delta",
-              "text": " en Madrid,"
+              "text": " como Software Developer en"
             },
             {
               "type": "text_delta",
-              "text": " entre 2016 y "
+              "text": " Madrid, ent"
             },
             {
               "type": "text_delta",
-              "text": "2019. S"
+              "text": "re 2016 y 2"
             },
             {
               "type": "text_delta",
-              "text": "us principales t"
+              "text": "019. All"
             },
             {
               "type": "text_delta",
-              "text": "areas fueron:\n\n-"
+              "text": "í constru"
             },
             {
               "type": "text_delta",
-              "text": " Des"
+              "text": "yó APIs REST con"
             },
             {
               "type": "text_delta",
-              "text": "arrollar AP"
+              "text": " Node.js, aplic"
             },
             {
               "type": "text_delta",
-              "text": "Is REST en Node."
+              "text": "aciones web y mó"
             },
             {
               "type": "text_delta",
-              "text": "js y aplicaciones"
+              "text": "viles para"
             },
             {
               "type": "text_delta",
-              "text": " web y"
+              "text": " iOS y Android,"
             },
             {
               "type": "text_delta",
-              "text": " móviles (iOS y"
+              "text": " y soluciones de block"
             },
             {
               "type": "text_delta",
-              "text": " Android) para cl"
+              "text": "chain para clientes emp"
             },
             {
               "type": "text_delta",
-              "text": "ientes internacionales de"
-            },
-            {
-              "type": "text_delta",
-              "text": " gran tamaño."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n- Entregar soluci"
-            },
-            {
-              "type": "text_delta",
-              "text": "ones bl"
-            },
-            {
-              "type": "text_delta",
-              "text": "ockchain s"
-            },
-            {
-              "type": "text_delta",
-              "text": "obre Hyperledger"
-            },
-            {
-              "type": "text_delta",
-              "text": " Fabric y Eth"
-            },
-            {
-              "type": "text_delta",
-              "text": "ereum."
+              "text": "resariales."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus principales tareas fueron:\n\n- Desarrollar APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para clientes internacionales de gran tamaño.\n- Entregar soluciones blockchain sobre Hyperledger Fabric y Ethereum.",
+                "text": "Alberto trabajó en M&GT Consulting como Software Developer en Madrid, entre 2016 y 2019. Allí construyó APIs REST con Node.js, aplicaciones web y móviles para iOS y Android, y soluciones de blockchain para clientes empresariales.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1886,
-                  "cacheReadInputTokens": 1884,
-                  "outputTokens": 143
+                  "inputTokens": 1988,
+                  "cacheReadInputTokens": 1986,
+                  "outputTokens": 97
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus principales tareas fueron:\n\n- Desarrollar APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para clientes internacionales de gran tamaño.\n- Entregar soluciones blockchain sobre Hyperledger Fabric y Ethereum."
+                    "text": "Alberto trabajó en M&GT Consulting como Software Developer en Madrid, entre 2016 y 2019. Allí construyó APIs REST con Node.js, aplicaciones web y móviles para iOS y Android, y soluciones de blockchain para clientes empresariales."
                   }
                 ]
               }
@@ -349,13 +297,13 @@
     {
       "calls": [
         {
-          "requestHash": "0a8d38add48a956b6d04fe84f4d9ef37ea16ab253d63980cfb1caf0403075a1e",
-          "latencyMs": 602,
+          "requestHash": "faa5431c03356626579ed0997a96671f88e8a7a4c20bf248a10cc007c370b1db",
+          "latencyMs": 823,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1666,
-              "cacheReadInputTokens": 1662
+              "inputTokens": 1805,
+              "cacheReadInputTokens": 1801
             },
             {
               "type": "response_end",
@@ -363,7 +311,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01DKpDzasQHA91huWPRAKBS6",
+                    "id": "toolu_01SdgDRKeCuumqosnqZekr5q",
                     "name": "get_experience",
                     "input": {
                       "company": "M&GT"
@@ -372,14 +320,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1666,
-                  "cacheReadInputTokens": 1662,
+                  "inputTokens": 1805,
+                  "cacheReadInputTokens": 1801,
                   "outputTokens": 51
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01DKpDzasQHA91huWPRAKBS6",
+                    "id": "toolu_01SdgDRKeCuumqosnqZekr5q",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -394,121 +342,89 @@
           ]
         },
         {
-          "requestHash": "627570be2b364fe45608550b4c0d895b760d0e0807d830ffcd50c47fba801d96",
-          "latencyMs": 912,
+          "requestHash": "ba41ce54d7c316a10d8c5567947ad8e8f13fc2f3d52a98160caf68c86d92128b",
+          "latencyMs": 990,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1886,
-              "cacheReadInputTokens": 1884
+              "inputTokens": 1988,
+              "cacheReadInputTokens": 1986
             },
             {
               "type": "text_delta",
-              "text": "En M&GT Consul"
+              "text": "Alberto tr"
             },
             {
               "type": "text_delta",
-              "text": "ting, Alberto trab"
+              "text": "abajó en"
             },
             {
               "type": "text_delta",
-              "text": "ajó como"
+              "text": " M&GT Consulting"
             },
             {
               "type": "text_delta",
-              "text": " Software Developer en Madr"
+              "text": " como Software Developer en"
             },
             {
               "type": "text_delta",
-              "text": "id,"
+              "text": " Madrid, ent"
             },
             {
               "type": "text_delta",
-              "text": " entre 2016 y "
+              "text": "re 2016 y 2"
             },
             {
               "type": "text_delta",
-              "text": "2019. S"
+              "text": "019. All"
             },
             {
               "type": "text_delta",
-              "text": "us"
+              "text": "í construyó AP"
             },
             {
               "type": "text_delta",
-              "text": " principales tareas fueron"
+              "text": "Is REST con"
             },
             {
               "type": "text_delta",
-              "text": ":\n\n- Construir"
+              "text": " Node.js, aplic"
             },
             {
               "type": "text_delta",
-              "text": " AP"
+              "text": "aciones web y para"
             },
             {
               "type": "text_delta",
-              "text": "Is REST en Node."
+              "text": " iOS y Android, y"
             },
             {
               "type": "text_delta",
-              "text": "js y aplicaciones"
+              "text": " soluciones bl"
             },
             {
               "type": "text_delta",
-              "text": " web y"
+              "text": "ockchain para clientes emp"
             },
             {
               "type": "text_delta",
-              "text": " móviles (iOS y"
-            },
-            {
-              "type": "text_delta",
-              "text": " Android) para clientes intern"
-            },
-            {
-              "type": "text_delta",
-              "text": "acionales de"
-            },
-            {
-              "type": "text_delta",
-              "text": " gran tamaño."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n- Entregar soluci"
-            },
-            {
-              "type": "text_delta",
-              "text": "ones bl"
-            },
-            {
-              "type": "text_delta",
-              "text": "ockchain con Hyper"
-            },
-            {
-              "type": "text_delta",
-              "text": "ledger Fabric y"
-            },
-            {
-              "type": "text_delta",
-              "text": " Ethereum."
+              "text": "resariales."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus principales tareas fueron:\n\n- Construir APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para clientes internacionales de gran tamaño.\n- Entregar soluciones blockchain con Hyperledger Fabric y Ethereum.",
+                "text": "Alberto trabajó en M&GT Consulting como Software Developer en Madrid, entre 2016 y 2019. Allí construyó APIs REST con Node.js, aplicaciones web y para iOS y Android, y soluciones blockchain para clientes empresariales.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1886,
-                  "cacheReadInputTokens": 1884,
-                  "outputTokens": 138
+                  "inputTokens": 1988,
+                  "cacheReadInputTokens": 1986,
+                  "outputTokens": 93
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "En M&GT Consulting, Alberto trabajó como Software Developer en Madrid, entre 2016 y 2019. Sus principales tareas fueron:\n\n- Construir APIs REST en Node.js y aplicaciones web y móviles (iOS y Android) para clientes internacionales de gran tamaño.\n- Entregar soluciones blockchain con Hyperledger Fabric y Ethereum."
+                    "text": "Alberto trabajó en M&GT Consulting como Software Developer en Madrid, entre 2016 y 2019. Allí construyó APIs REST con Node.js, aplicaciones web y para iOS y Android, y soluciones blockchain para clientes empresariales."
                   }
                 ]
               }

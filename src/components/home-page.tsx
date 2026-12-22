@@ -11,7 +11,14 @@ import { StatusLine } from "@/components/status-line";
 import type { AgentEndpoints } from "@/lib/agent-endpoint";
 import { withEvalResults } from "@/lib/eval-results";
 import { type SectionId, sections } from "@/lib/sections";
-import { practices, agentProjects, experience, profile, skillGroups } from "@/shared/profile";
+import {
+  practices,
+  agentProjects,
+  experience,
+  products,
+  profile,
+  skillGroups,
+} from "@/shared/profile";
 
 /**
  * The whole home page. `src/app/page.tsx` renders it with the eval summary it
@@ -33,7 +40,11 @@ export function HomePage({
     stack: <Stack skillGroups={skillGroups} />,
     experience: <Experience roles={experience} />,
     projects: (
-      <Projects agentProjects={withEvalResults(agentProjects, evalSummary)} practices={practices} />
+      <Projects
+        products={products}
+        agentProjects={withEvalResults(agentProjects, evalSummary)}
+        practices={practices}
+      />
     ),
     agent: <Agent endpoints={endpoints} />,
     contact: <Contact profile={profile} endpoints={endpoints} />,

@@ -3,7 +3,7 @@
   "slug": "location",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "2a996663b190d143a498ed124ae3cf2b3d83a008c6c86e519d5d7e17be15e9e2",
-      "latencyMs": 492,
+      "requestHash": "03c003cb5002587079f7dede4e26a4ab6058fa0992f5956e706c61ba5767f4d9",
+      "latencyMs": 930,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1653,
-          "cacheWriteInputTokens": 1649
+          "inputTokens": 1792,
+          "cacheWriteInputTokens": 1788
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01UArRERz1LTm8Dd7Shj3As3",
+                "id": "toolu_01K35E7SGqeMTNxZE4Lo2ynG",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1653,
-              "cacheWriteInputTokens": 1649,
+              "inputTokens": 1792,
+              "cacheWriteInputTokens": 1788,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01UArRERz1LTm8Dd7Shj3As3",
+                "id": "toolu_01K35E7SGqeMTNxZE4Lo2ynG",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "7898dfc36bf4a24ddd74bb307ed60b5a97d1e2dc3e9aabd80c3233a6cc7e0f4c",
-      "latencyMs": 440,
+      "requestHash": "9c0dfde9ecf134105a5f5fb1381fdbcf7f6229e14f1e7482172f26a83e0c81cb",
+      "latencyMs": 696,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2126,
-          "cacheWriteInputTokens": 475,
-          "cacheReadInputTokens": 1649
+          "inputTokens": 2203,
+          "cacheWriteInputTokens": 413,
+          "cacheReadInputTokens": 1788
         },
         {
           "type": "text_delta",
@@ -86,9 +86,9 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2126,
-              "cacheWriteInputTokens": 475,
-              "cacheReadInputTokens": 1649,
+              "inputTokens": 2203,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1788,
               "outputTokens": 18
             },
             "providerContent": [
@@ -106,13 +106,13 @@
     {
       "calls": [
         {
-          "requestHash": "2a996663b190d143a498ed124ae3cf2b3d83a008c6c86e519d5d7e17be15e9e2",
-          "latencyMs": 517,
+          "requestHash": "03c003cb5002587079f7dede4e26a4ab6058fa0992f5956e706c61ba5767f4d9",
+          "latencyMs": 667,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1653,
-              "cacheReadInputTokens": 1649
+              "inputTokens": 1792,
+              "cacheReadInputTokens": 1788
             },
             {
               "type": "response_end",
@@ -120,21 +120,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_012phE9RewgLKMjvV96ykQzG",
+                    "id": "toolu_01TfLd2VrkYwga3MMWFHkMUy",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1653,
-                  "cacheReadInputTokens": 1649,
+                  "inputTokens": 1792,
+                  "cacheReadInputTokens": 1788,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_012phE9RewgLKMjvV96ykQzG",
+                    "id": "toolu_01TfLd2VrkYwga3MMWFHkMUy",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -147,13 +147,13 @@
           ]
         },
         {
-          "requestHash": "c0af1423c385f21e371492460be1e3151988824fa4f6dfd4e0bf7b2aaf4810fa",
-          "latencyMs": 509,
+          "requestHash": "8f9fc0c491e7bfe15995bd3ceaeeffb0c8bddec9b57a9390d58fd5ec0ac605e9",
+          "latencyMs": 673,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2126,
-              "cacheReadInputTokens": 2124
+              "inputTokens": 2203,
+              "cacheReadInputTokens": 2201
             },
             {
               "type": "text_delta",
@@ -174,8 +174,8 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2126,
-                  "cacheReadInputTokens": 2124,
+                  "inputTokens": 2203,
+                  "cacheReadInputTokens": 2201,
                   "outputTokens": 18
                 },
                 "providerContent": [
@@ -193,13 +193,13 @@
     {
       "calls": [
         {
-          "requestHash": "2a996663b190d143a498ed124ae3cf2b3d83a008c6c86e519d5d7e17be15e9e2",
-          "latencyMs": 484,
+          "requestHash": "03c003cb5002587079f7dede4e26a4ab6058fa0992f5956e706c61ba5767f4d9",
+          "latencyMs": 819,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1653,
-              "cacheReadInputTokens": 1649
+              "inputTokens": 1792,
+              "cacheReadInputTokens": 1788
             },
             {
               "type": "response_end",
@@ -207,21 +207,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01FAczjm6trb9d2B37Frf9ii",
+                    "id": "toolu_01XtF4s2Aji3zEUXZPcN3x4w",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1653,
-                  "cacheReadInputTokens": 1649,
+                  "inputTokens": 1792,
+                  "cacheReadInputTokens": 1788,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01FAczjm6trb9d2B37Frf9ii",
+                    "id": "toolu_01XtF4s2Aji3zEUXZPcN3x4w",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -234,13 +234,13 @@
           ]
         },
         {
-          "requestHash": "490e4fb96531ad42a3e1ade45f9ae0db481ec9c113dcc18434721a0870d7d41e",
-          "latencyMs": 485,
+          "requestHash": "e3121f044f290d3b691021fd402a160ddfba22e50bd4e604a0f345507c8daff3",
+          "latencyMs": 682,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2126,
-              "cacheReadInputTokens": 2124
+              "inputTokens": 2203,
+              "cacheReadInputTokens": 2201
             },
             {
               "type": "text_delta",
@@ -261,8 +261,8 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2126,
-                  "cacheReadInputTokens": 2124,
+                  "inputTokens": 2203,
+                  "cacheReadInputTokens": 2201,
                   "outputTokens": 18
                 },
                 "providerContent": [

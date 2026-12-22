@@ -11,9 +11,7 @@ test.describe("experience diff details", () => {
     await page.goto("/");
 
     const show = page.getByRole("button", { name: "git show a1f3c9e" });
-    const highlight = page.getByText(
-      "Integrated third-party insurance carrier APIs into the core platform.",
-    );
+    const highlight = page.getByText("Owned the agent portal", { exact: false });
 
     await expect(show).toHaveAttribute("aria-expanded", "false");
     await expect(highlight).toBeHidden();
