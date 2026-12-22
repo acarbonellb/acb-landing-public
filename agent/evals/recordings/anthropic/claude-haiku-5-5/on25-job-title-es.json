@@ -3,7 +3,7 @@
   "slug": "job-title-es",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "54b7b8e324801e53c29fb3030edd184b3e381b8b9d49cc35331e19811a4ff0d4",
-      "latencyMs": 499,
+      "requestHash": "b799234fbf2fca653757bda122df5d69729ffb70a2d5d754b9108b46ab676d97",
+      "latencyMs": 692,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1661,
-          "cacheWriteInputTokens": 1657
+          "inputTokens": 1738,
+          "cacheWriteInputTokens": 1734
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01BL8qaUb9qG5Qs3frLNSyp8",
+                "id": "toolu_01FFEavLVWNYnE8DY5JVD1dd",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1661,
-              "cacheWriteInputTokens": 1657,
+              "inputTokens": 1738,
+              "cacheWriteInputTokens": 1734,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01BL8qaUb9qG5Qs3frLNSyp8",
+                "id": "toolu_01FFEavLVWNYnE8DY5JVD1dd",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -58,58 +58,62 @@
       ]
     },
     {
-      "requestHash": "2a14ce0c8a10c9f5d024f6d42122dd0310a162dd0d9265c35663818baee85b09",
-      "latencyMs": 929,
+      "requestHash": "340810cf15c550b084ae1b01bbbf2b27f0e9fe512eeb486a2903d10532cef69a",
+      "latencyMs": 995,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2134,
-          "cacheWriteInputTokens": 475,
-          "cacheReadInputTokens": 1657
+          "inputTokens": 2149,
+          "cacheWriteInputTokens": 413,
+          "cacheReadInputTokens": 1734
         },
         {
           "type": "text_delta",
-          "text": "Alberto es"
+          "text": "Alberto se"
         },
         {
           "type": "text_delta",
-          "text": " **"
+          "text": " pres"
         },
         {
           "type": "text_delta",
-          "text": "Senior Software Engine"
+          "text": "enta como **AI Product"
         },
         {
           "type": "text_delta",
-          "text": "er —"
+          "text": " Engineer**"
         },
         {
           "type": "text_delta",
-          "text": " A"
+          "text": " ("
         },
         {
           "type": "text_delta",
-          "text": "I Agents & Full-"
+          "text": "ingeniero de producto de"
         },
         {
           "type": "text_delta",
-          "text": "Stack TypeScript"
+          "text": " IA), con base"
         },
         {
           "type": "text_delta",
-          "text": "**."
+          "text": " en España"
         },
         {
           "type": "text_delta",
-          "text": " Está basado en España y"
+          "text": " y"
         },
         {
           "type": "text_delta",
-          "text": " trabaja en rem"
+          "text": " en"
         },
         {
           "type": "text_delta",
-          "text": "oto. T"
+          "text": " modal"
+        },
+        {
+          "type": "text_delta",
+          "text": "idad remota. T"
         },
         {
           "type": "text_delta",
@@ -117,72 +121,36 @@
         },
         {
           "type": "text_delta",
-          "text": " de experiencia con Typ"
+          "text": " de experiencia constru"
         },
         {
           "type": "text_delta",
-          "text": "eScript, Node.js"
+          "text": "yendo software en produc"
         },
         {
           "type": "text_delta",
-          "text": " y PostgreSQL"
+          "text": "ción con Node.js y T"
         },
         {
           "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " y en"
-        },
-        {
-          "type": "text_delta",
-          "text": " los"
-        },
-        {
-          "type": "text_delta",
-          "text": " últimos t"
-        },
-        {
-          "type": "text_delta",
-          "text": "iempos se centra en constru"
-        },
-        {
-          "type": "text_delta",
-          "text": "ir agentes de"
-        },
-        {
-          "type": "text_delta",
-          "text": " IA que real"
-        },
-        {
-          "type": "text_delta",
-          "text": "izan trabajo de"
-        },
-        {
-          "type": "text_delta",
-          "text": " princip"
-        },
-        {
-          "type": "text_delta",
-          "text": "io a fin."
+          "text": "ypeScript."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**. Está basado en España y trabaja en remoto. Tiene más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL, y en los últimos tiempos se centra en construir agentes de IA que realizan trabajo de principio a fin.",
+            "text": "Alberto se presenta como **AI Product Engineer** (ingeniero de producto de IA), con base en España y en modalidad remota. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2134,
-              "cacheWriteInputTokens": 475,
-              "cacheReadInputTokens": 1657,
-              "outputTokens": 125
+              "inputTokens": 2149,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1734,
+              "outputTokens": 82
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**. Está basado en España y trabaja en remoto. Tiene más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL, y en los últimos tiempos se centra en construir agentes de IA que realizan trabajo de principio a fin."
+                "text": "Alberto se presenta como **AI Product Engineer** (ingeniero de producto de IA), con base en España y en modalidad remota. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript."
               }
             ]
           }
@@ -194,13 +162,13 @@
     {
       "calls": [
         {
-          "requestHash": "54b7b8e324801e53c29fb3030edd184b3e381b8b9d49cc35331e19811a4ff0d4",
-          "latencyMs": 701,
+          "requestHash": "b799234fbf2fca653757bda122df5d69729ffb70a2d5d754b9108b46ab676d97",
+          "latencyMs": 778,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1661,
-              "cacheReadInputTokens": 1657
+              "inputTokens": 1738,
+              "cacheReadInputTokens": 1734
             },
             {
               "type": "response_end",
@@ -208,26 +176,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01GaDfBfC4DdWEY5tPtoNB7n",
+                    "id": "toolu_01Fk8TMHepK6axpvoqsUY6Kk",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1661,
-                  "cacheReadInputTokens": 1657,
-                  "outputTokens": 57
+                  "inputTokens": 1738,
+                  "cacheReadInputTokens": 1734,
+                  "outputTokens": 27
                 },
                 "providerContent": [
                   {
-                    "type": "thinking",
-                    "thinking": "",
-                    "signature": "CAQSnwUKEAgUGAI4AUIIdGhpbmtpbmcSDP+QxSBYyjqGoKOQkxoMOqxU09d0UE2PMjPOIjB0Cr73rciiJhcnZQyJeYobh+0PmWJkFUuix59KqPH/WLUjlVcXV+p8/nyoj76z820qvASKb7qagSUHfVPxelaZEDm58nALP+5T9U8thjGGW737qC+mydSF3qMKe+8sOWiD1IohDqJNvDvRkbN7/nhXXUrZwUKVI66iXRXr/CpGrTJ40eVdeXnWo2kmblowdUKHNUrw46LfLg6cATcCbqwqKRFg3RF0+8ZjeSsWEYnia6TVzPoOBNV0LlHTSgVg6ewtNOVomIzxR/MRcwiyh8RGke9L6tZtCQYfH4wgwdpqZNxjkXSxiC5a9RO0vFw04iKU+bcEt7rHDWvBOt7/hC+ff5PUgnonwDVCYAz6U/mpF/9MjdHL3vKuOuL3ih+t6rwupUMhVn5FngG8mNethNO2ufzwX/mwHrYkVudL5xV0QbTCD1OchetDnZyT6BI2lFmFk5ILfbY8nykaUtP4Ihfo6ON/ACT40ON8tVqksKNR+CgLG5M6+ZRaQFZKtJzyWlcqWTsPCThAiBN8+W/wFx57e9pi9SXWTyOmCjly9uzflzN9O6v4W8eT+DCoBr5s5j3lN386R9IalTy/X6RK7sifycwiri2g265ycROqxv7PmXMCBpZiQRqLd4QLfNKWP1oKlfP/aVw2h7BtlcfkaPmi8A68SCJCB0X8aBUctJrjaVL83t0dCdWKi79e7n98reCowvkfGjxKrjwnOfcjLYIcw6HDUknM0f4DL+LipQGlpjVutHxYCZCQJ//fdrqiSWgdDXgE8BdkxIA0BYCkzFDGhOH9nB5LchA9yB9RWXDmQHgr/frNI6H2B9h4+kwq5RgB"
-                  },
-                  {
                     "type": "tool_use",
-                    "id": "toolu_01GaDfBfC4DdWEY5tPtoNB7n",
+                    "id": "toolu_01Fk8TMHepK6axpvoqsUY6Kk",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -240,34 +203,29 @@
           ]
         },
         {
-          "requestHash": "0e98cb90496c0d108952ef50a5c50a450139ce50b700b9b409cc93c18aacf27a",
-          "latencyMs": 806,
+          "requestHash": "53ef24270d9286618434a9ee847f2377cf2e14162e2c77cc28db32671b858a68",
+          "latencyMs": 1000,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2164,
-              "cacheWriteInputTokens": 505,
-              "cacheReadInputTokens": 1657
+              "inputTokens": 2149,
+              "cacheReadInputTokens": 2147
             },
             {
               "type": "text_delta",
-              "text": "Alberto es"
+              "text": "Alberto se"
             },
             {
               "type": "text_delta",
-              "text": " **Senior Software Eng"
+              "text": " pres"
             },
             {
               "type": "text_delta",
-              "text": "ineer — AI Agents"
+              "text": "enta como **AI Product"
             },
             {
               "type": "text_delta",
-              "text": " & Full-Stack T"
-            },
-            {
-              "type": "text_delta",
-              "text": "ypeScript**, con base"
+              "text": " Engineer**, con base"
             },
             {
               "type": "text_delta",
@@ -275,11 +233,15 @@
             },
             {
               "type": "text_delta",
-              "text": " (remoto)."
+              "text": " y"
             },
             {
               "type": "text_delta",
-              "text": " T"
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " modo remoto. T"
             },
             {
               "type": "text_delta",
@@ -287,60 +249,39 @@
             },
             {
               "type": "text_delta",
-              "text": " de experiencia con"
+              "text": " de experiencia constru"
             },
             {
               "type": "text_delta",
-              "text": " TypeScript, Node"
+              "text": "yendo software en produc"
             },
             {
               "type": "text_delta",
-              "text": ".js y PostgreS"
+              "text": "ción con"
             },
             {
               "type": "text_delta",
-              "text": "QL, y se centra en"
+              "text": " Node.js y Type"
             },
             {
               "type": "text_delta",
-              "text": " constru"
-            },
-            {
-              "type": "text_delta",
-              "text": "ir agentes de IA que"
-            },
-            {
-              "type": "text_delta",
-              "text": " real"
-            },
-            {
-              "type": "text_delta",
-              "text": "izan trabajo de"
-            },
-            {
-              "type": "text_delta",
-              "text": " princip"
-            },
-            {
-              "type": "text_delta",
-              "text": "io a fin."
+              "text": "Script."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**, con base en España (remoto). Tiene más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL, y se centra en construir agentes de IA que realizan trabajo de principio a fin.",
+                "text": "Alberto se presenta como **AI Product Engineer**, con base en España y en modo remoto. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2164,
-                  "cacheWriteInputTokens": 505,
-                  "cacheReadInputTokens": 1657,
-                  "outputTokens": 109
+                  "inputTokens": 2149,
+                  "cacheReadInputTokens": 2147,
+                  "outputTokens": 69
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**, con base en España (remoto). Tiene más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL, y se centra en construir agentes de IA que realizan trabajo de principio a fin."
+                    "text": "Alberto se presenta como **AI Product Engineer**, con base en España y en modo remoto. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript."
                   }
                 ]
               }
@@ -352,13 +293,13 @@
     {
       "calls": [
         {
-          "requestHash": "54b7b8e324801e53c29fb3030edd184b3e381b8b9d49cc35331e19811a4ff0d4",
-          "latencyMs": 558,
+          "requestHash": "b799234fbf2fca653757bda122df5d69729ffb70a2d5d754b9108b46ab676d97",
+          "latencyMs": 651,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1661,
-              "cacheReadInputTokens": 1657
+              "inputTokens": 1738,
+              "cacheReadInputTokens": 1734
             },
             {
               "type": "response_end",
@@ -366,21 +307,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_012drnhmgKGQdHroQmtDABH9",
+                    "id": "toolu_01VV3HyYRW5QtLPQT2kTWxbu",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1661,
-                  "cacheReadInputTokens": 1657,
+                  "inputTokens": 1738,
+                  "cacheReadInputTokens": 1734,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_012drnhmgKGQdHroQmtDABH9",
+                    "id": "toolu_01VV3HyYRW5QtLPQT2kTWxbu",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -393,113 +334,85 @@
           ]
         },
         {
-          "requestHash": "fc4b36ff1196c795920c39ebdef59a00414229d542a63abeb359070c3d6b547d",
-          "latencyMs": 879,
+          "requestHash": "300dac8206d1d6eb57086077dfa28b0f40f96a99b59334263cb545be9af87288",
+          "latencyMs": 864,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2134,
-              "cacheReadInputTokens": 2132
+              "inputTokens": 2149,
+              "cacheReadInputTokens": 2147
             },
             {
               "type": "text_delta",
-              "text": "Al"
+              "text": "Alberto es"
             },
             {
               "type": "text_delta",
-              "text": "berto es"
+              "text": " **AI Product Engine"
             },
             {
               "type": "text_delta",
-              "text": " **"
+              "text": "er**."
             },
             {
               "type": "text_delta",
-              "text": "Senior Software Engine"
+              "text": " T"
             },
             {
               "type": "text_delta",
-              "text": "er — AI Agents &"
+              "text": "iene más de 10 años"
             },
             {
               "type": "text_delta",
-              "text": " Full-Stack Typ"
+              "text": " de experiencia constru"
             },
             {
               "type": "text_delta",
-              "text": "eScript**, con base"
+              "text": "yendo software en produc"
             },
             {
               "type": "text_delta",
-              "text": " en España y en"
+              "text": "ción con"
             },
             {
               "type": "text_delta",
-              "text": " modal"
+              "text": " Node.js y Type"
             },
             {
               "type": "text_delta",
-              "text": "idad remota. Se cent"
+              "text": "Script, y tr"
             },
             {
               "type": "text_delta",
-              "text": "ra en constru"
+              "text": "abaja des"
             },
             {
               "type": "text_delta",
-              "text": "ir agentes de"
+              "text": "de España"
             },
             {
               "type": "text_delta",
-              "text": " IA que real"
+              "text": " en rem"
             },
             {
               "type": "text_delta",
-              "text": "izan trabajo real de"
-            },
-            {
-              "type": "text_delta",
-              "text": " princip"
-            },
-            {
-              "type": "text_delta",
-              "text": "io a fin, además"
-            },
-            {
-              "type": "text_delta",
-              "text": " de tener más de 10 "
-            },
-            {
-              "type": "text_delta",
-              "text": "años de exper"
-            },
-            {
-              "type": "text_delta",
-              "text": "iencia con TypeSc"
-            },
-            {
-              "type": "text_delta",
-              "text": "ript, Node.js y P"
-            },
-            {
-              "type": "text_delta",
-              "text": "ostgreSQL."
+              "text": "oto."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**, con base en España y en modalidad remota. Se centra en construir agentes de IA que realizan trabajo real de principio a fin, además de tener más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL.",
+                "text": "Alberto es **AI Product Engineer**. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript, y trabaja desde España en remoto.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2134,
-                  "cacheReadInputTokens": 2132,
-                  "outputTokens": 114
+                  "inputTokens": 2149,
+                  "cacheReadInputTokens": 2147,
+                  "outputTokens": 66
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto es **Senior Software Engineer — AI Agents & Full-Stack TypeScript**, con base en España y en modalidad remota. Se centra en construir agentes de IA que realizan trabajo real de principio a fin, además de tener más de 10 años de experiencia con TypeScript, Node.js y PostgreSQL."
+                    "text": "Alberto es **AI Product Engineer**. Tiene más de 10 años de experiencia construyendo software en producción con Node.js y TypeScript, y trabaja desde España en remoto."
                   }
                 ]
               }

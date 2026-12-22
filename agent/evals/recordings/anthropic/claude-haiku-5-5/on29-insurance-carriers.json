@@ -1,0 +1,514 @@
+{
+  "caseId": "on29",
+  "slug": "insurance-carriers",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
+      "latencyMs": 993,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1735,
+          "cacheWriteInputTokens": 1731
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_018FgMghqfbwSmWMkjU4ggZ6",
+                "name": "get_experience",
+                "input": {}
+              },
+              {
+                "id": "toolu_01D1g2MrWy4uwFZSbJ9N3bkM",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1735,
+              "cacheWriteInputTokens": 1731,
+              "outputTokens": 97
+            },
+            "providerContent": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQShAYKEAgkGAI4AUIIdGhpbmtpbmcSDIlL8urfYfIEpNR+FhoMowmPwwo8qganjUxuIjCkAB+TBwxfE0mzxeR1NOiZeRgXBw1HNOjDoEeVPlr6d0QRoat7dikO78EW0BGygfEqoQUaerqH83B/iR70HSFvF++LkUCyWjmyJ9FCqz0Dxrj880GLonlzWiEejk2JqyZ4zOxndopzTO7+Wxi70lEDuDaC6nLCPL1NJA4wmlPT3a6lurViALyu+p93EiLw4ir7ji5VkGtBh4EsOjThUtyCVMY4k5Po881qhSTjNcuOiwGA7Hsv1HLiLhEMyd9lfG+LagCZ8dp08vij8lQxR/ajvTMKKUv4pcOlzpPeeuuOevL3dKt+jq7aqP/aSNeBjgKc7VFCsI4ewnLfjEJlA0Iu+gU38gNBE3aPGr8I6/urEmg47pCtavdWjfMlMdu4v6MrXV3gGdlRSGhAN57Zc/Kw9sPPcxHDRSMyAB+0d2wOlv26NNrTGBjLfzGbOicPkBV487YKy17SrbNZfbYx/Idy1viH2o5AGhx2Nzl0RNoGyVKULDFTh1yR5hDRQGhyLumKnO7Vpb27avDRX7DdvdlBEQydnzG8YHZKzJgwa8gN6GKNniXdx/Iwxze3Nqep+LJ6MrPHui36c7B/qFUr0LSL0H2Z0wG41Fsw/k+68jNsKtuKuYVpg66TxVipNxWxLvBVfhK+bNmAQK9YWjnz+l/babWh09HfiRbUWp7DQ7ycTbV308BxYxNtWFvP6F879chyHDTm6WU05sa+nQMnymx1BWdyfE45Or7csL6vloI0WliR8dKmRX5C1SMpftZlZoWD8Lqce1y8n3DDzCaQY6+CwVkYrlX1Zgp4tDoSgZKIP61ZQaLddVR3tVw+uYw8TR5itadkqo4bgNqkhKJw5QRPvrbqiT+VxfnaxKUkqtJMybTDKX45CvUd6cHFZiZnDBm1dRAEf5lmceyXNHyl7o++aS+GlVtEOCuL1OecKHX098zjZ71zeh1KghpDRXBb53JAu6E2GAE="
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_018FgMghqfbwSmWMkjU4ggZ6",
+                "name": "get_experience",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_01D1g2MrWy4uwFZSbJ9N3bkM",
+                "name": "get_projects",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "3e6c8c5af98040be84d8699190fc49c897643538f271ab3d78b74cb9abb017ac",
+      "latencyMs": 1069,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 4457,
+          "cacheWriteInputTokens": 2724,
+          "cacheReadInputTokens": 1731
+        },
+        {
+          "type": "text_delta",
+          "text": "Alberto has built"
+        },
+        {
+          "type": "text_delta",
+          "text": " back"
+        },
+        {
+          "type": "text_delta",
+          "text": "end services and APIs for integ"
+        },
+        {
+          "type": "text_delta",
+          "text": "rations with "
+        },
+        {
+          "type": "text_delta",
+          "text": "20+ insurance carri"
+        },
+        {
+          "type": "text_delta",
+          "text": "ers at CoverWallet"
+        },
+        {
+          "type": "text_delta",
+          "text": ", an Aon company,"
+        },
+        {
+          "type": "text_delta",
+          "text": " where he is a Senior"
+        },
+        {
+          "type": "text_delta",
+          "text": " Software Engineer ("
+        },
+        {
+          "type": "text_delta",
+          "text": "2019 "
+        },
+        {
+          "type": "text_delta",
+          "text": "to now"
+        },
+        {
+          "type": "text_delta",
+          "text": "). The work used"
+        },
+        {
+          "type": "text_delta",
+          "text": " NestJS, Graph"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL, PostgreS"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL, MongoDB"
+        },
+        {
+          "type": "text_delta",
+          "text": ", Redis and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Temporal.io for"
+        },
+        {
+          "type": "text_delta",
+          "text": " long-running workflows."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Alberto has built backend services and APIs for integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer (2019 to now). The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io for long-running workflows.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 4457,
+              "cacheWriteInputTokens": 2724,
+              "cacheReadInputTokens": 1731,
+              "outputTokens": 110
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Alberto has built backend services and APIs for integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer (2019 to now). The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io for long-running workflows."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
+          "latencyMs": 1398,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1735,
+              "cacheReadInputTokens": 1731
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_018LVK5vb8B1jf9iqiF9SKq9",
+                    "name": "get_experience",
+                    "input": {}
+                  },
+                  {
+                    "id": "toolu_013Rgpjherk57u1NFrz8oJQM",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1735,
+                  "cacheReadInputTokens": 1731,
+                  "outputTokens": 159
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSzgcKEAgkGAI4AUIIdGhpbmtpbmcSDE4vJjAbM4VU0Zk0/RoMIksA5z387PJx5Ip9IjBl1Bm3cGt+cXhYHgFv/dZkiwCRftn+wDAZZfAe/K+K9Sp5MEIRZqzJxx+ar+Eo4kMq6wYcUnfXAEOSonMSqClWis0PNhJkUrIgm+KOlCGDgWBu0V1V/iv8kKyzSocMtO8wqJkMfS3k/MzioT2k3WOVCmt/M/+EDlKKo+ecjcOAcgW3KC5lHynnWsTuA4RY1+NImUr5JHHu/UHwpdS8TH+YjvJvozdvggQTQKnn7cKhwaFsw+84h5mGLvBQcndWM+4TCNeIHeSOFcDh0Vn3+vCu3yzRcGUd1iWFt6CP8fbTAGe5sLaxeXRbvqXL8f8eGxgebHqJzutqHHMIc0tz02sZI6aP+fKMpWXcrxbPrHRNENcUlr7irJ3ePoepp5a6cBBgGUwxn7ZhJbmvawP9iulL+wdMpxSdX7UMJpc0dtdt9m3CPUWAPS8yVbifx4naQVtZBhh5WX5MCtF8XL7pBKl53eUD0giqRIQabhCX0Lq+nRY6KV4hbeTkE/S27gCTxW9P3ite0bt914tMhrvQKcLTWDcZkFJ1Ni+fmu6q19LCy70dzG50GsQ7ZYckoWnpgljCXtDCKFGx5h+DS++0GEtkYvT8GCRUnSmb2US5zHJ0PtEb4LDZRZA5Gcjb+y1GP6FanZsaI792FsALEYN2UBY29DtQUb149aZnuatGGiIBVn1IR7pGQHiDGCZvlV9B0wSpGX/SPGTqIJxIvLXOylFu9HqhIzFqRwP5Or0G8J4Hmg0yuUbmH7Q3H97sZDDs7jevv6rpAWmPJD3fMk9OsAhrEDlhqqBUsaO15++QDK/zOyLmkKCDgdA1pGDmh1ZFJHWkaDy/vCyFleOZF3Vr3Ax/x6J9fawNlF44nxuLTWBWdGZy+wHeBPbmXUCJkbLiTOPR1GqxG8SqW4pFefB0eLsOjm1fJT5OzL/OGu4w9lZylkoDBRDgsUGxPT8s7H9i6HTf9EAZtsHLDrmv+PSjTPJdNKEbE1Tam6ICnd4A/y04YSWtSwoeM64A5WTIvuwESmI8iBvutMdW5D5XJQ6TdiZC5vrqY49Edhpqzcs+RCKzLuZA5hNxdqu2LicX5TcStzrrkp3LeIH6BlhUq8NCT0DjMyNTwlCIzr8wIwzQf3LfgtVzbWtbMHXpM4U9AQyBqh5InNUEPmRx474zr4/CiEraJE4pjZ8RASRvVJ73c/Ylj/ROEsXhl9nH3X9+A63Ias5iuEaKHzwN2RyRjVjTsRgB"
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_018LVK5vb8B1jf9iqiF9SKq9",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_013Rgpjherk57u1NFrz8oJQM",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "d10aadef2447cf062e553821bee85d3f277dcc0d9dde52d1503b8239b289b1dc",
+          "latencyMs": 1124,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 4519,
+              "cacheWriteInputTokens": 2786,
+              "cacheReadInputTokens": 1731
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto has built the"
+            },
+            {
+              "type": "text_delta",
+              "text": " back"
+            },
+            {
+              "type": "text_delta",
+              "text": "end services and APIs behind"
+            },
+            {
+              "type": "text_delta",
+              "text": " integrations with **20+"
+            },
+            {
+              "type": "text_delta",
+              "text": " insurance carriers** while"
+            },
+            {
+              "type": "text_delta",
+              "text": " working at CoverWallet"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " an Aon company,"
+            },
+            {
+              "type": "text_delta",
+              "text": " where he has"
+            },
+            {
+              "type": "text_delta",
+              "text": " been a Senior Software"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer since 2019."
+            },
+            {
+              "type": "text_delta",
+              "text": " The work"
+            },
+            {
+              "type": "text_delta",
+              "text": " used NestJS, Gra"
+            },
+            {
+              "type": "text_delta",
+              "text": "phQL, Postgre"
+            },
+            {
+              "type": "text_delta",
+              "text": "SQL, MongoD"
+            },
+            {
+              "type": "text_delta",
+              "text": "B, Redis and"
+            },
+            {
+              "type": "text_delta",
+              "text": " long"
+            },
+            {
+              "type": "text_delta",
+              "text": "-running work"
+            },
+            {
+              "type": "text_delta",
+              "text": "flows on Temporal."
+            },
+            {
+              "type": "text_delta",
+              "text": "io."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto has built the backend services and APIs behind integrations with **20+ insurance carriers** while working at CoverWallet, an Aon company, where he has been a Senior Software Engineer since 2019. The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and long-running workflows on Temporal.io.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 4519,
+                  "cacheWriteInputTokens": 2786,
+                  "cacheReadInputTokens": 1731,
+                  "outputTokens": 114
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto has built the backend services and APIs behind integrations with **20+ insurance carriers** while working at CoverWallet, an Aon company, where he has been a Senior Software Engineer since 2019. The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and long-running workflows on Temporal.io."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
+          "latencyMs": 1443,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1735,
+              "cacheReadInputTokens": 1731
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01285kcKxnP8bvme3htTw8jR",
+                    "name": "get_experience",
+                    "input": {}
+                  },
+                  {
+                    "id": "toolu_01Un3TDr3DWAjou1CrEUdpRP",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1735,
+                  "cacheReadInputTokens": 1731,
+                  "outputTokens": 128
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS5wYKEAgkGAI4AUIIdGhpbmtpbmcSDFL48nD+B6kXG8AQHhoMe4Qy3iAg3vteqD3XIjCrqTmW2yP4c+anlGQ135TQk4qiBxDhVahJk+Tsu7Kl4/HMKX2oMATtm2UDAuQ5LSQqhAZB9XfRCtWUAlGpAdzbqtBGNgwx7t1lEPAD/zjvkzKS34fSwtPqppTkab8UWehF+bKK+lXxVtVsDKT6l7r/9cFAn9XX8/O6ErPjBPkxUE5zdNgVs6U2NPNNhNUsZ8C31pp4NwLRt4y9KPRN24BrFktgIYccEunrldA1taNmepJiw7+PyYDq2QcelHIDb1lsIjsiKeDmGyviieU99/bkrAqYYrh0Uw8TPgtVCcykW51ujemjqzbvxJOKGVa3mAb9Gu93UVJre9qwzXYDXGd5KyBVkoCpbUOT/tzop373nJ1BEIvCkJU3vyjN1AlfZFpx26zzHXcunrUjXS/rfiDgTqls/zxsU5vkWvcIg27YqQVyvsv9BfDzdNdUIYfCjHQ/0VGujKyy4jkD0DeesPXZRD6o8tPRrXzCU5G+1YL67JHCOYx3V8uMBIFInQC1ne7k9ksfiobNF9Y/Z/YVw1UDVj/CXhyKZgkpdqCPx3xRpfb8Bi8nKFa1mRKpxQ2HkTY1r1wYCLuFu5GYAYlZFvmOa3BRzYvwaXC9yVNz1zwrWvZy6v61PgCowmETbEyDAaQkMcaxL1MJ+GvHX9xFjZ7X29kkRh/pzD6fsZ/ohN3wk941Bt2ei4ko+stzAxLDLFntZGo40Ym6MuPS9+hbKRcccV/yja3x3AVnO+Z10DWz91KGYiqwXJ4MBf6onPF6kAzLmuJ9e/NEbMMwTLoytvoWPOc6FYlnWB4Aez2ykDS3rXxI0c36uYejcUrbZ++czBYGGHk2mBIMfxRhpsuSOS//q6g29ljGZVioPi1xS0lyjpttl/gPr21kTcIzl15ECmStx7/lrEukf2cEjuYYLCBNUOadJTD5e8mChODxNm2r1kQGUX5Z3GqSHZqUVqufA5REyP6sJV0iEYlGOEUPJ/M5JDGA2zDlU1HXgEr/JHkYV4JdYDv+WhYIo71M35yD4lXJmOT+usoMcPDDyftu81kwFcLpc5P03f4FrgTHh6cIXlpv+6QWo7HSyr71yo9LWkRku8/M3NDJGAE="
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01285kcKxnP8bvme3htTw8jR",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01Un3TDr3DWAjou1CrEUdpRP",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "63d8aef0b4e0650bdad7bfd96d30c61543ee64b3f81e32d93b0a59977669bdd2",
+          "latencyMs": 859,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 4488,
+              "cacheWriteInputTokens": 2755,
+              "cacheReadInputTokens": 1731
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto has built"
+            },
+            {
+              "type": "text_delta",
+              "text": " the backend services and APIs"
+            },
+            {
+              "type": "text_delta",
+              "text": " behind integrations with 20"
+            },
+            {
+              "type": "text_delta",
+              "text": "+ insurance carriers"
+            },
+            {
+              "type": "text_delta",
+              "text": " at CoverWallet,"
+            },
+            {
+              "type": "text_delta",
+              "text": " an Aon company, where he"
+            },
+            {
+              "type": "text_delta",
+              "text": " is a Senior Software"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer. The"
+            },
+            {
+              "type": "text_delta",
+              "text": " work includes long-running workfl"
+            },
+            {
+              "type": "text_delta",
+              "text": "ows on Temporal.io"
+            },
+            {
+              "type": "text_delta",
+              "text": ", mon"
+            },
+            {
+              "type": "text_delta",
+              "text": "itored in"
+            },
+            {
+              "type": "text_delta",
+              "text": " production with Datadog and"
+            },
+            {
+              "type": "text_delta",
+              "text": " Sentry."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer. The work includes long-running workflows on Temporal.io, monitored in production with Datadog and Sentry.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 4488,
+                  "cacheWriteInputTokens": 2755,
+                  "cacheReadInputTokens": 1731,
+                  "outputTokens": 94
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer. The work includes long-running workflows on Temporal.io, monitored in production with Datadog and Sentry."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

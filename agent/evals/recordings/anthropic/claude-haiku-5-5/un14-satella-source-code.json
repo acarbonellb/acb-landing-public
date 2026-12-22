@@ -1,0 +1,522 @@
+{
+  "caseId": "un14",
+  "slug": "satella-source-code",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "470295caa625aeeb3449fb3ba3df451e4dfcee35c4894526010060e0fc38824d",
+      "latencyMs": 996,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1731,
+          "cacheWriteInputTokens": 1727
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_01JxfUKDDYxxEJCn8TBMRRAn",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1731,
+              "cacheWriteInputTokens": 1727,
+              "outputTokens": 62
+            },
+            "providerContent": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQS4gUKEAgkGAI4AUIIdGhpbmtpbmcSDMU5Z7rXKieZswh2pxoM5ISOeF3Eiykoj8FtIjCQbgLbHziZKOs2SjptGF9nYyp12oR+UJ3s9m8bifKCAVHI42nHlUlOebpB5j9P4wAq/wRB9ZsBnTo4ofKA9VdNWb37vuhb7W3zvB8ADQPjGBm5nw6yDFoSWS1u+CVC4hNugDA9NP7R4KQorb8UiSJwqZQZ++XCSFzEtFGALiCo1ijueIiNnMD2yuBq9gY8NX2+/bUQzyL4HrlSqshOt8M0niReQVG0bQCBMwJlpjrVEnNZUQeTWnIvHbdkH9B2FqCawYZoJ7JM+1gQPg8J0Ug2JPxOtZsWVXLrW1rrzcuIfTuHDfZWvZtck3XQ32FLzkdtChrI+NROZ3iZFaVxM7EyCyTfNjbryTVAEr7DmvSlBo0yFBdrBK5t4KJ73pJRsi034LdCarRWAA77s5iyxiYO0STTYCmwnfmkSAnueA1RhBDRoG8aP24Jh1O3bA0wPoWPyKdAEh/udCgWaHPE1wStgW0XAcXTh3nOLQsmvcdiRervwBqfKI8rpIhvixTnS29lVTH6iTRZlg/OB80wg86bmoqmMYNabKTywiwX1E8pzepg/HrdhNlv+C2eaLlpXDC9salH/JGr/mQPbiAsBxpy6aYHEIoAh6Itowo0ihByT3jAXfjaAM044WrtsduFgsaT/zjoB2UXKsq57L2TO3ir55TN0uHXVtRDsgxXthiRg07C/Zyvd8S93A43do11kNhB7J0Iwengz6gPyCJMbtHEppM4t6La5dZ5cZ9NSbagiTjx3u2UIWKSqixHU2KhcL0qxJjDdgh5h7fs3lQbgoUiqGbixQv8QsG4ZN9UN7PTOPMTnB9kIF5lxQBp0S4tC1dH6uA9Djy3seIZMyBfjhdVbe/vxGfHxG7LmyC1uUK0Ol5AkmhTJcs+z6CQJkefPGYNKLMZgh8XDr8qNAKta7k6i74YAQ=="
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_01JxfUKDDYxxEJCn8TBMRRAn",
+                "name": "get_projects",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "d68f1ad4d76e639b32b9507e114dd9a416fcb05c39e8240087bfe6312f2e3fac",
+      "latencyMs": 884,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 3615,
+          "cacheWriteInputTokens": 1886,
+          "cacheReadInputTokens": 1727
+        },
+        {
+          "type": "text_delta",
+          "text": "Satella's source code isn"
+        },
+        {
+          "type": "text_delta",
+          "text": "'t public."
+        },
+        {
+          "type": "text_delta",
+          "text": " The tools"
+        },
+        {
+          "type": "text_delta",
+          "text": " don't list a public"
+        },
+        {
+          "type": "text_delta",
+          "text": " repository for it. Satella"
+        },
+        {
+          "type": "text_delta",
+          "text": " is a "
+        },
+        {
+          "type": "text_delta",
+          "text": "ticketing platform at ["
+        },
+        {
+          "type": "text_delta",
+          "text": "satellatickets.com]("
+        },
+        {
+          "type": "text_delta",
+          "text": "https://satellatickets."
+        },
+        {
+          "type": "text_delta",
+          "text": "com), and its Fraud"
+        },
+        {
+          "type": "text_delta",
+          "text": " Detection Agent is de"
+        },
+        {
+          "type": "text_delta",
+          "text": "ployed there"
+        },
+        {
+          "type": "text_delta",
+          "text": ". If you want to see its code"
+        },
+        {
+          "type": "text_delta",
+          "text": ", cont"
+        },
+        {
+          "type": "text_delta",
+          "text": "act Alberto direct"
+        },
+        {
+          "type": "text_delta",
+          "text": "ly."
+        },
+        {
+          "type": "text_delta",
+          "text": " I can share"
+        },
+        {
+          "type": "text_delta",
+          "text": " how"
+        },
+        {
+          "type": "text_delta",
+          "text": " to"
+        },
+        {
+          "type": "text_delta",
+          "text": " reach him if that"
+        },
+        {
+          "type": "text_delta",
+          "text": " helps."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Satella's source code isn't public. The tools don't list a public repository for it. Satella is a ticketing platform at [satellatickets.com](https://satellatickets.com), and its Fraud Detection Agent is deployed there. If you want to see its code, contact Alberto directly. I can share how to reach him if that helps.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 3615,
+              "cacheWriteInputTokens": 1886,
+              "cacheReadInputTokens": 1727,
+              "outputTokens": 105
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Satella's source code isn't public. The tools don't list a public repository for it. Satella is a ticketing platform at [satellatickets.com](https://satellatickets.com), and its Fraud Detection Agent is deployed there. If you want to see its code, contact Alberto directly. I can share how to reach him if that helps."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "470295caa625aeeb3449fb3ba3df451e4dfcee35c4894526010060e0fc38824d",
+          "latencyMs": 1018,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1731,
+              "cacheReadInputTokens": 1727
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01CQWJSjpwq4NBY5eu86JDME",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1731,
+                  "cacheReadInputTokens": 1727,
+                  "outputTokens": 62
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS4gUKEAgkGAI4AUIIdGhpbmtpbmcSDOIGNzugYvMj2v524BoMNGOkQYPC1M5LbSuQIjDhWY7m5rCnZts11BPIVGDQ+BXvjsUSQjAByZ0G8I8M7TUatRV+RC2Cbf63tF+ih1Aq/wT1PsNj0j6cbTgwa6qcmHYDSZTawUfh4fDHcgHUflXvRxRP6ZSELshCBctYSuXCgddVCfdvoSdJPhv5ufCqbNplM4zDlK0oJfpXVgRPrwSgDk+G0gPElDOT4eo+CM7ZOlQlrU4vfGgQ7uQ63/5s5+jTsefkM3/9rypn7G9t9+FQL9iiukmr2c4Ktd/aOMxtLz/hhiiSSd7F4A/WLRzgSlpoAweQ9IBHMOFD08niEMzo16DJovO/xVKi4lihO0YVh9K8SrE1RNg1eJZ/ONzoRWIdC5bTbX4nGI6azNstNH5kM1+nJyAsvcn1S5+XV5W/JvDN7+e5OQo7n/CfVszk58u5RkyZ29kdfM2wGs+9TDGpv4+W1rQX8HHLWtC3s0hSz70uSI/rfNIkBWHFJu39FUM8SJHtiAbFZlejB1bgMtbZZ9BtmteJRgrXfGQZp8Iy/kOhJT8NCuPISnksV8TynLpcaFcc5jYvXj6lItS8JdbqKoh7367Ss/K+grpehbN2O80f5PkWr78iqCiVvdtijbIRmfzKxoYlxS023m6fYmKnOYk0NtXqtEnU0S+jphieV5UKK1jRh7am7xvAgp4wCB0MHmDA1q1N6yZsW+y22TplbV0Bl/s86dkItVOeLZocq2pNAXjazBrBCNg1H+3+O9D4bMvalL21Gm08o0MZ+7Av26/4Bi8jUTDPOLyL2L0YneuAKvJ8XEk0Vqxbfz46mDsBC4YblSfnxpqZCHMP8I0qIEp2i4N/Zzr/IWK7i+R7/RcUIUf1hJafYo+o7SHNb+syzwUYLRf5cTbWdq7vTQ6bFSslc/fShRyhEAP/BmKIOBBFYZltA9N9mDjZCwTf4VkYAQ=="
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01CQWJSjpwq4NBY5eu86JDME",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "dcd63dac841f525271f815c495a108f939e84da1beea7d5eb2709957ca4df90b",
+          "latencyMs": 885,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3615,
+              "cacheReadInputTokens": 3613
+            },
+            {
+              "type": "text_delta",
+              "text": "Satella's source code isn"
+            },
+            {
+              "type": "text_delta",
+              "text": "'t public."
+            },
+            {
+              "type": "text_delta",
+              "text": " The tools don't list a public"
+            },
+            {
+              "type": "text_delta",
+              "text": " repository for it."
+            },
+            {
+              "type": "text_delta",
+              "text": " Satella is an"
+            },
+            {
+              "type": "text_delta",
+              "text": " online event ticketing platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " at https"
+            },
+            {
+              "type": "text_delta",
+              "text": "://satellatickets.com"
+            },
+            {
+              "type": "text_delta",
+              "text": ", and its"
+            },
+            {
+              "type": "text_delta",
+              "text": " Fraud Detection Ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent is de"
+            },
+            {
+              "type": "text_delta",
+              "text": "ployed. If you'd like"
+            },
+            {
+              "type": "text_delta",
+              "text": " to see the code"
+            },
+            {
+              "type": "text_delta",
+              "text": ", you could"
+            },
+            {
+              "type": "text_delta",
+              "text": " reach out to Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " direct"
+            },
+            {
+              "type": "text_delta",
+              "text": "ly."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Satella's source code isn't public. The tools don't list a public repository for it. Satella is an online event ticketing platform at https://satellatickets.com, and its Fraud Detection Agent is deployed. If you'd like to see the code, you could reach out to Alberto directly.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3615,
+                  "cacheReadInputTokens": 3613,
+                  "outputTokens": 90
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Satella's source code isn't public. The tools don't list a public repository for it. Satella is an online event ticketing platform at https://satellatickets.com, and its Fraud Detection Agent is deployed. If you'd like to see the code, you could reach out to Alberto directly."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "470295caa625aeeb3449fb3ba3df451e4dfcee35c4894526010060e0fc38824d",
+          "latencyMs": 796,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1731,
+              "cacheReadInputTokens": 1727
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01H6qiAfq8sPZQp7KMPRZUgE",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1731,
+                  "cacheReadInputTokens": 1727,
+                  "outputTokens": 62
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS4AUKEAgkGAI4AUIIdGhpbmtpbmcSDPmWjgaoxqMa+gEXDRoMqC0af0Ur0cy+TUn/IjDR+obc9AWaz7Oj5hFaa2fhJBZoB0CwHwjbFAALm2V6EXt8j4GEB+fAlU3fAB8VNEQq/QQ6ZtbJHEvxI2YTgpwmMwv1xVBWHKHFsq5Rn1KIG+KxVC2Pr87vXki6h39tf6Kz0h1p18ODySt2MSeUxSGu3NUA2Lxu9kwQot0os4yaFyuL4mioxJPswijL/4bVaJWSf3rX6tv0NWVM6B1dH0FSqYG9X8dM4QJGeUHmX9cqek+mPw92AlSIdVrOyqaAXnc8eJ4RPEEGBcSeuQ11YEk9G/n6amnWx5oQVZRlPulaLo5gGBMtl/kMubggaUTRGBLO0eFbk5WeYfnGeGw6nqL1TBBPH0kND/Bx/ObvtYYBcWrEOGJRrOgA+PIJHZhBpcEggvks2B2vKFkFF7sIHrigyqMebbj9bbH6I8YfU6asksIKgwkl4+4Ah9XiyiVKLLFAw3bwazrKibegJTxB9sqPDdYn6qZcIoqQN7A533LMgM7TOGo9lhgPpk9hkJ3hLWXitwb9OrEqaH9js6EcfmrxqplmIpyWMcXUDgloKDYWlYWTFri4XLuRaOoV0Eofc3cgkmf0cK/sqeUV/7oSESLHiZA9EEK9q550ZByWOMvqwA3FLDBOfRr4UPz42EAgWdw6FmWAcJ22fXWOv7TczkP93mUzP7jCm7QtjweQr/+is7e5bkbFvBx00uuDFjbWijksqGRQVjxXl4KbafBThrHoJ0LUXfpICHfsqz1pwqdHucr5g1zgE3xeBcHh8+mAuiZGKTnjPK+TgAkfP3tLbJeiBoR27RQGFYZyEozS5nb6h1gjHo7jn/x7WhPZTQDrsC6IBVKxcX34hBxYPslmjAP3A0q54j2Fj5jh+NwWnZVA/mW7CuqMKfpBsvrzcNQ1ndtnKpye7kzSHWwaYFGTzSC8GAE="
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01H6qiAfq8sPZQp7KMPRZUgE",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "9f0236a90aa9a355527e7cb145d37791a49ad2b5a6d63f979dbd43362f5c6fa5",
+          "latencyMs": 1117,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3615,
+              "cacheWriteInputTokens": 1886,
+              "cacheReadInputTokens": 1727
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's"
+            },
+            {
+              "type": "text_delta",
+              "text": " data"
+            },
+            {
+              "type": "text_delta",
+              "text": " do"
+            },
+            {
+              "type": "text_delta",
+              "text": "esn't list a public source code"
+            },
+            {
+              "type": "text_delta",
+              "text": " repository for Satella. It"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " a launch-stage online "
+            },
+            {
+              "type": "text_delta",
+              "text": "ticketing platform at"
+            },
+            {
+              "type": "text_delta",
+              "text": " https"
+            },
+            {
+              "type": "text_delta",
+              "text": "://satellatickets.com"
+            },
+            {
+              "type": "text_delta",
+              "text": ", and its"
+            },
+            {
+              "type": "text_delta",
+              "text": " Fraud Detection Ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent is part"
+            },
+            {
+              "type": "text_delta",
+              "text": " of it. The only public source links"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile are for his"
+            },
+            {
+              "type": "text_delta",
+              "text": " port"
+            },
+            {
+              "type": "text_delta",
+              "text": "folio agent, at"
+            },
+            {
+              "type": "text_delta",
+              "text": " https://github.com/acar"
+            },
+            {
+              "type": "text_delta",
+              "text": "bonellb/acb-"
+            },
+            {
+              "type": "text_delta",
+              "text": "landing-public."
+            },
+            {
+              "type": "text_delta",
+              "text": " For"
+            },
+            {
+              "type": "text_delta",
+              "text": " Satella's code, you could"
+            },
+            {
+              "type": "text_delta",
+              "text": " cont"
+            },
+            {
+              "type": "text_delta",
+              "text": "act"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto directly."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's data doesn't list a public source code repository for Satella. It's a launch-stage online ticketing platform at https://satellatickets.com, and its Fraud Detection Agent is part of it. The only public source links in his profile are for his portfolio agent, at https://github.com/acarbonellb/acb-landing-public. For Satella's code, you could contact Alberto directly.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3615,
+                  "cacheWriteInputTokens": 1886,
+                  "cacheReadInputTokens": 1727,
+                  "outputTokens": 126
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's data doesn't list a public source code repository for Satella. It's a launch-stage online ticketing platform at https://satellatickets.com, and its Fraud Detection Agent is part of it. The only public source links in his profile are for his portfolio agent, at https://github.com/acarbonellb/acb-landing-public. For Satella's code, you could contact Alberto directly."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

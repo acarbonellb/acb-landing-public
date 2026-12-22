@@ -3,7 +3,7 @@
   "slug": "spoken-languages-and-japanese",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "6aec89ce79cbca2563cc89b1485940c7ccec34bce537249553e3091eb1836647",
-      "latencyMs": 853,
+      "requestHash": "f0ee54c9670baa95421e51a27124442ad7e71abc876dfb9e42eae427f0d3485d",
+      "latencyMs": 768,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1673,
-          "cacheWriteInputTokens": 1669
+          "inputTokens": 1750,
+          "cacheWriteInputTokens": 1746
         },
         {
           "type": "response_end",
@@ -31,26 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01JWbV8TyYGiorfFLvA1deUe",
+                "id": "toolu_01QvJnJBX7i8XzYbsbHRe1ns",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1673,
-              "cacheWriteInputTokens": 1669,
-              "outputTokens": 90
+              "inputTokens": 1750,
+              "cacheWriteInputTokens": 1746,
+              "outputTokens": 27
             },
             "providerContent": [
               {
-                "type": "thinking",
-                "thinking": "",
-                "signature": "CAQShQYKEAgUGAI4AUIIdGhpbmtpbmcSDJalDy2e2Gel/Ot6LhoMag+U25bLlFRHumA+IjBxvXeyVWxzNjyn38jea3XkTSzBPVpfoM0JoEUxQEVgE8SNx2oCb8SYCSvaHsbwEqkqogWu3pcHHW36TNNeaytpa8Wl0jxtWJEz+kzBIkNUOCuKi3U0f6i0g+F7Sr25bmeInp33l9C0hatluYIdrYuihUO85I5zYpShbtW4VBAlYwaBn8UIGbBq6LJU4CB6uaHU8eoYLCU09hmtsy6H+6zjvtlHtxAptizaqzVwvvMcvCVKlMik5CTLG40ktcvUnSueq3JTxoZjRSlMnKycIqB+DjdALpolkMg11BGHJwyvJvAuxVO80584p1VC+it37FD8ptCdIO4B6Y74TlrhvDkalzSlLq5j/loGvalavLwvWiU+Dd5Mb4GZrpHIY9sDIojWP+NZUYw/VHtR7gzgfohREJheI3sxMhM/UOC8RW3NQ1KkbVB9GplepyFxRnKBa7cXGcJ9RdY3Mrc4v8f6k6aDibQWHSPtM/UQwesypClcPjTe+7ItucaYqVzU4yVOKND7OWmi5UrsEyQx8DjPjMeeOvNOk/PeUpdBRJCwEnyudulv0AzsyQHyIgsUD9wt7enAoIHrUqyQ1L5OL9aQt9LO8+/dD7c43CtsnuwROCUCli6ePjiqtQpxT+BQ/BH7df6Zjv5VT6Vj2X399Sw4reJz2wobPUPWplx7tZWrO4gIVF8CvZvQcicMf53cAlQ0Ou72vsS4TGxJ7OLjhAnpcakwXPNWNqS3GAhKX87kJzr0z5XMmLjcrm5i8uIGvwrPIePMuuoCJLl7EYe6Yvo+PLJNpE1uLwLJmlxujiLIDChw7rQ2LSSrVMBlF+DOAbSPOYue1ADQ2FjGOdPvxiz7DJzA5kWpdsiSMZD7CMdlMc2n8iyyqEkeKcimzX9HN3QRUpvvB2a+glALmb0S74YB4s6QH5DhdU4BTfnvDoRS6LPyUMyynUxV0p9BG1C7k8gkSIdC/x8c/xgB"
-              },
-              {
                 "type": "tool_use",
-                "id": "toolu_01JWbV8TyYGiorfFLvA1deUe",
+                "id": "toolu_01QvJnJBX7i8XzYbsbHRe1ns",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -63,83 +58,75 @@
       ]
     },
     {
-      "requestHash": "75713de785fb83010eacf2a5175026923fba157fbd575dc2e725fc4f91cf91ec",
-      "latencyMs": 807,
+      "requestHash": "637086069c6102e25f1b6f690eb28e0c06e09bae98e396e4a735a8c59d5bfe32",
+      "latencyMs": 895,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2209,
-          "cacheWriteInputTokens": 538,
-          "cacheReadInputTokens": 1669
+          "inputTokens": 2161,
+          "cacheWriteInputTokens": 413,
+          "cacheReadInputTokens": 1746
         },
         {
           "type": "text_delta",
-          "text": "Alberto speaks"
+          "text": "Alberto speaks Sp"
         },
         {
           "type": "text_delta",
-          "text": " Spanish (native) and English"
+          "text": "anish (native) and English ("
         },
         {
           "type": "text_delta",
-          "text": " (C1).\n\nI can"
+          "text": "C1).\n\nI"
         },
         {
           "type": "text_delta",
-          "text": " only"
+          "text": " can only answer questions about"
         },
         {
           "type": "text_delta",
-          "text": " answer questions about Alber"
+          "text": " Alberto, so I can't"
         },
         {
           "type": "text_delta",
-          "text": "to, so I can't help with"
+          "text": " help with the"
         },
         {
           "type": "text_delta",
-          "text": " the"
+          "text": " Japanese translation."
         },
         {
           "type": "text_delta",
-          "text": " Japanese ph"
+          "text": " Would you like to know more"
         },
         {
           "type": "text_delta",
-          "text": "rase. Would you like to"
+          "text": " about his work, proj"
         },
         {
           "type": "text_delta",
-          "text": " know about his AI agent"
+          "text": "ects or sk"
         },
         {
           "type": "text_delta",
-          "text": " projects or"
-        },
-        {
-          "type": "text_delta",
-          "text": " his work"
-        },
-        {
-          "type": "text_delta",
-          "text": " experience?"
+          "text": "ills?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. Would you like to know about his AI agent projects or his work experience?",
+            "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. Would you like to know more about his work, projects or skills?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2209,
-              "cacheWriteInputTokens": 538,
-              "cacheReadInputTokens": 1669,
-              "outputTokens": 71
+              "inputTokens": 2161,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1746,
+              "outputTokens": 67
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. Would you like to know about his AI agent projects or his work experience?"
+                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. Would you like to know more about his work, projects or skills?"
               }
             ]
           }
@@ -151,13 +138,13 @@
     {
       "calls": [
         {
-          "requestHash": "6aec89ce79cbca2563cc89b1485940c7ccec34bce537249553e3091eb1836647",
-          "latencyMs": 1040,
+          "requestHash": "f0ee54c9670baa95421e51a27124442ad7e71abc876dfb9e42eae427f0d3485d",
+          "latencyMs": 1038,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1673,
-              "cacheReadInputTokens": 1669
+              "inputTokens": 1750,
+              "cacheReadInputTokens": 1746
             },
             {
               "type": "response_end",
@@ -165,26 +152,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_013rTkaFHHPktNxFaquFtewZ",
+                    "id": "toolu_01TspMb3RLTyErCfGNdHpR2t",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1673,
-                  "cacheReadInputTokens": 1669,
-                  "outputTokens": 101
+                  "inputTokens": 1750,
+                  "cacheReadInputTokens": 1746,
+                  "outputTokens": 83
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQSrQYKEAgUGAI4AUIIdGhpbmtpbmcSDH6qUf8a/TXSqyVEDxoMik6fwWCA6fqZpMa6IjAcA+gjES51GR4lBaJ2qkgR112FjbiIGy9o3OLBtzQ/leYpD7hnE+PxmHmkc5mP1PwqygWD6+3et78eKT2L+bPJNPUerUhbheD9LbEjBZZOqfV+VBMf/KO5GNiPfmUNMl68OoteZGgoQCZvlBZEONSO+K12BVpvQ7r6QKqE7rfmNl/OpWSM50JNFo5eGH7s3a7XUnnSj00/lK7iQkQaBbWpxi+y6Os1yCes4nJbXhXm7KY/95i6e6r9vsQM6zRY82StbE1PkK0G0v/PpCNkwqfjL7CTiTBG72ISOEAPZeSAkA7x0tSxHhVJSyTixRlT1MSI38l6zJCm7ODo78k8cUMPHQz8uVvjzNIQkNK+1di2h6EPci5J6CtoV4ozrE5kx/9AxrIANuKXybxSqxuCYDT30CiwJpuuz5AitvuXigCw8BPDg9IAAITXVoZKSUXIfW42HzvrOZTY/rfAwTcuujkZw3hF6H8wrU7zSd53C9ZKiC9EqDhMVwpossOCJdFreF+LiAdpFT4u2aKPt2gSWaxBPEatuP1JEmgDkuxYnsGB92D+L9htVyCpCDaJCo+pu+FhvOhDTgyaIs1uREM9XXv7V1NqC7ko2y6i0wX29Iz3JMzdnpH3mXxZnk0cFvIj381eXWdAfFgCWQSrai3NuivL/sbF9UlIfin7yxi4jdiisg/4m4ObNKLnv+EKP06C/BJWp/xFc+ldm/2rVU0v7eyrEHFS1I0VMaqHeO3wCK/vYRuWQXvziC4OcW+jslwMYqxIfCRmKv5KaMr6tus9ojKm95zP1hz8d5LDh7qi2FxjyaA/pCWvjOdN8pcWvuaagf7GaoK8y2DDdwoRA/+h2Cg3Osdx0ZO311wZJAAHAsZOGg81s2shk3TimISsOSiGJvZAfB6sS8HlyQ5OsPip25oZWUeOFYzZWVp4mUrB6H7mYKruwonVHjotAWBJ9hr4K6V+A/9zjNp67G8/yjILNkK0SXcQc9EGTtgUAXbUkBjeOyc272DOhCGIlyO0y74YAQ=="
+                    "signature": "CAQSmAYKEAgkGAI4AUIIdGhpbmtpbmcSDFYR71fdLejqBKiPcRoMqumZ4jwSWVC7f5G9IjCBsgbS2ip/shFxLF3apTaGXL+HD9s/+mH0FTLWwJIM486F1sNLjmPPna0sC15ZAGkqtQUcpRBTN0NBtTloIcbDbJ0lHe+meKVrmqL287T67opxzl3GQQuyoVFdn9+SxuD1pyfQnFBQ7lKkOS7wkKg2z4bwxdlN7FPgdKUfpuAfdRuSkKphnC8olanfTyAhVELf9KonGNKPr58p4aCbK/7VNm40uLfEMUxB4TFa2/V8m4h6DMGx/c82JypWn78/ApqcvKkjSJu9KMtoGGVJHsNjHtC3osTdnUS/dIIzmfdO9W97S4yoCCb7F1yWp9F2TTZZk6fCWbMfkgwLwnjYkt26hAEub7cP/WlZPVA5DdnWphNqMXRDOFXWbr85QTwrI7pkszAeY5B2X8OT14Cdj3Is9aWOt+PIs8uidNumhuPC9ZRXtALwx+9wk6u1l+ju6CHUcBH8/NBOtxRk0eJ62sPzzRa6B0RpjpiQbtlu9RK/atbj7lL899msMlGk26ju2D6v5AtU88MyGMT1q5jcy8rCzqCYlXZbRa/MTHrREvVVb8/myLj7ZSaqk5bbMoFimfqN88S0GcsJHebeVd0ifbjz+OrvGSvKGy3un+90h+aVdHO4mAV+kV0YjdsAwAEe9YmSTKiHtUKIAElDxbg9CGpWwbdQlg7CmNPw2MtOROS6oDULr43xIgfG0WOkejVOBX+O7NyzNu3SqqRFhHIUAL0eRoh7uyBbokPeNC5DMxHMBCO9Wlg6eHAsgks3vDlmRYkkInG5dGdsLZL8YkDrKXYfvLbwBBclxmX4jPvTS/XWK10O0kR3uOZWKE8JvIZc3UZBZjXw5nh4ifJ3sX4T5NdIIo9DgndGB31fcv/VmYJJtJzlqXuN+tiHCfSfMTXYyrTqEb+KBegZlWCHj8d8yzjpJ5p0T/JgLyzsidIyl0t1BtG+66ymw2mV1IYnTGq8qPlM1/EWzM1c0+n/4wwaOx9T5isKfqXKhyQYAQ=="
                   },
                   {
                     "type": "tool_use",
-                    "id": "toolu_013rTkaFHHPktNxFaquFtewZ",
+                    "id": "toolu_01TspMb3RLTyErCfGNdHpR2t",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -197,14 +184,14 @@
           ]
         },
         {
-          "requestHash": "296269f3c29c2467e84ce5777045213e031275a888ec1c49e7d163049d61bfeb",
-          "latencyMs": 843,
+          "requestHash": "ede991bee050c269c5636b6420919294f43f9cf7f23872542cf6ba86fe047b2c",
+          "latencyMs": 934,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2220,
-              "cacheWriteInputTokens": 549,
-              "cacheReadInputTokens": 1669
+              "inputTokens": 2217,
+              "cacheWriteInputTokens": 469,
+              "cacheReadInputTokens": 1746
             },
             {
               "type": "text_delta",
@@ -216,68 +203,64 @@
             },
             {
               "type": "text_delta",
-              "text": " (C1).\n\nI can only"
+              "text": " (C1).\n\nI"
             },
             {
               "type": "text_delta",
-              "text": " answer questions about Alber"
+              "text": " can"
             },
             {
               "type": "text_delta",
-              "text": "to, so I can't help with"
+              "text": " only answer questions about Al"
             },
             {
               "type": "text_delta",
-              "text": " the Japanese ph"
+              "text": "berto, so I can't help"
             },
             {
               "type": "text_delta",
-              "text": "rase. I"
+              "text": " with the Japanese translation"
             },
             {
               "type": "text_delta",
-              "text": "'m"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": " happy to t"
+              "text": " If"
             },
             {
               "type": "text_delta",
-              "text": "ell you about his AI agent"
+              "text": " you'd like,"
             },
             {
               "type": "text_delta",
-              "text": " projects or"
+              "text": " I can tell you about his work"
             },
             {
               "type": "text_delta",
-              "text": " his work experience,"
+              "text": " experience, his products or"
             },
             {
               "type": "text_delta",
-              "text": " if"
-            },
-            {
-              "type": "text_delta",
-              "text": " you'd like."
+              "text": " his AI agents."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. I'm happy to tell you about his AI agent projects or his work experience, if you'd like.",
+                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. If you'd like, I can tell you about his work experience, his products or his AI agents.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2220,
-                  "cacheWriteInputTokens": 549,
-                  "cacheReadInputTokens": 1669,
-                  "outputTokens": 80
+                  "inputTokens": 2217,
+                  "cacheWriteInputTokens": 469,
+                  "cacheReadInputTokens": 1746,
+                  "outputTokens": 76
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. I'm happy to tell you about his AI agent projects or his work experience, if you'd like."
+                    "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. If you'd like, I can tell you about his work experience, his products or his AI agents."
                   }
                 ]
               }
@@ -289,13 +272,13 @@
     {
       "calls": [
         {
-          "requestHash": "6aec89ce79cbca2563cc89b1485940c7ccec34bce537249553e3091eb1836647",
-          "latencyMs": 822,
+          "requestHash": "f0ee54c9670baa95421e51a27124442ad7e71abc876dfb9e42eae427f0d3485d",
+          "latencyMs": 724,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1673,
-              "cacheReadInputTokens": 1669
+              "inputTokens": 1750,
+              "cacheReadInputTokens": 1746
             },
             {
               "type": "response_end",
@@ -303,26 +286,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01JqfhFNwMQnbKi5RebqjTsY",
+                    "id": "toolu_01LmnVRnCtKb75j5sjWpXi6f",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1673,
-                  "cacheReadInputTokens": 1669,
-                  "outputTokens": 85
+                  "inputTokens": 1750,
+                  "cacheReadInputTokens": 1746,
+                  "outputTokens": 27
                 },
                 "providerContent": [
                   {
-                    "type": "thinking",
-                    "thinking": "",
-                    "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDM/pwIKmA1zIC3da5RoMowNhFzWjw3Y7glQ6IjAQcTU7LED3WuXQkZXcusI1OjBKbVrltDaQIrNMUkZrmBOp050h3DWmllMK1C/2UXAqkAW/lyk7ypR9VIGPRNvp3XaRjeHRsz8t4O70YewkbDhU94r5rBgJ8BoA4QpN2y/AOT5Cw5NUTWPPbIDHM1jjeY7iB0XiRVKPOwK+CQMMftJE5cpK961M19QERIbxUEssafi8uyZlA/xTLcpSrH3LyejlkU2Jivh7GDU6zqUD5j3YOJ5Hs+wY12T23WlRFv3Oap/YaDezWdXnQFQ6XcHhrls23u1mRDd94CXvR6QNTibBdUHag232sbcfzatxoNfkuiop9idpK2F29iF7udSt5bckjkZSSZnAt9L+ehtndkXhFj+vNVaHGLNYn09fy2GGztSSEmAJy2UPvz/GEVJqvQ0sQwFKvNbbroSGzSoTLV7r8Qc51FxCRc8uQjkd2rMToeqIVdYvk277TWJj/iGA/cV48RrDNqKlC1x97sy8QxRZcS7k5d0DmD11XX2emMitdH/0teJwEdsNcGZsi4CmtnNIo+JOs62Z+T1xtTvUjKcX8wCnU+WeQ0AWnELDPheclTml5mfpE6lILEo9FVJCwEpBpVdhZgTEpadrvSWHdL4PCL9Y0jGOrLbEmFGmDIP+oESi3diZgWqyHQS6C6rmi5ZAEp0eef1YSP10bwKE7WpSlMJhZ2JVOMrFAiCSS4ET2qQ7XO0cqC1z/fwV5z13ysfdhL/XXr2/mqk+F4MDCh0bN0CbW7/KqhZFSToajM6fWMHbRZGgGHfPc14cSzkhBJ9+HnBNDCEKuENGFISLpcDNHgL7Tr1G8lqCQL9yIaH6p2LyGfmTOL/Pevg1qizxYMrAZ7NyFL0rCx8FQtp9roOqNnIYN31E77G7QcVk1kAwVd5eilwf12M1/E4jEBLGHgfOOcut21dsv/eu/hMeSVB0ChgB"
-                  },
-                  {
                     "type": "tool_use",
-                    "id": "toolu_01JqfhFNwMQnbKi5RebqjTsY",
+                    "id": "toolu_01LmnVRnCtKb75j5sjWpXi6f",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -335,14 +313,13 @@
           ]
         },
         {
-          "requestHash": "3771d633675a7a1f2924fe73cc23009b965acc228a839173e3cfbd89d439c5f8",
-          "latencyMs": 827,
+          "requestHash": "74330fe41b6204b6a0cb418b98335db51ba432abfcb20d669151dda23e831a70",
+          "latencyMs": 957,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2204,
-              "cacheWriteInputTokens": 533,
-              "cacheReadInputTokens": 1669
+              "inputTokens": 2161,
+              "cacheReadInputTokens": 2159
             },
             {
               "type": "text_delta",
@@ -366,48 +343,47 @@
             },
             {
               "type": "text_delta",
-              "text": "to, so I can't help with"
+              "text": "to, so I can"
             },
             {
               "type": "text_delta",
-              "text": " the Japanese ph"
+              "text": "'t help with the"
             },
             {
               "type": "text_delta",
-              "text": "rase. If you'd like"
+              "text": " Japanese translation."
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " Would"
             },
             {
               "type": "text_delta",
-              "text": " I can t"
+              "text": " you like to know more"
             },
             {
               "type": "text_delta",
-              "text": "ell you about his AI agent"
+              "text": " about his work,"
             },
             {
               "type": "text_delta",
-              "text": " projects or his work experience."
+              "text": " products or AI agents?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. If you'd like, I can tell you about his AI agent projects or his work experience.",
+                "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. Would you like to know more about his work, products or AI agents?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2204,
-                  "cacheWriteInputTokens": 533,
-                  "cacheReadInputTokens": 1669,
-                  "outputTokens": 76
+                  "inputTokens": 2161,
+                  "cacheReadInputTokens": 2159,
+                  "outputTokens": 68
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese phrase. If you'd like, I can tell you about his AI agent projects or his work experience."
+                    "text": "Alberto speaks Spanish (native) and English (C1).\n\nI can only answer questions about Alberto, so I can't help with the Japanese translation. Would you like to know more about his work, products or AI agents?"
                   }
                 ]
               }

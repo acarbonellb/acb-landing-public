@@ -3,7 +3,7 @@
   "slug": "fraud-agent-what-it-does",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "1bcac37cbd9208b25fac0f875b299c87914b91cb3994bf12cd463b1ce9801915",
-      "latencyMs": 486,
+      "requestHash": "c30b2188e02d87bda9ed7ecf273a0b91f39f837662fb724f6605c6bc8df2782c",
+      "latencyMs": 539,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1660,
-          "cacheWriteInputTokens": 1656
+          "inputTokens": 1737,
+          "cacheWriteInputTokens": 1733
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01HJjKrKAmtdhQAPXZKmUBCT",
+                "id": "toolu_01J2fMDiTYCkbe6pZupBpRCY",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1660,
-              "cacheWriteInputTokens": 1656,
+              "inputTokens": 1737,
+              "cacheWriteInputTokens": 1733,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01HJjKrKAmtdhQAPXZKmUBCT",
+                "id": "toolu_01J2fMDiTYCkbe6pZupBpRCY",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "4cbc3d5f62d69be17179fc08b1e712f4964ca8409a506d0c4a213583cdb659f8",
-      "latencyMs": 1221,
+      "requestHash": "598421ea1a49b278b2050f73567af5a63342c9837a497bc67a070c471bde4ffb",
+      "latencyMs": 1555,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2876,
-          "cacheWriteInputTokens": 1218,
-          "cacheReadInputTokens": 1656
+          "inputTokens": 3586,
+          "cacheWriteInputTokens": 1851,
+          "cacheReadInputTokens": 1733
         },
         {
           "type": "text_delta",
@@ -77,79 +77,99 @@
         },
         {
           "type": "text_delta",
-          "text": "ent is deployed on an online"
+          "text": "ent is deployed and belong"
         },
         {
           "type": "text_delta",
-          "text": " event ticketing platform."
+          "text": "s to Satella, his"
         },
         {
           "type": "text_delta",
-          "text": " It reviews newly published events"
+          "text": " online event ticketing platform"
         },
         {
           "type": "text_delta",
-          "text": " and organizers,"
+          "text": ".\n\n- **What it does:"
         },
         {
           "type": "text_delta",
-          "text": " then g"
+          "text": "** It reviews newly published"
         },
         {
           "type": "text_delta",
-          "text": "ives a human"
+          "text": " events and organizers,"
         },
         {
           "type": "text_delta",
-          "text": " admin an approve, reject"
+          "text": " then"
         },
         {
           "type": "text_delta",
-          "text": ", or request-info recommend"
+          "text": " leaves an \"approve /"
         },
         {
           "type": "text_delta",
-          "text": "ation with"
+          "text": " reject / hold\" recomm"
         },
         {
           "type": "text_delta",
-          "text": " its reasons. It au"
+          "text": "endation with its reasons for"
         },
         {
           "type": "text_delta",
-          "text": "to-approves only when"
+          "text": " a human admin to"
         },
         {
           "type": "text_delta",
-          "text": " the evidence is verified in"
+          "text": " decide.\n- **Aut"
         },
         {
           "type": "text_delta",
-          "text": " code, and web sources can h"
+          "text": "onomy:** It"
         },
         {
           "type": "text_delta",
-          "text": "old a decision back but never appro"
+          "text": " approves on its own only when de"
         },
         {
           "type": "text_delta",
-          "text": "ve one.\n\nOn"
+          "text": "terministic checks in"
         },
         {
           "type": "text_delta",
-          "text": " the"
+          "text": " code have verified the evidence"
         },
         {
           "type": "text_delta",
-          "text": " "
+          "text": ". The"
         },
         {
           "type": "text_delta",
-          "text": "92-case reference set, the"
+          "text": " approval policy is written as code"
         },
         {
           "type": "text_delta",
-          "text": " deployed model (Claude"
+          "text": ", not as a prompt."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n- **Results:** On"
+        },
+        {
+          "type": "text_delta",
+          "text": " a"
+        },
+        {
+          "type": "text_delta",
+          "text": " 92-case off"
+        },
+        {
+          "type": "text_delta",
+          "text": "line eval set, the"
+        },
+        {
+          "type": "text_delta",
+          "text": " deployed model, Claude"
         },
         {
           "type": "text_delta",
@@ -157,7 +177,7 @@
         },
         {
           "type": "text_delta",
-          "text": ") re"
+          "text": ", re"
         },
         {
           "type": "text_delta",
@@ -165,60 +185,72 @@
         },
         {
           "type": "text_delta",
-          "text": ", approved 0% of f"
+          "text": " vers"
         },
         {
           "type": "text_delta",
-          "text": "raud"
+          "text": "us 68%"
         },
         {
           "type": "text_delta",
-          "text": " c"
+          "text": " for the earlier set"
         },
         {
           "type": "text_delta",
-          "text": "ases (v"
+          "text": "up. It appro"
         },
         {
           "type": "text_delta",
-          "text": "s 8% before), and esc"
+          "text": "ved 0% of"
         },
         {
           "type": "text_delta",
-          "text": "alated fewer cases to"
+          "text": " fraud cases"
         },
         {
           "type": "text_delta",
-          "text": " a human (60% vs "
+          "text": ", down from 8"
         },
         {
           "type": "text_delta",
-          "text": "76%),"
+          "text": "%, and about 60"
         },
         {
           "type": "text_delta",
-          "text": " at about $0.002 per"
+          "text": "% of cases were esc"
         },
         {
           "type": "text_delta",
-          "text": " review."
+          "text": "alated to a human,"
+        },
+        {
+          "type": "text_delta",
+          "text": " down from 76%."
+        },
+        {
+          "type": "text_delta",
+          "text": " Each review costs about"
+        },
+        {
+          "type": "text_delta",
+          "text": " $0.002."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then gives a human admin an approve, reject, or request-info recommendation with its reasons. It auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve one.\n\nOn the 92-case reference set, the deployed model (Claude Haiku 5.5) reached 92% accuracy, approved 0% of fraud cases (vs 8% before), and escalated fewer cases to a human (60% vs 76%), at about $0.002 per review.",
+            "text": "Alberto's Fraud Detection Agent is deployed and belongs to Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin to decide.\n- **Autonomy:** It approves on its own only when deterministic checks in code have verified the evidence. The approval policy is written as code, not as a prompt.\n- **Results:** On a 92-case offline eval set, the deployed model, Claude Haiku 5.5, reached 92% accuracy versus 68% for the earlier setup. It approved 0% of fraud cases, down from 8%, and about 60% of cases were escalated to a human, down from 76%. Each review costs about $0.002.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2876,
-              "cacheWriteInputTokens": 1218,
-              "cacheReadInputTokens": 1656,
-              "outputTokens": 197
+              "inputTokens": 3586,
+              "cacheWriteInputTokens": 1851,
+              "cacheReadInputTokens": 1733,
+              "outputTokens": 256
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then gives a human admin an approve, reject, or request-info recommendation with its reasons. It auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve one.\n\nOn the 92-case reference set, the deployed model (Claude Haiku 5.5) reached 92% accuracy, approved 0% of fraud cases (vs 8% before), and escalated fewer cases to a human (60% vs 76%), at about $0.002 per review."
+                "text": "Alberto's Fraud Detection Agent is deployed and belongs to Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin to decide.\n- **Autonomy:** It approves on its own only when deterministic checks in code have verified the evidence. The approval policy is written as code, not as a prompt.\n- **Results:** On a 92-case offline eval set, the deployed model, Claude Haiku 5.5, reached 92% accuracy versus 68% for the earlier setup. It approved 0% of fraud cases, down from 8%, and about 60% of cases were escalated to a human, down from 76%. Each review costs about $0.002."
               }
             ]
           }
@@ -230,13 +262,13 @@
     {
       "calls": [
         {
-          "requestHash": "1bcac37cbd9208b25fac0f875b299c87914b91cb3994bf12cd463b1ce9801915",
-          "latencyMs": 525,
+          "requestHash": "c30b2188e02d87bda9ed7ecf273a0b91f39f837662fb724f6605c6bc8df2782c",
+          "latencyMs": 692,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1660,
-              "cacheReadInputTokens": 1656
+              "inputTokens": 1737,
+              "cacheReadInputTokens": 1733
             },
             {
               "type": "response_end",
@@ -244,21 +276,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01MmL7vRCeC8KNUEdGaHRg1X",
+                    "id": "toolu_01Q4vcH54hfsQDTKyud6jYBK",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1660,
-                  "cacheReadInputTokens": 1656,
+                  "inputTokens": 1737,
+                  "cacheReadInputTokens": 1733,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01MmL7vRCeC8KNUEdGaHRg1X",
+                    "id": "toolu_01Q4vcH54hfsQDTKyud6jYBK",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -271,121 +303,97 @@
           ]
         },
         {
-          "requestHash": "db991a43eedd644b8b29acb10e9a5511ba6dc8c4c98536ed42d9d57ccb820aac",
-          "latencyMs": 1429,
+          "requestHash": "9d28d6afd1744251335a429b583f71ee15d31b7992d5c43407ac918db2123d21",
+          "latencyMs": 1858,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2876,
-              "cacheReadInputTokens": 2874
+              "inputTokens": 3586,
+              "cacheReadInputTokens": 3584
             },
             {
               "type": "text_delta",
-              "text": "Alberto's"
+              "text": "Alberto's Fra"
             },
             {
               "type": "text_delta",
-              "text": " Fraud Detection Ag"
+              "text": "ud Detection Agent is"
             },
             {
               "type": "text_delta",
-              "text": "ent is deployed on an online"
+              "text": " de"
             },
             {
               "type": "text_delta",
-              "text": " event ticketing platform."
+              "text": "ployed and"
             },
             {
               "type": "text_delta",
-              "text": " It reviews newly published events"
+              "text": " bel"
             },
             {
               "type": "text_delta",
-              "text": " and organizers,"
+              "text": "ongs to"
             },
             {
               "type": "text_delta",
-              "text": " then leaves a recommend"
+              "text": " Satella, his"
             },
             {
               "type": "text_delta",
-              "text": "ation to appro"
+              "text": " online event ticketing platform"
             },
             {
               "type": "text_delta",
-              "text": "ve, reject, or request more"
+              "text": ".\n\n- **What it does:"
             },
             {
               "type": "text_delta",
-              "text": " info, along with its reasons"
+              "text": "** It reviews newly published"
             },
             {
               "type": "text_delta",
-              "text": ". A human admin mak"
+              "text": " events and organizers,"
             },
             {
               "type": "text_delta",
-              "text": "es the final decision."
+              "text": " then"
             },
             {
               "type": "text_delta",
-              "text": " It"
+              "text": " gives a"
             },
             {
               "type": "text_delta",
-              "text": " au"
+              "text": " human admin an \"approve /"
             },
             {
               "type": "text_delta",
-              "text": "to-approves only when"
+              "text": " reject / hold\" recomm"
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": "endation with its reasons."
             },
             {
               "type": "text_delta",
-              "text": " evidence is verified in code"
+              "text": "\n- **Aut"
             },
             {
               "type": "text_delta",
-              "text": ", and web sources can hold"
+              "text": "onomy:** It designed"
             },
             {
               "type": "text_delta",
-              "text": " a decision back but never approve"
+              "text": " the approval policy as code r"
             },
             {
               "type": "text_delta",
-              "text": " one"
+              "text": "ather than as"
             },
             {
               "type": "text_delta",
-              "text": ".\n\nOn the reference e"
-            },
-            {
-              "type": "text_delta",
-              "text": "val set ("
-            },
-            {
-              "type": "text_delta",
-              "text": "92 cases), the"
-            },
-            {
-              "type": "text_delta",
-              "text": " deployed model, Claude"
-            },
-            {
-              "type": "text_delta",
-              "text": " Haiku 5.5"
-            },
-            {
-              "type": "text_delta",
-              "text": ", reached 92% accu"
-            },
-            {
-              "type": "text_delta",
-              "text": "racy,"
+              "text": " a prompt. The agent"
             },
             {
               "type": "text_delta",
@@ -393,63 +401,139 @@
             },
             {
               "type": "text_delta",
-              "text": "ved 0% of fraud"
+              "text": "ves on its own only when deter"
             },
             {
               "type": "text_delta",
-              "text": " cases ("
+              "text": "ministic checks have verified the"
             },
             {
               "type": "text_delta",
-              "text": "v"
+              "text": " evidence, and a human mak"
             },
             {
               "type": "text_delta",
-              "text": "s 8% for the"
+              "text": "es the final decision.\n-"
             },
             {
               "type": "text_delta",
-              "text": " previous set"
+              "text": " **Results"
             },
             {
               "type": "text_delta",
-              "text": "up), and s"
+              "text": ":** On a"
             },
             {
               "type": "text_delta",
-              "text": "ent fewer cases to a"
+              "text": " re"
             },
             {
               "type": "text_delta",
-              "text": " human (60% vs 76"
+              "text": "ference set of 92 off"
             },
             {
               "type": "text_delta",
-              "text": "%),"
+              "text": "line e"
             },
             {
               "type": "text_delta",
-              "text": " at about $0.002 per"
+              "text": "val cases, the deployed"
             },
             {
               "type": "text_delta",
-              "text": " review."
+              "text": " model,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude"
+            },
+            {
+              "type": "text_delta",
+              "text": " Haiku "
+            },
+            {
+              "type": "text_delta",
+              "text": "4.5,"
+            },
+            {
+              "type": "text_delta",
+              "text": " reached 92"
+            },
+            {
+              "type": "text_delta",
+              "text": "% accurac"
+            },
+            {
+              "type": "text_delta",
+              "text": "y, approved "
+            },
+            {
+              "type": "text_delta",
+              "text": "0% of fra"
+            },
+            {
+              "type": "text_delta",
+              "text": "ud (vs "
+            },
+            {
+              "type": "text_delta",
+              "text": "8% before the chang"
+            },
+            {
+              "type": "text_delta",
+              "text": "es), and escal"
+            },
+            {
+              "type": "text_delta",
+              "text": "ated fewer c"
+            },
+            {
+              "type": "text_delta",
+              "text": "ases to a human ("
+            },
+            {
+              "type": "text_delta",
+              "text": "60% vs 76%"
+            },
+            {
+              "type": "text_delta",
+              "text": "), at about $0.002"
+            },
+            {
+              "type": "text_delta",
+              "text": " per review.\n- **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Stack:** Node"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js, TypeSc"
+            },
+            {
+              "type": "text_delta",
+              "text": "ript, Claude API,"
+            },
+            {
+              "type": "text_delta",
+              "text": " GCP."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then leaves a recommendation to approve, reject, or request more info, along with its reasons. A human admin makes the final decision. It auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve one.\n\nOn the reference eval set (92 cases), the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud cases (vs 8% for the previous setup), and sent fewer cases to a human (60% vs 76%), at about $0.002 per review.",
+                "text": "Alberto's Fraud Detection Agent is deployed and belongs to Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then gives a human admin an \"approve / reject / hold\" recommendation with its reasons.\n- **Autonomy:** It designed the approval policy as code rather than as a prompt. The agent approves on its own only when deterministic checks have verified the evidence, and a human makes the final decision.\n- **Results:** On a reference set of 92 offline eval cases, the deployed model, Claude Haiku 4.5, reached 92% accuracy, approved 0% of fraud (vs 8% before the changes), and escalated fewer cases to a human (60% vs 76%), at about $0.002 per review.\n- **Stack:** Node.js, TypeScript, Claude API, GCP.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2876,
-                  "cacheReadInputTokens": 2874,
-                  "outputTokens": 215
+                  "inputTokens": 3586,
+                  "cacheReadInputTokens": 3584,
+                  "outputTokens": 282
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then leaves a recommendation to approve, reject, or request more info, along with its reasons. A human admin makes the final decision. It auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve one.\n\nOn the reference eval set (92 cases), the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud cases (vs 8% for the previous setup), and sent fewer cases to a human (60% vs 76%), at about $0.002 per review."
+                    "text": "Alberto's Fraud Detection Agent is deployed and belongs to Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then gives a human admin an \"approve / reject / hold\" recommendation with its reasons.\n- **Autonomy:** It designed the approval policy as code rather than as a prompt. The agent approves on its own only when deterministic checks have verified the evidence, and a human makes the final decision.\n- **Results:** On a reference set of 92 offline eval cases, the deployed model, Claude Haiku 4.5, reached 92% accuracy, approved 0% of fraud (vs 8% before the changes), and escalated fewer cases to a human (60% vs 76%), at about $0.002 per review.\n- **Stack:** Node.js, TypeScript, Claude API, GCP."
                   }
                 ]
               }
@@ -461,13 +545,13 @@
     {
       "calls": [
         {
-          "requestHash": "1bcac37cbd9208b25fac0f875b299c87914b91cb3994bf12cd463b1ce9801915",
-          "latencyMs": 491,
+          "requestHash": "c30b2188e02d87bda9ed7ecf273a0b91f39f837662fb724f6605c6bc8df2782c",
+          "latencyMs": 575,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1660,
-              "cacheReadInputTokens": 1656
+              "inputTokens": 1737,
+              "cacheReadInputTokens": 1733
             },
             {
               "type": "response_end",
@@ -475,21 +559,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01NAwMFyYAqjuRmiTFYYuU8p",
+                    "id": "toolu_01Fhcps6C38u5NbRJ85tThZf",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1660,
-                  "cacheReadInputTokens": 1656,
+                  "inputTokens": 1737,
+                  "cacheReadInputTokens": 1733,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01NAwMFyYAqjuRmiTFYYuU8p",
+                    "id": "toolu_01Fhcps6C38u5NbRJ85tThZf",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -502,209 +586,233 @@
           ]
         },
         {
-          "requestHash": "dceaed7a6dbb9e71861578ad7b6895e7c8d3727d56c103026b5238b720441345",
-          "latencyMs": 1411,
+          "requestHash": "195a49fbbdab3c0862cb80ff7fec777071d0b598cbd99969adc5c461a9e73315",
+          "latencyMs": 2027,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2876,
-              "cacheReadInputTokens": 2874
+              "inputTokens": 3586,
+              "cacheReadInputTokens": 3584
             },
             {
               "type": "text_delta",
-              "text": "Alberto's Fraud"
+              "text": "Alberto's Fra"
             },
             {
               "type": "text_delta",
-              "text": " Detection Agent is"
+              "text": "ud Detection Agent is"
             },
             {
               "type": "text_delta",
-              "text": " deployed on"
+              "text": " de"
             },
             {
               "type": "text_delta",
-              "text": " an online event ticketing plat"
+              "text": "ployed and"
             },
             {
               "type": "text_delta",
-              "text": "form. It reviews newly"
+              "text": " works"
             },
             {
               "type": "text_delta",
-              "text": " published events and organizers,"
+              "text": " within"
             },
             {
               "type": "text_delta",
-              "text": " then g"
+              "text": " Satella, his"
             },
             {
               "type": "text_delta",
-              "text": "ives a human"
+              "text": " online event ticketing platform"
             },
             {
               "type": "text_delta",
-              "text": " admin an approve, reject"
+              "text": ".\n\n-"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " **What it does:** It re"
             },
             {
               "type": "text_delta",
-              "text": " or request-info recommendation"
+              "text": "views newly published events and organ"
             },
             {
               "type": "text_delta",
-              "text": " with"
+              "text": "izers,"
             },
             {
               "type": "text_delta",
-              "text": " its reasons. The"
+              "text": " then le"
             },
             {
               "type": "text_delta",
-              "text": " adm"
+              "text": "aves an \"approve / re"
             },
             {
               "type": "text_delta",
-              "text": "in mak"
+              "text": "ject / hold\" recommend"
             },
             {
               "type": "text_delta",
-              "text": "es the final decision."
+              "text": "ation with its reasons for a"
             },
             {
               "type": "text_delta",
-              "text": " The agent au"
+              "text": " human admin to"
             },
             {
               "type": "text_delta",
-              "text": "to-approves only when"
+              "text": " decide.\n- **Aut"
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": "onomy:**"
             },
             {
               "type": "text_delta",
-              "text": " evidence is verified in code"
+              "text": " Its approval policy is written"
             },
             {
               "type": "text_delta",
-              "text": ", and web sources can hold"
+              "text": " as code rather than a"
             },
             {
               "type": "text_delta",
-              "text": " a decision back but never approve"
+              "text": " prompt. It approves on"
             },
             {
               "type": "text_delta",
-              "text": " it.\n\nOn the re"
+              "text": " its own only when deterministic"
             },
             {
               "type": "text_delta",
-              "text": "ference e"
+              "text": " checks have verified the evid"
             },
             {
               "type": "text_delta",
-              "text": "val set (92 cases),"
+              "text": "ence.\n- **Results:"
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": "** On a"
             },
             {
               "type": "text_delta",
-              "text": " deployed model, Claude"
+              "text": " re"
             },
             {
               "type": "text_delta",
-              "text": " Haiku 5.5"
+              "text": "ference set of 92 off"
             },
             {
               "type": "text_delta",
-              "text": ", re"
+              "text": "line e"
             },
             {
               "type": "text_delta",
-              "text": "ached 92% accuracy"
+              "text": "val cases, the deployed"
             },
             {
               "type": "text_delta",
-              "text": ", appro"
+              "text": " model,"
             },
             {
               "type": "text_delta",
-              "text": "ved 0% of fraud"
+              "text": " Claude Haiku "
             },
             {
               "type": "text_delta",
-              "text": " cases ("
+              "text": "4"
             },
             {
               "type": "text_delta",
-              "text": "vers"
+              "text": ".5, reached"
             },
             {
               "type": "text_delta",
-              "text": "us 8% for the"
+              "text": " 92% accu"
             },
             {
               "type": "text_delta",
-              "text": " comparison set"
+              "text": "racy versus "
             },
             {
               "type": "text_delta",
-              "text": "up), and escalated "
+              "text": "68% for the ear"
             },
             {
               "type": "text_delta",
-              "text": "60% of cases to a"
+              "text": "lier setup."
             },
             {
               "type": "text_delta",
-              "text": " human ("
+              "text": " It approved 0%"
             },
             {
               "type": "text_delta",
-              "text": "versus 76%). Each"
+              "text": " of fraud versus"
             },
             {
               "type": "text_delta",
-              "text": " review costs about $0.002"
+              "text": " 8% before, and"
             },
             {
               "type": "text_delta",
-              "text": ". The"
+              "text": " about 60% of c"
             },
             {
               "type": "text_delta",
-              "text": " stack is TypeScript"
+              "text": "ases were escalated to"
             },
             {
               "type": "text_delta",
-              "text": ", PostgreSQL"
+              "text": " a human versus 76"
             },
             {
               "type": "text_delta",
-              "text": " and GCP."
+              "text": "%. Each review cost"
+            },
+            {
+              "type": "text_delta",
+              "text": "s roughly $0."
+            },
+            {
+              "type": "text_delta",
+              "text": "002.\n\nThe agent is"
+            },
+            {
+              "type": "text_delta",
+              "text": " built with Node.js,"
+            },
+            {
+              "type": "text_delta",
+              "text": " TypeScript, the"
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude API and GC"
+            },
+            {
+              "type": "text_delta",
+              "text": "P."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then gives a human admin an approve, reject, or request-info recommendation with its reasons. The admin makes the final decision. The agent auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve it.\n\nOn the reference eval set (92 cases), the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud cases (versus 8% for the comparison setup), and escalated 60% of cases to a human (versus 76%). Each review costs about $0.002. The stack is TypeScript, PostgreSQL and GCP.",
+                "text": "Alberto's Fraud Detection Agent is deployed and works within Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin to decide.\n- **Autonomy:** Its approval policy is written as code rather than a prompt. It approves on its own only when deterministic checks have verified the evidence.\n- **Results:** On a reference set of 92 offline eval cases, the deployed model, Claude Haiku 4.5, reached 92% accuracy versus 68% for the earlier setup. It approved 0% of fraud versus 8% before, and about 60% of cases were escalated to a human versus 76%. Each review costs roughly $0.002.\n\nThe agent is built with Node.js, TypeScript, the Claude API and GCP.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2876,
-                  "cacheReadInputTokens": 2874,
-                  "outputTokens": 240
+                  "inputTokens": 3586,
+                  "cacheReadInputTokens": 3584,
+                  "outputTokens": 284
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's Fraud Detection Agent is deployed on an online event ticketing platform. It reviews newly published events and organizers, then gives a human admin an approve, reject, or request-info recommendation with its reasons. The admin makes the final decision. The agent auto-approves only when the evidence is verified in code, and web sources can hold a decision back but never approve it.\n\nOn the reference eval set (92 cases), the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud cases (versus 8% for the comparison setup), and escalated 60% of cases to a human (versus 76%). Each review costs about $0.002. The stack is TypeScript, PostgreSQL and GCP."
+                    "text": "Alberto's Fraud Detection Agent is deployed and works within Satella, his online event ticketing platform.\n\n- **What it does:** It reviews newly published events and organizers, then leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin to decide.\n- **Autonomy:** Its approval policy is written as code rather than a prompt. It approves on its own only when deterministic checks have verified the evidence.\n- **Results:** On a reference set of 92 offline eval cases, the deployed model, Claude Haiku 4.5, reached 92% accuracy versus 68% for the earlier setup. It approved 0% of fraud versus 8% before, and about 60% of cases were escalated to a human versus 76%. Each review costs roughly $0.002.\n\nThe agent is built with Node.js, TypeScript, the Claude API and GCP."
                   }
                 ]
               }

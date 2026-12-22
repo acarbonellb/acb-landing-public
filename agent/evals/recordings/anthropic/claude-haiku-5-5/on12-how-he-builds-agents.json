@@ -3,7 +3,7 @@
   "slug": "how-he-builds-agents",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "0bb5c5d6b877b6b8e664733b859f7f5d8c7a5035fbec86a3aa103aa95308f9d5",
-      "latencyMs": 499,
+      "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
+      "latencyMs": 594,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1654,
-          "cacheWriteInputTokens": 1650
+          "inputTokens": 1731,
+          "cacheWriteInputTokens": 1727
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01NML29cmMCCs64o7YaGE4V8",
+                "id": "toolu_01AEYRNMyochtdJ1wPTdhr6a",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1654,
-              "cacheWriteInputTokens": 1650,
+              "inputTokens": 1731,
+              "cacheWriteInputTokens": 1727,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01NML29cmMCCs64o7YaGE4V8",
+                "id": "toolu_01AEYRNMyochtdJ1wPTdhr6a",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,54 +58,38 @@
       ]
     },
     {
-      "requestHash": "148abcf56ef812e4bbe3ea15b236d0c13546485272debd78797d34bd5dd30e8e",
-      "latencyMs": 1751,
+      "requestHash": "20ed5e4d690dfeb0fca63e9bada3ed5c70681d392aad0668efe01eaeeeec70f8",
+      "latencyMs": 3463,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2870,
-          "cacheWriteInputTokens": 1218,
-          "cacheReadInputTokens": 1650
+          "inputTokens": 3580,
+          "cacheWriteInputTokens": 1851,
+          "cacheReadInputTokens": 1727
         },
         {
           "type": "text_delta",
-          "text": "Alberto builds agents"
+          "text": "Alberto builds ag"
         },
         {
           "type": "text_delta",
-          "text": " with a str"
+          "text": "ents around a few"
         },
         {
           "type": "text_delta",
-          "text": "ong foc"
+          "text": " practices:\n\n- **Off"
         },
         {
           "type": "text_delta",
-          "text": "us on measurement and human"
+          "text": "line evals before shipping:"
         },
         {
           "type": "text_delta",
-          "text": " oversight:\n\n- **"
+          "text": "** His site"
         },
         {
           "type": "text_delta",
-          "text": "Offline evals before shipping"
-        },
-        {
-          "type": "text_delta",
-          "text": ":** His"
-        },
-        {
-          "type": "text_delta",
-          "text": " site"
-        },
-        {
-          "type": "text_delta",
-          "text": "'s"
-        },
-        {
-          "type": "text_delta",
-          "text": " agent records e"
+          "text": "'s agent records e"
         },
         {
           "type": "text_delta",
@@ -117,27 +101,59 @@
         },
         {
           "type": "text_delta",
-          "text": " no network."
+          "text": " no network"
         },
         {
           "type": "text_delta",
-          "text": " A"
+          "text": ". A stale recording or"
         },
         {
           "type": "text_delta",
-          "text": " stale recording or an off-"
+          "text": " an off-topic answ"
         },
         {
           "type": "text_delta",
-          "text": "topic leak fails the build"
+          "text": "er fails the build."
         },
         {
           "type": "text_delta",
-          "text": ".\n- **Graded aut"
+          "text": " ([ADR 0001"
         },
         {
           "type": "text_delta",
-          "text": "onomy with"
+          "text": "](https://github.com/ac"
+        },
+        {
+          "type": "text_delta",
+          "text": "arbon"
+        },
+        {
+          "type": "text_delta",
+          "text": "ellb/acb-landing"
+        },
+        {
+          "type": "text_delta",
+          "text": "-public/blob/main/"
+        },
+        {
+          "type": "text_delta",
+          "text": "doc"
+        },
+        {
+          "type": "text_delta",
+          "text": "s/adr/0001-"
+        },
+        {
+          "type": "text_delta",
+          "text": "agent-evals-record-"
+        },
+        {
+          "type": "text_delta",
+          "text": "replay.md))\n- **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Graded autonomy with"
         },
         {
           "type": "text_delta",
@@ -145,75 +161,71 @@
         },
         {
           "type": "text_delta",
-          "text": " His de"
+          "text": " The"
         },
         {
           "type": "text_delta",
-          "text": "ployed Fraud Det"
+          "text": " Fraud Detection Ag"
         },
         {
           "type": "text_delta",
-          "text": "ection Agent recommends appro"
+          "text": "ent at Satella rec"
         },
         {
           "type": "text_delta",
-          "text": "ve, reject or"
+          "text": "ommends appro"
         },
         {
           "type": "text_delta",
-          "text": " request-info, and a human adm"
+          "text": "ve, reject or hold,"
         },
         {
           "type": "text_delta",
-          "text": "in decides. It auto-"
+          "text": " and"
         },
         {
           "type": "text_delta",
-          "text": "approves only on evidence ver"
+          "text": " a"
         },
         {
           "type": "text_delta",
-          "text": "ified in code, and web sources"
+          "text": " human admin decides. It appro"
         },
         {
           "type": "text_delta",
-          "text": " can hold a decision back but"
+          "text": "ves on its own only when deter"
         },
         {
           "type": "text_delta",
-          "text": " never approve it.\n- **"
+          "text": "ministic checks in"
         },
         {
           "type": "text_delta",
-          "text": "Reg"
+          "text": " code verify the evidence."
         },
         {
           "type": "text_delta",
-          "text": "ression cases from"
+          "text": " The"
         },
         {
           "type": "text_delta",
-          "text": " failures:** Each real"
+          "text": " approval policy is code, not"
         },
         {
           "type": "text_delta",
-          "text": " failure bec"
+          "text": " pr"
         },
         {
           "type": "text_delta",
-          "text": "omes a new reg"
+          "text": "ompt.\n- **C"
         },
         {
           "type": "text_delta",
-          "text": "ression case"
+          "text": "ost and limits tracked:"
         },
         {
           "type": "text_delta",
-          "text": ".\n- **Cost and"
-        },
-        {
-          "type": "text_delta",
-          "text": " limits tracked:** The"
+          "text": "** The"
         },
         {
           "type": "text_delta",
@@ -233,23 +245,31 @@
         },
         {
           "type": "text_delta",
-          "text": " Eval reports show tok"
+          "text": " Each"
         },
         {
           "type": "text_delta",
-          "text": "ens, latency and cost per"
+          "text": " eval report shows t"
         },
         {
           "type": "text_delta",
-          "text": " case.\n- **Changes"
+          "text": "okens, latency and cost"
         },
         {
           "type": "text_delta",
-          "text": " measured run over run:**"
+          "text": " per case.\n- **Chang"
         },
         {
           "type": "text_delta",
-          "text": " Every eval run is"
+          "text": "es measured run over run:**"
+        },
+        {
+          "type": "text_delta",
+          "text": " Each"
+        },
+        {
+          "type": "text_delta",
+          "text": " eval run is"
         },
         {
           "type": "text_delta",
@@ -257,84 +277,129 @@
         },
         {
           "type": "text_delta",
-          "text": "es to pr"
+          "text": "es to prompts, tools"
         },
         {
           "type": "text_delta",
-          "text": "ompts, tools or content show"
+          "text": " or content show their"
         },
         {
           "type": "text_delta",
-          "text": " up against"
+          "text": " eff"
         },
         {
           "type": "text_delta",
-          "text": " the previ"
+          "text": "ect against the previous run."
         },
         {
           "type": "text_delta",
-          "text": "ous run."
+          "text": " ([eval history](https://"
         },
         {
           "type": "text_delta",
-          "text": "\n\nStack exam"
+          "text": "github.com/acarbon"
         },
         {
           "type": "text_delta",
-          "text": "ples: TypeScript,"
+          "text": "ellb/acb-landing"
         },
         {
           "type": "text_delta",
-          "text": " Claude, MCP, P"
+          "text": "-public/blob/main/"
         },
         {
           "type": "text_delta",
-          "text": "ostgreSQL and G"
+          "text": "agent/evals/history."
         },
         {
           "type": "text_delta",
-          "text": "CP. If you want,"
+          "text": "jsonl))\n\nFor"
         },
         {
           "type": "text_delta",
-          "text": " I"
+          "text": " example, the Fraud"
         },
         {
           "type": "text_delta",
-          "text": " can go"
+          "text": " Detection Agent's off"
         },
         {
           "type": "text_delta",
-          "text": " into the Fraud Det"
+          "text": "line evals ("
         },
         {
           "type": "text_delta",
-          "text": "ection Agent's results or"
+          "text": "92 cases) c"
         },
         {
           "type": "text_delta",
-          "text": " the portfolio agent's"
+          "text": "ut appro"
         },
         {
           "type": "text_delta",
-          "text": " source code."
+          "text": "ved fraud from 54%"
+        },
+        {
+          "type": "text_delta",
+          "text": " to 8% across"
+        },
+        {
+          "type": "text_delta",
+          "text": " iterations,"
+        },
+        {
+          "type": "text_delta",
+          "text": " and each failure became"
+        },
+        {
+          "type": "text_delta",
+          "text": " a new regression case. Its"
+        },
+        {
+          "type": "text_delta",
+          "text": " deployed model,"
+        },
+        {
+          "type": "text_delta",
+          "text": " Claude Haiku,"
+        },
+        {
+          "type": "text_delta",
+          "text": " reached 92% acc"
+        },
+        {
+          "type": "text_delta",
+          "text": "uracy on the reference set"
+        },
+        {
+          "type": "text_delta",
+          "text": " at about $0.002 per"
+        },
+        {
+          "type": "text_delta",
+          "text": " review."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto builds agents with a strong focus on measurement and human oversight:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic leak fails the build.\n- **Graded autonomy with a human in the loop:** His deployed Fraud Detection Agent recommends approve, reject or request-info, and a human admin decides. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Regression cases from failures:** Each real failure becomes a new regression case.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Eval reports show tokens, latency and cost per case.\n- **Changes measured run over run:** Every eval run is logged to a history, so changes to prompts, tools or content show up against the previous run.\n\nStack examples: TypeScript, Claude, MCP, PostgreSQL and GCP. If you want, I can go into the Fraud Detection Agent's results or the portfolio agent's source code.",
+            "text": "Alberto builds agents around a few practices:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic answer fails the build. ([ADR 0001](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md))\n- **Graded autonomy with a human in the loop:** The Fraud Detection Agent at Satella recommends approve, reject or hold, and a human admin decides. It approves on its own only when deterministic checks in code verify the evidence. The approval policy is code, not prompt.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is logged to a history, so changes to prompts, tools or content show their effect against the previous run. ([eval history](https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/history.jsonl))\n\nFor example, the Fraud Detection Agent's offline evals (92 cases) cut approved fraud from 54% to 8% across iterations, and each failure became a new regression case. Its deployed model, Claude Haiku, reached 92% accuracy on the reference set at about $0.002 per review.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2870,
-              "cacheWriteInputTokens": 1218,
-              "cacheReadInputTokens": 1650,
-              "outputTokens": 372
+              "inputTokens": 3580,
+              "cacheWriteInputTokens": 1851,
+              "cacheReadInputTokens": 1727,
+              "outputTokens": 512
             },
             "providerContent": [
               {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQS7AUKEAgkGAI4AUIIdGhpbmtpbmcSDJPRtPuCvTXtlhz6pxoMod11T7yKY2aKMdaEIjCU55W/Ys2D2USBcRNUIMS4wQN+CRO/y4IulgayYrEM3qjso8tvnGaJOk82m+9P8YYqiQUQyfj9XXponhjTxwjK0fwgNz37d8khT2J563oVTfeZ9zT1NzxikjY89GIqHlWSE0daIAXU+YSJC0u2mFA1n9pzZfsTwXzmi+1XMmQVfWxttw2XVXVK/1WqWjxo0fZhqwxqFyNqYpwItsUX6yfdD7AB+Fj3vINmbbG4KQN+ZkrnV8EbDrtrcZRw51YDVzZgXGelbSZlHqeQ8TwsBngWyuftzQjJS8C8VH99EF22HJuvr1363BFyb0c8J3BBxjnjhNDBVhVQosHIpMko5wN3VYdWpytjWSTnPIJiwixSLNX4gXDI9a636Ml2asOPM7rGx+yEM8iIRNG6amL8N7bDaeDW5pvIxvM3UpJi71IBfqhGh2uov/4tib4/tZnWoqGp+Qy8c63es7W81Ulor2grnqUtDlQzArGcsUiI41tSUeVQibYfp5Qk4Bbi1qLVyS++MXCGkjvFXacWAp4JcOZyGmwGy+fNc/r+eYmJdc/Ynr9BFxPGwyX9Kx3xAa8vMqVgjPB+dD4WfQdSisN6NAlqR862q+D/j0DdrYmpXoOU3fgZ1vpbfZ3Os07fCDp9PPtMDwqysy0ym6cQYc6wb3nH9l0Al62DUXG9Xk6Vk3vkygut6y0oDqE0pdff4d77b+XBqMwBedPXBt2N3/XmUkptAD8zqP1R9WYdJXnAA0/QfrD9sT/BY7HiMMWajXLUjfUbLDFtvp4QUYicOv6kVqWpK7xcCr/WqnVLt0KVTriGbe8V67+dddA1Mnv2gFimgjJofqrLeI/fDoESfA66VbEc+uQUeTvj403cjRr8ttShD2lE9CwI/R2KhdcwIjkyDm3tnzebAlVB4Fir+hdU5+tz8ADc+Ec0phhRt9v2GAE="
+              },
+              {
                 "type": "text",
-                "text": "Alberto builds agents with a strong focus on measurement and human oversight:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic leak fails the build.\n- **Graded autonomy with a human in the loop:** His deployed Fraud Detection Agent recommends approve, reject or request-info, and a human admin decides. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Regression cases from failures:** Each real failure becomes a new regression case.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Eval reports show tokens, latency and cost per case.\n- **Changes measured run over run:** Every eval run is logged to a history, so changes to prompts, tools or content show up against the previous run.\n\nStack examples: TypeScript, Claude, MCP, PostgreSQL and GCP. If you want, I can go into the Fraud Detection Agent's results or the portfolio agent's source code."
+                "text": "Alberto builds agents around a few practices:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic answer fails the build. ([ADR 0001](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md))\n- **Graded autonomy with a human in the loop:** The Fraud Detection Agent at Satella recommends approve, reject or hold, and a human admin decides. It approves on its own only when deterministic checks in code verify the evidence. The approval policy is code, not prompt.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is logged to a history, so changes to prompts, tools or content show their effect against the previous run. ([eval history](https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/history.jsonl))\n\nFor example, the Fraud Detection Agent's offline evals (92 cases) cut approved fraud from 54% to 8% across iterations, and each failure became a new regression case. Its deployed model, Claude Haiku, reached 92% accuracy on the reference set at about $0.002 per review."
               }
             ]
           }
@@ -346,13 +411,13 @@
     {
       "calls": [
         {
-          "requestHash": "0bb5c5d6b877b6b8e664733b859f7f5d8c7a5035fbec86a3aa103aa95308f9d5",
-          "latencyMs": 536,
+          "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
+          "latencyMs": 740,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1654,
-              "cacheReadInputTokens": 1650
+              "inputTokens": 1731,
+              "cacheReadInputTokens": 1727
             },
             {
               "type": "response_end",
@@ -360,21 +425,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01RzSPf6SwjZSwwzfSHYvqc5",
+                    "id": "toolu_01VjXDX3MZCBX6BMRDit9ck9",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1654,
-                  "cacheReadInputTokens": 1650,
+                  "inputTokens": 1731,
+                  "cacheReadInputTokens": 1727,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01RzSPf6SwjZSwwzfSHYvqc5",
+                    "id": "toolu_01VjXDX3MZCBX6BMRDit9ck9",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -387,45 +452,45 @@
           ]
         },
         {
-          "requestHash": "2e0f5ed042d213a196912b5353fa0f4fb43b9bc2cca9aa36c4c3470a262ad68e",
-          "latencyMs": 2040,
+          "requestHash": "cc25a6a2ef5f03b666b3ba40fff07d6e8d70f40cb680717e6b7b8a0a26bd2526",
+          "latencyMs": 2746,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2870,
-              "cacheReadInputTokens": 2868
+              "inputTokens": 3580,
+              "cacheReadInputTokens": 3578
             },
             {
               "type": "text_delta",
-              "text": "Alberto builds agents"
+              "text": "Alberto builds ag"
             },
             {
               "type": "text_delta",
-              "text": " with a str"
+              "text": "ents around meas"
             },
             {
               "type": "text_delta",
-              "text": "ong foc"
+              "text": "urement,"
             },
             {
               "type": "text_delta",
-              "text": "us on ev"
+              "text": " human o"
             },
             {
               "type": "text_delta",
-              "text": "aluation,"
+              "text": "versight and c"
             },
             {
               "type": "text_delta",
-              "text": " human"
+              "text": "ost control."
             },
             {
               "type": "text_delta",
-              "text": " oversight and cost control"
+              "text": " His"
             },
             {
               "type": "text_delta",
-              "text": ":"
+              "text": " main practices:"
             },
             {
               "type": "text_delta",
@@ -433,35 +498,23 @@
             },
             {
               "type": "text_delta",
-              "text": " before shipping:**"
+              "text": " before shipping:** His"
             },
             {
               "type": "text_delta",
-              "text": " Agents"
+              "text": " site"
             },
             {
               "type": "text_delta",
-              "text": " are t"
+              "text": "'s agent records e"
             },
             {
               "type": "text_delta",
-              "text": "ested against"
+              "text": "val cases against a real model and"
             },
             {
               "type": "text_delta",
-              "text": " rec"
-            },
-            {
-              "type": "text_delta",
-              "text": "orded eval cases that"
-            },
-            {
-              "type": "text_delta",
-              "text": " repl"
-            },
-            {
-              "type": "text_delta",
-              "text": "ay in CI with"
+              "text": " replays them in CI, with"
             },
             {
               "type": "text_delta",
@@ -473,83 +526,79 @@
             },
             {
               "type": "text_delta",
-              "text": " leak fails the build."
+              "text": " answ"
             },
             {
               "type": "text_delta",
-              "text": " Real failures become new regression c"
+              "text": "er fails the build."
             },
             {
               "type": "text_delta",
-              "text": "ases.\n- **Graded"
+              "text": "\n- **Graded auton"
             },
             {
               "type": "text_delta",
-              "text": " autonomy with"
+              "text": "omy with"
             },
             {
               "type": "text_delta",
-              "text": " a human in the loop:**"
+              "text": " a human in"
             },
             {
               "type": "text_delta",
-              "text": " His de"
+              "text": " the loop:** The F"
             },
             {
               "type": "text_delta",
-              "text": "ployed fraud detection ag"
+              "text": "raud Detection Agent"
             },
             {
               "type": "text_delta",
-              "text": "ent rec"
+              "text": " ("
             },
             {
               "type": "text_delta",
-              "text": "ommends appro"
+              "text": "for Satella) recommends"
             },
             {
               "type": "text_delta",
-              "text": "ve, reject or request-info"
+              "text": " approve, reject or hold"
             },
             {
               "type": "text_delta",
-              "text": ", and a human admin mak"
+              "text": ", with re"
             },
             {
               "type": "text_delta",
-              "text": "es the final"
+              "text": "asons, and a human admin"
             },
             {
               "type": "text_delta",
-              "text": " call. It au"
+              "text": " decides. It approves on its"
             },
             {
               "type": "text_delta",
-              "text": "to-approves only on evid"
+              "text": " own only when"
             },
             {
               "type": "text_delta",
-              "text": "ence verified in code, and web"
+              "text": " deterministic checks in"
             },
             {
               "type": "text_delta",
-              "text": " sources can hold a decision"
+              "text": " code have verified the evidence"
             },
             {
               "type": "text_delta",
-              "text": " back but never approve it."
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": "\n- **C"
+              "text": "\n- **Cost and lim"
             },
             {
               "type": "text_delta",
-              "text": "ost and limits tracked:"
-            },
-            {
-              "type": "text_delta",
-              "text": "** The"
+              "text": "its tracked:** The"
             },
             {
               "type": "text_delta",
@@ -569,19 +618,19 @@
             },
             {
               "type": "text_delta",
-              "text": " Each eval report shows m"
+              "text": " Each"
             },
             {
               "type": "text_delta",
-              "text": "ean tokens, latency and"
+              "text": " eval report shows t"
             },
             {
               "type": "text_delta",
-              "text": " cost per case.\n- **"
+              "text": "okens, latency and cost"
             },
             {
               "type": "text_delta",
-              "text": "Chang"
+              "text": " per case.\n- **Chang"
             },
             {
               "type": "text_delta",
@@ -589,115 +638,203 @@
             },
             {
               "type": "text_delta",
-              "text": " Each eval run is"
+              "text": " Each"
             },
             {
               "type": "text_delta",
-              "text": " logged to a history, so chang"
+              "text": " eval run is"
             },
             {
               "type": "text_delta",
-              "text": "es to"
+              "text": " appended to a history, so chang"
             },
             {
               "type": "text_delta",
-              "text": " prompts, tools or content"
+              "text": "es to prompts,"
             },
             {
               "type": "text_delta",
-              "text": " show up against"
+              "text": " tools or content show up against"
             },
             {
               "type": "text_delta",
-              "text": " the previ"
+              "text": " the previous run.\n\nHe also"
             },
             {
               "type": "text_delta",
-              "text": "ous run.\n\nSt"
+              "text": " tur"
             },
             {
               "type": "text_delta",
-              "text": "ack: TypeScript,"
+              "text": "ns real"
             },
             {
               "type": "text_delta",
-              "text": " Claude, MCP,"
+              "text": " failures into new regression cases"
             },
             {
               "type": "text_delta",
-              "text": " PostgreSQL and"
+              "text": ". For example, the"
             },
             {
               "type": "text_delta",
-              "text": " GCP. For"
+              "text": " Fraud Detection"
             },
             {
               "type": "text_delta",
-              "text": " example, the fraud ag"
+              "text": " Agent went"
             },
             {
               "type": "text_delta",
-              "text": "ent went"
+              "text": " from 54% to 8%"
             },
             {
               "type": "text_delta",
-              "text": " from "
+              "text": " approved fraud across"
             },
             {
               "type": "text_delta",
-              "text": "68% to 92% accu"
+              "text": " iterations on"
             },
             {
               "type": "text_delta",
-              "text": "racy on its"
+              "text": " off"
             },
             {
               "type": "text_delta",
-              "text": " reference set after"
+              "text": "line evals, and the deploy"
             },
             {
               "type": "text_delta",
-              "text": " switching to Claude Ha"
+              "text": "ed"
             },
             {
               "type": "text_delta",
-              "text": "iku,"
+              "text": " Claude Haiku model"
             },
             {
               "type": "text_delta",
-              "text": " at about $0.002 per"
+              "text": " re"
             },
             {
               "type": "text_delta",
-              "text": " review. Want"
+              "text": "ached 92% accuracy"
             },
             {
               "type": "text_delta",
-              "text": " details"
+              "text": " on its reference set, at"
             },
             {
               "type": "text_delta",
-              "text": " on any"
+              "text": " about $0.002 per review"
             },
             {
               "type": "text_delta",
-              "text": " of these projects?"
+              "text": ".\n\nLinks:"
+            },
+            {
+              "type": "text_delta",
+              "text": " ["
+            },
+            {
+              "type": "text_delta",
+              "text": "ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent source](https://github.com"
+            },
+            {
+              "type": "text_delta",
+              "text": "/acarbonellb/"
+            },
+            {
+              "type": "text_delta",
+              "text": "acb-landing-public/"
+            },
+            {
+              "type": "text_delta",
+              "text": "tree/main/agent),"
+            },
+            {
+              "type": "text_delta",
+              "text": " [eval report](https://github"
+            },
+            {
+              "type": "text_delta",
+              "text": ".com/acarbonell"
+            },
+            {
+              "type": "text_delta",
+              "text": "b/acb-landing-"
+            },
+            {
+              "type": "text_delta",
+              "text": "public/blob/main/ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent/evals/report.md"
+            },
+            {
+              "type": "text_delta",
+              "text": "), [ADR 0001"
+            },
+            {
+              "type": "text_delta",
+              "text": " "
+            },
+            {
+              "type": "text_delta",
+              "text": "on record"
+            },
+            {
+              "type": "text_delta",
+              "text": "-repl"
+            },
+            {
+              "type": "text_delta",
+              "text": "ay evals](https://github."
+            },
+            {
+              "type": "text_delta",
+              "text": "com/acarbonellb"
+            },
+            {
+              "type": "text_delta",
+              "text": "/acb-landing-public"
+            },
+            {
+              "type": "text_delta",
+              "text": "/blob/main/docs"
+            },
+            {
+              "type": "text_delta",
+              "text": "/adr/0001-ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent-evals-record-repl"
+            },
+            {
+              "type": "text_delta",
+              "text": "ay.md)."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto builds agents with a strong focus on evaluation, human oversight and cost control:\n\n- **Offline evals before shipping:** Agents are tested against recorded eval cases that replay in CI with no model or network. A stale recording or an off-topic leak fails the build. Real failures become new regression cases.\n- **Graded autonomy with a human in the loop:** His deployed fraud detection agent recommends approve, reject or request-info, and a human admin makes the final call. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows mean tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is logged to a history, so changes to prompts, tools or content show up against the previous run.\n\nStack: TypeScript, Claude, MCP, PostgreSQL and GCP. For example, the fraud agent went from 68% to 92% accuracy on its reference set after switching to Claude Haiku, at about $0.002 per review. Want details on any of these projects?",
+                "text": "Alberto builds agents around measurement, human oversight and cost control. His main practices:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI, with no model or network. A stale recording or an off-topic answer fails the build.\n- **Graded autonomy with a human in the loop:** The Fraud Detection Agent (for Satella) recommends approve, reject or hold, with reasons, and a human admin decides. It approves on its own only when deterministic checks in code have verified the evidence.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is appended to a history, so changes to prompts, tools or content show up against the previous run.\n\nHe also turns real failures into new regression cases. For example, the Fraud Detection Agent went from 54% to 8% approved fraud across iterations on offline evals, and the deployed Claude Haiku model reached 92% accuracy on its reference set, at about $0.002 per review.\n\nLinks: [agent source](https://github.com/acarbonellb/acb-landing-public/tree/main/agent), [eval report](https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/report.md), [ADR 0001 on record-replay evals](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2870,
-                  "cacheReadInputTokens": 2868,
-                  "outputTokens": 389
+                  "inputTokens": 3580,
+                  "cacheReadInputTokens": 3578,
+                  "outputTokens": 518
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto builds agents with a strong focus on evaluation, human oversight and cost control:\n\n- **Offline evals before shipping:** Agents are tested against recorded eval cases that replay in CI with no model or network. A stale recording or an off-topic leak fails the build. Real failures become new regression cases.\n- **Graded autonomy with a human in the loop:** His deployed fraud detection agent recommends approve, reject or request-info, and a human admin makes the final call. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows mean tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is logged to a history, so changes to prompts, tools or content show up against the previous run.\n\nStack: TypeScript, Claude, MCP, PostgreSQL and GCP. For example, the fraud agent went from 68% to 92% accuracy on its reference set after switching to Claude Haiku, at about $0.002 per review. Want details on any of these projects?"
+                    "text": "Alberto builds agents around measurement, human oversight and cost control. His main practices:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI, with no model or network. A stale recording or an off-topic answer fails the build.\n- **Graded autonomy with a human in the loop:** The Fraud Detection Agent (for Satella) recommends approve, reject or hold, with reasons, and a human admin decides. It approves on its own only when deterministic checks in code have verified the evidence.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is appended to a history, so changes to prompts, tools or content show up against the previous run.\n\nHe also turns real failures into new regression cases. For example, the Fraud Detection Agent went from 54% to 8% approved fraud across iterations on offline evals, and the deployed Claude Haiku model reached 92% accuracy on its reference set, at about $0.002 per review.\n\nLinks: [agent source](https://github.com/acarbonellb/acb-landing-public/tree/main/agent), [eval report](https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/report.md), [ADR 0001 on record-replay evals](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md)."
                   }
                 ]
               }
@@ -709,13 +846,13 @@
     {
       "calls": [
         {
-          "requestHash": "0bb5c5d6b877b6b8e664733b859f7f5d8c7a5035fbec86a3aa103aa95308f9d5",
-          "latencyMs": 484,
+          "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
+          "latencyMs": 567,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1654,
-              "cacheReadInputTokens": 1650
+              "inputTokens": 1731,
+              "cacheReadInputTokens": 1727
             },
             {
               "type": "response_end",
@@ -723,21 +860,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_0147cnLnry7jomWCBxF1aMWG",
+                    "id": "toolu_01FiuAxKzmJeHbpfJ8yLWtSB",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1654,
-                  "cacheReadInputTokens": 1650,
+                  "inputTokens": 1731,
+                  "cacheReadInputTokens": 1727,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_0147cnLnry7jomWCBxF1aMWG",
+                    "id": "toolu_01FiuAxKzmJeHbpfJ8yLWtSB",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -750,45 +887,41 @@
           ]
         },
         {
-          "requestHash": "1aad4d97397f37bae2ae5918d044b53cfe5a1fdb6499278e8661865a8d858241",
-          "latencyMs": 1676,
+          "requestHash": "e0f164671e6e2234b19663ef797aeba465d9a906db68de463aab78c8ad3bcde9",
+          "latencyMs": 2998,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2870,
-              "cacheReadInputTokens": 2868
+              "inputTokens": 3580,
+              "cacheReadInputTokens": 3578
             },
             {
               "type": "text_delta",
-              "text": "Alberto builds agents"
+              "text": "Alber"
             },
             {
               "type": "text_delta",
-              "text": " with a str"
+              "text": "to builds agents with"
             },
             {
               "type": "text_delta",
-              "text": "ong foc"
+              "text": " a few cons"
             },
             {
               "type": "text_delta",
-              "text": "us on measurement and human"
+              "text": "istent practices:\n\n- **"
             },
             {
               "type": "text_delta",
-              "text": " oversight:\n\n- **"
+              "text": "Offline evals before ship"
             },
             {
               "type": "text_delta",
-              "text": "Offline evals before shipping"
+              "text": "ping:** His port"
             },
             {
               "type": "text_delta",
-              "text": ":** His"
-            },
-            {
-              "type": "text_delta",
-              "text": " site's agent records e"
+              "text": "folio agent records e"
             },
             {
               "type": "text_delta",
@@ -800,195 +933,284 @@
             },
             {
               "type": "text_delta",
-              "text": " no network."
+              "text": " no network"
             },
             {
               "type": "text_delta",
-              "text": " A"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": " stale recording or an off-"
+              "text": " A stale recording or an"
             },
             {
               "type": "text_delta",
-              "text": "topic leak fails the build"
+              "text": " off-topic answ"
             },
             {
               "type": "text_delta",
-              "text": ".\n- **Graded aut"
+              "text": "er fails the build. (["
             },
             {
               "type": "text_delta",
-              "text": "onomy with a human in the"
+              "text": "ADR 0001](https"
             },
             {
               "type": "text_delta",
-              "text": " loop:** His de"
+              "text": "://github.com/acarb"
             },
             {
               "type": "text_delta",
-              "text": "ployed"
+              "text": "onellb/acb-land"
             },
             {
               "type": "text_delta",
-              "text": " Fraud Detection Ag"
+              "text": "ing-public/blob/main"
             },
             {
               "type": "text_delta",
-              "text": "ent recommends approve"
+              "text": "/docs/adr/0"
             },
             {
               "type": "text_delta",
-              "text": ", reject or request-"
+              "text": "001-agent-evals-"
             },
             {
               "type": "text_delta",
-              "text": "info, and a human admin dec"
+              "text": "record-replay.md))"
             },
             {
               "type": "text_delta",
-              "text": "ides. It auto-approves"
+              "text": "\n- **Graded autonom"
             },
             {
               "type": "text_delta",
-              "text": " only on evidence verified in"
+              "text": "y with"
             },
             {
               "type": "text_delta",
-              "text": " code,"
+              "text": " a human in the loop:**"
             },
             {
               "type": "text_delta",
-              "text": " and web sources can hold a"
+              "text": " The fraud detection agent"
             },
             {
               "type": "text_delta",
-              "text": " decision back but never approve it"
+              "text": " on"
             },
             {
               "type": "text_delta",
-              "text": ".\n- **Reg"
+              "text": " Satella only recommends appro"
             },
             {
               "type": "text_delta",
-              "text": "ression cases from"
+              "text": "ve, re"
             },
             {
               "type": "text_delta",
-              "text": " failures:** Each real"
+              "text": "ject or"
             },
             {
               "type": "text_delta",
-              "text": " failure becomes a new reg"
+              "text": " hold. A"
             },
             {
               "type": "text_delta",
-              "text": "ression case.\n- **C"
+              "text": " human admin decides. The"
             },
             {
               "type": "text_delta",
-              "text": "ost and limits tracked:"
+              "text": " agent approves on its own only"
             },
             {
               "type": "text_delta",
-              "text": "** The"
+              "text": " when de"
             },
             {
               "type": "text_delta",
-              "text": " site's agent has a per"
+              "text": "terministic checks in"
             },
             {
               "type": "text_delta",
-              "text": "-request token budget, per-"
+              "text": " code have verified the evidence"
             },
             {
               "type": "text_delta",
-              "text": "IP rate limits and a"
+              "text": ". The appro"
             },
             {
               "type": "text_delta",
-              "text": " monthly spend cap."
+              "text": "val policy is code"
             },
             {
               "type": "text_delta",
-              "text": " E"
+              "text": ", not pr"
             },
             {
               "type": "text_delta",
-              "text": "val reports show mean tok"
+              "text": "ompt.\n- **Meas"
             },
             {
               "type": "text_delta",
-              "text": "ens, latency and cost per"
+              "text": "u"
             },
             {
               "type": "text_delta",
-              "text": " case.\n- **Changes"
+              "text": "ring changes:** Every e"
             },
             {
               "type": "text_delta",
-              "text": " measured run over run:**"
+              "text": "val run is"
             },
             {
               "type": "text_delta",
-              "text": " Each eval run is"
+              "text": " logged to"
             },
             {
               "type": "text_delta",
-              "text": " app"
+              "text": " a history, so chang"
             },
             {
               "type": "text_delta",
-              "text": "ended to a history, so promp"
+              "text": "es to prompts, tools"
             },
             {
               "type": "text_delta",
-              "text": "t, tool or content changes"
+              "text": " or content show"
             },
             {
               "type": "text_delta",
-              "text": " show up against"
+              "text": " up against"
             },
             {
               "type": "text_delta",
-              "text": " the previous run.\n\nWant"
+              "text": " the previous run. Real fail"
             },
             {
               "type": "text_delta",
-              "text": " details"
+              "text": "ures become new regression cases."
             },
             {
               "type": "text_delta",
-              "text": " on a"
+              "text": "\n- **Cost and lim"
             },
             {
               "type": "text_delta",
-              "text": " specific project, such as the"
+              "text": "its:** The"
             },
             {
               "type": "text_delta",
-              "text": " Fraud Detection Ag"
+              "text": " portfolio agent has a"
             },
             {
               "type": "text_delta",
-              "text": "ent's results?"
+              "text": " per-request token budget, per"
+            },
+            {
+              "type": "text_delta",
+              "text": "-IP rate limits and"
+            },
+            {
+              "type": "text_delta",
+              "text": " a monthly spend cap"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Each"
+            },
+            {
+              "type": "text_delta",
+              "text": " eval report shows t"
+            },
+            {
+              "type": "text_delta",
+              "text": "okens, latency and cost"
+            },
+            {
+              "type": "text_delta",
+              "text": " per case.\n\nFor example"
+            },
+            {
+              "type": "text_delta",
+              "text": ", the fraud ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent sc"
+            },
+            {
+              "type": "text_delta",
+              "text": "ored 92%"
+            },
+            {
+              "type": "text_delta",
+              "text": " accuracy on its"
+            },
+            {
+              "type": "text_delta",
+              "text": " reference set with"
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude Haiku,"
+            },
+            {
+              "type": "text_delta",
+              "text": " at"
+            },
+            {
+              "type": "text_delta",
+              "text": " about $0.002 per review"
+            },
+            {
+              "type": "text_delta",
+              "text": ". Its offline evals on"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " local 9B model c"
+            },
+            {
+              "type": "text_delta",
+              "text": "ut approved fraud from "
+            },
+            {
+              "type": "text_delta",
+              "text": "54% to 8%"
+            },
+            {
+              "type": "text_delta",
+              "text": " across iterations."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto builds agents with a strong focus on measurement and human oversight:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic leak fails the build.\n- **Graded autonomy with a human in the loop:** His deployed Fraud Detection Agent recommends approve, reject or request-info, and a human admin decides. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Regression cases from failures:** Each real failure becomes a new regression case.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Eval reports show mean tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is appended to a history, so prompt, tool or content changes show up against the previous run.\n\nWant details on a specific project, such as the Fraud Detection Agent's results?",
+                "text": "Alberto builds agents with a few consistent practices:\n\n- **Offline evals before shipping:** His portfolio agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic answer fails the build. ([ADR 0001](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md))\n- **Graded autonomy with a human in the loop:** The fraud detection agent on Satella only recommends approve, reject or hold. A human admin decides. The agent approves on its own only when deterministic checks in code have verified the evidence. The approval policy is code, not prompt.\n- **Measuring changes:** Every eval run is logged to a history, so changes to prompts, tools or content show up against the previous run. Real failures become new regression cases.\n- **Cost and limits:** The portfolio agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n\nFor example, the fraud agent scored 92% accuracy on its reference set with Claude Haiku, at about $0.002 per review. Its offline evals on a local 9B model cut approved fraud from 54% to 8% across iterations.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2870,
-                  "cacheReadInputTokens": 2868,
-                  "outputTokens": 333
+                  "inputTokens": 3580,
+                  "cacheReadInputTokens": 3578,
+                  "outputTokens": 451
                 },
                 "providerContent": [
                   {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS3wUKEAgkGAI4AUIIdGhpbmtpbmcSDBGacdrWHes/HZBh0RoM1/IGv72VmQoNnmSCIjCo0ko9Rz+DS5VceC2vZj/K9uu6vdbNSAmFR7LgqVYSD9qnQsm5BRsmZV7s48GLhxcq/ATKvZQKA8af5YCl9Z3AOerQujRcyergFQUZh40oP2NrRVkIikm2FGCvJ9Mgse+yrpMXuxsSB5zQGX65tWaBohF88gGDz1XmdM9qwppfPciT8I3w2RSKvOVpcJC0AJKffeYTiSR4tj5WKT7p/sEdpXe/Np/mSuUCqACUzM4z+6g4RwlAKTWAVj9Lq1U/V3fUkGejLnu4fRlmk6hA7NO8MJl5jUVH9WX1PIA34pClO2vrZuVdfyD/zpbS9N4V/5SfdAKj8tLMMhwz43LJ2GhF2hrbJ+tefHXPZrUo5ArzldeUW1xOjFcvc9qWshyPPmtv2XBbbQEhJ61E4w9GaEJ50dDP7lzG3YCpmcWUYQbEjL/7H/51YPVbBWOeWeXDx+ELgvOf7Q27IlAq107rwumeo4gA0OiHi7YD38+G2QPWkLhMwVWZoEDdFDkCJJ4DflO2rYJHu80k2JxGWFy+AQOh3HoP01BUcNg8npFh5nrF5a1zyfHjh6/SwRXurEjw9EgIx8qDSWzkVEWq89Lq9JuJJQXWt9guTQk5hTgP6pvY6DS6zgj2Kui3dKk57CI5ED/Gz8L3sJIrNrcrB8f4kQh696sLEa5rZxwZAVw/r5FX8bwPYVhcH2IBuZxQJZdf0bQNNKZ07tbH3tVwW/mb2o+fH8S14eTLZPhTkXU63gaZsyeSrTAUnjqL6dEnBCbAyW2u8EWnmpBwaG/GSlQW1om13SmNb/HAKr4JCnPJhQ2GcbA/M0v9abI2HYo8epADRw5hVTFPEOUvCSSnkg4lRw3om2KYRsJAPwy7uVHxGCNn546IrMB/nQaQifSGlXuVnWB5Q8bfb2ElVh1X55384ZMYAQ=="
+                  },
+                  {
                     "type": "text",
-                    "text": "Alberto builds agents with a strong focus on measurement and human oversight:\n\n- **Offline evals before shipping:** His site's agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic leak fails the build.\n- **Graded autonomy with a human in the loop:** His deployed Fraud Detection Agent recommends approve, reject or request-info, and a human admin decides. It auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.\n- **Regression cases from failures:** Each real failure becomes a new regression case.\n- **Cost and limits tracked:** The site's agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Eval reports show mean tokens, latency and cost per case.\n- **Changes measured run over run:** Each eval run is appended to a history, so prompt, tool or content changes show up against the previous run.\n\nWant details on a specific project, such as the Fraud Detection Agent's results?"
+                    "text": "Alberto builds agents with a few consistent practices:\n\n- **Offline evals before shipping:** His portfolio agent records eval cases against a real model and replays them in CI with no network. A stale recording or an off-topic answer fails the build. ([ADR 0001](https://github.com/acarbonellb/acb-landing-public/blob/main/docs/adr/0001-agent-evals-record-replay.md))\n- **Graded autonomy with a human in the loop:** The fraud detection agent on Satella only recommends approve, reject or hold. A human admin decides. The agent approves on its own only when deterministic checks in code have verified the evidence. The approval policy is code, not prompt.\n- **Measuring changes:** Every eval run is logged to a history, so changes to prompts, tools or content show up against the previous run. Real failures become new regression cases.\n- **Cost and limits:** The portfolio agent has a per-request token budget, per-IP rate limits and a monthly spend cap. Each eval report shows tokens, latency and cost per case.\n\nFor example, the fraud agent scored 92% accuracy on its reference set with Claude Haiku, at about $0.002 per review. Its offline evals on a local 9B model cut approved fraud from 54% to 8% across iterations."
                   }
                 ]
               }

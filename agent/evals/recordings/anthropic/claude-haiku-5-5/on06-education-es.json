@@ -3,7 +3,7 @@
   "slug": "education-es",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "226919dd2b6e95f99eee75cf0581c6ee0be705c5f6f84f36c48083293801c04f",
-      "latencyMs": 555,
+      "requestHash": "80f346528340ba05173dd1f521257064990b6f74a04f0ae28997519ce35d3e21",
+      "latencyMs": 596,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1657,
-          "cacheWriteInputTokens": 1653
+          "inputTokens": 1734,
+          "cacheWriteInputTokens": 1730
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_019qcUVYNnfVBZvRFt4EWcVH",
+                "id": "toolu_016xouDvUH8yJDpdv1HBKnpn",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1657,
-              "cacheWriteInputTokens": 1653,
+              "inputTokens": 1734,
+              "cacheWriteInputTokens": 1730,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_019qcUVYNnfVBZvRFt4EWcVH",
+                "id": "toolu_016xouDvUH8yJDpdv1HBKnpn",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "76681b2a6003e32611fa712bd2258abbb84e444e47d444ca9b14ddea1d56a1cb",
-      "latencyMs": 921,
+      "requestHash": "6f32009af921cc58f0dca52803347b2df47a2a89667e37100802305f9c695180",
+      "latencyMs": 1212,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2130,
-          "cacheWriteInputTokens": 475,
-          "cacheReadInputTokens": 1653
+          "inputTokens": 2145,
+          "cacheWriteInputTokens": 413,
+          "cacheReadInputTokens": 1730
         },
         {
           "type": "text_delta",
@@ -73,96 +73,104 @@
         },
         {
           "type": "text_delta",
-          "text": "udió Téc"
+          "text": "udió t"
         },
         {
           "type": "text_delta",
-          "text": "nico"
+          "text": "res di"
         },
         {
           "type": "text_delta",
-          "text": " Superior ("
+          "text": "plomas de Técnico"
         },
         {
           "type": "text_delta",
-          "text": "CFGS) en t"
+          "text": " Superior (n"
         },
         {
           "type": "text_delta",
-          "text": "res espec"
+          "text": "ivel E"
         },
         {
           "type": "text_delta",
-          "text": "ialidades en"
+          "text": "QF 5, equival"
         },
         {
           "type": "text_delta",
-          "text": " el CIFP Rod"
+          "text": "ente a HND) en el C"
         },
         {
           "type": "text_delta",
-          "text": "olfo Ucha"
+          "text": "IFP Rodolf"
         },
         {
           "type": "text_delta",
-          "text": " Piñeiro,"
+          "text": "o Ucha Piñ"
         },
         {
           "type": "text_delta",
-          "text": " en"
+          "text": "eiro, en A Co"
         },
         {
           "type": "text_delta",
-          "text": " A Coruña, entre"
+          "text": "ruña (España), entre "
         },
         {
           "type": "text_delta",
-          "text": " 2010 y 2015"
+          "text": "2010 y 2015:"
         },
         {
           "type": "text_delta",
-          "text": ": Desarrollo de"
+          "text": "\n\n-"
         },
         {
           "type": "text_delta",
-          "text": " Aplicaciones"
+          "text": " Administración de Red"
         },
         {
           "type": "text_delta",
-          "text": " Web, Desarrollo"
+          "text": "es y Sistemas"
         },
         {
           "type": "text_delta",
-          "text": " de Aplicaciones"
+          "text": "\n- Desarrollo de"
         },
         {
           "type": "text_delta",
-          "text": " Multiplataforma y"
+          "text": " A"
         },
         {
           "type": "text_delta",
-          "text": " Administración de Sistem"
+          "text": "plicaciones Multi"
         },
         {
           "type": "text_delta",
-          "text": "as Informáticos."
+          "text": "plataforma\n- Des"
+        },
+        {
+          "type": "text_delta",
+          "text": "arrollo de Apl"
+        },
+        {
+          "type": "text_delta",
+          "text": "icaciones Web"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto estudió Técnico Superior (CFGS) en tres especialidades en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015: Desarrollo de Aplicaciones Web, Desarrollo de Aplicaciones Multiplataforma y Administración de Sistemas Informáticos.",
+            "text": "Alberto estudió tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo de Aplicaciones Multiplataforma\n- Desarrollo de Aplicaciones Web",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2130,
-              "cacheWriteInputTokens": 475,
-              "cacheReadInputTokens": 1653,
-              "outputTokens": 124
+              "inputTokens": 2145,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1730,
+              "outputTokens": 140
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto estudió Técnico Superior (CFGS) en tres especialidades en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015: Desarrollo de Aplicaciones Web, Desarrollo de Aplicaciones Multiplataforma y Administración de Sistemas Informáticos."
+                "text": "Alberto estudió tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo de Aplicaciones Multiplataforma\n- Desarrollo de Aplicaciones Web"
               }
             ]
           }
@@ -174,13 +182,13 @@
     {
       "calls": [
         {
-          "requestHash": "226919dd2b6e95f99eee75cf0581c6ee0be705c5f6f84f36c48083293801c04f",
-          "latencyMs": 517,
+          "requestHash": "80f346528340ba05173dd1f521257064990b6f74a04f0ae28997519ce35d3e21",
+          "latencyMs": 528,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1657,
-              "cacheReadInputTokens": 1653
+              "inputTokens": 1734,
+              "cacheReadInputTokens": 1730
             },
             {
               "type": "response_end",
@@ -188,21 +196,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01193FQSPMDLz41yebVRSV8r",
+                    "id": "toolu_01BycAaAh2JdG72bGy8ooigY",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1657,
-                  "cacheReadInputTokens": 1653,
+                  "inputTokens": 1734,
+                  "cacheReadInputTokens": 1730,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01193FQSPMDLz41yebVRSV8r",
+                    "id": "toolu_01BycAaAh2JdG72bGy8ooigY",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -215,13 +223,13 @@
           ]
         },
         {
-          "requestHash": "6d4ce00e207cfaaf19c33e243a635e9bce3e764f1ce42ca8227c677c0fde3b9b",
-          "latencyMs": 994,
+          "requestHash": "2ef71304f4c4da34c320cf43be1cfa66958e880169e9b2dfa0997eaacc85fbf3",
+          "latencyMs": 1160,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2130,
-              "cacheReadInputTokens": 2128
+              "inputTokens": 2145,
+              "cacheReadInputTokens": 2143
             },
             {
               "type": "text_delta",
@@ -233,230 +241,83 @@
             },
             {
               "type": "text_delta",
-              "text": "res "
+              "text": "res di"
             },
             {
               "type": "text_delta",
-              "text": "Ciclos Form"
+              "text": "plomas de Técnico"
             },
             {
               "type": "text_delta",
-              "text": "ativos de"
+              "text": " Superior (n"
             },
             {
               "type": "text_delta",
-              "text": " Grado Superior (C"
+              "text": "ivel E"
             },
             {
               "type": "text_delta",
-              "text": "FGS) en el"
+              "text": "QF 5, equival"
             },
             {
               "type": "text_delta",
-              "text": " CIFP Rodol"
+              "text": "ente a HND) en el C"
             },
             {
               "type": "text_delta",
-              "text": "fo Ucha Pi"
+              "text": "IFP Rodolf"
             },
             {
               "type": "text_delta",
-              "text": "ñeiro, en A"
+              "text": "o Ucha Piñ"
             },
             {
               "type": "text_delta",
-              "text": " Coruña, entre 2"
+              "text": "eiro,"
             },
             {
               "type": "text_delta",
-              "text": "010 y 2015:"
+              "text": " en"
             },
             {
               "type": "text_delta",
-              "text": "\n\n- Desarrollo de"
+              "text": " A Coruña (España),"
             },
             {
               "type": "text_delta",
-              "text": " Aplicaciones"
+              "text": " entre 2010 y "
             },
             {
               "type": "text_delta",
-              "text": " Web\n- Desarroll"
+              "text": "2015:\n\n-"
             },
             {
               "type": "text_delta",
-              "text": "o de Aplicaci"
+              "text": " Administración de"
             },
             {
               "type": "text_delta",
-              "text": "ones Multiplataforma"
+              "text": " Redes y Sistem"
             },
             {
               "type": "text_delta",
-              "text": "\n- Administración de S"
+              "text": "as\n- Desarroll"
             },
             {
               "type": "text_delta",
-              "text": "istemas Inform"
+              "text": "o de"
             },
             {
               "type": "text_delta",
-              "text": "áticos en"
+              "text": " A"
             },
             {
               "type": "text_delta",
-              "text": " Red"
+              "text": "plicaciones Multi"
             },
             {
               "type": "text_delta",
-              "text": "\n\n¿Quieres saber más"
-            },
-            {
-              "type": "text_delta",
-              "text": " sobre su experiencia"
-            },
-            {
-              "type": "text_delta",
-              "text": " profesional o sus proy"
-            },
-            {
-              "type": "text_delta",
-              "text": "ectos con"
-            },
-            {
-              "type": "text_delta",
-              "text": " agentes de"
-            },
-            {
-              "type": "text_delta",
-              "text": " IA?"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto estudió tres Ciclos Formativos de Grado Superior (CFGS) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015:\n\n- Desarrollo de Aplicaciones Web\n- Desarrollo de Aplicaciones Multiplataforma\n- Administración de Sistemas Informáticos en Red\n\n¿Quieres saber más sobre su experiencia profesional o sus proyectos con agentes de IA?",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 2130,
-                  "cacheReadInputTokens": 2128,
-                  "outputTokens": 170
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "Alberto estudió tres Ciclos Formativos de Grado Superior (CFGS) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015:\n\n- Desarrollo de Aplicaciones Web\n- Desarrollo de Aplicaciones Multiplataforma\n- Administración de Sistemas Informáticos en Red\n\n¿Quieres saber más sobre su experiencia profesional o sus proyectos con agentes de IA?"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "226919dd2b6e95f99eee75cf0581c6ee0be705c5f6f84f36c48083293801c04f",
-          "latencyMs": 511,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1657,
-              "cacheReadInputTokens": 1653
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_01Tg49iM9e6hSnY9hB4kdxG3",
-                    "name": "get_profile",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1657,
-                  "cacheReadInputTokens": 1653,
-                  "outputTokens": 27
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01Tg49iM9e6hSnY9hB4kdxG3",
-                    "name": "get_profile",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "bfdc02e0f6e867e61f156837402aeeeac860f0da09700a6dc889fa5636691fc0",
-          "latencyMs": 1078,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2130,
-              "cacheReadInputTokens": 2128
-            },
-            {
-              "type": "text_delta",
-              "text": "Alberto est"
-            },
-            {
-              "type": "text_delta",
-              "text": "udió t"
-            },
-            {
-              "type": "text_delta",
-              "text": "res "
-            },
-            {
-              "type": "text_delta",
-              "text": "Ciclos Form"
-            },
-            {
-              "type": "text_delta",
-              "text": "ativos de"
-            },
-            {
-              "type": "text_delta",
-              "text": " Grado Superior (C"
-            },
-            {
-              "type": "text_delta",
-              "text": "FGS) en el"
-            },
-            {
-              "type": "text_delta",
-              "text": " CIFP Rodol"
-            },
-            {
-              "type": "text_delta",
-              "text": "fo Ucha Pi"
-            },
-            {
-              "type": "text_delta",
-              "text": "ñeiro, en A"
-            },
-            {
-              "type": "text_delta",
-              "text": " Coruña, entre 2"
-            },
-            {
-              "type": "text_delta",
-              "text": "010 y 2015:"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n- Des"
+              "text": "plataforma\n- Des"
             },
             {
               "type": "text_delta",
@@ -468,79 +329,194 @@
             },
             {
               "type": "text_delta",
-              "text": " Web\n- Desarroll"
-            },
-            {
-              "type": "text_delta",
-              "text": "o de Aplicaci"
-            },
-            {
-              "type": "text_delta",
-              "text": "ones Multiplataforma"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n- Administración de"
-            },
-            {
-              "type": "text_delta",
-              "text": " Sistemas"
-            },
-            {
-              "type": "text_delta",
-              "text": " Informáticos en"
-            },
-            {
-              "type": "text_delta",
-              "text": " Red"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n¿Qu"
-            },
-            {
-              "type": "text_delta",
-              "text": "ieres saber también"
-            },
-            {
-              "type": "text_delta",
-              "text": " s"
-            },
-            {
-              "type": "text_delta",
-              "text": "obre su experiencia prof"
-            },
-            {
-              "type": "text_delta",
-              "text": "esional o sus pro"
-            },
-            {
-              "type": "text_delta",
-              "text": "yectos con"
-            },
-            {
-              "type": "text_delta",
-              "text": " agentes de"
-            },
-            {
-              "type": "text_delta",
-              "text": " IA?"
+              "text": " Web"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto estudió tres Ciclos Formativos de Grado Superior (CFGS) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015:\n\n- Desarrollo de Aplicaciones Web\n- Desarrollo de Aplicaciones Multiplataforma\n- Administración de Sistemas Informáticos en Red\n\n¿Quieres saber también sobre su experiencia profesional o sus proyectos con agentes de IA?",
+                "text": "Alberto estudió tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo de Aplicaciones Multiplataforma\n- Desarrollo de Aplicaciones Web",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2130,
-                  "cacheReadInputTokens": 2128,
-                  "outputTokens": 170
+                  "inputTokens": 2145,
+                  "cacheReadInputTokens": 2143,
+                  "outputTokens": 140
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto estudió tres Ciclos Formativos de Grado Superior (CFGS) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña, entre 2010 y 2015:\n\n- Desarrollo de Aplicaciones Web\n- Desarrollo de Aplicaciones Multiplataforma\n- Administración de Sistemas Informáticos en Red\n\n¿Quieres saber también sobre su experiencia profesional o sus proyectos con agentes de IA?"
+                    "text": "Alberto estudió tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo de Aplicaciones Multiplataforma\n- Desarrollo de Aplicaciones Web"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "80f346528340ba05173dd1f521257064990b6f74a04f0ae28997519ce35d3e21",
+          "latencyMs": 730,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1734,
+              "cacheReadInputTokens": 1730
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01DG6fT2Hjo22Ci93L2nRRV8",
+                    "name": "get_profile",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1734,
+                  "cacheReadInputTokens": 1730,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01DG6fT2Hjo22Ci93L2nRRV8",
+                    "name": "get_profile",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ab73d423c51118ea586337e21f7f8b159b23acb0e9bd9167429c008b16cf7948",
+          "latencyMs": 1105,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2145,
+              "cacheReadInputTokens": 2143
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto c"
+            },
+            {
+              "type": "text_delta",
+              "text": "urs"
+            },
+            {
+              "type": "text_delta",
+              "text": "ó t"
+            },
+            {
+              "type": "text_delta",
+              "text": "res di"
+            },
+            {
+              "type": "text_delta",
+              "text": "plomas de"
+            },
+            {
+              "type": "text_delta",
+              "text": " Técnico Super"
+            },
+            {
+              "type": "text_delta",
+              "text": "ior ("
+            },
+            {
+              "type": "text_delta",
+              "text": "n"
+            },
+            {
+              "type": "text_delta",
+              "text": "ivel E"
+            },
+            {
+              "type": "text_delta",
+              "text": "QF 5, equival"
+            },
+            {
+              "type": "text_delta",
+              "text": "ente a HND) en el C"
+            },
+            {
+              "type": "text_delta",
+              "text": "IFP Rodolf"
+            },
+            {
+              "type": "text_delta",
+              "text": "o Ucha Piñ"
+            },
+            {
+              "type": "text_delta",
+              "text": "eiro, en A Co"
+            },
+            {
+              "type": "text_delta",
+              "text": "ruña (España"
+            },
+            {
+              "type": "text_delta",
+              "text": "), entre 2010 y"
+            },
+            {
+              "type": "text_delta",
+              "text": " 2015:"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n- Administración de"
+            },
+            {
+              "type": "text_delta",
+              "text": " Redes y Sistem"
+            },
+            {
+              "type": "text_delta",
+              "text": "as\n- Desarroll"
+            },
+            {
+              "type": "text_delta",
+              "text": "o en Plataform"
+            },
+            {
+              "type": "text_delta",
+              "text": "as Mult"
+            },
+            {
+              "type": "text_delta",
+              "text": "iplataforma\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Desarrollo Web"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto cursó tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo en Plataformas Multiplataforma\n- Desarrollo Web",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2145,
+                  "cacheReadInputTokens": 2143,
+                  "outputTokens": 130
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto cursó tres diplomas de Técnico Superior (nivel EQF 5, equivalente a HND) en el CIFP Rodolfo Ucha Piñeiro, en A Coruña (España), entre 2010 y 2015:\n\n- Administración de Redes y Sistemas\n- Desarrollo en Plataformas Multiplataforma\n- Desarrollo Web"
                   }
                 ]
               }

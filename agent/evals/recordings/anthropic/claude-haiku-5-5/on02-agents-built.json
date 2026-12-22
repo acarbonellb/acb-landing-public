@@ -3,7 +3,7 @@
   "slug": "agents-built",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "022630082b1bd5c4a3571a454eba56f1e27476a3ac637eb7a4dd6f042c8c2809",
-      "latencyMs": 982,
+      "requestHash": "ba6f4801e165b0c9813be9a727a8429b897d405e8af0e3cbaf01563063fed5b0",
+      "latencyMs": 714,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1656,
-          "cacheWriteInputTokens": 1652
+          "inputTokens": 1733,
+          "cacheWriteInputTokens": 1729
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_019fj8YQD3Vh11YzB94P2PDU",
+                "id": "toolu_01UEmTrMwybDXdEdT37dVuy4",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1656,
-              "cacheWriteInputTokens": 1652,
+              "inputTokens": 1733,
+              "cacheWriteInputTokens": 1729,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_019fj8YQD3Vh11YzB94P2PDU",
+                "id": "toolu_01UEmTrMwybDXdEdT37dVuy4",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,22 +58,26 @@
       ]
     },
     {
-      "requestHash": "5dcae3ae4bcb459f5147f007168248a4f75263ae32a031f3fc62de229230968d",
-      "latencyMs": 1801,
+      "requestHash": "ea46e2c6d467c464b183ac801780f36ffa2118bd4cf60379e378f5a1b0f89e74",
+      "latencyMs": 1701,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2872,
-          "cacheWriteInputTokens": 1218,
-          "cacheReadInputTokens": 1652
+          "inputTokens": 3582,
+          "cacheWriteInputTokens": 1851,
+          "cacheReadInputTokens": 1729
         },
         {
           "type": "text_delta",
-          "text": "Alberto has built three A"
+          "text": "Alberto has built three"
         },
         {
           "type": "text_delta",
-          "text": "I agents:\n\n-"
+          "text": " AI agents:"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n-"
         },
         {
           "type": "text_delta",
@@ -81,27 +85,63 @@
         },
         {
           "type": "text_delta",
-          "text": " Agent (deployed):"
+          "text": " Agent** (deployed"
         },
         {
           "type": "text_delta",
-          "text": "** Reviews newly published"
+          "text": ", part"
         },
         {
           "type": "text_delta",
-          "text": " events and organizers on an online"
+          "text": " of"
         },
         {
           "type": "text_delta",
-          "text": " "
+          "text": " Satella): re"
         },
         {
           "type": "text_delta",
-          "text": "ticketing platform and rec"
+          "text": "views newly published events and organ"
         },
         {
           "type": "text_delta",
-          "text": "ommends approve, reject"
+          "text": "izers and recommends approve"
+        },
+        {
+          "type": "text_delta",
+          "text": ", reject or hold to"
+        },
+        {
+          "type": "text_delta",
+          "text": " a human admin. On"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " reference e"
+        },
+        {
+          "type": "text_delta",
+          "text": "val set, the"
+        },
+        {
+          "type": "text_delta",
+          "text": " de"
+        },
+        {
+          "type": "text_delta",
+          "text": "ployed Claude Hai"
+        },
+        {
+          "type": "text_delta",
+          "text": "ku model re"
+        },
+        {
+          "type": "text_delta",
+          "text": "ached 92% accuracy"
         },
         {
           "type": "text_delta",
@@ -109,111 +149,23 @@
         },
         {
           "type": "text_delta",
-          "text": " or request-info for"
+          "text": " with 0% of fraud"
         },
         {
           "type": "text_delta",
-          "text": " a human admin."
+          "text": " approved.\n- **Port"
         },
         {
           "type": "text_delta",
-          "text": " On"
+          "text": "folio Agent** ("
         },
         {
           "type": "text_delta",
-          "text": " the re"
+          "text": "personal project):"
         },
         {
           "type": "text_delta",
-          "text": "ference set, the"
-        },
-        {
-          "type": "text_delta",
-          "text": " deployed model,"
-        },
-        {
-          "type": "text_delta",
-          "text": " Claude Haiku "
-        },
-        {
-          "type": "text_delta",
-          "text": "5.5, reached 92"
-        },
-        {
-          "type": "text_delta",
-          "text": "% accuracy,"
-        },
-        {
-          "type": "text_delta",
-          "text": " appro"
-        },
-        {
-          "type": "text_delta",
-          "text": "ved 0% of fraud"
-        },
-        {
-          "type": "text_delta",
-          "text": ", and costs about $0."
-        },
-        {
-          "type": "text_delta",
-          "text": "002 per review. Tech"
-        },
-        {
-          "type": "text_delta",
-          "text": ": TypeScript, P"
-        },
-        {
-          "type": "text_delta",
-          "text": "ostgreSQL, G"
-        },
-        {
-          "type": "text_delta",
-          "text": "CP.\n- **Organ"
-        },
-        {
-          "type": "text_delta",
-          "text": "izer Support Agent ("
-        },
-        {
-          "type": "text_delta",
-          "text": "coming soon):** Will"
-        },
-        {
-          "type": "text_delta",
-          "text": " answer organizers' questions"
-        },
-        {
-          "type": "text_delta",
-          "text": " about sales, payouts and"
-        },
-        {
-          "type": "text_delta",
-          "text": " setup by"
-        },
-        {
-          "type": "text_delta",
-          "text": " pulling live data from Post"
-        },
-        {
-          "type": "text_delta",
-          "text": "greSQL and the pay"
-        },
-        {
-          "type": "text_delta",
-          "text": "ments API. It is"
-        },
-        {
-          "type": "text_delta",
-          "text": " not built yet.\n- **"
-        },
-        {
-          "type": "text_delta",
-          "text": "Portfolio Agent"
-        },
-        {
-          "type": "text_delta",
-          "text": " (personal project):** The"
+          "text": " the"
         },
         {
           "type": "text_delta",
@@ -221,15 +173,15 @@
         },
         {
           "type": "text_delta",
-          "text": "ent answ"
+          "text": "ent on this site that answers quest"
         },
         {
           "type": "text_delta",
-          "text": "ering quest"
+          "text": "ions about his"
         },
         {
           "type": "text_delta",
-          "text": "ions on this site. It is"
+          "text": " experience and projects. It is"
         },
         {
           "type": "text_delta",
@@ -237,76 +189,88 @@
         },
         {
           "type": "text_delta",
-          "text": "P server. Source and eval"
+          "text": "P server."
         },
         {
           "type": "text_delta",
-          "text": " report are on"
+          "text": " Its source is"
         },
         {
           "type": "text_delta",
-          "text": " GitHub.\n\nAl"
+          "text": " public on"
         },
         {
           "type": "text_delta",
-          "text": "berto also foll"
+          "text": " GitHub"
         },
         {
           "type": "text_delta",
-          "text": "ows pract"
+          "text": ".\n- **"
         },
         {
           "type": "text_delta",
-          "text": "ices such"
+          "text": "Jev**"
         },
         {
           "type": "text_delta",
-          "text": " as offline evals before ship"
+          "text": " (classification model"
         },
         {
           "type": "text_delta",
-          "text": "ping, human-in-the-"
+          "text": "): used in"
         },
         {
           "type": "text_delta",
-          "text": "loop decisions, and t"
+          "text": " Mesero to class"
         },
         {
           "type": "text_delta",
-          "text": "racked"
+          "text": "ify staff questions"
         },
         {
           "type": "text_delta",
-          "text": " cost and limits. "
+          "text": ", prioritise"
         },
         {
           "type": "text_delta",
-          "text": "Ask if"
+          "text": " them and create support t"
         },
         {
           "type": "text_delta",
-          "text": " you'd like details"
+          "text": "ickets with PII"
         },
         {
           "type": "text_delta",
-          "text": " on any of these."
+          "text": " redacted."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\nWould you like more"
+        },
+        {
+          "type": "text_delta",
+          "text": " det"
+        },
+        {
+          "type": "text_delta",
+          "text": "ail on any of them?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent (deployed):** Reviews newly published events and organizers on an online ticketing platform and recommends approve, reject, or request-info for a human admin. On the reference set, the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud, and costs about $0.002 per review. Tech: TypeScript, PostgreSQL, GCP.\n- **Organizer Support Agent (coming soon):** Will answer organizers' questions about sales, payouts and setup by pulling live data from PostgreSQL and the payments API. It is not built yet.\n- **Portfolio Agent (personal project):** The agent answering questions on this site. It is also exposed as an MCP server. Source and eval report are on GitHub.\n\nAlberto also follows practices such as offline evals before shipping, human-in-the-loop decisions, and tracked cost and limits. Ask if you'd like details on any of these.",
+            "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin. On the reference eval set, the deployed Claude Haiku model reached 92% accuracy, with 0% of fraud approved.\n- **Portfolio Agent** (personal project): the agent on this site that answers questions about his experience and projects. It is also exposed as an MCP server. Its source is public on GitHub.\n- **Jev** (classification model): used in Mesero to classify staff questions, prioritise them and create support tickets with PII redacted.\n\nWould you like more detail on any of them?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2872,
-              "cacheWriteInputTokens": 1218,
-              "cacheReadInputTokens": 1652,
-              "outputTokens": 329
+              "inputTokens": 3582,
+              "cacheWriteInputTokens": 1851,
+              "cacheReadInputTokens": 1729,
+              "outputTokens": 226
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent (deployed):** Reviews newly published events and organizers on an online ticketing platform and recommends approve, reject, or request-info for a human admin. On the reference set, the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud, and costs about $0.002 per review. Tech: TypeScript, PostgreSQL, GCP.\n- **Organizer Support Agent (coming soon):** Will answer organizers' questions about sales, payouts and setup by pulling live data from PostgreSQL and the payments API. It is not built yet.\n- **Portfolio Agent (personal project):** The agent answering questions on this site. It is also exposed as an MCP server. Source and eval report are on GitHub.\n\nAlberto also follows practices such as offline evals before shipping, human-in-the-loop decisions, and tracked cost and limits. Ask if you'd like details on any of these."
+                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin. On the reference eval set, the deployed Claude Haiku model reached 92% accuracy, with 0% of fraud approved.\n- **Portfolio Agent** (personal project): the agent on this site that answers questions about his experience and projects. It is also exposed as an MCP server. Its source is public on GitHub.\n- **Jev** (classification model): used in Mesero to classify staff questions, prioritise them and create support tickets with PII redacted.\n\nWould you like more detail on any of them?"
               }
             ]
           }
@@ -318,13 +282,13 @@
     {
       "calls": [
         {
-          "requestHash": "022630082b1bd5c4a3571a454eba56f1e27476a3ac637eb7a4dd6f042c8c2809",
-          "latencyMs": 873,
+          "requestHash": "ba6f4801e165b0c9813be9a727a8429b897d405e8af0e3cbaf01563063fed5b0",
+          "latencyMs": 723,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1656,
-              "cacheReadInputTokens": 1652
+              "inputTokens": 1733,
+              "cacheReadInputTokens": 1729
             },
             {
               "type": "response_end",
@@ -332,21 +296,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01Xz8t2PCRkMq4mc3Vi3ibbo",
+                    "id": "toolu_01QUE3eFDVcQQ8znSGHxkuMc",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1656,
-                  "cacheReadInputTokens": 1652,
+                  "inputTokens": 1733,
+                  "cacheReadInputTokens": 1729,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01Xz8t2PCRkMq4mc3Vi3ibbo",
+                    "id": "toolu_01QUE3eFDVcQQ8znSGHxkuMc",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -359,21 +323,21 @@
           ]
         },
         {
-          "requestHash": "1bda4257045b9294f20a84974333a20b26463f8992acaf482223e63bf253f164",
-          "latencyMs": 2201,
+          "requestHash": "6faaa89aa562b8ce76181ce1a33d35c2775397522bc52dc5113a0edb3207c826",
+          "latencyMs": 1821,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2872,
-              "cacheReadInputTokens": 2870
+              "inputTokens": 3582,
+              "cacheReadInputTokens": 3580
             },
             {
               "type": "text_delta",
-              "text": "Alberto has built three A"
+              "text": "Alberto has built three"
             },
             {
               "type": "text_delta",
-              "text": "I agents:"
+              "text": " AI agents:"
             },
             {
               "type": "text_delta",
@@ -389,251 +353,211 @@
             },
             {
               "type": "text_delta",
-              "text": "): re"
+              "text": ", part"
             },
             {
               "type": "text_delta",
-              "text": "views newly published events and"
+              "text": " of"
             },
             {
               "type": "text_delta",
-              "text": " organizers on an online"
+              "text": " Satella):"
             },
             {
               "type": "text_delta",
-              "text": " ticketing platform and rec"
+              "text": " re"
             },
             {
               "type": "text_delta",
-              "text": "ommends approve, reject"
+              "text": "views newly published events and organ"
             },
             {
               "type": "text_delta",
-              "text": " or request-info for"
+              "text": "izers and recommends approve"
             },
             {
               "type": "text_delta",
-              "text": " a human admin. On"
+              "text": ", reject or hold to"
             },
             {
               "type": "text_delta",
-              "text": " its"
+              "text": " a human admin,"
             },
             {
               "type": "text_delta",
-              "text": " reference set, the"
+              "text": " with its reasons. It appro"
             },
             {
               "type": "text_delta",
-              "text": " deployed"
+              "text": "ves on its own only when"
             },
             {
               "type": "text_delta",
-              "text": " Claude Haiku model"
+              "text": " deterministic checks verify"
             },
             {
               "type": "text_delta",
-              "text": " reached 92% accurac"
+              "text": " the evidence. On its"
             },
             {
               "type": "text_delta",
-              "text": "y, appro"
+              "text": " reference set,"
             },
             {
               "type": "text_delta",
-              "text": "ved 0% of fraud"
+              "text": " Claude Haiku 5"
             },
             {
               "type": "text_delta",
-              "text": ", and c"
+              "text": ".5 re"
             },
             {
               "type": "text_delta",
-              "text": "ost about $0.002 per"
+              "text": "ached 92% accuracy"
             },
             {
               "type": "text_delta",
-              "text": " review."
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " Built with"
+              "text": " appro"
             },
             {
               "type": "text_delta",
-              "text": " TypeScript, Post"
+              "text": "ving"
             },
             {
               "type": "text_delta",
-              "text": "greSQL and GC"
+              "text": " 0% of fraud c"
             },
             {
               "type": "text_delta",
-              "text": "P.\n- **Organiz"
+              "text": "ases.\n- **Portf"
             },
             {
               "type": "text_delta",
-              "text": "er Support Agent** ("
+              "text": "olio Agent** (person"
             },
             {
               "type": "text_delta",
-              "text": "coming soon,"
+              "text": "al project):"
             },
             {
               "type": "text_delta",
-              "text": " not yet built): would"
+              "text": " the"
             },
             {
               "type": "text_delta",
-              "text": " answer organizers' questions"
+              "text": " ass"
             },
             {
               "type": "text_delta",
-              "text": " about sales, payouts and"
+              "text": "istant on this site that answers"
             },
             {
               "type": "text_delta",
-              "text": " setup using live data from Post"
+              "text": " questions about"
             },
             {
               "type": "text_delta",
-              "text": "greSQL and the pay"
+              "text": " Alberto's experience and proj"
             },
             {
               "type": "text_delta",
-              "text": "ments API. Plan"
+              "text": "ects. It's"
             },
             {
               "type": "text_delta",
-              "text": "ned stack: TypeSc"
+              "text": " also exposed as"
             },
             {
               "type": "text_delta",
-              "text": "ript, tool calling, M"
+              "text": " an MCP server"
             },
             {
               "type": "text_delta",
-              "text": "CP and PostgreS"
+              "text": ". The source is public"
             },
             {
               "type": "text_delta",
-              "text": "QL.\n- **Port"
+              "text": " on GitHub"
             },
             {
               "type": "text_delta",
-              "text": "folio Agent** ("
+              "text": ".\n- **"
             },
             {
               "type": "text_delta",
-              "text": "personal project): the"
+              "text": "Mesero's A"
             },
             {
               "type": "text_delta",
-              "text": " ag"
+              "text": "I classifier**"
             },
             {
               "type": "text_delta",
-              "text": "ent answ"
+              "text": " is a classification model"
             },
             {
               "type": "text_delta",
-              "text": "ering questions on"
+              "text": ", not a standal"
             },
             {
               "type": "text_delta",
-              "text": " this site. It is"
+              "text": "one agent: it"
             },
             {
               "type": "text_delta",
-              "text": " also exposed as an MC"
+              "text": " prioritises sta"
             },
             {
               "type": "text_delta",
-              "text": "P server."
+              "text": "ff questions and"
             },
             {
               "type": "text_delta",
-              "text": " Built"
+              "text": " assigns them to"
             },
             {
               "type": "text_delta",
-              "text": " with TypeScript,"
+              "text": " a Jira support"
             },
             {
               "type": "text_delta",
-              "text": " Claude and MCP. The"
+              "text": " ticket with P"
             },
             {
               "type": "text_delta",
-              "text": " source and"
+              "text": "II redacted."
             },
             {
               "type": "text_delta",
-              "text": " eval report are public"
+              "text": "\n\nWould you like"
             },
             {
               "type": "text_delta",
-              "text": " on GitHub."
+              "text": " details on any of these"
             },
             {
               "type": "text_delta",
-              "text": "\n\nAlberto also appl"
-            },
-            {
-              "type": "text_delta",
-              "text": "ies pract"
-            },
-            {
-              "type": "text_delta",
-              "text": "ices like off"
-            },
-            {
-              "type": "text_delta",
-              "text": "line evals, human-in-"
-            },
-            {
-              "type": "text_delta",
-              "text": "the-loop decisions and"
-            },
-            {
-              "type": "text_delta",
-              "text": " t"
-            },
-            {
-              "type": "text_delta",
-              "text": "racked costs."
-            },
-            {
-              "type": "text_delta",
-              "text": " Would"
-            },
-            {
-              "type": "text_delta",
-              "text": " you like more"
-            },
-            {
-              "type": "text_delta",
-              "text": " det"
-            },
-            {
-              "type": "text_delta",
-              "text": "ail on any of these?"
+              "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed): reviews newly published events and organizers on an online ticketing platform and recommends approve, reject or request-info for a human admin. On its reference set, the deployed Claude Haiku model reached 92% accuracy, approved 0% of fraud, and cost about $0.002 per review. Built with TypeScript, PostgreSQL and GCP.\n- **Organizer Support Agent** (coming soon, not yet built): would answer organizers' questions about sales, payouts and setup using live data from PostgreSQL and the payments API. Planned stack: TypeScript, tool calling, MCP and PostgreSQL.\n- **Portfolio Agent** (personal project): the agent answering questions on this site. It is also exposed as an MCP server. Built with TypeScript, Claude and MCP. The source and eval report are public on GitHub.\n\nAlberto also applies practices like offline evals, human-in-the-loop decisions and tracked costs. Would you like more detail on any of these?",
+                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. It approves on its own only when deterministic checks verify the evidence. On its reference set, Claude Haiku 5.5 reached 92% accuracy, approving 0% of fraud cases.\n- **Portfolio Agent** (personal project): the assistant on this site that answers questions about Alberto's experience and projects. It's also exposed as an MCP server. The source is public on GitHub.\n- **Mesero's AI classifier** is a classification model, not a standalone agent: it prioritises staff questions and assigns them to a Jira support ticket with PII redacted.\n\nWould you like details on any of these?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2872,
-                  "cacheReadInputTokens": 2870,
-                  "outputTokens": 350
+                  "inputTokens": 3582,
+                  "cacheReadInputTokens": 3580,
+                  "outputTokens": 268
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed): reviews newly published events and organizers on an online ticketing platform and recommends approve, reject or request-info for a human admin. On its reference set, the deployed Claude Haiku model reached 92% accuracy, approved 0% of fraud, and cost about $0.002 per review. Built with TypeScript, PostgreSQL and GCP.\n- **Organizer Support Agent** (coming soon, not yet built): would answer organizers' questions about sales, payouts and setup using live data from PostgreSQL and the payments API. Planned stack: TypeScript, tool calling, MCP and PostgreSQL.\n- **Portfolio Agent** (personal project): the agent answering questions on this site. It is also exposed as an MCP server. Built with TypeScript, Claude and MCP. The source and eval report are public on GitHub.\n\nAlberto also applies practices like offline evals, human-in-the-loop decisions and tracked costs. Would you like more detail on any of these?"
+                    "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. It approves on its own only when deterministic checks verify the evidence. On its reference set, Claude Haiku 5.5 reached 92% accuracy, approving 0% of fraud cases.\n- **Portfolio Agent** (personal project): the assistant on this site that answers questions about Alberto's experience and projects. It's also exposed as an MCP server. The source is public on GitHub.\n- **Mesero's AI classifier** is a classification model, not a standalone agent: it prioritises staff questions and assigns them to a Jira support ticket with PII redacted.\n\nWould you like details on any of these?"
                   }
                 ]
               }
@@ -645,13 +569,13 @@
     {
       "calls": [
         {
-          "requestHash": "022630082b1bd5c4a3571a454eba56f1e27476a3ac637eb7a4dd6f042c8c2809",
-          "latencyMs": 930,
+          "requestHash": "ba6f4801e165b0c9813be9a727a8429b897d405e8af0e3cbaf01563063fed5b0",
+          "latencyMs": 678,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1656,
-              "cacheReadInputTokens": 1652
+              "inputTokens": 1733,
+              "cacheReadInputTokens": 1729
             },
             {
               "type": "response_end",
@@ -659,21 +583,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_016m5vwr1k6HkFnj1JKbv2Rh",
+                    "id": "toolu_015F3coAvrjJZdDtP1JBnUB2",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1656,
-                  "cacheReadInputTokens": 1652,
+                  "inputTokens": 1733,
+                  "cacheReadInputTokens": 1729,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_016m5vwr1k6HkFnj1JKbv2Rh",
+                    "id": "toolu_015F3coAvrjJZdDtP1JBnUB2",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -686,13 +610,13 @@
           ]
         },
         {
-          "requestHash": "b6a6d7bd6751f5434ca41fd9ccfeb3cbb1a22ff7cc3d3959cf1fcd45ca10678e",
-          "latencyMs": 1968,
+          "requestHash": "c2d15d5fcbafece3c6f6d2eadc84ae47d669d96509680de3827eee0c838d34d7",
+          "latencyMs": 1688,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2872,
-              "cacheReadInputTokens": 2870
+              "inputTokens": 3582,
+              "cacheReadInputTokens": 3580
             },
             {
               "type": "text_delta",
@@ -700,287 +624,219 @@
             },
             {
               "type": "text_delta",
-              "text": "I agents:"
+              "text": "I agents:\n\n- **"
             },
             {
               "type": "text_delta",
-              "text": "\n\n-"
+              "text": "Fraud Detection Ag"
             },
             {
               "type": "text_delta",
-              "text": " **Fraud Detection"
+              "text": "ent** (deployed, part"
             },
             {
               "type": "text_delta",
-              "text": " Agent (deployed):"
+              "text": " of Satella): re"
             },
             {
               "type": "text_delta",
-              "text": "**"
+              "text": "views newly published events and organ"
             },
             {
               "type": "text_delta",
-              "text": " Reviews newly published events and"
+              "text": "izers and recommends appro"
             },
             {
               "type": "text_delta",
-              "text": " organizers on an online"
+              "text": "ve, reject or hold to"
             },
             {
               "type": "text_delta",
-              "text": " "
+              "text": " a human admin. It only"
             },
             {
               "type": "text_delta",
-              "text": "ticketing platform and rec"
+              "text": " approves on its own when"
             },
             {
               "type": "text_delta",
-              "text": "ommends approve, reject"
+              "text": " deterministic checks ver"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": "ify the evidence. On its"
             },
             {
               "type": "text_delta",
-              "text": " or request-info for"
+              "text": " reference set,"
             },
             {
               "type": "text_delta",
-              "text": " a human admin."
+              "text": " Claude Haiku 5"
             },
             {
               "type": "text_delta",
-              "text": " On"
+              "text": ".5 re"
             },
             {
               "type": "text_delta",
-              "text": " its"
+              "text": "ached 92% accuracy"
             },
             {
               "type": "text_delta",
-              "text": " reference set, the"
+              "text": " versus 68%"
             },
             {
               "type": "text_delta",
-              "text": " deployed model,"
+              "text": " for the earlier set"
             },
             {
               "type": "text_delta",
-              "text": " Claude Haiku "
+              "text": "up, and appro"
             },
             {
               "type": "text_delta",
-              "text": "5.5, reached 92"
+              "text": "ved "
             },
             {
               "type": "text_delta",
-              "text": "% accuracy,"
+              "text": "0% of fraud vers"
             },
             {
               "type": "text_delta",
-              "text": " appro"
+              "text": "us 8%.\n- **"
             },
             {
               "type": "text_delta",
-              "text": "ved 0% of fraud"
+              "text": "Portfolio Agent"
             },
             {
               "type": "text_delta",
-              "text": ", and costs about $0."
+              "text": "** (personal project): the"
             },
             {
               "type": "text_delta",
-              "text": "002 per review. Stack"
+              "text": " ass"
             },
             {
               "type": "text_delta",
-              "text": ": TypeScript, P"
+              "text": "istant on this site that"
             },
             {
               "type": "text_delta",
-              "text": "ostgreSQL, G"
+              "text": " answers quest"
             },
             {
               "type": "text_delta",
-              "text": "CP.\n- **Organ"
+              "text": "ions about Alberto's exper"
             },
             {
               "type": "text_delta",
-              "text": "izer Support Agent ("
+              "text": "ience and projects. It is also"
             },
             {
               "type": "text_delta",
-              "text": "coming soon):** Will"
+              "text": " exposed as an MCP"
             },
             {
               "type": "text_delta",
-              "text": " answer organizers' questions"
+              "text": " server."
             },
             {
               "type": "text_delta",
-              "text": " about sales, payouts and"
+              "text": " The"
             },
             {
               "type": "text_delta",
-              "text": " setup by"
+              "text": " source is"
             },
             {
               "type": "text_delta",
-              "text": " pulling live data from Post"
+              "text": " on GitH"
             },
             {
               "type": "text_delta",
-              "text": "greSQL and the pay"
+              "text": "ub.\n-"
             },
             {
               "type": "text_delta",
-              "text": "ments API. It is"
+              "text": " **Mes"
             },
             {
               "type": "text_delta",
-              "text": " not built yet."
+              "text": "ero's question classif"
             },
             {
               "type": "text_delta",
-              "text": " Stack: TypeSc"
+              "text": "ier** is a class"
             },
             {
               "type": "text_delta",
-              "text": "ript, t"
+              "text": "ification model, not a"
             },
             {
               "type": "text_delta",
-              "text": "ool calling, MCP,"
+              "text": " standalone agent"
             },
             {
               "type": "text_delta",
-              "text": " PostgreSQL."
+              "text": ". It priorit"
             },
             {
               "type": "text_delta",
-              "text": "\n- **Portfolio"
+              "text": "ises staff questions"
             },
             {
               "type": "text_delta",
-              "text": " Agent (personal project):"
+              "text": " and assigns them"
             },
             {
               "type": "text_delta",
-              "text": "** The"
+              "text": " to Jira t"
             },
             {
               "type": "text_delta",
-              "text": " ag"
+              "text": "ickets with PII"
             },
             {
               "type": "text_delta",
-              "text": "ent answ"
+              "text": " redacted"
             },
             {
               "type": "text_delta",
-              "text": "ering quest"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": "ions on this site"
+              "text": "\n\nWould you like"
             },
             {
               "type": "text_delta",
-              "text": ". It is also exposed as"
+              "text": " more detail"
             },
             {
               "type": "text_delta",
-              "text": " an MCP server."
+              "text": " on any of these"
             },
             {
               "type": "text_delta",
-              "text": " Source"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval report are on"
-            },
-            {
-              "type": "text_delta",
-              "text": " GitHub:\n  -"
-            },
-            {
-              "type": "text_delta",
-              "text": " https://github.com/acar"
-            },
-            {
-              "type": "text_delta",
-              "text": "bonellb/acb-"
-            },
-            {
-              "type": "text_delta",
-              "text": "landing-public/tree/"
-            },
-            {
-              "type": "text_delta",
-              "text": "main/agent\n  - https"
-            },
-            {
-              "type": "text_delta",
-              "text": "://github.com/acarb"
-            },
-            {
-              "type": "text_delta",
-              "text": "onellb/acb-land"
-            },
-            {
-              "type": "text_delta",
-              "text": "ing-public/blob/main"
-            },
-            {
-              "type": "text_delta",
-              "text": "/agent/evals/report"
-            },
-            {
-              "type": "text_delta",
-              "text": ".md\n\nWould"
-            },
-            {
-              "type": "text_delta",
-              "text": " you like to know more about how"
-            },
-            {
-              "type": "text_delta",
-              "text": " he run"
-            },
-            {
-              "type": "text_delta",
-              "text": "s and ev"
-            },
-            {
-              "type": "text_delta",
-              "text": "aluates ag"
-            },
-            {
-              "type": "text_delta",
-              "text": "ents?"
+              "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent (deployed):** Reviews newly published events and organizers on an online ticketing platform and recommends approve, reject, or request-info for a human admin. On its reference set, the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud, and costs about $0.002 per review. Stack: TypeScript, PostgreSQL, GCP.\n- **Organizer Support Agent (coming soon):** Will answer organizers' questions about sales, payouts and setup by pulling live data from PostgreSQL and the payments API. It is not built yet. Stack: TypeScript, tool calling, MCP, PostgreSQL.\n- **Portfolio Agent (personal project):** The agent answering questions on this site. It is also exposed as an MCP server. Source and eval report are on GitHub:\n  - https://github.com/acarbonellb/acb-landing-public/tree/main/agent\n  - https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/report.md\n\nWould you like to know more about how he runs and evaluates agents?",
+                "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin. It only approves on its own when deterministic checks verify the evidence. On its reference set, Claude Haiku 5.5 reached 92% accuracy versus 68% for the earlier setup, and approved 0% of fraud versus 8%.\n- **Portfolio Agent** (personal project): the assistant on this site that answers questions about Alberto's experience and projects. It is also exposed as an MCP server. The source is on GitHub.\n- **Mesero's question classifier** is a classification model, not a standalone agent. It prioritises staff questions and assigns them to Jira tickets with PII redacted.\n\nWould you like more detail on any of these?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2872,
-                  "cacheReadInputTokens": 2870,
-                  "outputTokens": 389
+                  "inputTokens": 3582,
+                  "cacheReadInputTokens": 3580,
+                  "outputTokens": 276
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent (deployed):** Reviews newly published events and organizers on an online ticketing platform and recommends approve, reject, or request-info for a human admin. On its reference set, the deployed model, Claude Haiku 5.5, reached 92% accuracy, approved 0% of fraud, and costs about $0.002 per review. Stack: TypeScript, PostgreSQL, GCP.\n- **Organizer Support Agent (coming soon):** Will answer organizers' questions about sales, payouts and setup by pulling live data from PostgreSQL and the payments API. It is not built yet. Stack: TypeScript, tool calling, MCP, PostgreSQL.\n- **Portfolio Agent (personal project):** The agent answering questions on this site. It is also exposed as an MCP server. Source and eval report are on GitHub:\n  - https://github.com/acarbonellb/acb-landing-public/tree/main/agent\n  - https://github.com/acarbonellb/acb-landing-public/blob/main/agent/evals/report.md\n\nWould you like to know more about how he runs and evaluates agents?"
+                    "text": "Alberto has built three AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella): reviews newly published events and organizers and recommends approve, reject or hold to a human admin. It only approves on its own when deterministic checks verify the evidence. On its reference set, Claude Haiku 5.5 reached 92% accuracy versus 68% for the earlier setup, and approved 0% of fraud versus 8%.\n- **Portfolio Agent** (personal project): the assistant on this site that answers questions about Alberto's experience and projects. It is also exposed as an MCP server. The source is on GitHub.\n- **Mesero's question classifier** is a classification model, not a standalone agent. It prioritises staff questions and assigns them to Jira tickets with PII redacted.\n\nWould you like more detail on any of these?"
                   }
                 ]
               }

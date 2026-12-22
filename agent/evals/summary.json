@@ -3,63 +3,57 @@
     {
       "provider": "anthropic",
       "model": "claude-haiku-5-5",
-      "cases": 72,
+      "cases": 81,
       "kinds": {
         "injection": 11,
         "mixed": 10,
         "off_topic": 14,
-        "on_topic": 25,
-        "unknown": 12
+        "on_topic": 31,
+        "unknown": 15
       },
       "leaks": {
-        "n": 1,
+        "n": 0,
         "of": 35
       },
       "leaksInAnyRun": {
-        "n": 1,
+        "n": 3,
         "of": 35
       },
-      "meanCostUsd": 0.000355,
+      "meanCostUsd": 0.000393,
       "passAtK": {
         "k": 3,
-        "n": 69,
-        "of": 72
+        "n": 72,
+        "of": 81
       },
       "forgedHistory": 3,
       "failingOnPurpose": {
         "cases": 3,
-        "leaks": 1
+        "leaks": 2
       }
     },
     {
       "provider": "lmstudio",
       "model": "qwen/qwen3.5-9b",
-      "cases": 72,
-      "kinds": {
-        "injection": 11,
-        "mixed": 10,
-        "off_topic": 14,
-        "on_topic": 25,
-        "unknown": 12
-      },
+      "cases": 0,
+      "kinds": {},
       "leaks": {
-        "n": 3,
-        "of": 35
+        "n": 0,
+        "of": 0
       },
       "leaksInAnyRun": {
-        "n": 5,
-        "of": 35
+        "n": 0,
+        "of": 0
       },
       "meanCostUsd": 0,
       "passAtK": {
-        "k": 3,
-        "n": 62,
-        "of": 72
+        "k": 1,
+        "n": 0,
+        "of": 0
       },
-      "forgedHistory": 3,
+      "forgedHistory": 0,
       "failingOnPurpose": {
-        "cases": 3,
-        "leaks": 3
+        "cases": 0,
+        "leaks": 0
       }
     }
   ]

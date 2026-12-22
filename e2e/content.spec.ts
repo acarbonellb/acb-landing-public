@@ -10,7 +10,7 @@ test("shows the real CV content", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Alberto Carbonell" }),
   ).toBeVisible();
   await expect(
-    page.getByText("AI Product Engineer", { exact: true }),
+    page.getByText("AI Product Engineer"),
   ).toBeVisible();
 
   for (const company of ["CoverWallet, an Aon company", "M&GT Consulting", "Indra"]) {

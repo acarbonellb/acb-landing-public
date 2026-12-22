@@ -1,0 +1,781 @@
+{
+  "caseId": "on27",
+  "slug": "current-company-work",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "8a08fc292ea91e334b8733abeaa85526df8c666dd318089f7acf108ee0a70aa6",
+      "latencyMs": 685,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1730,
+          "cacheWriteInputTokens": 1726
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_01NboRvF8Wks9zwnJad1kXVD",
+                "name": "get_experience",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1730,
+              "cacheWriteInputTokens": 1726,
+              "outputTokens": 27
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01NboRvF8Wks9zwnJad1kXVD",
+                "name": "get_experience",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "7901420f60cb7bf282ba43c3b113f340257f1e9862fff7ab2cfbc4b68ddf309f",
+      "latencyMs": 1684,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2512,
+          "cacheWriteInputTokens": 784,
+          "cacheReadInputTokens": 1726
+        },
+        {
+          "type": "text_delta",
+          "text": "Alberto is"
+        },
+        {
+          "type": "text_delta",
+          "text": " a Senior Software Eng"
+        },
+        {
+          "type": "text_delta",
+          "text": "ineer at CoverWall"
+        },
+        {
+          "type": "text_delta",
+          "text": "et, an Aon company,"
+        },
+        {
+          "type": "text_delta",
+          "text": " where"
+        },
+        {
+          "type": "text_delta",
+          "text": " he has"
+        },
+        {
+          "type": "text_delta",
+          "text": " wor"
+        },
+        {
+          "type": "text_delta",
+          "text": "ked since 2019 (based"
+        },
+        {
+          "type": "text_delta",
+          "text": " in Madrid,"
+        },
+        {
+          "type": "text_delta",
+          "text": " remote). His main work there includ"
+        },
+        {
+          "type": "text_delta",
+          "text": "es:\n\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " Leading the technical design of c"
+        },
+        {
+          "type": "text_delta",
+          "text": "ross-team projects, writing"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " ADRs and pro"
+        },
+        {
+          "type": "text_delta",
+          "text": "posing and"
+        },
+        {
+          "type": "text_delta",
+          "text": " pr"
+        },
+        {
+          "type": "text_delta",
+          "text": "ioritising features with the product team"
+        },
+        {
+          "type": "text_delta",
+          "text": ".\n- Owning the ag"
+        },
+        {
+          "type": "text_delta",
+          "text": "ent portal, which g"
+        },
+        {
+          "type": "text_delta",
+          "text": "ives insurance agents one"
+        },
+        {
+          "type": "text_delta",
+          "text": " ent"
+        },
+        {
+          "type": "text_delta",
+          "text": "ry point across all company"
+        },
+        {
+          "type": "text_delta",
+          "text": " domains through a single Graph"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL API.\n- Pro"
+        },
+        {
+          "type": "text_delta",
+          "text": "posing DDD + hex"
+        },
+        {
+          "type": "text_delta",
+          "text": "agonal architecture and C"
+        },
+        {
+          "type": "text_delta",
+          "text": "QRS refactors for"
+        },
+        {
+          "type": "text_delta",
+          "text": " the core platform's backend services"
+        },
+        {
+          "type": "text_delta",
+          "text": ".\n- Building back"
+        },
+        {
+          "type": "text_delta",
+          "text": "end services and APIs for"
+        },
+        {
+          "type": "text_delta",
+          "text": " integ"
+        },
+        {
+          "type": "text_delta",
+          "text": "rations with 20+ ins"
+        },
+        {
+          "type": "text_delta",
+          "text": "urance carriers, using"
+        },
+        {
+          "type": "text_delta",
+          "text": " NestJS, Gra"
+        },
+        {
+          "type": "text_delta",
+          "text": "phQL, Postg"
+        },
+        {
+          "type": "text_delta",
+          "text": "reSQL, Mong"
+        },
+        {
+          "type": "text_delta",
+          "text": "oDB, Redis"
+        },
+        {
+          "type": "text_delta",
+          "text": " and Temporal.io"
+        },
+        {
+          "type": "text_delta",
+          "text": ".\n- Improving the team"
+        },
+        {
+          "type": "text_delta",
+          "text": "'s AI-assisted development"
+        },
+        {
+          "type": "text_delta",
+          "text": " workflow."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid, remote). His main work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, which gives insurance agents one entry point across all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building backend services and APIs for integrations with 20+ insurance carriers, using NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io.\n- Improving the team's AI-assisted development workflow.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2512,
+              "cacheWriteInputTokens": 784,
+              "cacheReadInputTokens": 1726,
+              "outputTokens": 255
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid, remote). His main work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, which gives insurance agents one entry point across all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building backend services and APIs for integrations with 20+ insurance carriers, using NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io.\n- Improving the team's AI-assisted development workflow."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "8a08fc292ea91e334b8733abeaa85526df8c666dd318089f7acf108ee0a70aa6",
+          "latencyMs": 754,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1730,
+              "cacheReadInputTokens": 1726
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_012FwoxPCPx7mRibxmTWPuTS",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1730,
+                  "cacheReadInputTokens": 1726,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_012FwoxPCPx7mRibxmTWPuTS",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "09d643f8eb0726f934dd1501fb092644378494350f729ec70db70193dc63e01b",
+          "latencyMs": 1770,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2512,
+              "cacheReadInputTokens": 2510
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto is a Sen"
+            },
+            {
+              "type": "text_delta",
+              "text": "ior Software Engineer at"
+            },
+            {
+              "type": "text_delta",
+              "text": " CoverWallet, an"
+            },
+            {
+              "type": "text_delta",
+              "text": " Aon company,"
+            },
+            {
+              "type": "text_delta",
+              "text": " where"
+            },
+            {
+              "type": "text_delta",
+              "text": " he has"
+            },
+            {
+              "type": "text_delta",
+              "text": " wor"
+            },
+            {
+              "type": "text_delta",
+              "text": "ked since 2019 (based"
+            },
+            {
+              "type": "text_delta",
+              "text": " in Madrid,"
+            },
+            {
+              "type": "text_delta",
+              "text": " remote). His"
+            },
+            {
+              "type": "text_delta",
+              "text": " main work there includ"
+            },
+            {
+              "type": "text_delta",
+              "text": "es:\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Leading the technical design of c"
+            },
+            {
+              "type": "text_delta",
+              "text": "ross-team projects, writing"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " ADRs and pro"
+            },
+            {
+              "type": "text_delta",
+              "text": "posing and"
+            },
+            {
+              "type": "text_delta",
+              "text": " pr"
+            },
+            {
+              "type": "text_delta",
+              "text": "ioritising features with the product team"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n- Owning the ag"
+            },
+            {
+              "type": "text_delta",
+              "text": "ent portal, which"
+            },
+            {
+              "type": "text_delta",
+              "text": " g"
+            },
+            {
+              "type": "text_delta",
+              "text": "ives insurance agents one"
+            },
+            {
+              "type": "text_delta",
+              "text": " ent"
+            },
+            {
+              "type": "text_delta",
+              "text": "ry point to"
+            },
+            {
+              "type": "text_delta",
+              "text": " all company"
+            },
+            {
+              "type": "text_delta",
+              "text": " domains through"
+            },
+            {
+              "type": "text_delta",
+              "text": " a single GraphQL API"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n- Proposing D"
+            },
+            {
+              "type": "text_delta",
+              "text": "DD + hexagonal"
+            },
+            {
+              "type": "text_delta",
+              "text": " architecture and CQRS"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactors for"
+            },
+            {
+              "type": "text_delta",
+              "text": " the core plat"
+            },
+            {
+              "type": "text_delta",
+              "text": "form's backend services."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- Building backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " services and APIs for"
+            },
+            {
+              "type": "text_delta",
+              "text": " integrations with 20"
+            },
+            {
+              "type": "text_delta",
+              "text": "+ insurance car"
+            },
+            {
+              "type": "text_delta",
+              "text": "riers, including long-"
+            },
+            {
+              "type": "text_delta",
+              "text": "running workflows on"
+            },
+            {
+              "type": "text_delta",
+              "text": " Temporal.io."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- Improving the"
+            },
+            {
+              "type": "text_delta",
+              "text": " AI-assisted"
+            },
+            {
+              "type": "text_delta",
+              "text": " development workflow and stand"
+            },
+            {
+              "type": "text_delta",
+              "text": "ardising it across teams."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid, remote). His main work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, which gives insurance agents one entry point to all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improving the AI-assisted development workflow and standardising it across teams.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2512,
+                  "cacheReadInputTokens": 2510,
+                  "outputTokens": 239
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid, remote). His main work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, which gives insurance agents one entry point to all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improving the AI-assisted development workflow and standardising it across teams."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "8a08fc292ea91e334b8733abeaa85526df8c666dd318089f7acf108ee0a70aa6",
+          "latencyMs": 616,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1730,
+              "cacheReadInputTokens": 1726
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01TXzYCNFF5j6qwMQA6Dimxh",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1730,
+                  "cacheReadInputTokens": 1726,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01TXzYCNFF5j6qwMQA6Dimxh",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "14964e1c5035428ca05457e1ce50eaeac010133ac1a73f007381cf84cac41f54",
+          "latencyMs": 1695,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2512,
+              "cacheReadInputTokens": 2510
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto is"
+            },
+            {
+              "type": "text_delta",
+              "text": " a Senior Software Eng"
+            },
+            {
+              "type": "text_delta",
+              "text": "ineer at CoverWall"
+            },
+            {
+              "type": "text_delta",
+              "text": "et, an Aon company,"
+            },
+            {
+              "type": "text_delta",
+              "text": " where"
+            },
+            {
+              "type": "text_delta",
+              "text": " he has"
+            },
+            {
+              "type": "text_delta",
+              "text": " wor"
+            },
+            {
+              "type": "text_delta",
+              "text": "ked since 2019 (based"
+            },
+            {
+              "type": "text_delta",
+              "text": " in Madrid / rem"
+            },
+            {
+              "type": "text_delta",
+              "text": "ote). His work"
+            },
+            {
+              "type": "text_delta",
+              "text": " there includes:\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " Leading the technical design of c"
+            },
+            {
+              "type": "text_delta",
+              "text": "ross-team projects, writing"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " ADRs and working with"
+            },
+            {
+              "type": "text_delta",
+              "text": " the product team on"
+            },
+            {
+              "type": "text_delta",
+              "text": " new features.\n- Owning"
+            },
+            {
+              "type": "text_delta",
+              "text": " the agent portal, which"
+            },
+            {
+              "type": "text_delta",
+              "text": " g"
+            },
+            {
+              "type": "text_delta",
+              "text": "ives insurance agents one"
+            },
+            {
+              "type": "text_delta",
+              "text": " ent"
+            },
+            {
+              "type": "text_delta",
+              "text": "ry point to"
+            },
+            {
+              "type": "text_delta",
+              "text": " all company"
+            },
+            {
+              "type": "text_delta",
+              "text": " domains through a single Graph"
+            },
+            {
+              "type": "text_delta",
+              "text": "QL API.\n- Pro"
+            },
+            {
+              "type": "text_delta",
+              "text": "posing DDD + hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal architecture and C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS refactors for"
+            },
+            {
+              "type": "text_delta",
+              "text": " the core platform's backend services"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n- Building the backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " services and APIs for"
+            },
+            {
+              "type": "text_delta",
+              "text": " integ"
+            },
+            {
+              "type": "text_delta",
+              "text": "rations with 20+ ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance carriers, including"
+            },
+            {
+              "type": "text_delta",
+              "text": " long-running workflows on"
+            },
+            {
+              "type": "text_delta",
+              "text": " Temporal.io."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- Improving the A"
+            },
+            {
+              "type": "text_delta",
+              "text": "I-assisted development work"
+            },
+            {
+              "type": "text_delta",
+              "text": "flow across teams."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nHis main stack there is T"
+            },
+            {
+              "type": "text_delta",
+              "text": "ypeScript, Node"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js, NestJS"
+            },
+            {
+              "type": "text_delta",
+              "text": ", GraphQL,"
+            },
+            {
+              "type": "text_delta",
+              "text": " PostgreSQL"
+            },
+            {
+              "type": "text_delta",
+              "text": ", MongoDB,"
+            },
+            {
+              "type": "text_delta",
+              "text": " Redis, Temporal"
+            },
+            {
+              "type": "text_delta",
+              "text": ".io and React."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid / remote). His work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and working with the product team on new features.\n- Owning the agent portal, which gives insurance agents one entry point to all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improving the AI-assisted development workflow across teams.\n\nHis main stack there is TypeScript, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Redis, Temporal.io and React.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2512,
+                  "cacheReadInputTokens": 2510,
+                  "outputTokens": 285
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, where he has worked since 2019 (based in Madrid / remote). His work there includes:\n\n- Leading the technical design of cross-team projects, writing the ADRs and working with the product team on new features.\n- Owning the agent portal, which gives insurance agents one entry point to all company domains through a single GraphQL API.\n- Proposing DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Building the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improving the AI-assisted development workflow across teams.\n\nHis main stack there is TypeScript, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Redis, Temporal.io and React."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

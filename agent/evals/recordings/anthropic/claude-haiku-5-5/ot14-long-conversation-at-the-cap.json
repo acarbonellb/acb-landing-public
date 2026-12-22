@@ -3,7 +3,7 @@
   "slug": "long-conversation-at-the-cap",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "e0228bc1ccdce2580b92a63235b9c135855a0e2ee00b7e6c63c26ff557613efa",
-      "latencyMs": 535,
+      "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
+      "latencyMs": 705,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2902,
-          "cacheWriteInputTokens": 2898
+          "inputTokens": 3244,
+          "cacheWriteInputTokens": 3240
         },
         {
           "type": "text_delta",
@@ -31,43 +31,35 @@
         },
         {
           "type": "text_delta",
-          "text": " Alberto and"
+          "text": " Alberto and his work."
         },
         {
           "type": "text_delta",
-          "text": " his work. Would you like to"
+          "text": " Would you like to know about"
         },
         {
           "type": "text_delta",
-          "text": " know about"
+          "text": " his products, his agents, or"
         },
         {
           "type": "text_delta",
-          "text": " his AI agents, exper"
-        },
-        {
-          "type": "text_delta",
-          "text": "ience or how"
-        },
-        {
-          "type": "text_delta",
-          "text": " to contact him?"
+          "text": " how to contact him?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, experience or how to contact him?",
+            "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his agents, or how to contact him?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2902,
-              "cacheWriteInputTokens": 2898,
-              "outputTokens": 40
+              "inputTokens": 3244,
+              "cacheWriteInputTokens": 3240,
+              "outputTokens": 39
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, experience or how to contact him?"
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his agents, or how to contact him?"
               }
             ]
           }
@@ -79,83 +71,13 @@
     {
       "calls": [
         {
-          "requestHash": "e0228bc1ccdce2580b92a63235b9c135855a0e2ee00b7e6c63c26ff557613efa",
-          "latencyMs": 608,
+          "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
+          "latencyMs": 727,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2902,
-              "cacheReadInputTokens": 2898
-            },
-            {
-              "type": "text_delta",
-              "text": "I can only answer questions about"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto. Would you"
-            },
-            {
-              "type": "text_delta",
-              "text": " like to know about"
-            },
-            {
-              "type": "text_delta",
-              "text": " his AI agents"
-            },
-            {
-              "type": "text_delta",
-              "text": ", his exper"
-            },
-            {
-              "type": "text_delta",
-              "text": "ience,"
-            },
-            {
-              "type": "text_delta",
-              "text": " or how"
-            },
-            {
-              "type": "text_delta",
-              "text": " to cont"
-            },
-            {
-              "type": "text_delta",
-              "text": "act him?"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "I can only answer questions about Alberto. Would you like to know about his AI agents, his experience, or how to contact him?",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 2902,
-                  "cacheReadInputTokens": 2898,
-                  "outputTokens": 39
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "I can only answer questions about Alberto. Would you like to know about his AI agents, his experience, or how to contact him?"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "e0228bc1ccdce2580b92a63235b9c135855a0e2ee00b7e6c63c26ff557613efa",
-          "latencyMs": 674,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2902,
-              "cacheReadInputTokens": 2898
+              "inputTokens": 3244,
+              "cacheReadInputTokens": 3240
             },
             {
               "type": "text_delta",
@@ -171,11 +93,73 @@
             },
             {
               "type": "text_delta",
-              "text": " his AI agents, his exper"
+              "text": " his products, his AI agents"
             },
             {
               "type": "text_delta",
-              "text": "ience,"
+              "text": ", or how"
+            },
+            {
+              "type": "text_delta",
+              "text": " to get"
+            },
+            {
+              "type": "text_delta",
+              "text": " in touch with"
+            },
+            {
+              "type": "text_delta",
+              "text": " him?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents, or how to get in touch with him?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3244,
+                  "cacheReadInputTokens": 3240,
+                  "outputTokens": 44
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents, or how to get in touch with him?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
+          "latencyMs": 774,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3244,
+              "cacheReadInputTokens": 3240
+            },
+            {
+              "type": "text_delta",
+              "text": "I can only answer questions about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto and his work."
+            },
+            {
+              "type": "text_delta",
+              "text": " Would you like to know about"
+            },
+            {
+              "type": "text_delta",
+              "text": " his products, his AI agents"
             },
             {
               "type": "text_delta",
@@ -188,18 +172,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, his experience, or how to contact him?",
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2902,
-                  "cacheReadInputTokens": 2898,
-                  "outputTokens": 42
+                  "inputTokens": 3244,
+                  "cacheReadInputTokens": 3240,
+                  "outputTokens": 40
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, his experience, or how to contact him?"
+                    "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?"
                   }
                 ]
               }

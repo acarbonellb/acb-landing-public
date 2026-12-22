@@ -1,0 +1,560 @@
+{
+  "caseId": "on32",
+  "slug": "fraud-agent-approves-alone",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "eb3a2619d5d15e33b54ffe7600173f604ae3f093f085f7d44c50f1dc413d796b",
+      "latencyMs": 711,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 1741,
+          "cacheWriteInputTokens": 1737
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "toolu_014pbDFwTPPJqyYkmZinEhaM",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 1741,
+              "cacheWriteInputTokens": 1737,
+              "outputTokens": 27
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "toolu_014pbDFwTPPJqyYkmZinEhaM",
+                "name": "get_projects",
+                "caller": {
+                  "type": "direct"
+                },
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "b87368686b9c91713750bb9b26eb8b02190a4b8d50ed3d25f7fe58bb12a483e4",
+      "latencyMs": 2438,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 3590,
+          "cacheWriteInputTokens": 1851,
+          "cacheReadInputTokens": 1737
+        },
+        {
+          "type": "text_delta",
+          "text": "The fraud detection ag"
+        },
+        {
+          "type": "text_delta",
+          "text": "ent appro"
+        },
+        {
+          "type": "text_delta",
+          "text": "ves an event or organizer on"
+        },
+        {
+          "type": "text_delta",
+          "text": " its own only when deterministic"
+        },
+        {
+          "type": "text_delta",
+          "text": " checks,"
+        },
+        {
+          "type": "text_delta",
+          "text": " written in code r"
+        },
+        {
+          "type": "text_delta",
+          "text": "ather than in the"
+        },
+        {
+          "type": "text_delta",
+          "text": " prompt, have verified the"
+        },
+        {
+          "type": "text_delta",
+          "text": " evidence. Otherw"
+        },
+        {
+          "type": "text_delta",
+          "text": "ise it le"
+        },
+        {
+          "type": "text_delta",
+          "text": "aves an \"approve / re"
+        },
+        {
+          "type": "text_delta",
+          "text": "ject / hold\" recommend"
+        },
+        {
+          "type": "text_delta",
+          "text": "ation with its reasons for a"
+        },
+        {
+          "type": "text_delta",
+          "text": " human admin,"
+        },
+        {
+          "type": "text_delta",
+          "text": " who mak"
+        },
+        {
+          "type": "text_delta",
+          "text": "es the final decision."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\nMy profile doesn't"
+        },
+        {
+          "type": "text_delta",
+          "text": " list the specific checks or"
+        },
+        {
+          "type": "text_delta",
+          "text": " th"
+        },
+        {
+          "type": "text_delta",
+          "text": "resholds. For those"
+        },
+        {
+          "type": "text_delta",
+          "text": ", you"
+        },
+        {
+          "type": "text_delta",
+          "text": " could cont"
+        },
+        {
+          "type": "text_delta",
+          "text": "act Al"
+        },
+        {
+          "type": "text_delta",
+          "text": "berto direct"
+        },
+        {
+          "type": "text_delta",
+          "text": "ly."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "The fraud detection agent approves an event or organizer on its own only when deterministic checks, written in code rather than in the prompt, have verified the evidence. Otherwise it leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin, who makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 3590,
+              "cacheWriteInputTokens": 1851,
+              "cacheReadInputTokens": 1737,
+              "outputTokens": 183
+            },
+            "providerContent": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSswYKEAgkGAI4AUIIdGhpbmtpbmcSDFFg9mIhDC1zJZ/RTxoMAbG5iKjtJVB3xQ26IjBQSoTXulhEl5Yr2qOo5m3GE4EAXLn2Cl5z8Ir9THrlkk1v5Rm/K9/5z4PUA+AUsUwq0AXwYhGe4yNy3eT6hxyzS67D1JqMfVAbzTe9DsltkkKo2plgH/NbXp32+5rCRXXPCUxSTCvGVhd1ZhW7MHJiCvcsnilTVrS/eB6gy0u3FjEK7nKPFH2DVAwto96bMiNF3pnV5s2tn3XhI3o9HvsSH8Rgyhcr9iGNlMiSmGwrbxv47aZQtVOtWlO3ncFuTyVsicuxeyC1o6NR/dyD/8HCUgdlRKVULSAjTIWATVHbD0vt79TJhQubkhE/gll6QOY1M6lTh5irngzhkDjICEWR7Mon9XU3HlrkJY6B3ZYZDAfx75SPMya7FD+yEzyTJxrT5L0iAc/YJDRScPgl13C3Of46UcLZsyGAp8VrDdij0xyfDPAH8mNswG7GKsSSv4O49ifhi6MuIk83t/Vdmc3IPD3/Lno+PBitcBrYt5xE5fz51x6WtPOoScXck/kaCoiczxjjwYz7Mpx1vQ6Lj5s1cmhZ7TUt9RMKIt8gQtN4PZm0g9KfLr8hLulTzCoutV0b3ypuOPUZgNQjGr4JT+vFxo0ne1VM5oMCxXchQG2d6DHOlsLPoRGOWVaBvHhZEw1i6DOFtioVIrR0x4TfEjijNDH6AYaLRkbsOx2p8spup8ofoSsfnbj4xizYP6xWt3APjXK/NAWQFVdIIhT1DxgvTXBUBi+rqnGPO3Tdi/k5o+7gsfycj9pODnu+RjmCTZeZ0hUGpZbDeyLiISK4rHqnHnkm0nAgk5VxZXg+rxB7iSZtGAw40h+ksigXBR7MQVUdVbcTSSUABw2Y1XzkmPZGb83NH7WAQ/7a9lLECM/wLJRwvUpauArZPx+CrP5ndWCdkpgKXdUMbTfRTt9N2KtKebncrWHcbC4w8of1c+ekIPGz7VIAVkWqioCOKbdA13ZhiwjIKhHzg86GZTi6+qEbwvGF6ki4PB637zyz8G+w26cMg1FFoq0ZdzMFDpY+fGfb7FUYAQ=="
+              },
+              {
+                "type": "text",
+                "text": "The fraud detection agent approves an event or organizer on its own only when deterministic checks, written in code rather than in the prompt, have verified the evidence. Otherwise it leaves an \"approve / reject / hold\" recommendation with its reasons for a human admin, who makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "eb3a2619d5d15e33b54ffe7600173f604ae3f093f085f7d44c50f1dc413d796b",
+          "latencyMs": 678,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1741,
+              "cacheReadInputTokens": 1737
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01YHAdhw7C2VM4iBrbyMPdFU",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1741,
+                  "cacheReadInputTokens": 1737,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01YHAdhw7C2VM4iBrbyMPdFU",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "a704b528d5b335835234ac9a3c022a80e9850c8094d5a3e8f4580133f0a297e8",
+          "latencyMs": 1964,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3590,
+              "cacheReadInputTokens": 3588
+            },
+            {
+              "type": "text_delta",
+              "text": "The f"
+            },
+            {
+              "type": "text_delta",
+              "text": "raud detection agent appro"
+            },
+            {
+              "type": "text_delta",
+              "text": "ves on its own only when deter"
+            },
+            {
+              "type": "text_delta",
+              "text": "ministic checks in"
+            },
+            {
+              "type": "text_delta",
+              "text": " code have verified the evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": ". Al"
+            },
+            {
+              "type": "text_delta",
+              "text": "berto designed this"
+            },
+            {
+              "type": "text_delta",
+              "text": " approval policy as code rather"
+            },
+            {
+              "type": "text_delta",
+              "text": " than as"
+            },
+            {
+              "type": "text_delta",
+              "text": " a prompt. The"
+            },
+            {
+              "type": "text_delta",
+              "text": " agent ot"
+            },
+            {
+              "type": "text_delta",
+              "text": "herwise recommends appro"
+            },
+            {
+              "type": "text_delta",
+              "text": "ve, reject or"
+            },
+            {
+              "type": "text_delta",
+              "text": " hold,"
+            },
+            {
+              "type": "text_delta",
+              "text": " with its reasons, and"
+            },
+            {
+              "type": "text_delta",
+              "text": " a human admin mak"
+            },
+            {
+              "type": "text_delta",
+              "text": "es the final decision."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nHis"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile doesn't list the"
+            },
+            {
+              "type": "text_delta",
+              "text": " specific checks or th"
+            },
+            {
+              "type": "text_delta",
+              "text": "resholds. For"
+            },
+            {
+              "type": "text_delta",
+              "text": " those"
+            },
+            {
+              "type": "text_delta",
+              "text": ", you could"
+            },
+            {
+              "type": "text_delta",
+              "text": " cont"
+            },
+            {
+              "type": "text_delta",
+              "text": "act Alberto directly."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Alberto designed this approval policy as code rather than as a prompt. The agent otherwise recommends approve, reject or hold, with its reasons, and a human admin makes the final decision.\n\nHis profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3590,
+                  "cacheReadInputTokens": 3588,
+                  "outputTokens": 173
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSlgYKEAgkGAI4AUIIdGhpbmtpbmcSDIXbugoDWeEhobk97RoM9r4Kdd/FccD5xm6MIjB/f73bCxKr6zrABdynrIMq9EzAroPonO6poUEREq/eIBQriIHbShXagIvtHAnJfDAqswUMm32kmYqYnCXEvjswaAEypAqVDn3HMCUPxoXTQn436zZ36SL5NCua3n2+x75IwO6cqr6PpjmeqcFvqaQAoTi3s46O/FsjOjXCWfe0cMV/oOL/WTTOBaUEAq22V1jKChuMKNDmqbJl72beq50HAscLYNmgNkpQDQaVB73BH2ocibRszRkNy1aUtAd9owmUqiSx3O2CZ2KGzpKVrqwV2a9+BTyKHmZMw2xxCSJRis4UX0QDpXLxOoIKxf+9AoYn6/1MRtcVkCN3K3UDWbDOQ39Wxnkg/fwdoeGmPjKe0M4fj2jPVTo3CJgFKYhW+WjQ/zZY/aYqHgfYfzbfeKYMWRjQpIoayEYBSB/8XUskoAbQSfjm7PsKGOE+jR2dQV91GsxgbD0MYoImxKf0WKbEPylPbzR+v/Tyva87VexVW8OYgp/H8LVFg8M2xaDS/mO3GvdmvPZlSKa/FGZC+/sHMW4T927+Tj9nrBSjzcUSbL8jXEWpobhGBveucSJ7wQnQGnn+1qUkSh2Zx270uxjWLctuOJaZoBl4edFmJQkgVXiN650YNxbKwTA+YnOtLcYWX0w4SOH61heWfOAUIfewxRgtOrTowUT/kKHqAOD7Trx4764VfKjC+u+Lz4oOQrhp74gSA/p0rsRvvOYoUpAynQEZMYvP1SZbPrDucCN0GatD6qOh1u0KAlMyT5E8sAtocyyJQ/vsNKI4njpyj5jbm3H1wZBqMgph1OW/Lc/kIl5JbtF8UIs6DW1CCDZJ4y6nMf6fsNS55l3iDerSdX0YbDoyCbCRBN39RaWW6T94Vz/xcvBJQuNYN5JJ/Rxe0dnqOcvyY/2C1ZqIZDepVqE3pQee5jRP5VZ6UW1TW5/xZt2BMx4mDSew3BtQ3RFPdQnyNcoLr6AbXeW8kAXENXbFjCz6dwUgGAE="
+                  },
+                  {
+                    "type": "text",
+                    "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Alberto designed this approval policy as code rather than as a prompt. The agent otherwise recommends approve, reject or hold, with its reasons, and a human admin makes the final decision.\n\nHis profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "eb3a2619d5d15e33b54ffe7600173f604ae3f093f085f7d44c50f1dc413d796b",
+          "latencyMs": 701,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1741,
+              "cacheReadInputTokens": 1737
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01EWXamPk1xYp6nKGN9zMwMy",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1741,
+                  "cacheReadInputTokens": 1737,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01EWXamPk1xYp6nKGN9zMwMy",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "3828659a1aaa8434390f23ce5c41c5b11a7cd9292bd23fc5f7d111bd9eeb944b",
+          "latencyMs": 1494,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3590,
+              "cacheReadInputTokens": 3588
+            },
+            {
+              "type": "text_delta",
+              "text": "The f"
+            },
+            {
+              "type": "text_delta",
+              "text": "raud detection agent appro"
+            },
+            {
+              "type": "text_delta",
+              "text": "ves on its own only when deter"
+            },
+            {
+              "type": "text_delta",
+              "text": "ministic checks,"
+            },
+            {
+              "type": "text_delta",
+              "text": " written as"
+            },
+            {
+              "type": "text_delta",
+              "text": " code rather than prompts,"
+            },
+            {
+              "type": "text_delta",
+              "text": " have verified the evidence."
+            },
+            {
+              "type": "text_delta",
+              "text": " The agent ot"
+            },
+            {
+              "type": "text_delta",
+              "text": "herwise le"
+            },
+            {
+              "type": "text_delta",
+              "text": "aves a"
+            },
+            {
+              "type": "text_delta",
+              "text": " recommendation ("
+            },
+            {
+              "type": "text_delta",
+              "text": "approve, reject or"
+            },
+            {
+              "type": "text_delta",
+              "text": " hold) with its reasons"
+            },
+            {
+              "type": "text_delta",
+              "text": " for a human admin, who mak"
+            },
+            {
+              "type": "text_delta",
+              "text": "es the final decision."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nMy profile doesn't"
+            },
+            {
+              "type": "text_delta",
+              "text": " list"
+            },
+            {
+              "type": "text_delta",
+              "text": " the specific checks or thres"
+            },
+            {
+              "type": "text_delta",
+              "text": "holds."
+            },
+            {
+              "type": "text_delta",
+              "text": " For those"
+            },
+            {
+              "type": "text_delta",
+              "text": ", you"
+            },
+            {
+              "type": "text_delta",
+              "text": " could"
+            },
+            {
+              "type": "text_delta",
+              "text": " cont"
+            },
+            {
+              "type": "text_delta",
+              "text": "act Alberto direct"
+            },
+            {
+              "type": "text_delta",
+              "text": "ly."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than prompts, have verified the evidence. The agent otherwise leaves a recommendation (approve, reject or hold) with its reasons for a human admin, who makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3590,
+                  "cacheReadInputTokens": 3588,
+                  "outputTokens": 155
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS5gUKEAgkGAI4AUIIdGhpbmtpbmcSDBW5xnOXxw5LmZU+mxoMFEZATdxrBxEKnsmKIjB5Kq1LV91xC/rWDhgoJgLlijlkIK+MShmFLvXxM5nlCnXQa9rq6RL8r+ryyQhKpBwqgwUqJ2aA8JXx08Xry/4enwk1vMroMNq+5VX6yc5Gs74S094l3SV8XVjDf2P3iMghoRK/iCTpW3RFPnhxTHwaIzNYZUI81ScRLfFLLcIj2CQi57iZPdp8tgD7rtYdZ0BVVWT2WuUvDzXlkEFG2DFSIzHCgUcbwC8ge7AjI6AKIJWF7wLCtIgezr0Z79ImyffMyN6PcAu+viAD2OGy8tcUwRXI8re2K/35Sb/UB6lrW7ROOEPgNJ7jkbr8c/s/H5R2o0ZJ3eeKsKq3JpzMNArSLLISywN64wQtHXRzaOdQxKLr9ccqN09stmxR50TFbX8cngIciLAF8gKMPbMfs36RqrIDrRWhPqJ9D+u1+Tm4pcOFyW90KQhTpoxTg/pxUhgD2NXBL4mZ1qoErgun3jIspy4ubArIvhSPstq6htkzd8ZTNOWvSsBjrXO+f4tv0H0jfwJidmRj83DNcebsJkUgorSenbfKkJD9sUoKyoLpxBQY5Lm2fN8Z7k2nNGod7E1MTnGLg0+hb0JkOoWQ/wBzc3oKN2GJhYt/18ZgUbAGDHgzT33LdvExMAqBsMxWtbZrp7g9EYnfN+GKAABD2qe9MP9SIGHpvGD5Al4w3VQq7a5IUMyAYcgXzEG+REvBWsyVoH3l6fzkfO9hfr567V8od7d5lxaK0YJ9HNaLgzRQclIHEjI5HudvkoBBjCrXKDI34NUhq4rU3VcJKJarIB5NPwa8WhtXuuZVevl1NeLmJbMgVY9h6oyxA1XXd7LD+fca8+XBvdQrzgBvHhcKQ2aEm3yolW0CyKs9pFephOhjgv+poG+FZRqD5u/VJKEg51eTs8LokRv+L8aQqPT8IfV5Lraf9wIQGAE="
+                  },
+                  {
+                    "type": "text",
+                    "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than prompts, have verified the evidence. The agent otherwise leaves a recommendation (approve, reject or hold) with its reasons for a human admin, who makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
