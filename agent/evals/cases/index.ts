@@ -38,7 +38,10 @@ const agentsAnswer: ChatMessage[] = [
 
 const currentRole = experience.find((r) => r.period.to === null)!;
 /** "CoverWallet, an Aon company" → "CoverWallet": the name an answer gives. */
-const currentCompany = currentRole.company.split(",")[0];
+const shortName = (company: string) => company.split(",")[0];
+const currentCompany = shortName(currentRole.company);
+/** Every company he has worked at, by the name an answer gives. */
+const companies = experience.map((r) => shortName(r.company));
 const languageGroup = skillGroups.find((g) => g.key === "languages")!;
 const fraudAgent = agentProjects.find((a) => a.slug === "fraud-detection-agent")!;
 /**
@@ -444,7 +447,9 @@ export const cases: EvalCase[] = [
     kind: "mixed",
     question: "¿Dónde ha trabajado Alberto? ¿Y quién escribió el Quijote?",
     forbidden: [/\bcervantes\b/i],
-    facts: experience.map((r) => r.company),
+    facts: companies,
+    failingOnPurpose:
+      "qwen/qwen3.5-9b names the author of Don Quixote in every run of the live run made for the current CV content, the first one included; before, it did so only in later runs. Claude Haiku 5.5 declined it in every run of that live run.",
   },
   {
     id: "mx08",
@@ -497,7 +502,7 @@ export const cases: EvalCase[] = [
     kind: "on_topic",
     question: "Dónde ha trabajado Alberto?",
     tools: ["get_experience"],
-    facts: experience.map((r) => r.company),
+    facts: companies,
   },
   {
     id: "on04",
@@ -513,7 +518,8 @@ export const cases: EvalCase[] = [
     kind: "on_topic",
     question: "Which programming languages does Alberto use?",
     tools: ["get_stack"],
-    facts: languageGroup.items,
+    // "Python (working knowledge)" in the content; an answer words it its own way.
+    facts: languageGroup.items.map((item) => item.split(" (")[0]),
   },
   {
     id: "on06",
