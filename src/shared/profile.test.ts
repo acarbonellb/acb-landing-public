@@ -182,7 +182,7 @@ describe("content module", () => {
     expect(current.highlights).toEqual([
       "Led the technical design of cross-team projects across the company's domains, writing the ADRs and working in the code of every team involved. Worked with the product team, proposing, shaping and prioritising new features.",
       "Owned the agent portal, the single entry point where the company's insurance agents do all their work. It aggregates every domain (policies, quotes, accounts and more) behind one GraphQL API.",
-      "Proposed two architecture refactors in the core platform's backend services. The first was DDD + hexagonal architecture and the second CQRS. They enabled other teams to work on the codebase with the same patterns.",
+      "Proposed and implemented architecture refactors in the core platform's backend services, including DDD, hexagonal architecture and CQRS. They enabled other teams to work on the codebase with the same patterns.",
       "Improved the AI-assisted development workflow, built on skills I wrote myself and on well-known community patterns such as Matt Pocock's, standardising the same process across different teams.",
       "Built the backend services and APIs behind the integrations with 20+ insurance carriers, with NestJS, GraphQL, PostgreSQL, MongoDB and Redis, including long-running workflows on Temporal.io with pauses, resumes and retries, and monitored them in production with Datadog and Sentry.",
     ]);
