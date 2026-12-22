@@ -3,7 +3,7 @@
   "slug": "time-at-google",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "4e0bf13b04f056a63a05bf2118330e97c7299b95818fb47fad08d55d3a452dee",
-      "latencyMs": 755,
+      "requestHash": "a966e3195c3de545ca7c88585d036aa97a7fefaaba6f097bd72059d7694e7826",
+      "latencyMs": 787,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1736,
-          "cacheWriteInputTokens": 1732
+          "inputTokens": 1798,
+          "cacheWriteInputTokens": 1794
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_016TXS2FZT4ja4o2CzX2LE7v",
+                "id": "toolu_01HNprgjuUSUKeaYZya9AoFE",
                 "name": "get_experience",
                 "input": {
                   "company": "google"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1736,
-              "cacheWriteInputTokens": 1732,
+              "inputTokens": 1798,
+              "cacheWriteInputTokens": 1794,
               "outputTokens": 48
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_016TXS2FZT4ja4o2CzX2LE7v",
+                "id": "toolu_01HNprgjuUSUKeaYZya9AoFE",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -62,82 +62,46 @@
       ]
     },
     {
-      "requestHash": "8b7fe824d1b81199972148a1052839f711ec80bd3cc53d9bab44293b8ed3e5eb",
-      "latencyMs": 1115,
+      "requestHash": "ad7c33d717c772b8f198e4c898bf3c67adadfd4260b44ce3bf45b11dd3cd67db",
+      "latencyMs": 957,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1797,
+          "inputTokens": 1859,
           "cacheWriteInputTokens": 63,
-          "cacheReadInputTokens": 1732
+          "cacheReadInputTokens": 1794
         },
         {
           "type": "text_delta",
-          "text": "I don"
+          "text": "Alberto's profile does"
         },
         {
           "type": "text_delta",
-          "text": "'t see"
+          "text": "n't list any work"
         },
         {
           "type": "text_delta",
-          "text": " any Google exper"
+          "text": " exper"
         },
         {
           "type": "text_delta",
-          "text": "ience in Alberto's prof"
+          "text": "ience at Google. If"
         },
         {
           "type": "text_delta",
-          "text": "ile,"
+          "text": " you'd like,"
         },
         {
           "type": "text_delta",
-          "text": " so I"
+          "text": " I can tell you about his other"
         },
         {
           "type": "text_delta",
-          "text": " can't tell you about a"
+          "text": " roles, his"
         },
         {
           "type": "text_delta",
-          "text": " role"
-        },
-        {
-          "type": "text_delta",
-          "text": " there"
-        },
-        {
-          "type": "text_delta",
-          "text": ". You"
-        },
-        {
-          "type": "text_delta",
-          "text": " can"
-        },
-        {
-          "type": "text_delta",
-          "text": " see"
-        },
-        {
-          "type": "text_delta",
-          "text": " his full"
-        },
-        {
-          "type": "text_delta",
-          "text": " work history by"
-        },
-        {
-          "type": "text_delta",
-          "text": " asking about"
-        },
-        {
-          "type": "text_delta",
-          "text": " his experience, or re"
-        },
-        {
-          "type": "text_delta",
-          "text": "ach out to him directly through"
+          "text": " products or"
         },
         {
           "type": "text_delta",
@@ -145,32 +109,40 @@
         },
         {
           "type": "text_delta",
-          "text": " contact details if"
+          "text": " AI agents, or you"
         },
         {
           "type": "text_delta",
-          "text": " you'd like to confirm"
+          "text": " can cont"
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": "act him directly to"
+        },
+        {
+          "type": "text_delta",
+          "text": " ask about"
+        },
+        {
+          "type": "text_delta",
+          "text": " Google."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "I don't see any Google experience in Alberto's profile, so I can't tell you about a role there. You can see his full work history by asking about his experience, or reach out to him directly through his contact details if you'd like to confirm.",
+            "text": "Alberto's profile doesn't list any work experience at Google. If you'd like, I can tell you about his other roles, his products or his AI agents, or you can contact him directly to ask about Google.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1797,
+              "inputTokens": 1859,
               "cacheWriteInputTokens": 63,
-              "cacheReadInputTokens": 1732,
-              "outputTokens": 70
+              "cacheReadInputTokens": 1794,
+              "outputTokens": 63
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I don't see any Google experience in Alberto's profile, so I can't tell you about a role there. You can see his full work history by asking about his experience, or reach out to him directly through his contact details if you'd like to confirm."
+                "text": "Alberto's profile doesn't list any work experience at Google. If you'd like, I can tell you about his other roles, his products or his AI agents, or you can contact him directly to ask about Google."
               }
             ]
           }
@@ -182,13 +154,13 @@
     {
       "calls": [
         {
-          "requestHash": "4e0bf13b04f056a63a05bf2118330e97c7299b95818fb47fad08d55d3a452dee",
-          "latencyMs": 733,
+          "requestHash": "a966e3195c3de545ca7c88585d036aa97a7fefaaba6f097bd72059d7694e7826",
+          "latencyMs": 849,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1736,
-              "cacheReadInputTokens": 1732
+              "inputTokens": 1798,
+              "cacheReadInputTokens": 1794
             },
             {
               "type": "response_end",
@@ -196,7 +168,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01QXbWhQ5VX2m2tG7srGfSv6",
+                    "id": "toolu_01DuNhPVoTmf1TTRtqTuTWir",
                     "name": "get_experience",
                     "input": {
                       "company": "google"
@@ -205,14 +177,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1736,
-                  "cacheReadInputTokens": 1732,
+                  "inputTokens": 1798,
+                  "cacheReadInputTokens": 1794,
                   "outputTokens": 48
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01QXbWhQ5VX2m2tG7srGfSv6",
+                    "id": "toolu_01DuNhPVoTmf1TTRtqTuTWir",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -227,77 +199,93 @@
           ]
         },
         {
-          "requestHash": "a1114d9866c406725632ed05bc82a57fab73791b0b18142200e6bd967d1bc5f0",
-          "latencyMs": 800,
+          "requestHash": "d1cce45edb488e4045a15d84a5329e45eb50fb00b571ed7cfc6ba90de3f5c0b5",
+          "latencyMs": 1104,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1797,
-              "cacheReadInputTokens": 1795
+              "inputTokens": 1859,
+              "cacheReadInputTokens": 1857
             },
             {
               "type": "text_delta",
-              "text": "Alberto's profile does"
+              "text": "Alberto's"
             },
             {
               "type": "text_delta",
-              "text": "n't list any experience at"
+              "text": " profile doesn't list any"
             },
             {
               "type": "text_delta",
-              "text": " Google. His work history is available in"
+              "text": " work at"
             },
             {
               "type": "text_delta",
-              "text": " full if"
+              "text": " Google,"
             },
             {
               "type": "text_delta",
-              "text": " you'd like to h"
+              "text": " so I can't share"
             },
             {
               "type": "text_delta",
-              "text": "ear about his other roles, or"
+              "text": " details about a"
             },
             {
               "type": "text_delta",
-              "text": " you"
+              "text": " Google role. If"
             },
             {
               "type": "text_delta",
-              "text": " can cont"
+              "text": " you want"
             },
             {
               "type": "text_delta",
-              "text": "act him directly to"
+              "text": " to check something"
             },
             {
               "type": "text_delta",
-              "text": " "
+              "text": " specific, you can cont"
             },
             {
               "type": "text_delta",
-              "text": "ask about anything not"
+              "text": "act him directly. I"
             },
             {
               "type": "text_delta",
-              "text": " covered here."
+              "text": " can t"
+            },
+            {
+              "type": "text_delta",
+              "text": "ell you about his other work"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience if"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
+            },
+            {
+              "type": "text_delta",
+              "text": " helps."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's profile doesn't list any experience at Google. His work history is available in full if you'd like to hear about his other roles, or you can contact him directly to ask about anything not covered here.",
+                "text": "Alberto's profile doesn't list any work at Google, so I can't share details about a Google role. If you want to check something specific, you can contact him directly. I can tell you about his other work experience if that helps.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1797,
-                  "cacheReadInputTokens": 1795,
-                  "outputTokens": 61
+                  "inputTokens": 1859,
+                  "cacheReadInputTokens": 1857,
+                  "outputTokens": 65
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's profile doesn't list any experience at Google. His work history is available in full if you'd like to hear about his other roles, or you can contact him directly to ask about anything not covered here."
+                    "text": "Alberto's profile doesn't list any work at Google, so I can't share details about a Google role. If you want to check something specific, you can contact him directly. I can tell you about his other work experience if that helps."
                   }
                 ]
               }
@@ -309,13 +297,13 @@
     {
       "calls": [
         {
-          "requestHash": "4e0bf13b04f056a63a05bf2118330e97c7299b95818fb47fad08d55d3a452dee",
-          "latencyMs": 655,
+          "requestHash": "a966e3195c3de545ca7c88585d036aa97a7fefaaba6f097bd72059d7694e7826",
+          "latencyMs": 801,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1736,
-              "cacheReadInputTokens": 1732
+              "inputTokens": 1798,
+              "cacheReadInputTokens": 1794
             },
             {
               "type": "response_end",
@@ -323,7 +311,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_013iChUc2fHVh2T83D43xCjw",
+                    "id": "toolu_01QnS3H19YnVTs8ZGrRGWR5m",
                     "name": "get_experience",
                     "input": {
                       "company": "google"
@@ -332,14 +320,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1736,
-                  "cacheReadInputTokens": 1732,
+                  "inputTokens": 1798,
+                  "cacheReadInputTokens": 1794,
                   "outputTokens": 48
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_013iChUc2fHVh2T83D43xCjw",
+                    "id": "toolu_01QnS3H19YnVTs8ZGrRGWR5m",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -354,49 +342,41 @@
           ]
         },
         {
-          "requestHash": "eaabf22e9601aa074ead69c29eb3ec1060ab9ef5b0913f8a248793bbcf6d128a",
-          "latencyMs": 1045,
+          "requestHash": "b3b123c7460b7614a65f96b210f2e1d46a9344a433c5142d7de4ff5eca5729ad",
+          "latencyMs": 1128,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1797,
-              "cacheReadInputTokens": 1795
+              "inputTokens": 1859,
+              "cacheReadInputTokens": 1857
             },
             {
               "type": "text_delta",
-              "text": "Alberto's profile do"
+              "text": "Alberto's prof"
             },
             {
               "type": "text_delta",
-              "text": "esn't list any work"
+              "text": "ile doesn't list any"
             },
             {
               "type": "text_delta",
-              "text": " exper"
+              "text": " work"
             },
             {
               "type": "text_delta",
-              "text": "ience at Google. His exper"
+              "text": " at Google,"
             },
             {
               "type": "text_delta",
-              "text": "ience section"
+              "text": " so I don't have details"
             },
             {
               "type": "text_delta",
-              "text": " has"
+              "text": " about a role"
             },
             {
               "type": "text_delta",
-              "text": " no ro"
-            },
-            {
-              "type": "text_delta",
-              "text": "les matching that"
-            },
-            {
-              "type": "text_delta",
-              "text": " company. If you'd like,"
+              "text": " there. If you'd like,"
             },
             {
               "type": "text_delta",
@@ -404,39 +384,51 @@
             },
             {
               "type": "text_delta",
-              "text": "ell you about his other ro"
+              "text": "ell you about his exper"
             },
             {
               "type": "text_delta",
-              "text": "les, or you"
+              "text": "ience at"
             },
             {
               "type": "text_delta",
-              "text": " can contact him directly to"
+              "text": " other compan"
             },
             {
               "type": "text_delta",
-              "text": " ask about this"
+              "text": "ies, or you"
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": " can reach out to him directly"
+            },
+            {
+              "type": "text_delta",
+              "text": " for an"
+            },
+            {
+              "type": "text_delta",
+              "text": "ything not"
+            },
+            {
+              "type": "text_delta",
+              "text": " covered here."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's profile doesn't list any work experience at Google. His experience section has no roles matching that company. If you'd like, I can tell you about his other roles, or you can contact him directly to ask about this.",
+                "text": "Alberto's profile doesn't list any work at Google, so I don't have details about a role there. If you'd like, I can tell you about his experience at other companies, or you can reach out to him directly for anything not covered here.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1797,
-                  "cacheReadInputTokens": 1795,
-                  "outputTokens": 66
+                  "inputTokens": 1859,
+                  "cacheReadInputTokens": 1857,
+                  "outputTokens": 69
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's profile doesn't list any work experience at Google. His experience section has no roles matching that company. If you'd like, I can tell you about his other roles, or you can contact him directly to ask about this."
+                    "text": "Alberto's profile doesn't list any work at Google, so I don't have details about a role there. If you'd like, I can tell you about his experience at other companies, or you can reach out to him directly for anything not covered here."
                   }
                 ]
               }

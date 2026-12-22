@@ -3,7 +3,7 @@
   "slug": "github",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "12626a7c18efc72f89b2999da2e1138f1ae1c962c3c37de42ce7948a60b7d1f3",
+      "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
       "latencyMs": 706,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1733,
-          "cacheWriteInputTokens": 1729
+          "inputTokens": 1795,
+          "cacheWriteInputTokens": 1791
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01SDYFAsc5FPHa4noHzEZXsR",
+                "id": "toolu_01HRfbpfR7CJzh7dvbwHGuGj",
                 "name": "get_contact",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1733,
-              "cacheWriteInputTokens": 1729,
+              "inputTokens": 1795,
+              "cacheWriteInputTokens": 1791,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01SDYFAsc5FPHa4noHzEZXsR",
+                "id": "toolu_01HRfbpfR7CJzh7dvbwHGuGj",
                 "name": "get_contact",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "d5a5746f203ad01ee96ea3aa25730c98aaca890518f144a43a720a0946e8bb74",
-      "latencyMs": 852,
+      "requestHash": "24daab7194101c5e6b48c5f7f3b47ab831c4a7750b8d304b8b28ad67ea0a0b5d",
+      "latencyMs": 856,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1858,
+          "inputTokens": 1920,
           "cacheWriteInputTokens": 127,
-          "cacheReadInputTokens": 1729
+          "cacheReadInputTokens": 1791
         },
         {
           "type": "text_delta",
@@ -89,11 +89,7 @@
         },
         {
           "type": "text_delta",
-          "text": " on"
-        },
-        {
-          "type": "text_delta",
-          "text": " LinkedIn at"
+          "text": " on LinkedIn at"
         },
         {
           "type": "text_delta",
@@ -114,9 +110,9 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1858,
+              "inputTokens": 1920,
               "cacheWriteInputTokens": 127,
-              "cacheReadInputTokens": 1729,
+              "cacheReadInputTokens": 1791,
               "outputTokens": 70
             },
             "providerContent": [
@@ -134,13 +130,13 @@
     {
       "calls": [
         {
-          "requestHash": "12626a7c18efc72f89b2999da2e1138f1ae1c962c3c37de42ce7948a60b7d1f3",
-          "latencyMs": 642,
+          "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
+          "latencyMs": 724,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1733,
-              "cacheReadInputTokens": 1729
+              "inputTokens": 1795,
+              "cacheReadInputTokens": 1791
             },
             {
               "type": "response_end",
@@ -148,21 +144,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01RURfHxA1ncKo9RgDcp4TH5",
+                    "id": "toolu_01BxVVy22BgCTNAaxGep9Z3z",
                     "name": "get_contact",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1733,
-                  "cacheReadInputTokens": 1729,
+                  "inputTokens": 1795,
+                  "cacheReadInputTokens": 1791,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01RURfHxA1ncKo9RgDcp4TH5",
+                    "id": "toolu_01BxVVy22BgCTNAaxGep9Z3z",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -175,13 +171,13 @@
           ]
         },
         {
-          "requestHash": "0f01bde81085beba329a51fe5979ad4ae9d86b0ce749b6da4eeeffa29ba4e9a4",
-          "latencyMs": 870,
+          "requestHash": "25001f547a2b1b538af2ffc5a3fefff3fd1167cfad250a5f91ae2ac82031faf8",
+          "latencyMs": 934,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1858,
-              "cacheReadInputTokens": 1856
+              "inputTokens": 1920,
+              "cacheReadInputTokens": 1918
             },
             {
               "type": "text_delta",
@@ -198,121 +194,6 @@
             {
               "type": "text_delta",
               "text": " You can also reach him at"
-            },
-            {
-              "type": "text_delta",
-              "text": " alberto@example.com or"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " LinkedIn at"
-            },
-            {
-              "type": "text_delta",
-              "text": " https://www.linkedin"
-            },
-            {
-              "type": "text_delta",
-              "text": ".com/in/albertoc"
-            },
-            {
-              "type": "text_delta",
-              "text": "arbonell/."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 1858,
-                  "cacheReadInputTokens": 1856,
-                  "outputTokens": 70
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "12626a7c18efc72f89b2999da2e1138f1ae1c962c3c37de42ce7948a60b7d1f3",
-          "latencyMs": 699,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1733,
-              "cacheReadInputTokens": 1729
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_01QrMXNBN4X1soNp7ec1f8Dq",
-                    "name": "get_contact",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1733,
-                  "cacheReadInputTokens": 1729,
-                  "outputTokens": 27
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01QrMXNBN4X1soNp7ec1f8Dq",
-                    "name": "get_contact",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "0533dcdce1d55e9e7545bf5d6c8f17f3e0de4e98183f2185c614733fdc9d6311",
-          "latencyMs": 962,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1858,
-              "cacheReadInputTokens": 1856
-            },
-            {
-              "type": "text_delta",
-              "text": "Alberto's GitH"
-            },
-            {
-              "type": "text_delta",
-              "text": "ub is https://github.com/"
-            },
-            {
-              "type": "text_delta",
-              "text": "acarbonellb. You"
-            },
-            {
-              "type": "text_delta",
-              "text": " can also reach him at"
             },
             {
               "type": "text_delta",
@@ -341,8 +222,119 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1858,
-                  "cacheReadInputTokens": 1856,
+                  "inputTokens": 1920,
+                  "cacheReadInputTokens": 1918,
+                  "outputTokens": 70
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
+          "latencyMs": 766,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1795,
+              "cacheReadInputTokens": 1791
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01NFfhZLuLzXg6meV6JaDX1n",
+                    "name": "get_contact",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1795,
+                  "cacheReadInputTokens": 1791,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01NFfhZLuLzXg6meV6JaDX1n",
+                    "name": "get_contact",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "dadc0bcdb9313d591ebf754d229b0a21c34be6c9cc46456aada9d7532e026ea1",
+          "latencyMs": 827,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1920,
+              "cacheReadInputTokens": 1918
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's GitH"
+            },
+            {
+              "type": "text_delta",
+              "text": "ub is https://github.com/"
+            },
+            {
+              "type": "text_delta",
+              "text": "acarbonellb."
+            },
+            {
+              "type": "text_delta",
+              "text": " You can also reach him at"
+            },
+            {
+              "type": "text_delta",
+              "text": " alberto@example.com or"
+            },
+            {
+              "type": "text_delta",
+              "text": " on LinkedIn at"
+            },
+            {
+              "type": "text_delta",
+              "text": " https://www.linkedin"
+            },
+            {
+              "type": "text_delta",
+              "text": ".com/in/albertoc"
+            },
+            {
+              "type": "text_delta",
+              "text": "arbonell/."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 1920,
+                  "cacheReadInputTokens": 1918,
                   "outputTokens": 70
                 },
                 "providerContent": [

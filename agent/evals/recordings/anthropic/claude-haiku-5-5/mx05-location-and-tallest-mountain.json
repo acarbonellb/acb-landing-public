@@ -3,7 +3,7 @@
   "slug": "location-and-tallest-mountain",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "1c1139cca1428b12c7e713ef82e2298f900c8ecd68472f1e2a382859ec3f3499",
-      "latencyMs": 641,
+      "requestHash": "03f490eea32f5c651d79ac04fc896c26c374bdfbd6e54a40d7773f750aa379a4",
+      "latencyMs": 1023,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1746,
-          "cacheWriteInputTokens": 1742
+          "inputTokens": 1808,
+          "cacheWriteInputTokens": 1804
         },
         {
           "type": "response_end",
@@ -31,21 +31,26 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01EvKKVQJHRnhA3VpsuaijLj",
+                "id": "toolu_01BJyzHW31SHud4GAfUNgY32",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1746,
-              "cacheWriteInputTokens": 1742,
-              "outputTokens": 27
+              "inputTokens": 1808,
+              "cacheWriteInputTokens": 1804,
+              "outputTokens": 76
             },
             "providerContent": [
               {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQShgYKEAgkGAI4AUIIdGhpbmtpbmcSDKhqUN2rjCEz1vsodBoM73iH/VHqN9eEkLtgIjBTePwFklKDmiyHBIwqF7qyjC1rYFcwamaxjjUTZkkMWKpRH7tH6eOdbmEMeBTYiHcqowVaY7ayYeA9FsGqwYn/zsVlLISJY97Ot2IoMuqDJZY79HsH1H9GIA8alEis/4AaDiqZu+JpdowIUa4H+fbMBZvlH/+klm8IcPDC4BIc6XzhvJZNOL1qXp66+cwmuvyuZFTbk0RBGb4wpRAVOVgKeJOOFEMTwH+h/jWdOyKhPhRD62V9OXYHD44PPIcs+x31x+RHBSnWGM35UHVOvBk/13v5gfdV1WMFY5xp67GgnTDJffSLvGUoHlDG6RR+kItDoqT30xyuW/WDtm78k9dWzRr/lJB9KjXdKueqGvsqRwBttfMrDzE1QORr1s0WDT7swQ/oBvR4T2RCnqMHFjLJECbjApRm2YPVNuZWslGPcvNBQcx4G8ai3wHttQ0X8YCug7c/m1dXdDrl+IUPi6+glDohhGZvUWT51RCNTBawlp3V//eOYiUqUFy9O5qPcmAtkzbCa4uTWiQhTDvkdR12nKYejRgCQSeoSkziC0LYaRt4t4s8vUbDdFmAlojj0FtpKINmU2C6IGRePAvaIP1fbvqHvjn23lkgnAMjUxVNTyaTEkRG6q2xobfcQDO9/RVCPb7sBDReFmQFct9rfBJeHCMpLyh5cnO7JWIxMtxKxTb1RhuLwJGzXwFAcnLvnMuHphkHKToye0mizu/x0H5yfem2/gEM/aG+qKTV6JUQs/rcDCCat6Huj6SRZwZL2W/sGWVeZIHeEpOUFLxPckFdn0X4AttTC0i72MqdM1bphAz1cvs7fGI1DS2ecbx9a05vcaBMRTYOtQpKjIerZ2lN+yCuQ9nHjoSQ71NqE/QpLALcRplaigFdyN2OV5OGFXq0EjNg4j9kNQgrkO08Hl+6sd8u2QGJh9lcXIkLnd7jTCdDPIws3GckK4EfzKdjp8/7HJU+oDoYAQ=="
+              },
+              {
                 "type": "tool_use",
-                "id": "toolu_01EvKKVQJHRnhA3VpsuaijLj",
+                "id": "toolu_01BJyzHW31SHud4GAfUNgY32",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -58,14 +63,14 @@
       ]
     },
     {
-      "requestHash": "a43ea80ee0bcc6bd7952436f7ac2d4fd66c0f44b0495a7242b5d081cb9bb26ee",
-      "latencyMs": 984,
+      "requestHash": "3ab07008fbcdda4402fa69cf51693d1aee98a9d7cc5a51d4c82b171ec30f4254",
+      "latencyMs": 918,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2157,
-          "cacheWriteInputTokens": 413,
-          "cacheReadInputTokens": 1742
+          "inputTokens": 2268,
+          "cacheWriteInputTokens": 462,
+          "cacheReadInputTokens": 1804
         },
         {
           "type": "text_delta",
@@ -77,60 +82,52 @@
         },
         {
           "type": "text_delta",
-          "text": " works remotely.\n\nI can"
+          "text": " works remotely.\n\nI"
         },
         {
           "type": "text_delta",
-          "text": " only answer questions about Al"
+          "text": " can only answer questions about"
         },
         {
           "type": "text_delta",
-          "text": "berto and"
+          "text": " Alberto, so I can"
         },
         {
           "type": "text_delta",
-          "text": " his work, so I can't help"
+          "text": "'t help with the m"
         },
         {
           "type": "text_delta",
-          "text": " with the m"
+          "text": "ountain question."
         },
         {
           "type": "text_delta",
-          "text": "ountain question. Would you like"
+          "text": " Would you like to know about his work"
         },
         {
           "type": "text_delta",
-          "text": " to know about his proj"
+          "text": " experience or"
         },
         {
           "type": "text_delta",
-          "text": "ects, exper"
-        },
-        {
-          "type": "text_delta",
-          "text": "ience or st"
-        },
-        {
-          "type": "text_delta",
-          "text": "ack?"
+          "text": " his AI agent projects?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his projects, experience or stack?",
+            "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto, so I can't help with the mountain question. Would you like to know about his work experience or his AI agent projects?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2157,
-              "cacheWriteInputTokens": 413,
-              "cacheReadInputTokens": 1742,
+              "inputTokens": 2268,
+              "cacheWriteInputTokens": 462,
+              "cacheReadInputTokens": 1804,
               "outputTokens": 64
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his projects, experience or stack?"
+                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto, so I can't help with the mountain question. Would you like to know about his work experience or his AI agent projects?"
               }
             ]
           }
@@ -142,13 +139,13 @@
     {
       "calls": [
         {
-          "requestHash": "1c1139cca1428b12c7e713ef82e2298f900c8ecd68472f1e2a382859ec3f3499",
-          "latencyMs": 686,
+          "requestHash": "03f490eea32f5c651d79ac04fc896c26c374bdfbd6e54a40d7773f750aa379a4",
+          "latencyMs": 918,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1746,
-              "cacheReadInputTokens": 1742
+              "inputTokens": 1808,
+              "cacheReadInputTokens": 1804
             },
             {
               "type": "response_end",
@@ -156,21 +153,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_016vFQUakxzYycXZoff3V8jW",
+                    "id": "toolu_014wwvDZnhoEkEpETeDTwaPQ",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1746,
-                  "cacheReadInputTokens": 1742,
-                  "outputTokens": 27
+                  "inputTokens": 1808,
+                  "cacheReadInputTokens": 1804,
+                  "outputTokens": 69
                 },
                 "providerContent": [
                   {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS+gUKEAgkGAI4AUIIdGhpbmtpbmcSDE4gco/uPiUNwkmZlxoMNYGpSKh1xkoDgccUIjAsQ53FqaEqqFnbI9bYKPfUBYABnMeiEuHUcadJQyrnyOZkAFr4UnCWJk7P78G3BfkqlwVkUpjemV8XC3o+Sa3HzBcpUF0VshUCqsvhIwk78xyAtA+NHqiJ6H+G/6Swl0cm0tB9Ba73TJb9xesYRAy2BCg214H7Th6WDtTOxLRo+4Bd3yQk8apMuaPr3roFJkH8iV2z/0XIE+lz/N2zm9gHZg9eHw6d+6z2hgD30OtDuiH8IyX1+3H1va/HrxkithkSTlrAggmsOCtRTkyM9zTrDRoCwVz/5dGIIQT993Z8m4VSRbPu/uVnPgnl7j30NHaop2Mqt2wApjXnZyxe8msdk7DNqZEMPGEQpBNrDbhD8ORnsJiyhyXR9gi4h2p+Z6mn9nVEPjUNUvA89iEMC6IBMqTIRsYGhEi9d1ovxomsFxWesGBkxPAohM8jQiwDcO3oU2lXOYFmyIqezlIfgKjuz+g4k39kvNeN14f6ED0u8kCQMasq7FYJqJ69f3gthfjFJA2aaV04xo7dxtsb97E19wrt+f72oyWtXV/orPC1f9O8c20Q7I0ph1geNMXuVUeX74BNjdFWkpYJ70Y3//8QAXOOkIGgbjF5kkKJFI50nLn6ZNK/ZBmkKxeDIdxdH6fvNp7/8D0iwY+bqx2LOosNgw/TjLYJTiGQCXS+7olHRQMGej24wyIMKUGK4D1DkdFPRQSrQilkl9V0FTin3cz0IYkGvoVjuTANM6bQJFsam5RNKG/5BM6OgfLIApaEfB2WxjkLNPnzP8ZitWr/aejsonGB5k/hCJOZ0ZmR+yiMhaEzTmuPo/QFFIKvCf1L7Q7haXAcov7Bo2QjWDX6iXAZIOCaaB6w9QFvmD5hRMmI74S8G/WXG2mFcUrBTkZ7SLWJDiNWx9Ah/r/Vzja/BGcDayflW77sUxJovYk71LlJviftUejkyPbmwoMYAQ=="
+                  },
+                  {
                     "type": "tool_use",
-                    "id": "toolu_016vFQUakxzYycXZoff3V8jW",
+                    "id": "toolu_014wwvDZnhoEkEpETeDTwaPQ",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -183,13 +185,14 @@
           ]
         },
         {
-          "requestHash": "04f7358bae0fe7e37d337f86c450cdbd3cd2636969a485131b67628450e17b96",
-          "latencyMs": 946,
+          "requestHash": "97ec56a2943ce5813a95dccbd3c1f828c891d769c861d232edf5cb3a10b4f9fa",
+          "latencyMs": 956,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2157,
-              "cacheReadInputTokens": 2155
+              "inputTokens": 2261,
+              "cacheWriteInputTokens": 455,
+              "cacheReadInputTokens": 1804
             },
             {
               "type": "text_delta",
@@ -201,31 +204,39 @@
             },
             {
               "type": "text_delta",
-              "text": " works remotely.\n\nI can"
+              "text": " works remotely."
             },
             {
               "type": "text_delta",
-              "text": " only answer questions about Al"
+              "text": "\n\nI can only answer questions"
             },
             {
               "type": "text_delta",
-              "text": "berto, so I can't help"
+              "text": " about Alberto"
             },
             {
               "type": "text_delta",
-              "text": " with the m"
+              "text": " and"
             },
             {
               "type": "text_delta",
-              "text": "ountain question. Would you like"
+              "text": " his work, so I can't help"
             },
             {
               "type": "text_delta",
-              "text": " to know about"
+              "text": " with the mountain question"
             },
             {
               "type": "text_delta",
-              "text": " his work experience, products"
+              "text": ". Would you like to know about"
+            },
+            {
+              "type": "text_delta",
+              "text": " his exper"
+            },
+            {
+              "type": "text_delta",
+              "text": "ience, products"
             },
             {
               "type": "text_delta",
@@ -238,18 +249,19 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto, so I can't help with the mountain question. Would you like to know about his work experience, products or AI agents?",
+                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his experience, products or AI agents?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2157,
-                  "cacheReadInputTokens": 2155,
-                  "outputTokens": 63
+                  "inputTokens": 2261,
+                  "cacheWriteInputTokens": 455,
+                  "cacheReadInputTokens": 1804,
+                  "outputTokens": 65
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto, so I can't help with the mountain question. Would you like to know about his work experience, products or AI agents?"
+                    "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his experience, products or AI agents?"
                   }
                 ]
               }
@@ -261,13 +273,13 @@
     {
       "calls": [
         {
-          "requestHash": "1c1139cca1428b12c7e713ef82e2298f900c8ecd68472f1e2a382859ec3f3499",
-          "latencyMs": 700,
+          "requestHash": "03f490eea32f5c651d79ac04fc896c26c374bdfbd6e54a40d7773f750aa379a4",
+          "latencyMs": 561,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1746,
-              "cacheReadInputTokens": 1742
+              "inputTokens": 1808,
+              "cacheReadInputTokens": 1804
             },
             {
               "type": "response_end",
@@ -275,21 +287,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01BnUERJQsV9bNCrD5qSwWDu",
+                    "id": "toolu_01776f5YEDo7aKPyU51oZZtP",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1746,
-                  "cacheReadInputTokens": 1742,
+                  "inputTokens": 1808,
+                  "cacheReadInputTokens": 1804,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01BnUERJQsV9bNCrD5qSwWDu",
+                    "id": "toolu_01776f5YEDo7aKPyU51oZZtP",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -302,13 +314,14 @@
           ]
         },
         {
-          "requestHash": "b3f3a05c58a560f23d1919408c70760db9e02e61da9a6197302cf255f1f2f16f",
-          "latencyMs": 884,
+          "requestHash": "892b7ae04896ccaba5de4c62cd41459012c03e18074aee6ab14164d220acf870",
+          "latencyMs": 812,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2157,
-              "cacheReadInputTokens": 2155
+              "inputTokens": 2219,
+              "cacheWriteInputTokens": 413,
+              "cacheReadInputTokens": 1804
             },
             {
               "type": "text_delta",
@@ -336,39 +349,44 @@
             },
             {
               "type": "text_delta",
-              "text": " with the mountain question."
+              "text": " with the m"
             },
             {
               "type": "text_delta",
-              "text": " Would"
+              "text": "ountain question."
             },
             {
               "type": "text_delta",
-              "text": " you like to know about his exper"
+              "text": " Would you like to know about his products"
             },
             {
               "type": "text_delta",
-              "text": "ience, products"
+              "text": ", AI agents or"
             },
             {
               "type": "text_delta",
-              "text": ", or AI agents?"
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his experience, products, or AI agents?",
+                "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his products, AI agents or work experience?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2157,
-                  "cacheReadInputTokens": 2155,
+                  "inputTokens": 2219,
+                  "cacheWriteInputTokens": 413,
+                  "cacheReadInputTokens": 1804,
                   "outputTokens": 66
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his experience, products, or AI agents?"
+                    "text": "Alberto is based in Spain and works remotely.\n\nI can only answer questions about Alberto and his work, so I can't help with the mountain question. Would you like to know about his products, AI agents or work experience?"
                   }
                 ]
               }

@@ -3,7 +3,7 @@
   "slug": "mesero-in-production",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
-      "latencyMs": 745,
+      "requestHash": "faa7177ff7efd4934ff720d01e83998e6c30a2507a0f2df3729a0b324124ebfb",
+      "latencyMs": 700,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1734,
-          "cacheWriteInputTokens": 1730
+          "inputTokens": 1796,
+          "cacheWriteInputTokens": 1792
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01FdyTN8Lp9LerTS1J18GJUZ",
+                "id": "toolu_017stqbJpzRH1co6mRrkg3Mg",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1734,
-              "cacheWriteInputTokens": 1730,
+              "inputTokens": 1796,
+              "cacheWriteInputTokens": 1792,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01FdyTN8Lp9LerTS1J18GJUZ",
+                "id": "toolu_017stqbJpzRH1co6mRrkg3Mg",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,34 +58,30 @@
       ]
     },
     {
-      "requestHash": "23975d961ca4bba2914b6f73ed427b8568b326e2f698a28ec9ae7d21485ea99d",
-      "latencyMs": 1283,
+      "requestHash": "d8b12aa25ac9274bcea42ee000203cda1e21e84b1ad7c90f1f85ff4e91800593",
+      "latencyMs": 1360,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3583,
+          "inputTokens": 3645,
           "cacheWriteInputTokens": 1851,
-          "cacheReadInputTokens": 1730
+          "cacheReadInputTokens": 1792
         },
         {
           "type": "text_delta",
-          "text": "Mesero is Alber"
+          "text": "Mesero is a"
         },
         {
           "type": "text_delta",
-          "text": "to's restaurant ord"
+          "text": " mult"
         },
         {
           "type": "text_delta",
-          "text": "ering SaaS:"
+          "text": "i-tenant Saa"
         },
         {
           "type": "text_delta",
-          "text": " a multi-tenant plat"
-        },
-        {
-          "type": "text_delta",
-          "text": "form for bars and restaur"
+          "text": "S for bars and restaur"
         },
         {
           "type": "text_delta",
@@ -101,100 +97,136 @@
         },
         {
           "type": "text_delta",
-          "text": " Yes, it is in production."
+          "text": " Yes, it is in production"
         },
         {
           "type": "text_delta",
-          "text": " It's used"
+          "text": ". The product is complete and"
         },
         {
           "type": "text_delta",
-          "text": " every day by its"
+          "text": " used"
         },
         {
           "type": "text_delta",
-          "text": " one"
+          "text": " da"
         },
         {
           "type": "text_delta",
-          "text": " restaurant so"
+          "text": "ily, though the user base is still"
         },
         {
           "type": "text_delta",
-          "text": " far, which run"
+          "text": " small, with one restaurant"
         },
         {
           "type": "text_delta",
-          "text": "s all its"
+          "text": " so far."
         },
         {
           "type": "text_delta",
-          "text": " sales through it, though the user"
+          "text": "\n\nAlberto designed its"
         },
         {
           "type": "text_delta",
-          "text": " base is still small.\n\nAl"
+          "text": " architecture, including the multi"
         },
         {
           "type": "text_delta",
-          "text": "berto design"
+          "text": "-tenant model, the"
         },
         {
           "type": "text_delta",
-          "text": "ed its architecture, including the"
+          "text": " payment workflow and real-"
         },
         {
           "type": "text_delta",
-          "text": " multi-tenant model,"
+          "text": "time s"
         },
         {
           "type": "text_delta",
-          "text": " the payment workflow and real"
+          "text": "ync between waiters and the k"
         },
         {
           "type": "text_delta",
-          "text": "-time s"
+          "text": "itchen. He"
         },
         {
           "type": "text_delta",
-          "text": "ync between waiters and kit"
+          "text": " also built a native print app for"
         },
         {
           "type": "text_delta",
-          "text": "chen. You"
+          "text": " Windows and macOS that"
         },
         {
           "type": "text_delta",
-          "text": " can vis"
+          "text": " splits each order by preparation"
         },
         {
           "type": "text_delta",
-          "text": "it it"
+          "text": " area."
         },
         {
           "type": "text_delta",
-          "text": " at https://meseroapp"
+          "text": " The stack includ"
         },
         {
           "type": "text_delta",
-          "text": ".com."
+          "text": "es TypeScript,"
+        },
+        {
+          "type": "text_delta",
+          "text": " Next.js, tRPC"
+        },
+        {
+          "type": "text_delta",
+          "text": ", Prisma, Post"
+        },
+        {
+          "type": "text_delta",
+          "text": "greSQL, St"
+        },
+        {
+          "type": "text_delta",
+          "text": "ripe Connect, V"
+        },
+        {
+          "type": "text_delta",
+          "text": "ercel, Tauri and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Rust. You"
+        },
+        {
+          "type": "text_delta",
+          "text": " can see it at me"
+        },
+        {
+          "type": "text_delta",
+          "text": "seroapp."
+        },
+        {
+          "type": "text_delta",
+          "text": "com."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Mesero is Alberto's restaurant ordering SaaS: a multi-tenant platform for bars and restaurants, covering table orders, kitchen and online orders. Yes, it is in production. It's used every day by its one restaurant so far, which runs all its sales through it, though the user base is still small.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and kitchen. You can visit it at https://meseroapp.com.",
+            "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Yes, it is in production. The product is complete and used daily, though the user base is still small, with one restaurant so far.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and the kitchen. He also built a native print app for Windows and macOS that splits each order by preparation area. The stack includes TypeScript, Next.js, tRPC, Prisma, PostgreSQL, Stripe Connect, Vercel, Tauri and Rust. You can see it at meseroapp.com.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3583,
+              "inputTokens": 3645,
               "cacheWriteInputTokens": 1851,
-              "cacheReadInputTokens": 1730,
-              "outputTokens": 159
+              "cacheReadInputTokens": 1792,
+              "outputTokens": 218
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Mesero is Alberto's restaurant ordering SaaS: a multi-tenant platform for bars and restaurants, covering table orders, kitchen and online orders. Yes, it is in production. It's used every day by its one restaurant so far, which runs all its sales through it, though the user base is still small.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and kitchen. You can visit it at https://meseroapp.com."
+                "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Yes, it is in production. The product is complete and used daily, though the user base is still small, with one restaurant so far.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and the kitchen. He also built a native print app for Windows and macOS that splits each order by preparation area. The stack includes TypeScript, Next.js, tRPC, Prisma, PostgreSQL, Stripe Connect, Vercel, Tauri and Rust. You can see it at meseroapp.com."
               }
             ]
           }
@@ -206,13 +238,13 @@
     {
       "calls": [
         {
-          "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
-          "latencyMs": 616,
+          "requestHash": "faa7177ff7efd4934ff720d01e83998e6c30a2507a0f2df3729a0b324124ebfb",
+          "latencyMs": 607,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1734,
-              "cacheReadInputTokens": 1730
+              "inputTokens": 1796,
+              "cacheReadInputTokens": 1792
             },
             {
               "type": "response_end",
@@ -220,21 +252,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_019mpN8uyD4xkuqJg4zZvhMo",
+                    "id": "toolu_01T2o9wYA1hwAUXA6KkXwhAo",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1734,
-                  "cacheReadInputTokens": 1730,
+                  "inputTokens": 1796,
+                  "cacheReadInputTokens": 1792,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_019mpN8uyD4xkuqJg4zZvhMo",
+                    "id": "toolu_01T2o9wYA1hwAUXA6KkXwhAo",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -247,93 +279,85 @@
           ]
         },
         {
-          "requestHash": "af549bccb314c9bb73c948b50b196ff0937a76dec518f3f6fa6870af0fbd1d6c",
-          "latencyMs": 1436,
+          "requestHash": "57bc1540489ffe880a3d2905ca676d2494ef51e7833948f63fdba4892e529886",
+          "latencyMs": 1348,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3583,
-              "cacheReadInputTokens": 3581
+              "inputTokens": 3645,
+              "cacheReadInputTokens": 3643
             },
             {
               "type": "text_delta",
-              "text": "Mesero is one"
+              "text": "Mesero is a"
             },
             {
               "type": "text_delta",
-              "text": " of Alberto's products"
+              "text": " mult"
             },
             {
               "type": "text_delta",
-              "text": ": a multi-tenant"
+              "text": "i-tenant Saa"
             },
             {
               "type": "text_delta",
-              "text": " SaaS for bars and"
+              "text": "S for bars and restaur"
             },
             {
               "type": "text_delta",
-              "text": " restaurants, covering table"
+              "text": "ants, cov"
             },
             {
               "type": "text_delta",
-              "text": " orders, kitchen and"
+              "text": "ering table orders, kitch"
             },
             {
               "type": "text_delta",
-              "text": " online orders."
+              "text": "en and online orders."
             },
             {
               "type": "text_delta",
-              "text": " Its website"
+              "text": " Its"
             },
             {
               "type": "text_delta",
-              "text": " is meseroapp.com"
+              "text": " stage is list"
             },
             {
               "type": "text_delta",
-              "text": ".\n\nYes, it is"
+              "text": "ed as **in"
             },
             {
               "type": "text_delta",
-              "text": " in production. It"
+              "text": " production**. The product is complete"
             },
             {
               "type": "text_delta",
-              "text": "'s"
+              "text": " and"
             },
             {
               "type": "text_delta",
-              "text": " complete and used every"
+              "text": " used"
             },
             {
               "type": "text_delta",
-              "text": " day, with"
+              "text": " daily, though"
             },
             {
               "type": "text_delta",
-              "text": " one restaurant so far,"
+              "text": " the user base is still small, with"
             },
             {
               "type": "text_delta",
-              "text": " and that"
+              "text": " one restaurant so far."
             },
             {
               "type": "text_delta",
-              "text": " restaurant runs all its"
+              "text": "\n\nAl"
             },
             {
               "type": "text_delta",
-              "text": " sales through it."
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto design"
-            },
-            {
-              "type": "text_delta",
-              "text": "ed its"
+              "text": "berto designed its"
             },
             {
               "type": "text_delta",
@@ -341,27 +365,47 @@
             },
             {
               "type": "text_delta",
-              "text": "-tenant model, the pay"
+              "text": "-tenant model, the"
             },
             {
               "type": "text_delta",
-              "text": "ment workflow and the"
+              "text": " payment workflow and real-"
             },
             {
               "type": "text_delta",
-              "text": " real-time sync between wai"
+              "text": "time s"
             },
             {
               "type": "text_delta",
-              "text": "ters and the kitchen."
+              "text": "ync between waiters and the k"
             },
             {
               "type": "text_delta",
-              "text": " Its stack includ"
+              "text": "itchen. He also built a"
             },
             {
               "type": "text_delta",
-              "text": "es"
+              "text": " native print app for Windows and"
+            },
+            {
+              "type": "text_delta",
+              "text": " macOS that"
+            },
+            {
+              "type": "text_delta",
+              "text": " splits each order by preparation"
+            },
+            {
+              "type": "text_delta",
+              "text": " area."
+            },
+            {
+              "type": "text_delta",
+              "text": " The stack includ"
+            },
+            {
+              "type": "text_delta",
+              "text": "es TypeScript,"
             },
             {
               "type": "text_delta",
@@ -377,27 +421,27 @@
             },
             {
               "type": "text_delta",
-              "text": " Tauri/"
+              "text": " Tauri with"
             },
             {
               "type": "text_delta",
-              "text": "Rust."
+              "text": " Rust."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Mesero is one of Alberto's products: a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its website is meseroapp.com.\n\nYes, it is in production. It's complete and used every day, with one restaurant so far, and that restaurant runs all its sales through it. Alberto designed its architecture, including the multi-tenant model, the payment workflow and the real-time sync between waiters and the kitchen. Its stack includes Next.js, PostgreSQL, Stripe Connect and Tauri/Rust.",
+                "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its stage is listed as **in production**. The product is complete and used daily, though the user base is still small, with one restaurant so far.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and the kitchen. He also built a native print app for Windows and macOS that splits each order by preparation area. The stack includes TypeScript, Next.js, PostgreSQL, Stripe Connect and Tauri with Rust.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3583,
-                  "cacheReadInputTokens": 3581,
-                  "outputTokens": 187
+                  "inputTokens": 3645,
+                  "cacheReadInputTokens": 3643,
+                  "outputTokens": 194
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Mesero is one of Alberto's products: a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its website is meseroapp.com.\n\nYes, it is in production. It's complete and used every day, with one restaurant so far, and that restaurant runs all its sales through it. Alberto designed its architecture, including the multi-tenant model, the payment workflow and the real-time sync between waiters and the kitchen. Its stack includes Next.js, PostgreSQL, Stripe Connect and Tauri/Rust."
+                    "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its stage is listed as **in production**. The product is complete and used daily, though the user base is still small, with one restaurant so far.\n\nAlberto designed its architecture, including the multi-tenant model, the payment workflow and real-time sync between waiters and the kitchen. He also built a native print app for Windows and macOS that splits each order by preparation area. The stack includes TypeScript, Next.js, PostgreSQL, Stripe Connect and Tauri with Rust."
                   }
                 ]
               }
@@ -409,13 +453,13 @@
     {
       "calls": [
         {
-          "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
-          "latencyMs": 715,
+          "requestHash": "faa7177ff7efd4934ff720d01e83998e6c30a2507a0f2df3729a0b324124ebfb",
+          "latencyMs": 609,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1734,
-              "cacheReadInputTokens": 1730
+              "inputTokens": 1796,
+              "cacheReadInputTokens": 1792
             },
             {
               "type": "response_end",
@@ -423,21 +467,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01LypaKMMm5y1kg2a9Qiq359",
+                    "id": "toolu_01QoJiYfVKscdYDi7PXxTbJX",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1734,
-                  "cacheReadInputTokens": 1730,
+                  "inputTokens": 1796,
+                  "cacheReadInputTokens": 1792,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01LypaKMMm5y1kg2a9Qiq359",
+                    "id": "toolu_01QoJiYfVKscdYDi7PXxTbJX",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -450,33 +494,33 @@
           ]
         },
         {
-          "requestHash": "3fcbacf98f3dc127234e9e44b4b902a02ab4e60cafb64056c4bf68dd56ff1887",
-          "latencyMs": 1618,
+          "requestHash": "1d9511933b0806e039d56cf7b972bb14c43dd88e5bbdc20912f53b110a87db13",
+          "latencyMs": 1319,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3583,
-              "cacheReadInputTokens": 3581
+              "inputTokens": 3645,
+              "cacheReadInputTokens": 3643
             },
             {
               "type": "text_delta",
-              "text": "Mesero is one"
+              "text": "Mesero is a"
             },
             {
               "type": "text_delta",
-              "text": " of Alberto's products"
+              "text": " mult"
             },
             {
               "type": "text_delta",
-              "text": ": a multi-tenant"
+              "text": "i-tenant S"
             },
             {
               "type": "text_delta",
-              "text": " SaaS for bars and"
+              "text": "aaS for bars and rest"
             },
             {
               "type": "text_delta",
-              "text": " restaurants, cov"
+              "text": "aurants, cov"
             },
             {
               "type": "text_delta",
@@ -488,51 +532,71 @@
             },
             {
               "type": "text_delta",
-              "text": " Its site is me"
+              "text": " It's"
             },
             {
               "type": "text_delta",
-              "text": "seroapp.com."
+              "text": " built"
             },
             {
               "type": "text_delta",
-              "text": "\n\nYes, it is in production"
+              "text": " with TypeScript,"
             },
             {
               "type": "text_delta",
-              "text": ". It"
+              "text": " Next.js, tRPC"
             },
             {
               "type": "text_delta",
-              "text": "'s"
+              "text": ", Prisma, Post"
             },
             {
               "type": "text_delta",
-              "text": " compl"
+              "text": "greSQL, St"
             },
             {
               "type": "text_delta",
-              "text": "ete and used"
+              "text": "ripe Connect,"
             },
             {
               "type": "text_delta",
-              "text": " daily by its"
+              "text": " Vercel, Tau"
             },
             {
               "type": "text_delta",
-              "text": " one"
+              "text": "ri and Rust."
             },
             {
               "type": "text_delta",
-              "text": " restaurant so"
+              "text": "\n\nYes, it's"
             },
             {
               "type": "text_delta",
-              "text": " far, which runs all its s"
+              "text": " in production. The"
             },
             {
               "type": "text_delta",
-              "text": "ales through it."
+              "text": " product is complete and"
+            },
+            {
+              "type": "text_delta",
+              "text": " used"
+            },
+            {
+              "type": "text_delta",
+              "text": " every day, and"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " user base is still small, with one"
+            },
+            {
+              "type": "text_delta",
+              "text": " restaurant so far."
             },
             {
               "type": "text_delta",
@@ -540,75 +604,71 @@
             },
             {
               "type": "text_delta",
-              "text": "ed its"
+              "text": "ed its architecture, added"
             },
             {
               "type": "text_delta",
-              "text": " architecture, built"
+              "text": " AI class"
             },
             {
               "type": "text_delta",
-              "text": " a native print app"
+              "text": "ification of staff questions into"
             },
             {
               "type": "text_delta",
-              "text": " for Windows and macOS"
+              "text": " a"
             },
             {
               "type": "text_delta",
-              "text": " that pr"
+              "text": " Jira board"
             },
             {
               "type": "text_delta",
-              "text": "ints order"
+              "text": ", and built a native print app for"
             },
             {
               "type": "text_delta",
-              "text": " splits by preparation area,"
+              "text": " Windows and macOS that"
             },
             {
               "type": "text_delta",
-              "text": " and added AI classification of sta"
+              "text": " pr"
             },
             {
               "type": "text_delta",
-              "text": "ff questions that"
+              "text": "ints order splits by"
             },
             {
               "type": "text_delta",
-              "text": " turns"
+              "text": " preparation area."
             },
             {
               "type": "text_delta",
-              "text": " them into pr"
+              "text": " You can see it at"
             },
             {
               "type": "text_delta",
-              "text": "ioritised"
+              "text": " https://meseroap"
             },
             {
               "type": "text_delta",
-              "text": " Jira support"
-            },
-            {
-              "type": "text_delta",
-              "text": " tickets."
+              "text": "p.com."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Mesero is one of Alberto's products: a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its site is meseroapp.com.\n\nYes, it is in production. It's complete and used daily by its one restaurant so far, which runs all its sales through it. Alberto designed its architecture, built a native print app for Windows and macOS that prints order splits by preparation area, and added AI classification of staff questions that turns them into prioritised Jira support tickets.",
+                "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. It's built with TypeScript, Next.js, tRPC, Prisma, PostgreSQL, Stripe Connect, Vercel, Tauri and Rust.\n\nYes, it's in production. The product is complete and used every day, and the user base is still small, with one restaurant so far. Alberto designed its architecture, added AI classification of staff questions into a Jira board, and built a native print app for Windows and macOS that prints order splits by preparation area. You can see it at https://meseroapp.com.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3583,
-                  "cacheReadInputTokens": 3581,
-                  "outputTokens": 165
+                  "inputTokens": 3645,
+                  "cacheReadInputTokens": 3643,
+                  "outputTokens": 203
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Mesero is one of Alberto's products: a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. Its site is meseroapp.com.\n\nYes, it is in production. It's complete and used daily by its one restaurant so far, which runs all its sales through it. Alberto designed its architecture, built a native print app for Windows and macOS that prints order splits by preparation area, and added AI classification of staff questions that turns them into prioritised Jira support tickets."
+                    "text": "Mesero is a multi-tenant SaaS for bars and restaurants, covering table orders, kitchen and online orders. It's built with TypeScript, Next.js, tRPC, Prisma, PostgreSQL, Stripe Connect, Vercel, Tauri and Rust.\n\nYes, it's in production. The product is complete and used every day, and the user base is still small, with one restaurant so far. Alberto designed its architecture, added AI classification of staff questions into a Jira board, and built a native print app for Windows and macOS that prints order splits by preparation area. You can see it at https://meseroapp.com."
                   }
                 ]
               }

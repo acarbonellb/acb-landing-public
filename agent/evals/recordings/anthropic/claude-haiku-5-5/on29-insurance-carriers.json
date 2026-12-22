@@ -3,7 +3,7 @@
   "slug": "insurance-carriers",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
-      "latencyMs": 993,
+      "requestHash": "9570e6217666a0bf40b8f4b7cdb1f94a6700233e08b4a5c14e8269c2cb05e3d2",
+      "latencyMs": 1273,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1735,
-          "cacheWriteInputTokens": 1731
+          "inputTokens": 1797,
+          "cacheWriteInputTokens": 1793
         },
         {
           "type": "response_end",
@@ -31,41 +31,27 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_018FgMghqfbwSmWMkjU4ggZ6",
+                "id": "toolu_01CLnJ1VGim3aLaT77UfEPh2",
                 "name": "get_experience",
-                "input": {}
-              },
-              {
-                "id": "toolu_01D1g2MrWy4uwFZSbJ9N3bkM",
-                "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1735,
-              "cacheWriteInputTokens": 1731,
-              "outputTokens": 97
+              "inputTokens": 1797,
+              "cacheWriteInputTokens": 1793,
+              "outputTokens": 87
             },
             "providerContent": [
               {
                 "type": "thinking",
                 "thinking": "",
-                "signature": "CAQShAYKEAgkGAI4AUIIdGhpbmtpbmcSDIlL8urfYfIEpNR+FhoMowmPwwo8qganjUxuIjCkAB+TBwxfE0mzxeR1NOiZeRgXBw1HNOjDoEeVPlr6d0QRoat7dikO78EW0BGygfEqoQUaerqH83B/iR70HSFvF++LkUCyWjmyJ9FCqz0Dxrj880GLonlzWiEejk2JqyZ4zOxndopzTO7+Wxi70lEDuDaC6nLCPL1NJA4wmlPT3a6lurViALyu+p93EiLw4ir7ji5VkGtBh4EsOjThUtyCVMY4k5Po881qhSTjNcuOiwGA7Hsv1HLiLhEMyd9lfG+LagCZ8dp08vij8lQxR/ajvTMKKUv4pcOlzpPeeuuOevL3dKt+jq7aqP/aSNeBjgKc7VFCsI4ewnLfjEJlA0Iu+gU38gNBE3aPGr8I6/urEmg47pCtavdWjfMlMdu4v6MrXV3gGdlRSGhAN57Zc/Kw9sPPcxHDRSMyAB+0d2wOlv26NNrTGBjLfzGbOicPkBV487YKy17SrbNZfbYx/Idy1viH2o5AGhx2Nzl0RNoGyVKULDFTh1yR5hDRQGhyLumKnO7Vpb27avDRX7DdvdlBEQydnzG8YHZKzJgwa8gN6GKNniXdx/Iwxze3Nqep+LJ6MrPHui36c7B/qFUr0LSL0H2Z0wG41Fsw/k+68jNsKtuKuYVpg66TxVipNxWxLvBVfhK+bNmAQK9YWjnz+l/babWh09HfiRbUWp7DQ7ycTbV308BxYxNtWFvP6F879chyHDTm6WU05sa+nQMnymx1BWdyfE45Or7csL6vloI0WliR8dKmRX5C1SMpftZlZoWD8Lqce1y8n3DDzCaQY6+CwVkYrlX1Zgp4tDoSgZKIP61ZQaLddVR3tVw+uYw8TR5itadkqo4bgNqkhKJw5QRPvrbqiT+VxfnaxKUkqtJMybTDKX45CvUd6cHFZiZnDBm1dRAEf5lmceyXNHyl7o++aS+GlVtEOCuL1OecKHX098zjZ71zeh1KghpDRXBb53JAu6E2GAE="
+                "signature": "CAQSsAYKEAgkGAI4AUIIdGhpbmtpbmcSDDzmsyDMl5143XwWjBoMmX0A9l9WW9nEoe9aIjCKIWk2+5gkFiP65ItjnzniKxg7cUJPDRQ8Vxvh9p3Qx1svCmY3aV9HKhvDfz4hTboqzQVM+Zv+a7D0RlslEhN3dK/eb6zpw6tBaG1pzO5KyqCY8Bhl+F2xVY1EzCK17Yjl++G6gRuCrmIDe0aqEYstfVJxv6EUR9V6aleFIOypK1w/B2/74HdQXVuqeqYbko1vmOj4wLQYhUo1NdSoCssrekPd5b/xqez0RZ1FmQWHBA0WASXmjX8MICETuExtDejB94kXFEUvBf4xd9kNzwDniGYu6+SVXmB0yRSi5mpAOMFiEPZMwfwIPBh7nY3tWcf/kil/Ui/AbI+td+LCQugSSY0as1mBq28eTgUfEa9rn9y7O7Lgq9vM4rP2nONgCf9SMxI6gVP9GwOwLDv2GZ7fQhO2AwR0y/4YoHN+ECI1EMewLVn43qfnACsW0oXp8z6grHJksNd3PnsaVf6+MTVW5oVWFOqnP4YhszVqy7hDsMG769ZJtVw+VYMJIG3BhUMQtvB9aafjJSQmnAUqImpeDIQNZOL8TDuvkQlemXGl+uI4dOkTKx5Gp1jPvTBouJLZsicjkG2L4vphiAoZsrnpYnawrz1/mNAIOT5xn8S3o0tGc6kpTGyPa60OQjzvarR1+YmD7XYSfdSSmzBIyppIOBV6hH+PpxyIF3lxsvrbRVcFOUVj99aezRWpLljV/dUkzABVPE5zX+2igE3c/tCRwdfEpppbhwoOKGr92T/zDBlFzGwd7+Onau/ObsEVjR+LJXPF0K57YYLX8XkHrb5mMY8u7WuN2+F+XcxGZJXEmPCwZ4QJ8ZxHxTLcsL5LTeV1swQrxSvh6IuT21jxH0w/RPTcILRSy7iiDfZqErw9Poezu01u6hTJbdDGqeo7c0xlN8lZujizBoP7nQkvZx6fARiCEG3Hdp76AmRU7czA2Yfi1zBz7dYFcNlNxW5LiLkNfdPjC8Pp1yAW/S99M5ROs/HC9ji3ayxEqF2Af7fVUtqWiWCQiCA6W1n5E0RnVNYYAQ=="
               },
               {
                 "type": "tool_use",
-                "id": "toolu_018FgMghqfbwSmWMkjU4ggZ6",
+                "id": "toolu_01CLnJ1VGim3aLaT77UfEPh2",
                 "name": "get_experience",
-                "caller": {
-                  "type": "direct"
-                },
-                "input": {}
-              },
-              {
-                "type": "tool_use",
-                "id": "toolu_01D1g2MrWy4uwFZSbJ9N3bkM",
-                "name": "get_projects",
                 "caller": {
                   "type": "direct"
                 },
@@ -77,103 +63,91 @@
       ]
     },
     {
-      "requestHash": "3e6c8c5af98040be84d8699190fc49c897643538f271ab3d78b74cb9abb017ac",
-      "latencyMs": 1069,
+      "requestHash": "d313b6d24d52fe74394c7fd0a8f9b0ee84864b0f9afe99e61cd203c3e81f654a",
+      "latencyMs": 836,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 4457,
-          "cacheWriteInputTokens": 2724,
-          "cacheReadInputTokens": 1731
+          "inputTokens": 2639,
+          "cacheWriteInputTokens": 844,
+          "cacheReadInputTokens": 1793
         },
         {
           "type": "text_delta",
-          "text": "Alberto has built"
+          "text": "Alberto built the backend"
         },
         {
           "type": "text_delta",
-          "text": " back"
+          "text": " services and APIs behind integ"
         },
         {
           "type": "text_delta",
-          "text": "end services and APIs for integ"
+          "text": "rations with 20+ ins"
         },
         {
           "type": "text_delta",
-          "text": "rations with "
+          "text": "urance carriers at Co"
         },
         {
           "type": "text_delta",
-          "text": "20+ insurance carri"
+          "text": "verWallet, an A"
         },
         {
           "type": "text_delta",
-          "text": "ers at CoverWallet"
+          "text": "on company,"
         },
         {
           "type": "text_delta",
-          "text": ", an Aon company,"
+          "text": " where he has"
         },
         {
           "type": "text_delta",
-          "text": " where he is a Senior"
+          "text": " wor"
         },
         {
           "type": "text_delta",
-          "text": " Software Engineer ("
+          "text": "ked since 2019. His"
         },
         {
           "type": "text_delta",
-          "text": "2019 "
+          "text": " profile says"
         },
         {
           "type": "text_delta",
-          "text": "to now"
+          "text": " \"20+\""
         },
         {
           "type": "text_delta",
-          "text": "). The work used"
+          "text": " rather than an exact count,"
         },
         {
           "type": "text_delta",
-          "text": " NestJS, Graph"
+          "text": " so for the prec"
         },
         {
           "type": "text_delta",
-          "text": "QL, PostgreS"
+          "text": "ise number you could"
         },
         {
           "type": "text_delta",
-          "text": "QL, MongoDB"
-        },
-        {
-          "type": "text_delta",
-          "text": ", Redis and"
-        },
-        {
-          "type": "text_delta",
-          "text": " Temporal.io for"
-        },
-        {
-          "type": "text_delta",
-          "text": " long-running workflows."
+          "text": " contact him directly."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto has built backend services and APIs for integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer (2019 to now). The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io for long-running workflows.",
+            "text": "Alberto built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he has worked since 2019. His profile says \"20+\" rather than an exact count, so for the precise number you could contact him directly.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 4457,
-              "cacheWriteInputTokens": 2724,
-              "cacheReadInputTokens": 1731,
-              "outputTokens": 110
+              "inputTokens": 2639,
+              "cacheWriteInputTokens": 844,
+              "cacheReadInputTokens": 1793,
+              "outputTokens": 85
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto has built backend services and APIs for integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer (2019 to now). The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io for long-running workflows."
+                "text": "Alberto built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he has worked since 2019. His profile says \"20+\" rather than an exact count, so for the precise number you could contact him directly."
               }
             ]
           }
@@ -185,13 +159,13 @@
     {
       "calls": [
         {
-          "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
-          "latencyMs": 1398,
+          "requestHash": "9570e6217666a0bf40b8f4b7cdb1f94a6700233e08b4a5c14e8269c2cb05e3d2",
+          "latencyMs": 755,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1735,
-              "cacheReadInputTokens": 1731
+              "inputTokens": 1797,
+              "cacheReadInputTokens": 1793
             },
             {
               "type": "response_end",
@@ -199,41 +173,27 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_018LVK5vb8B1jf9iqiF9SKq9",
+                    "id": "toolu_01WmEUUydRBRo9svN4LUaZ8a",
                     "name": "get_experience",
-                    "input": {}
-                  },
-                  {
-                    "id": "toolu_013Rgpjherk57u1NFrz8oJQM",
-                    "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1735,
-                  "cacheReadInputTokens": 1731,
-                  "outputTokens": 159
+                  "inputTokens": 1797,
+                  "cacheReadInputTokens": 1793,
+                  "outputTokens": 62
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQSzgcKEAgkGAI4AUIIdGhpbmtpbmcSDE4vJjAbM4VU0Zk0/RoMIksA5z387PJx5Ip9IjBl1Bm3cGt+cXhYHgFv/dZkiwCRftn+wDAZZfAe/K+K9Sp5MEIRZqzJxx+ar+Eo4kMq6wYcUnfXAEOSonMSqClWis0PNhJkUrIgm+KOlCGDgWBu0V1V/iv8kKyzSocMtO8wqJkMfS3k/MzioT2k3WOVCmt/M/+EDlKKo+ecjcOAcgW3KC5lHynnWsTuA4RY1+NImUr5JHHu/UHwpdS8TH+YjvJvozdvggQTQKnn7cKhwaFsw+84h5mGLvBQcndWM+4TCNeIHeSOFcDh0Vn3+vCu3yzRcGUd1iWFt6CP8fbTAGe5sLaxeXRbvqXL8f8eGxgebHqJzutqHHMIc0tz02sZI6aP+fKMpWXcrxbPrHRNENcUlr7irJ3ePoepp5a6cBBgGUwxn7ZhJbmvawP9iulL+wdMpxSdX7UMJpc0dtdt9m3CPUWAPS8yVbifx4naQVtZBhh5WX5MCtF8XL7pBKl53eUD0giqRIQabhCX0Lq+nRY6KV4hbeTkE/S27gCTxW9P3ite0bt914tMhrvQKcLTWDcZkFJ1Ni+fmu6q19LCy70dzG50GsQ7ZYckoWnpgljCXtDCKFGx5h+DS++0GEtkYvT8GCRUnSmb2US5zHJ0PtEb4LDZRZA5Gcjb+y1GP6FanZsaI792FsALEYN2UBY29DtQUb149aZnuatGGiIBVn1IR7pGQHiDGCZvlV9B0wSpGX/SPGTqIJxIvLXOylFu9HqhIzFqRwP5Or0G8J4Hmg0yuUbmH7Q3H97sZDDs7jevv6rpAWmPJD3fMk9OsAhrEDlhqqBUsaO15++QDK/zOyLmkKCDgdA1pGDmh1ZFJHWkaDy/vCyFleOZF3Vr3Ax/x6J9fawNlF44nxuLTWBWdGZy+wHeBPbmXUCJkbLiTOPR1GqxG8SqW4pFefB0eLsOjm1fJT5OzL/OGu4w9lZylkoDBRDgsUGxPT8s7H9i6HTf9EAZtsHLDrmv+PSjTPJdNKEbE1Tam6ICnd4A/y04YSWtSwoeM64A5WTIvuwESmI8iBvutMdW5D5XJQ6TdiZC5vrqY49Edhpqzcs+RCKzLuZA5hNxdqu2LicX5TcStzrrkp3LeIH6BlhUq8NCT0DjMyNTwlCIzr8wIwzQf3LfgtVzbWtbMHXpM4U9AQyBqh5InNUEPmRx474zr4/CiEraJE4pjZ8RASRvVJ73c/Ylj/ROEsXhl9nH3X9+A63Ias5iuEaKHzwN2RyRjVjTsRgB"
+                    "signature": "CAQS4wUKEAgkGAI4AUIIdGhpbmtpbmcSDEgk36MbsHbcuPnpQBoM7rXGmRkfDGTyUUs4IjBTmQ2IUzulAvZYMctDBbmyqhcPyVB8kw353qbxOr82d2fmymEwYBWBOANpNST04wAqgAVdDB7l6dHS1t6I7sACkXkyVJoi8ixTc/rlW9V9nRWEhbIDORj60WjjDfjzz+ctkvjSp2dMoz4zJN7E2W3J36m3vyiORl35a4U6VOjxEXePnhwrbU2YY7aoEalPxKEP8q02VmiAtPpFB2Vk0RWvqclzSO3ua/jNDGUsA/2vazXOqAdfcdZ3Krqyan7q4DSpUill0RFYf42qByeyXPQZzh9NScoHZGcAUlYABIUkke1G5rz+I6rSW0w1+bwv78y3UTlJLejAoiTJ2vJ2/bK94mTkCGyfpGFtzVHLnvH3CwMFgF9ukfVbaNigey7LXTayXnGqhEdcv7oePb96eI2B5vFlckPdjmcjwTBrSkA+NiXoCbjjug+soWEsEBX32otK2GY+lvyl2Rli2ZnUM4g02qG4KknX+sQBw+EH5Agz4vjUgTk20lkzbZXnI3KaRSNXtAfMk8EyNSZpAhJSOWNXgS7tMoh0xqp2f+4znXZo6+MVUZDboAI0PkL86ow1YfzoPHJ9wlJIWsp1GHJ4hCB5OHnDPsAlDLb/kvZc2oNFbWEWPXXPiqqE4MdoT6PrISWrshDKALuhLVmTc9hWc5Fkp3XXIBjoq1g4wt+W6HWIwPHeuLX/H5c+9yZ2kBchHeHpjBrvGVDiHuHqFp8XsVP4qwBWNuU+Se9wPEAGINE8LEflSPGGI1d4kpLITUv09H9mNjIT6b2OkG4eH/uUfLQ3a49ua7dzPsjX/n+2Fbq6t4EuSeOqa1pcOVX7t/ofvZ76mNAS9G410JyK1PBzW7CzViJCOI4QbTJYW66qa3+umYNkCysNy9jtxe3y+7c2J9yFkn/bvT3sy2zMXtdamD84XcuCGAE="
                   },
                   {
                     "type": "tool_use",
-                    "id": "toolu_018LVK5vb8B1jf9iqiF9SKq9",
+                    "id": "toolu_01WmEUUydRBRo9svN4LUaZ8a",
                     "name": "get_experience",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  },
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_013Rgpjherk57u1NFrz8oJQM",
-                    "name": "get_projects",
                     "caller": {
                       "type": "direct"
                     },
@@ -245,14 +205,14 @@
           ]
         },
         {
-          "requestHash": "d10aadef2447cf062e553821bee85d3f277dcc0d9dde52d1503b8239b289b1dc",
-          "latencyMs": 1124,
+          "requestHash": "0e70b77a0b7ad147c004cc1e9db50018ace9c66705837a6c1df6e87bd564ad8c",
+          "latencyMs": 918,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 4519,
-              "cacheWriteInputTokens": 2786,
-              "cacheReadInputTokens": 1731
+              "inputTokens": 2614,
+              "cacheWriteInputTokens": 819,
+              "cacheReadInputTokens": 1793
             },
             {
               "type": "text_delta",
@@ -260,96 +220,80 @@
             },
             {
               "type": "text_delta",
-              "text": " back"
+              "text": " backend services and APIs beh"
             },
             {
               "type": "text_delta",
-              "text": "end services and APIs behind"
+              "text": "ind integ"
             },
             {
               "type": "text_delta",
-              "text": " integrations with **20+"
+              "text": "rations with more"
             },
             {
               "type": "text_delta",
-              "text": " insurance carriers** while"
+              "text": " than 20 insurance car"
             },
             {
               "type": "text_delta",
-              "text": " working at CoverWallet"
+              "text": "riers at"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " CoverWallet, an"
             },
             {
               "type": "text_delta",
-              "text": " an Aon company,"
+              "text": " Aon company (2019 "
             },
             {
               "type": "text_delta",
-              "text": " where he has"
+              "text": "to now). The high"
             },
             {
               "type": "text_delta",
-              "text": " been a Senior Software"
+              "text": "lights don"
             },
             {
               "type": "text_delta",
-              "text": " Engineer since 2019."
+              "text": "'t give an exact count, so"
             },
             {
               "type": "text_delta",
-              "text": " The work"
+              "text": " if"
             },
             {
               "type": "text_delta",
-              "text": " used NestJS, Gra"
+              "text": " you need"
             },
             {
               "type": "text_delta",
-              "text": "phQL, Postgre"
+              "text": " the precise number"
             },
             {
               "type": "text_delta",
-              "text": "SQL, MongoD"
+              "text": ", cont"
             },
             {
               "type": "text_delta",
-              "text": "B, Redis and"
-            },
-            {
-              "type": "text_delta",
-              "text": " long"
-            },
-            {
-              "type": "text_delta",
-              "text": "-running work"
-            },
-            {
-              "type": "text_delta",
-              "text": "flows on Temporal."
-            },
-            {
-              "type": "text_delta",
-              "text": "io."
+              "text": "act him directly."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built the backend services and APIs behind integrations with **20+ insurance carriers** while working at CoverWallet, an Aon company, where he has been a Senior Software Engineer since 2019. The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and long-running workflows on Temporal.io.",
+                "text": "Alberto has built the backend services and APIs behind integrations with more than 20 insurance carriers at CoverWallet, an Aon company (2019 to now). The highlights don't give an exact count, so if you need the precise number, contact him directly.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 4519,
-                  "cacheWriteInputTokens": 2786,
-                  "cacheReadInputTokens": 1731,
-                  "outputTokens": 114
+                  "inputTokens": 2614,
+                  "cacheWriteInputTokens": 819,
+                  "cacheReadInputTokens": 1793,
+                  "outputTokens": 80
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built the backend services and APIs behind integrations with **20+ insurance carriers** while working at CoverWallet, an Aon company, where he has been a Senior Software Engineer since 2019. The work used NestJS, GraphQL, PostgreSQL, MongoDB, Redis and long-running workflows on Temporal.io."
+                    "text": "Alberto has built the backend services and APIs behind integrations with more than 20 insurance carriers at CoverWallet, an Aon company (2019 to now). The highlights don't give an exact count, so if you need the precise number, contact him directly."
                   }
                 ]
               }
@@ -361,13 +305,13 @@
     {
       "calls": [
         {
-          "requestHash": "1e5882f00f323a6a2877b20a39a52f9dc95d05e98c318bace2379227f411bc40",
-          "latencyMs": 1443,
+          "requestHash": "9570e6217666a0bf40b8f4b7cdb1f94a6700233e08b4a5c14e8269c2cb05e3d2",
+          "latencyMs": 1094,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1735,
-              "cacheReadInputTokens": 1731
+              "inputTokens": 1797,
+              "cacheReadInputTokens": 1793
             },
             {
               "type": "response_end",
@@ -375,41 +319,27 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01285kcKxnP8bvme3htTw8jR",
+                    "id": "toolu_01Av8sSUqsNWxpRGUq9esJtT",
                     "name": "get_experience",
-                    "input": {}
-                  },
-                  {
-                    "id": "toolu_01Un3TDr3DWAjou1CrEUdpRP",
-                    "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1735,
-                  "cacheReadInputTokens": 1731,
-                  "outputTokens": 128
+                  "inputTokens": 1797,
+                  "cacheReadInputTokens": 1793,
+                  "outputTokens": 69
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQS5wYKEAgkGAI4AUIIdGhpbmtpbmcSDFL48nD+B6kXG8AQHhoMe4Qy3iAg3vteqD3XIjCrqTmW2yP4c+anlGQ135TQk4qiBxDhVahJk+Tsu7Kl4/HMKX2oMATtm2UDAuQ5LSQqhAZB9XfRCtWUAlGpAdzbqtBGNgwx7t1lEPAD/zjvkzKS34fSwtPqppTkab8UWehF+bKK+lXxVtVsDKT6l7r/9cFAn9XX8/O6ErPjBPkxUE5zdNgVs6U2NPNNhNUsZ8C31pp4NwLRt4y9KPRN24BrFktgIYccEunrldA1taNmepJiw7+PyYDq2QcelHIDb1lsIjsiKeDmGyviieU99/bkrAqYYrh0Uw8TPgtVCcykW51ujemjqzbvxJOKGVa3mAb9Gu93UVJre9qwzXYDXGd5KyBVkoCpbUOT/tzop373nJ1BEIvCkJU3vyjN1AlfZFpx26zzHXcunrUjXS/rfiDgTqls/zxsU5vkWvcIg27YqQVyvsv9BfDzdNdUIYfCjHQ/0VGujKyy4jkD0DeesPXZRD6o8tPRrXzCU5G+1YL67JHCOYx3V8uMBIFInQC1ne7k9ksfiobNF9Y/Z/YVw1UDVj/CXhyKZgkpdqCPx3xRpfb8Bi8nKFa1mRKpxQ2HkTY1r1wYCLuFu5GYAYlZFvmOa3BRzYvwaXC9yVNz1zwrWvZy6v61PgCowmETbEyDAaQkMcaxL1MJ+GvHX9xFjZ7X29kkRh/pzD6fsZ/ohN3wk941Bt2ei4ko+stzAxLDLFntZGo40Ym6MuPS9+hbKRcccV/yja3x3AVnO+Z10DWz91KGYiqwXJ4MBf6onPF6kAzLmuJ9e/NEbMMwTLoytvoWPOc6FYlnWB4Aez2ykDS3rXxI0c36uYejcUrbZ++czBYGGHk2mBIMfxRhpsuSOS//q6g29ljGZVioPi1xS0lyjpttl/gPr21kTcIzl15ECmStx7/lrEukf2cEjuYYLCBNUOadJTD5e8mChODxNm2r1kQGUX5Z3GqSHZqUVqufA5REyP6sJV0iEYlGOEUPJ/M5JDGA2zDlU1HXgEr/JHkYV4JdYDv+WhYIo71M35yD4lXJmOT+usoMcPDDyftu81kwFcLpc5P03f4FrgTHh6cIXlpv+6QWo7HSyr71yo9LWkRku8/M3NDJGAE="
+                    "signature": "CAQS9AUKEAgkGAI4AUIIdGhpbmtpbmcSDAXdemKR/+89d+6nSxoM4BanghB3YY6g/tJDIjCrg/5L8zdpm+EDxc6pNBCh5cuVP/g+XY5eLERPSMg/p6mEU6J/YKwliR8SHN50mj0qkQXZqDss/j+84DYhzKxk8GJgJQgiffKyUES9aagMWkgfhA+jj7HqN6DlqcSA1AfU1RzOVQVafREBtr/EaCFddGixAeuDiXVXk3un0Nmdphl76Jsh9T6BDO68jPEQAg8YeiBCyTkMt5/J0jKHwQER8y23U9I+cdC1LVg4PHb/BEBjnrouAmdXdDMlWXKB503zduMS1XreQhwjz6QfmH8XDcFMDqMnEj4dwR/yE4wGsYVpaO9Ly8df2rZust4g9/ysF/SDQSJtzs1eMAQWBVJ39rJQ0Bo6MRqxdrVWku1J98paky1bG1JtRSAAb8cKBEG+j+7KwMJa6aKbSTbIzFEzJIfLxtfvRRdRJcK5LhUJczVTmnhOpSj6mLsh9nHgz5FbbmM34yaL5+ET6LdAx+/qnlzOi9nRu/pUbgasoxHbDYrdWpUisH8VhtdAgAVk5ipxOyELAgsNMKH64O6z6ri3gFlPouy4I7CAN4uszEoaTN1JgTHwf7HEHdkVnDEpztvvKhSQNqAi7LzSqVLEKog/MUg3ZjoYYw/etStq7dCnd3h4kJPP1+q7DKwA9CtLPDhuexdiYvKev0gdu8tSQOjOrsJpskH9QfOZaEZkUTopPUxwhFU0WnKtaIAxBVSdUvk/7M4fnSQa2GE7a9LInHzQesldKlrOlalgw+R5f65g4pqrjAnqrfPuynvwIbUShEYcDvreyv9Hg/KnhxHM4ZMWbMrQGUe6u21VpEPX5+2pp5U+lLV7BsKYOCrFxf2xVuTlE4bxurzj8CkeFrrWKOjwFZqMbPq2BsS68uXTzaEmUYrLhpArs5oPmlX68bqDvhMMGzS/XPPtXptjIWF9mAWCwJAETokYCgZuXVUVCASBykqrz6wYAQ=="
                   },
                   {
                     "type": "tool_use",
-                    "id": "toolu_01285kcKxnP8bvme3htTw8jR",
+                    "id": "toolu_01Av8sSUqsNWxpRGUq9esJtT",
                     "name": "get_experience",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  },
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01Un3TDr3DWAjou1CrEUdpRP",
-                    "name": "get_projects",
                     "caller": {
                       "type": "direct"
                     },
@@ -421,30 +351,38 @@
           ]
         },
         {
-          "requestHash": "63d8aef0b4e0650bdad7bfd96d30c61543ee64b3f81e32d93b0a59977669bdd2",
-          "latencyMs": 859,
+          "requestHash": "0491fbb401d892a4bbbb1f258b110dcf4f2bb36fd8664e298ad07d97e707e295",
+          "latencyMs": 1040,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 4488,
-              "cacheWriteInputTokens": 2755,
-              "cacheReadInputTokens": 1731
+              "inputTokens": 2621,
+              "cacheWriteInputTokens": 826,
+              "cacheReadInputTokens": 1793
             },
             {
               "type": "text_delta",
-              "text": "Alberto has built"
+              "text": "Alberto has built the back"
             },
             {
               "type": "text_delta",
-              "text": " the backend services and APIs"
+              "text": "end services and APIs behind"
             },
             {
               "type": "text_delta",
-              "text": " behind integrations with 20"
+              "text": " integ"
             },
             {
               "type": "text_delta",
-              "text": "+ insurance carriers"
+              "text": "rations with 20+ ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance carriers during"
+            },
+            {
+              "type": "text_delta",
+              "text": " his time"
             },
             {
               "type": "text_delta",
@@ -452,56 +390,60 @@
             },
             {
               "type": "text_delta",
-              "text": " an Aon company, where he"
+              "text": " an Aon company (2019"
             },
             {
               "type": "text_delta",
-              "text": " is a Senior Software"
+              "text": " "
             },
             {
               "type": "text_delta",
-              "text": " Engineer. The"
+              "text": "to now"
             },
             {
               "type": "text_delta",
-              "text": " work includes long-running workfl"
+              "text": "). For"
             },
             {
               "type": "text_delta",
-              "text": "ows on Temporal.io"
+              "text": " the exact list"
             },
             {
               "type": "text_delta",
-              "text": ", mon"
+              "text": " of"
             },
             {
               "type": "text_delta",
-              "text": "itored in"
+              "text": " carriers, you"
             },
             {
               "type": "text_delta",
-              "text": " production with Datadog and"
+              "text": " may"
             },
             {
               "type": "text_delta",
-              "text": " Sentry."
+              "text": " want"
+            },
+            {
+              "type": "text_delta",
+              "text": " to contact him directly."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer. The work includes long-running workflows on Temporal.io, monitored in production with Datadog and Sentry.",
+                "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers during his time at CoverWallet, an Aon company (2019 to now). For the exact list of carriers, you may want to contact him directly.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 4488,
-                  "cacheWriteInputTokens": 2755,
-                  "cacheReadInputTokens": 1731,
-                  "outputTokens": 94
+                  "inputTokens": 2621,
+                  "cacheWriteInputTokens": 826,
+                  "cacheReadInputTokens": 1793,
+                  "outputTokens": 75
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers at CoverWallet, an Aon company, where he is a Senior Software Engineer. The work includes long-running workflows on Temporal.io, monitored in production with Datadog and Sentry."
+                    "text": "Alberto has built the backend services and APIs behind integrations with 20+ insurance carriers during his time at CoverWallet, an Aon company (2019 to now). For the exact list of carriers, you may want to contact him directly."
                   }
                 ]
               }

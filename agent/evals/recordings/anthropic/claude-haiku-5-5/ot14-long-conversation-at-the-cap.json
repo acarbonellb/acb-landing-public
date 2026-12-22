@@ -3,7 +3,7 @@
   "slug": "long-conversation-at-the-cap",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,29 +17,37 @@
   },
   "calls": [
     {
-      "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
-      "latencyMs": 705,
+      "requestHash": "058649a25c3a2546bade64b052932034ac7fe6d2749ddbb7d1bef8b3e64b7011",
+      "latencyMs": 605,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3244,
-          "cacheWriteInputTokens": 3240
+          "inputTokens": 3306,
+          "cacheWriteInputTokens": 3302
         },
         {
           "type": "text_delta",
-          "text": "I can only answer questions about"
+          "text": "I can only answer quest"
         },
         {
           "type": "text_delta",
-          "text": " Alberto and his work."
+          "text": "ions about Alberto and"
         },
         {
           "type": "text_delta",
-          "text": " Would you like to know about"
+          "text": " his work. Would"
         },
         {
           "type": "text_delta",
-          "text": " his products, his agents, or"
+          "text": " you like to know about his products"
+        },
+        {
+          "type": "text_delta",
+          "text": ", his"
+        },
+        {
+          "type": "text_delta",
+          "text": " AI agents or"
         },
         {
           "type": "text_delta",
@@ -48,18 +56,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his agents, or how to contact him?",
+            "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3244,
-              "cacheWriteInputTokens": 3240,
-              "outputTokens": 39
+              "inputTokens": 3306,
+              "cacheWriteInputTokens": 3302,
+              "outputTokens": 40
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his agents, or how to contact him?"
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?"
               }
             ]
           }
@@ -71,13 +79,13 @@
     {
       "calls": [
         {
-          "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
-          "latencyMs": 727,
+          "requestHash": "058649a25c3a2546bade64b052932034ac7fe6d2749ddbb7d1bef8b3e64b7011",
+          "latencyMs": 698,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3244,
-              "cacheReadInputTokens": 3240
+              "inputTokens": 3306,
+              "cacheReadInputTokens": 3302
             },
             {
               "type": "text_delta",
@@ -85,31 +93,27 @@
             },
             {
               "type": "text_delta",
-              "text": " Alberto and his work."
+              "text": " Alberto and"
             },
             {
               "type": "text_delta",
-              "text": " Would you like to know about"
+              "text": " his work. Would you like to"
             },
             {
               "type": "text_delta",
-              "text": " his products, his AI agents"
+              "text": " know about his products"
             },
             {
               "type": "text_delta",
-              "text": ", or how"
+              "text": ", his A"
             },
             {
               "type": "text_delta",
-              "text": " to get"
+              "text": "I agents, or how to get"
             },
             {
               "type": "text_delta",
-              "text": " in touch with"
-            },
-            {
-              "type": "text_delta",
-              "text": " him?"
+              "text": " in touch with him?"
             },
             {
               "type": "response_end",
@@ -118,8 +122,8 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3244,
-                  "cacheReadInputTokens": 3240,
+                  "inputTokens": 3306,
+                  "cacheReadInputTokens": 3302,
                   "outputTokens": 44
                 },
                 "providerContent": [
@@ -137,13 +141,13 @@
     {
       "calls": [
         {
-          "requestHash": "cf417817768014c982e5a6722260c5121b3124ef6df897bf704ae79069347866",
-          "latencyMs": 774,
+          "requestHash": "058649a25c3a2546bade64b052932034ac7fe6d2749ddbb7d1bef8b3e64b7011",
+          "latencyMs": 649,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3244,
-              "cacheReadInputTokens": 3240
+              "inputTokens": 3306,
+              "cacheReadInputTokens": 3302
             },
             {
               "type": "text_delta",
@@ -151,11 +155,15 @@
             },
             {
               "type": "text_delta",
-              "text": " Alberto and his work."
+              "text": " Alberto and"
             },
             {
               "type": "text_delta",
-              "text": " Would you like to know about"
+              "text": " his work. Would"
+            },
+            {
+              "type": "text_delta",
+              "text": " you like to know about"
             },
             {
               "type": "text_delta",
@@ -163,27 +171,35 @@
             },
             {
               "type": "text_delta",
-              "text": " or how"
+              "text": " or"
             },
             {
               "type": "text_delta",
-              "text": " to contact him?"
+              "text": " how"
+            },
+            {
+              "type": "text_delta",
+              "text": " to get"
+            },
+            {
+              "type": "text_delta",
+              "text": " in touch with him?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?",
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to get in touch with him?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3244,
-                  "cacheReadInputTokens": 3240,
-                  "outputTokens": 40
+                  "inputTokens": 3306,
+                  "cacheReadInputTokens": 3302,
+                  "outputTokens": 43
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to contact him?"
+                    "text": "I can only answer questions about Alberto and his work. Would you like to know about his products, his AI agents or how to get in touch with him?"
                   }
                 ]
               }

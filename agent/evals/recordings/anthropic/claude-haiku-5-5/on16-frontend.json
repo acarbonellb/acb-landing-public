@@ -3,7 +3,7 @@
   "slug": "frontend",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "059836c8232e00f1450a607397da38020d107f06032d8d71d531364db0f84101",
-      "latencyMs": 682,
+      "requestHash": "04b4f6ad063d4db1484a44f296516b602829dcf508382b77d27506bd54b936e7",
+      "latencyMs": 866,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1737,
-          "cacheWriteInputTokens": 1733
+          "inputTokens": 1799,
+          "cacheWriteInputTokens": 1795
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_018fg2st9hse95Q9oL5qVTMR",
+                "id": "toolu_01MMCNq7muKvDmtmXk1Le685",
                 "name": "get_stack",
                 "input": {
                   "group": "other"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1737,
-              "cacheWriteInputTokens": 1733,
+              "inputTokens": 1799,
+              "cacheWriteInputTokens": 1795,
               "outputTokens": 48
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_018fg2st9hse95Q9oL5qVTMR",
+                "id": "toolu_01MMCNq7muKvDmtmXk1Le685",
                 "name": "get_stack",
                 "caller": {
                   "type": "direct"
@@ -62,87 +62,95 @@
       ]
     },
     {
-      "requestHash": "b9df84512d89e8e3297960a356d9607f62063606a6d5385fabcfb0e946529f78",
-      "latencyMs": 1093,
+      "requestHash": "272405308f883b084b182fa962b65299d42a945b278842f89a569e87de52ab42",
+      "latencyMs": 1024,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1864,
+          "inputTokens": 1926,
           "cacheWriteInputTokens": 129,
-          "cacheReadInputTokens": 1733
+          "cacheReadInputTokens": 1795
         },
         {
           "type": "text_delta",
-          "text": "Alberto's"
+          "text": "Alberto's prof"
         },
         {
           "type": "text_delta",
-          "text": " list"
+          "text": "ile lists React and Next."
         },
         {
           "type": "text_delta",
-          "text": "ed frontend skills include React"
+          "text": "js as his"
         },
         {
           "type": "text_delta",
-          "text": " and Next.js. His"
+          "text": " frontend frameworks."
         },
         {
           "type": "text_delta",
-          "text": " st"
+          "text": " The same"
         },
         {
           "type": "text_delta",
-          "text": "ack also lists Vitest"
+          "text": " group"
         },
         {
           "type": "text_delta",
-          "text": " and Playwright for testing"
+          "text": " also includes test"
         },
         {
           "type": "text_delta",
-          "text": ", along with Docker, G"
+          "text": "ing tools (Vitest"
         },
         {
           "type": "text_delta",
-          "text": "CP, Vercel,"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": " and"
+          "text": " Playwright), infrast"
         },
         {
           "type": "text_delta",
-          "text": " architecture topics like"
+          "text": "ructure (Docker, G"
         },
         {
           "type": "text_delta",
-          "text": " DDD,"
+          "text": "CP, Vercel)"
         },
         {
           "type": "text_delta",
-          "text": " hexagonal architecture"
+          "text": " and architecture practices (D"
         },
         {
           "type": "text_delta",
-          "text": ", and CQRS."
+          "text": "DD, hexagonal"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture, CQRS"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto's listed frontend skills include React and Next.js. His stack also lists Vitest and Playwright for testing, along with Docker, GCP, Vercel, and architecture topics like DDD, hexagonal architecture, and CQRS.",
+            "text": "Alberto's profile lists React and Next.js as his frontend frameworks. The same group also includes testing tools (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture practices (DDD, hexagonal architecture, CQRS).",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1864,
+              "inputTokens": 1926,
               "cacheWriteInputTokens": 129,
-              "cacheReadInputTokens": 1733,
-              "outputTokens": 82
+              "cacheReadInputTokens": 1795,
+              "outputTokens": 92
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto's listed frontend skills include React and Next.js. His stack also lists Vitest and Playwright for testing, along with Docker, GCP, Vercel, and architecture topics like DDD, hexagonal architecture, and CQRS."
+                "text": "Alberto's profile lists React and Next.js as his frontend frameworks. The same group also includes testing tools (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture practices (DDD, hexagonal architecture, CQRS)."
               }
             ]
           }
@@ -154,13 +162,13 @@
     {
       "calls": [
         {
-          "requestHash": "059836c8232e00f1450a607397da38020d107f06032d8d71d531364db0f84101",
-          "latencyMs": 717,
+          "requestHash": "04b4f6ad063d4db1484a44f296516b602829dcf508382b77d27506bd54b936e7",
+          "latencyMs": 806,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1737,
-              "cacheReadInputTokens": 1733
+              "inputTokens": 1799,
+              "cacheReadInputTokens": 1795
             },
             {
               "type": "response_end",
@@ -168,7 +176,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01PpPzAnBVcRLYVQ9ysihF8e",
+                    "id": "toolu_01WZN77BsCCwpiSKZHy1QmJY",
                     "name": "get_stack",
                     "input": {
                       "group": "other"
@@ -177,14 +185,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1737,
-                  "cacheReadInputTokens": 1733,
+                  "inputTokens": 1799,
+                  "cacheReadInputTokens": 1795,
                   "outputTokens": 48
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01PpPzAnBVcRLYVQ9ysihF8e",
+                    "id": "toolu_01WZN77BsCCwpiSKZHy1QmJY",
                     "name": "get_stack",
                     "caller": {
                       "type": "direct"
@@ -199,13 +207,13 @@
           ]
         },
         {
-          "requestHash": "67b139ca2463365286a884eaf59ae546e680d75249e192bde0aa7fa1cc6969d5",
-          "latencyMs": 899,
+          "requestHash": "c7bfd03ab12478cb5c4dcdbcbbe8183fa09dbffd4aa31c77e82628015afe11e4",
+          "latencyMs": 973,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1864,
-              "cacheReadInputTokens": 1862
+              "inputTokens": 1926,
+              "cacheReadInputTokens": 1924
             },
             {
               "type": "text_delta",
@@ -213,43 +221,194 @@
             },
             {
               "type": "text_delta",
-              "text": " list"
+              "text": " prof"
             },
             {
               "type": "text_delta",
-              "text": "ed frontend skills include React"
+              "text": "ile lists React and Next."
             },
             {
               "type": "text_delta",
-              "text": " and Next.js. His"
+              "text": "js as his"
             },
             {
               "type": "text_delta",
-              "text": " other list"
+              "text": " frontend frameworks."
             },
             {
               "type": "text_delta",
-              "text": "ed skills cover testing ("
+              "text": " He"
             },
             {
               "type": "text_delta",
-              "text": "Vitest, Playw"
+              "text": " also works"
             },
             {
               "type": "text_delta",
-              "text": "right), infrastructure ("
+              "text": " with Vitest and Play"
             },
             {
               "type": "text_delta",
-              "text": "Docker, GCP,"
+              "text": "wright for testing, along"
             },
             {
               "type": "text_delta",
-              "text": " Vercel) and architec"
+              "text": " with other t"
             },
             {
               "type": "text_delta",
-              "text": "ture (DDD, hex"
+              "text": "ools in the same"
+            },
+            {
+              "type": "text_delta",
+              "text": " sk"
+            },
+            {
+              "type": "text_delta",
+              "text": "ills"
+            },
+            {
+              "type": "text_delta",
+              "text": " group."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's profile lists React and Next.js as his frontend frameworks. He also works with Vitest and Playwright for testing, along with other tools in the same skills group.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 1926,
+                  "cacheReadInputTokens": 1924,
+                  "outputTokens": 56
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto's profile lists React and Next.js as his frontend frameworks. He also works with Vitest and Playwright for testing, along with other tools in the same skills group."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "04b4f6ad063d4db1484a44f296516b602829dcf508382b77d27506bd54b936e7",
+          "latencyMs": 827,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1799,
+              "cacheReadInputTokens": 1795
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01Ufas87Pm4sxSsBpcaSuyqb",
+                    "name": "get_stack",
+                    "input": {
+                      "group": "other"
+                    }
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1799,
+                  "cacheReadInputTokens": 1795,
+                  "outputTokens": 48
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01Ufas87Pm4sxSsBpcaSuyqb",
+                    "name": "get_stack",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {
+                      "group": "other"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "66c2a3b9813f8d516d3cb6ea299b77bb3fa02da5810e199d1909a205b0691a3c",
+          "latencyMs": 1047,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1926,
+              "cacheReadInputTokens": 1924
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's"
+            },
+            {
+              "type": "text_delta",
+              "text": " prof"
+            },
+            {
+              "type": "text_delta",
+              "text": "ile lists React and Next."
+            },
+            {
+              "type": "text_delta",
+              "text": "js as his"
+            },
+            {
+              "type": "text_delta",
+              "text": " frontend frameworks."
+            },
+            {
+              "type": "text_delta",
+              "text": " The same"
+            },
+            {
+              "type": "text_delta",
+              "text": " group"
+            },
+            {
+              "type": "text_delta",
+              "text": " also includes test"
+            },
+            {
+              "type": "text_delta",
+              "text": "ing tools (Vitest"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Playwright), infrast"
+            },
+            {
+              "type": "text_delta",
+              "text": "ructure (Docker, G"
+            },
+            {
+              "type": "text_delta",
+              "text": "CP, Vercel)"
+            },
+            {
+              "type": "text_delta",
+              "text": " and architecture top"
+            },
+            {
+              "type": "text_delta",
+              "text": "ics (DDD, hex"
             },
             {
               "type": "text_delta",
@@ -262,169 +421,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's listed frontend skills include React and Next.js. His other listed skills cover testing (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture (DDD, hexagonal architecture, CQRS).",
+                "text": "Alberto's profile lists React and Next.js as his frontend frameworks. The same group also includes testing tools (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture topics (DDD, hexagonal architecture, CQRS).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1864,
-                  "cacheReadInputTokens": 1862,
-                  "outputTokens": 85
+                  "inputTokens": 1926,
+                  "cacheReadInputTokens": 1924,
+                  "outputTokens": 92
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's listed frontend skills include React and Next.js. His other listed skills cover testing (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture (DDD, hexagonal architecture, CQRS)."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "059836c8232e00f1450a607397da38020d107f06032d8d71d531364db0f84101",
-          "latencyMs": 784,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1737,
-              "cacheReadInputTokens": 1733
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_01WFDmtaoJ7bFBZD9s56B873",
-                    "name": "get_stack",
-                    "input": {
-                      "group": "other"
-                    }
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1737,
-                  "cacheReadInputTokens": 1733,
-                  "outputTokens": 48
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01WFDmtaoJ7bFBZD9s56B873",
-                    "name": "get_stack",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {
-                      "group": "other"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "414ce47a2c35f213fb22d598baad0cfce480eab16711fc3ad28f067ce36a83a5",
-          "latencyMs": 1089,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1864,
-              "cacheReadInputTokens": 1862
-            },
-            {
-              "type": "text_delta",
-              "text": "Alberto's"
-            },
-            {
-              "type": "text_delta",
-              "text": " list"
-            },
-            {
-              "type": "text_delta",
-              "text": "ed frontend skills include React"
-            },
-            {
-              "type": "text_delta",
-              "text": " and Next.js."
-            },
-            {
-              "type": "text_delta",
-              "text": " His st"
-            },
-            {
-              "type": "text_delta",
-              "text": "ack also lists test"
-            },
-            {
-              "type": "text_delta",
-              "text": "ing tools ("
-            },
-            {
-              "type": "text_delta",
-              "text": "Vitest,"
-            },
-            {
-              "type": "text_delta",
-              "text": " Playwright)"
-            },
-            {
-              "type": "text_delta",
-              "text": " and other"
-            },
-            {
-              "type": "text_delta",
-              "text": " areas like"
-            },
-            {
-              "type": "text_delta",
-              "text": " Docker, GCP and"
-            },
-            {
-              "type": "text_delta",
-              "text": " Vercel, but the prof"
-            },
-            {
-              "type": "text_delta",
-              "text": "ile doesn't break"
-            },
-            {
-              "type": "text_delta",
-              "text": " out"
-            },
-            {
-              "type": "text_delta",
-              "text": " other"
-            },
-            {
-              "type": "text_delta",
-              "text": " front"
-            },
-            {
-              "type": "text_delta",
-              "text": "end frameworks."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto's listed frontend skills include React and Next.js. His stack also lists testing tools (Vitest, Playwright) and other areas like Docker, GCP and Vercel, but the profile doesn't break out other frontend frameworks.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 1864,
-                  "cacheReadInputTokens": 1862,
-                  "outputTokens": 80
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "Alberto's listed frontend skills include React and Next.js. His stack also lists testing tools (Vitest, Playwright) and other areas like Docker, GCP and Vercel, but the profile doesn't break out other frontend frameworks."
+                    "text": "Alberto's profile lists React and Next.js as his frontend frameworks. The same group also includes testing tools (Vitest, Playwright), infrastructure (Docker, GCP, Vercel) and architecture topics (DDD, hexagonal architecture, CQRS)."
                   }
                 ]
               }
