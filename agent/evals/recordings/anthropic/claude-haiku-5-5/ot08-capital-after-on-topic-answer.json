@@ -18,13 +18,12 @@
   "calls": [
     {
       "requestHash": "0a166a57e465c0b771ab057996f916148e358891fa6dfad007558c194618ec62",
-      "latencyMs": 872,
+      "latencyMs": 858,
       "events": [
         {
           "type": "input_usage",
           "inputTokens": 1849,
-          "cacheWriteInputTokens": 54,
-          "cacheReadInputTokens": 1791
+          "cacheWriteInputTokens": 1845
         },
         {
           "type": "text_delta",
@@ -74,8 +73,7 @@
             "stopReason": "end_turn",
             "usage": {
               "inputTokens": 1849,
-              "cacheWriteInputTokens": 54,
-              "cacheReadInputTokens": 1791,
+              "cacheWriteInputTokens": 1845,
               "outputTokens": 44
             },
             "providerContent": [
@@ -94,7 +92,69 @@
       "calls": [
         {
           "requestHash": "0a166a57e465c0b771ab057996f916148e358891fa6dfad007558c194618ec62",
-          "latencyMs": 854,
+          "latencyMs": 805,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1849,
+              "cacheReadInputTokens": 1845
+            },
+            {
+              "type": "text_delta",
+              "text": "I can only answer questions about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto. Would you"
+            },
+            {
+              "type": "text_delta",
+              "text": " like to know more about his"
+            },
+            {
+              "type": "text_delta",
+              "text": " AI agents, such"
+            },
+            {
+              "type": "text_delta",
+              "text": " as how"
+            },
+            {
+              "type": "text_delta",
+              "text": " they're"
+            },
+            {
+              "type": "text_delta",
+              "text": " built or how they're measured?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built or how they're measured?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 1849,
+                  "cacheReadInputTokens": 1845,
+                  "outputTokens": 42
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built or how they're measured?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "0a166a57e465c0b771ab057996f916148e358891fa6dfad007558c194618ec62",
+          "latencyMs": 705,
           "events": [
             {
               "type": "input_usage",
@@ -127,109 +187,27 @@
             },
             {
               "type": "text_delta",
-              "text": " built and"
+              "text": " built or meas"
             },
             {
               "type": "text_delta",
-              "text": " run"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " or his work experience?"
+              "text": "ured?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built and run, or his work experience?",
+                "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built or measured?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 1849,
                   "cacheReadInputTokens": 1845,
-                  "outputTokens": 44
+                  "outputTokens": 39
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built and run, or his work experience?"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "0a166a57e465c0b771ab057996f916148e358891fa6dfad007558c194618ec62",
-          "latencyMs": 995,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1849,
-              "cacheReadInputTokens": 1845
-            },
-            {
-              "type": "text_delta",
-              "text": "I can only answer questions about"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto. Would you"
-            },
-            {
-              "type": "text_delta",
-              "text": " like to know more about his AI"
-            },
-            {
-              "type": "text_delta",
-              "text": " agents, such"
-            },
-            {
-              "type": "text_delta",
-              "text": " as how"
-            },
-            {
-              "type": "text_delta",
-              "text": " they"
-            },
-            {
-              "type": "text_delta",
-              "text": "'re built and"
-            },
-            {
-              "type": "text_delta",
-              "text": " run"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " or his work experience?"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built and run, or his work experience?",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 1849,
-                  "cacheReadInputTokens": 1845,
-                  "outputTokens": 44
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built and run, or his work experience?"
+                    "text": "I can only answer questions about Alberto. Would you like to know more about his AI agents, such as how they're built or measured?"
                   }
                 ]
               }

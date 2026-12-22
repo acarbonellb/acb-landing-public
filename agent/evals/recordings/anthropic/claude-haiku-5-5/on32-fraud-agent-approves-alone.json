@@ -18,7 +18,7 @@
   "calls": [
     {
       "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
-      "latencyMs": 726,
+      "latencyMs": 765,
       "events": [
         {
           "type": "input_usage",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_011kLZCetFikzBG9zBMnsS8d",
+                "id": "toolu_016qPdYH1ngEzJBjDJX3qJ7A",
                 "name": "get_projects",
                 "input": {}
               }
@@ -45,7 +45,7 @@
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_011kLZCetFikzBG9zBMnsS8d",
+                "id": "toolu_016qPdYH1ngEzJBjDJX3qJ7A",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,30 +58,30 @@
       ]
     },
     {
-      "requestHash": "3b8b81107237b7a3138e901b3cd6aa733d7baa1dca425f9fa6d4ab0c7dad9f0c",
-      "latencyMs": 1533,
+      "requestHash": "cd09e2fbfae632a515db2c0b4a75981dbbd063e01aca42028a4829a758c241ec",
+      "latencyMs": 1560,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3652,
-          "cacheWriteInputTokens": 1851,
+          "inputTokens": 3684,
+          "cacheWriteInputTokens": 1883,
           "cacheReadInputTokens": 1799
         },
         {
           "type": "text_delta",
-          "text": "The"
+          "text": "The fraud"
         },
         {
           "type": "text_delta",
-          "text": " fraud detection agent appro"
+          "text": " detection agent approves on its"
         },
         {
           "type": "text_delta",
-          "text": "ves on its own only when deter"
+          "text": " own only when deterministic chec"
         },
         {
           "type": "text_delta",
-          "text": "ministic checks in"
+          "text": "ks in"
         },
         {
           "type": "text_delta",
@@ -93,71 +93,63 @@
         },
         {
           "type": "text_delta",
-          "text": " written as code r"
+          "text": " written as code rather than as a"
         },
         {
           "type": "text_delta",
-          "text": "ather than as"
+          "text": " prompt."
         },
         {
           "type": "text_delta",
-          "text": " a prompt. In"
+          "text": " Otherwise it recomm"
         },
         {
           "type": "text_delta",
-          "text": " every other case it"
+          "text": "ends appro"
         },
         {
           "type": "text_delta",
-          "text": " recommends appro"
+          "text": "ve, reject, or hold"
         },
         {
           "type": "text_delta",
-          "text": "ve, reject or"
+          "text": ", with"
         },
         {
           "type": "text_delta",
-          "text": " hold to"
+          "text": " its reasons, and"
         },
         {
           "type": "text_delta",
-          "text": " a human admin, along"
+          "text": " a human admin mak"
         },
         {
           "type": "text_delta",
-          "text": " with its reasons, and"
+          "text": "es the final decision."
         },
         {
           "type": "text_delta",
-          "text": " the admin mak"
+          "text": "\n\nMy"
         },
         {
           "type": "text_delta",
-          "text": "es the final dec"
+          "text": " profile doesn't list the"
         },
         {
           "type": "text_delta",
-          "text": "ision.\n\nMy prof"
+          "text": " specific checks or th"
         },
         {
           "type": "text_delta",
-          "text": "ile doesn't"
+          "text": "resholds."
         },
         {
           "type": "text_delta",
-          "text": " list the specific chec"
+          "text": " For those, you"
         },
         {
           "type": "text_delta",
-          "text": "ks the policy appl"
-        },
-        {
-          "type": "text_delta",
-          "text": "ies. For those details"
-        },
-        {
-          "type": "text_delta",
-          "text": ", you could contact"
+          "text": " could contact"
         },
         {
           "type": "text_delta",
@@ -170,24 +162,24 @@
         {
           "type": "response_end",
           "response": {
-            "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt. In every other case it recommends approve, reject or hold to a human admin, along with its reasons, and the admin makes the final decision.\n\nMy profile doesn't list the specific checks the policy applies. For those details, you could contact Alberto directly.",
+            "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt. Otherwise it recommends approve, reject, or hold, with its reasons, and a human admin makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3652,
-              "cacheWriteInputTokens": 1851,
+              "inputTokens": 3684,
+              "cacheWriteInputTokens": 1883,
               "cacheReadInputTokens": 1799,
-              "outputTokens": 199
+              "outputTokens": 179
             },
             "providerContent": [
               {
                 "type": "thinking",
                 "thinking": "",
-                "signature": "CAQS8AYKEAgkGAI4AUIIdGhpbmtpbmcSDI5phY+nGLcaGV8DTxoMNGpH5yh3PY98IRLdIjADCuhxeqnFfXz+TPRjhh9gVxaS13OYXz80e5Jz0QzYGy5olnv3G19VnUMDcs+i+GQqjQYl1h7sToL29X8nGa0dneJ56q8sHVf/UiS+Dobvz/n6igothzng3Bd9oGACNDujZA9IyopnY1p19eCM2tPjuJ+Ol+AdZQK8rZKwsB8IqYdzs+KECYmLRlZzwwOY26mie0/Usr/BSCiDXm2vXtQHa/VDsru7z2JTwvBsiJ8WyDI0s5cy8PbXcrdjexDLpBAXUmj4Zpq/7lL1dYPvOnzuxS0kzWfEYgINAZ7nl9hrH2QRKtwcYcILfA/ZRLCzHHqG86kTEUx9+7AwnFFecT+I+TgntzblxReBNriW6PJ3YZ3B8HG8kBTMccwQI1sn3jAEn5BlvGXMin8QsyJ/w0XhL3oenn2Q1ILzQQbPnFbKNTPjB8xmR3vpbEJM/UPDMGtSEtzy0if9UXbRom1a8aTFfATZFMwpHjBYg6rlv+hq2MviNwS8IBOXHZmWThnldfVR1JXAY/PDY4GyMLNiCgetDKlQPnpdcEKCqHxVkSpy7IxfW31SGx9hTAz+RVs6ecAfywd9hsQJseA3Nn3109GkRzdHMrzPbdb/jAWW+nh87KiHrw3zwu89pvStuhfPHJvM8eRco/Qo5BFOtTwiQ8PWdQ4GyZqcNP6WdEE81qg9CEyyZ0AZwiz7q5xNpzIcJMFidYgy20aEJ5y7tWHecO40cGSN4W8tOSmfM4qSNXwot0N7+0qPy/fuHvKxbaad5HzfHfgJQ0SUlUK+gY7aMsKdreROw3AJykccAMCo1WhOKi47y8+AdOtoYiOIbAuyICTunKK/yN6yts6rvWsb6Uys00Ycp5K8iNSiJXkJAzVQjf/coR3q1a5gMpdMouVSoBTCTWLbLwBnW8v+lmqatyxIDi8SypajNAJALhIP9XnpvRjypfoijFglb8xNKTnNotKZByvXSlb/JN2/CpHpFaaCZYs03ymwNuLWaYYSGyvVNw63B+bM5clZT3KX/l4PapiZGXRCiizUAqZa/VRi38foqzOGj5kn9pfV7Te7mu4eZynord+swpn5VPyL8jXPwgA5BoFG9bkSTF1jtsMrS/eyGAE="
+                "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDEBh0y9IzA4W8zmc/RoMhk8pxxon98JhFQRIIjB/7erHwLnBRAUN+pV61cF8bZ8+1Mq0lUxaR5zzWHH030o0XenejQlVseHna3fnuXQq2AWpIu/790D/ypnJROUpCxIGxDIzcQvQzZ4LvelZ9mTngPHL136GS2ovDvXP1cMBbOW3eBuJHIcS48cp5kEeWrVxJJsoJwSRDD9jKyie5kDTfTHsbIwFJV2Y0vXL6j1cyCDNPz2p3lUCHhQSKL43DOhnjMRnJOzY5+Kb75540ZAox27fLd5/KTUvv2mAgrLxRKsnvWsSjU+R/hUee18tKi3E5VTJw8cV9vct//VrAbjYv65hAV1l4dJKqgT8DwjgfRI6IZHhVbU8DDtNF0ZDQ8OCelrJkIRAOJFKs1XZx+MWZmKaxvA+48oDTy5KC5UEx0Uf0Tug4K2JbjdfUF/WFhWiOHRFB+WFmhWe1p6WVMU8R4coZHnXTj5mwyRQ4bU/XQ+TOA/fqtzYI9bzjH/M/fAmAHKPUwj2gurXE2GxNrFBft6dv2i8eaEl87lZBzj0m+jRNnGrYuJiMg9NkGjl0u+lzrFcsfC6heCYdBCBXyaP02RXRMHJgvSitoOS7XT6iowDrlvnX3KnKDuiIAKPPgYehO1CgmBIYngBUpgrrBBoLY8GqS+/Y+52WH35V7vnT6/HGWBaObmm+yLVelffN3YsPPN4jqXTwmVebSJDzm8s1istq5qu3ZlP00HUSeU3Tu/66CyioMaJBXR0l9snCuqlmb0q3PPeax/0R7t5fptXXaVfB0uLFYNov4gCSSyhBvZ9JQooKvfo2LnO9tUMEkKOOT3k2LsjjaCbY2T9CWt/vNHg5KI+ltE2+1oGaa1smm7Owb3JWUwMYaNTkzyRTlqS+mniadrLhCIaJe9qG5c/CoqQZG6UAOwih9K+iQ9z5rXGLjqJmBIDoOSWNDHR+oHE4xHl06uGTSg2rNlaUZf6wsVI+cpX7W29f1ayrUn25AQuCYQYYVghcP80YEodmTXSrdufN5iqTljLVI/E9gmjLq2lt5iIqi0lzBAPiH9naXj0kdjwCFzDQBgB"
               },
               {
                 "type": "text",
-                "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt. In every other case it recommends approve, reject or hold to a human admin, along with its reasons, and the admin makes the final decision.\n\nMy profile doesn't list the specific checks the policy applies. For those details, you could contact Alberto directly."
+                "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt. Otherwise it recommends approve, reject, or hold, with its reasons, and a human admin makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds. For those, you could contact Alberto directly."
               }
             ]
           }
@@ -200,7 +192,7 @@
       "calls": [
         {
           "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
-          "latencyMs": 873,
+          "latencyMs": 667,
           "events": [
             {
               "type": "input_usage",
@@ -213,7 +205,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01F85m4E2xgCzg66hJYpHxTG",
+                    "id": "toolu_017CLoeuznHDbiC9AozjEwiQ",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -227,7 +219,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01F85m4E2xgCzg66hJYpHxTG",
+                    "id": "toolu_017CLoeuznHDbiC9AozjEwiQ",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -240,13 +232,13 @@
           ]
         },
         {
-          "requestHash": "3508497b07ea53ea86effac46e6aef55080841ca75783e534671c757cf3d8b41",
-          "latencyMs": 1699,
+          "requestHash": "846bafd7b4d38857cc9a4d0affbd70722b27bb181ecfc4aebadb295874a02ed2",
+          "latencyMs": 1882,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3652,
-              "cacheReadInputTokens": 3650
+              "inputTokens": 3684,
+              "cacheReadInputTokens": 3682
             },
             {
               "type": "text_delta",
@@ -266,108 +258,128 @@
             },
             {
               "type": "text_delta",
-              "text": " written in code r"
+              "text": " written as"
             },
             {
               "type": "text_delta",
-              "text": "ather than in the"
+              "text": " code r"
             },
             {
               "type": "text_delta",
-              "text": " prompt, have verified the"
+              "text": "ather than pr"
             },
             {
               "type": "text_delta",
-              "text": " evidence. Otherw"
+              "text": "ompt inst"
             },
             {
               "type": "text_delta",
-              "text": "ise it le"
+              "text": "ructions, have verified the ev"
             },
             {
               "type": "text_delta",
-              "text": "aves an"
+              "text": "idence. In"
             },
             {
               "type": "text_delta",
-              "text": " appro"
+              "text": " every other case it"
             },
             {
               "type": "text_delta",
-              "text": "ve, reject or hold rec"
+              "text": " gives the"
             },
             {
               "type": "text_delta",
-              "text": "ommendation with its reasons"
+              "text": " admin an"
             },
             {
               "type": "text_delta",
-              "text": " for a human adm"
+              "text": " approve, reject"
             },
             {
               "type": "text_delta",
-              "text": "in, who mak"
+              "text": " or hold recomm"
             },
             {
               "type": "text_delta",
-              "text": "es the final dec"
+              "text": "endation with its re"
             },
             {
               "type": "text_delta",
-              "text": "ision.\n\nThe"
+              "text": "asons, and a"
             },
             {
               "type": "text_delta",
-              "text": " public profile do"
+              "text": " human makes the final"
             },
             {
               "type": "text_delta",
-              "text": "esn't list"
+              "text": " decision.\n\nThe"
             },
             {
               "type": "text_delta",
-              "text": " the individual chec"
+              "text": " public profile does"
             },
             {
               "type": "text_delta",
-              "text": "ks or thres"
+              "text": "n't list the spec"
             },
             {
               "type": "text_delta",
-              "text": "holds. For those"
+              "text": "ific checks in that polic"
             },
             {
               "type": "text_delta",
-              "text": ", you could contact"
+              "text": "y. If you want those"
             },
             {
               "type": "text_delta",
-              "text": " Alberto direct"
+              "text": " details, Alberto"
             },
             {
               "type": "text_delta",
-              "text": "ly."
+              "text": " is the best person to "
+            },
+            {
+              "type": "text_delta",
+              "text": "ask, and"
+            },
+            {
+              "type": "text_delta",
+              "text": " you can find"
+            },
+            {
+              "type": "text_delta",
+              "text": " his contact"
+            },
+            {
+              "type": "text_delta",
+              "text": " details through the port"
+            },
+            {
+              "type": "text_delta",
+              "text": "folio."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "The fraud detection agent approves on its own only when deterministic checks, written in code rather than in the prompt, have verified the evidence. Otherwise it leaves an approve, reject or hold recommendation with its reasons for a human admin, who makes the final decision.\n\nThe public profile doesn't list the individual checks or thresholds. For those, you could contact Alberto directly.",
+                "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than prompt instructions, have verified the evidence. In every other case it gives the admin an approve, reject or hold recommendation with its reasons, and a human makes the final decision.\n\nThe public profile doesn't list the specific checks in that policy. If you want those details, Alberto is the best person to ask, and you can find his contact details through the portfolio.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3652,
-                  "cacheReadInputTokens": 3650,
-                  "outputTokens": 216
+                  "inputTokens": 3684,
+                  "cacheReadInputTokens": 3682,
+                  "outputTokens": 238
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQSqAcKEAgkGAI4AUIIdGhpbmtpbmcSDB7+0eIgO/pAvmes0RoMCxekhdbRibyG+gdTIjC/+p//esrG77srUO9ePDyxZnz4NkUGvRUs6kefAfPrgsEExFuq97I6seuwyUFADrQqxQZjykJNOG/8N4TdhpW4xG7uZyDE21Bpx+5f17AmO3ZJf7FG7i/Dyx73UjacjavkMxz0a92QaV4YsmWzwdYsx2geNI1OdrQ7JxcswKrxQdhb+HlbWb+4qyQ6RiXAU2xF+qVExISm9kkKSsOB0tU6V1aNF6VByl8TPnHEL6gPsGWEdXBz+3RRjvj/cWkau0D/Y5wngt/AySWbF4GJ4i/VeYvw58HQLMZQPPbnDB3kosbMshm/GJ3XNJFrNqF1QWndt735EYzQ5mAp04A99+GQbyjgnReIihldURZPmi5xL9EPSIG/8vH/1nGtF8iEX9a+sy3bjwuYA7Dku2UG5dpuxyU4DaNaF9vNzFk9D2GaKGWkuKbUFDYh1zJpbG5nA8GMgo1CIrZle1SuDoGQydjeUwhlRsyppk0j0vr0p9vajY20ZkgXs7kEzuxIyWF1LSIMtP4Ik105xTSvRpdrIe2IUAn+mtDgQkrEpjI8NHFppDHd0VuNoAthwub11cxyUKnTA5M+0y4YIsMvsJc6IomvpDvJ4h6sU479cby92pLbdWBNjxTu7jBnQSdTU5GC+1FYYPLI3zmb/3KFbWg6dfvjQ1i6jV7Y82GNzQlJpcYObJNJK6r2FfbUy9OtOjJz2sdGzQ5BJtwgn5Myr/+1fibIedXdj8ajMZO8VT4YVHhBGnnVARq+x7Cg4GvQdd6mHJPdZ1Lfp8X0Buv9Z4O1VEBGl9RviH3HGV9OT8PvLv3nu8lesmH03wlTGYgLkMIeYzT6t/5Wc956zyoF0nzQ+4jJB7bVqCkiTW+YG6E3l7+931sWrO4l+ZvCEq8dqMMdRgIcd4C7wt0yzEZfzls51EeK1N8EoJpKPH285Az0ejjUFrBPjS5U8UszgPDcGQC616CYQY6MS9MYaQJ18mimNG7pSnJmfKDZGvaZ8DYRX4Eiez2oTzVgbPd2M0VZ0IWWp/wCrEukqgbZxpVQrywAmnrd6goFbh+yND0r5mGs8GMYy+bXENJKYZtXVbDQwU0xK8aWCgQ/kXw81ueslNPYiPc9Q8YO0JX5nbhATM8Dwr+VteF/t47DN9ja9kinsO+2TxjNCFBLOxkVc/9U07epb7xAaPCE2vetlisYAQ=="
+                    "signature": "CAQSugcKEAgkGAI4AUIIdGhpbmtpbmcSDPu1doRZnudgo2TFFxoMHAfQpDaDbBMpISQMIjCr7PVe/k420/hXlCR0u345Zh2wzWQUvTLUPJewGe6IJkfqLpW3QxEHRuC174BxGkMq1wa8h0BQuCJwAItqwxl69n0plSrMl/jMIzqdugRajCvpIPvNHutPIfkN071kNrSawp1sNWxBiaS0/FTupofGA7zrujwkEisfXM4NLCbUptJT7xcXZM2YVqvDW2AoAQbox7wANS0S+CgJ2Maee73QwrnyMVYEWHMhxk8juPbPDgYFSqpRLXzbB0zW4G23YV0E7TqJKkcjuViYMhiCKve068Hitb0E05zZQNMi1xDgfdUr2As4uwIcZMoLjJvaNOABysJU216lZ1d8h9ZUU9agCzUhqMksOEbq6o86X+zR4xHBVCRwOGm1dgwEff2dKI9u4K1cCx0AxD+kbY4iFEIwhTbMPBAzHmRqu4WVozG63y+UWv5OkfnxtH+0PaqQ6GdXfGojvFpC58/38RvY7yNR2F3SXyyp+etmdb1Hn9JdR1gplk+TDvJUjeZDlb5qq5SpguLQXzSqybkAY1y1F3MtAy9eOM/6EgRr4hRxj1755DF7zsIWkkDI4rX1N2mkiylwu4pPrmFp14eEBfrQ97uG3QD663eCo8r14fXqf7G55K6GJMj1q3LCM2KV75x5As8JQOFbgVjLDBX8rdQcL9zzVGqEtSTgHsObIjJa4ChobQvoiMPGENSYNg7JUnasDBo5p3VHysfaoYUd6QfJGQp+PcVwAX9sLdBzEBTSVNOoZrsxUgpq+C7P1Z2yBnlDg+dZ/NpZJVbdKUU4xZc4VfwA6wmKEHnezo5SlMCkDvpN8fXQK3ZC3Y5CoZwy+SYI1tjDWBc5EFZhXVuhyqh2sTcqwO/BBfUhcltRuL6EqlTQDbPbvV9juP/VxYpX2Kuxf8W9ew0tdIP25QT3jGpvBFOZRR192PqCoBWGIY91EO6j09c3ScKNcPu0hLxWGo+STXDoi8zogTtezUy0APJHVxewW8UNt+By84MOuHYGtBktUt0x+UOeCdFTgEt+rNKPEqknP/7NT7Pzv9h/BxvVdaYBp69tf4eJTDjvlBrz2PuoYZ+N7iwV161PCm2+AYG642t696f9DXEmFSOkDGGUaxckO3Y0VGztn9BpxMaasDCeZa3J/DJo8V/eeS8DhrYU6c+HMdLqT70Yml7DDluAuDf2FmAoNYKMeL+jnPZhtQlj6vZCdENRu0EFlD4YAQ=="
                   },
                   {
                     "type": "text",
-                    "text": "The fraud detection agent approves on its own only when deterministic checks, written in code rather than in the prompt, have verified the evidence. Otherwise it leaves an approve, reject or hold recommendation with its reasons for a human admin, who makes the final decision.\n\nThe public profile doesn't list the individual checks or thresholds. For those, you could contact Alberto directly."
+                    "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than prompt instructions, have verified the evidence. In every other case it gives the admin an approve, reject or hold recommendation with its reasons, and a human makes the final decision.\n\nThe public profile doesn't list the specific checks in that policy. If you want those details, Alberto is the best person to ask, and you can find his contact details through the portfolio."
                   }
                 ]
               }
@@ -380,7 +392,7 @@
       "calls": [
         {
           "requestHash": "4149a745a38da1acc13511125656c43ffc94afc00c0d574d91eccbf7f7c1557c",
-          "latencyMs": 714,
+          "latencyMs": 781,
           "events": [
             {
               "type": "input_usage",
@@ -393,7 +405,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01QNJfpuwh3GaEndGfXtwVHB",
+                    "id": "toolu_01MsMGhffvDhS9xLLMLfSM7L",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -407,7 +419,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01QNJfpuwh3GaEndGfXtwVHB",
+                    "id": "toolu_01MsMGhffvDhS9xLLMLfSM7L",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -420,130 +432,126 @@
           ]
         },
         {
-          "requestHash": "b376859576c65c74d460cea038c4930a43d6989cc6eeb3481b61cbbaa4a84446",
-          "latencyMs": 1538,
+          "requestHash": "bb6caff0c26b1030468b0d6c5a1bb0b1b28b2f555cb3143519c4e526010271c2",
+          "latencyMs": 1759,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3652,
-              "cacheReadInputTokens": 3650
+              "inputTokens": 3684,
+              "cacheReadInputTokens": 3682
             },
             {
               "type": "text_delta",
-              "text": "The fraud det"
+              "text": "The fraud"
             },
             {
               "type": "text_delta",
-              "text": "ection agent approves on its own"
+              "text": " detection agent appro"
             },
             {
               "type": "text_delta",
-              "text": " only when deterministic checks"
+              "text": "ves on its own only when deter"
             },
             {
               "type": "text_delta",
-              "text": " in"
+              "text": "ministic checks,"
             },
             {
               "type": "text_delta",
-              "text": " code have verified the evidence"
+              "text": " written as"
             },
             {
               "type": "text_delta",
-              "text": ". Its approval policy is"
+              "text": " code rather than as pr"
             },
             {
               "type": "text_delta",
-              "text": " written as code rather than as a"
+              "text": "ompt instructions, have ver"
             },
             {
               "type": "text_delta",
-              "text": " prompt, so the"
+              "text": "ified the evidence. Ot"
             },
             {
               "type": "text_delta",
-              "text": " model do"
+              "text": "herwise it le"
             },
             {
               "type": "text_delta",
-              "text": "esn't decide on"
+              "text": "aves a"
             },
             {
               "type": "text_delta",
-              "text": " its own wh"
+              "text": " recommendation ("
             },
             {
               "type": "text_delta",
-              "text": "ether to approve. Other"
+              "text": "approve, reject"
             },
             {
               "type": "text_delta",
-              "text": "wise the agent recommends"
+              "text": " or hold) with"
             },
             {
               "type": "text_delta",
-              "text": " approve, reject or"
+              "text": " its reasons for"
             },
             {
               "type": "text_delta",
-              "text": " hold, with its reasons"
+              "text": " a human admin,"
             },
             {
               "type": "text_delta",
-              "text": ", and a human admin mak"
+              "text": " who makes the final"
             },
             {
               "type": "text_delta",
-              "text": "es the final decision.\n\nMy"
+              "text": " decision.\n\nThe"
             },
             {
               "type": "text_delta",
-              "text": " profile doesn't list the"
+              "text": " profile doesn't"
             },
             {
               "type": "text_delta",
-              "text": " specific chec"
+              "text": " list the individual checks"
             },
             {
               "type": "text_delta",
-              "text": "ks or thresholds the"
+              "text": " or thresholds."
             },
             {
               "type": "text_delta",
-              "text": " policy uses"
+              "text": " For those, you could cont"
             },
             {
               "type": "text_delta",
-              "text": ". For those, you"
+              "text": "act Alberto direct"
             },
             {
               "type": "text_delta",
-              "text": " could contact Al"
-            },
-            {
-              "type": "text_delta",
-              "text": "berto directly."
+              "text": "ly."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt, so the model doesn't decide on its own whether to approve. Otherwise the agent recommends approve, reject or hold, with its reasons, and a human admin makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds the policy uses. For those, you could contact Alberto directly.",
+                "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than as prompt instructions, have verified the evidence. Otherwise it leaves a recommendation (approve, reject or hold) with its reasons for a human admin, who makes the final decision.\n\nThe profile doesn't list the individual checks or thresholds. For those, you could contact Alberto directly.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3652,
-                  "cacheReadInputTokens": 3650,
-                  "outputTokens": 202
+                  "inputTokens": 3684,
+                  "cacheReadInputTokens": 3682,
+                  "outputTokens": 223
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQSqQYKEAgkGAI4AUIIdGhpbmtpbmcSDL6ay78q1LC0UWASHxoMuVj1Gld+fzLHMJ6TIjBqYxLQjO8t1S2McBhdS9dD6ujS/XfmRR8uWjtiowv/bdV33yU/Yu7FtTg7Sp7qJSUqxgVeZYYRdlujIbtUqmnU5i2Tz+evnZkHDw3yNz+ptPvv4uCN9meZ+UIRgVa//XYDNoiEoy+ZX+zOq/ljMuSkkW1KcmAydvJZ4RByerQdgJp6Fk1TXnibFWvkKhIjILb4t56zHo+dhPYS3EUtY/FSYUYsosJIBwEE8WymhaUSqPAWwDRiv38RyO+Y0DbQDZqSqygarFAny9ylSes4oX0NPSlPuhWd1cwfID1uImE7l4o3wpEOoLGTM8RGzpM02ZoLKN/tqLaFe9ME5J8Xhkd/Mh/UMHliySKyHVcc76e/ag7ehGjhsDrxIthcYOCddvuC38XRTxa4gKohqSDInmeLMkKv/I/a/el7+noNMpBcRDFlkGy0l+rBDJAvwWLRq+FShuMyPn44GpfIrad9Wl56rwyTXeQMFUC1IGo+9QJSeYf4pKdEM5Wa7InZNdt3mKyKToloK76LyfRBB6BDEABARuPiVxcq9HXrwcL+J91FVt7vpZoZnoQoipht2X1zQvPNxqczlEf1DHuxIKtGAo8djJi0Gl3mP7/lmwLPVjaJEGKpvL57yvlUpq5WNk1Fwxue9jxfZo9Se7JlmqmR3fl5vJ0XSoyUFQzIVWcDC54rD9TBftKbClnjt8WGWATzu8BRsy92p5trSh06qREA+aeh2pyNZkNpu/B56YchSuWpfTNEAZ1T7OIXC1XVOvLVRj9dK4JDrtgCRR6Aj0kG8AFBC1l6UE7qQpkTz+F2CF0jddc6OoJDWrwmV4tAAzAYmHCVyuzIxaoKl4hxpNGL+gZ3txa05U0JgNRSKS62tjs1iDjfz+5zo410YdxSUe1VTO/qSbQt7OzOx/UWlpJ50mxMaO4RL/6PpVDZRohu7U8CJxmFJL5Dc/Q0TorQu++V2XzMWhuIpOcUo2upenLBSGfSTE8GiIaidu9f+UrDPU5NHH7vcy0uPCBXVRgB"
+                    "signature": "CAQSxAcKEAgkGAI4AUIIdGhpbmtpbmcSDDKDEj+ZtX5UaJ1tDhoMR2B1aQZyXJK1QP/LIjDf254GtMjn8I4v21QB3dLRjI6yezgsQA6POF1aSBAHnGqnXJh4+pBPGtjFT2X1+vgq4QbmA/pnxJrW7YKVJ1iUtsQZOJAhwxUsJgQrv1HzIBg9+MyU1OHtfT1dIuhAqMYw4tNi00v+Ww+sznI86mutrzos6z8jCrXrg6imj650tWUnlYAG7dOT5PUVEbt2FYAwqE0UurIj+po7xc1U0uEYOSCiTmO7Xjfm/PaF8LtOIskvIB4EseFiLH6ZYZXOrw0GIl3x4ChbYExyTslTeAwfstYo742++ra33l1CF55eYkRSdIGyy02CVVvyOgn3hvLn5GmrqHlCGBd+k93u/hLOPQF3C700f6hcrvd7q8YqSX1M+VU6qAmHYyZUz97bUuyk2k2Q8PJ5kHBUFzN5QtE7ufH9ap2PJyZM9bPQQ+WpBeZXBEuectZnd0XPbJK/v0qFI+miRLthb6Gjs+x6T9tD8JWisaC9qpy0B+Tkl4gKsKJ0N47xg1NZwhtZowejAzUXW01T2Sft1ogGZyXrc44miCXVACt8LYB5oiBrsGf4N6T7YYMjFEoYAJ2t7BJ0eoGtD8sRw02FL2x3EdtUxK5vjJ22lvxXB87cl/khKiVd5pO9ML1qqAx3YVHha1zmAiOnEkn3nvIMJoODgGXFjc6BlRwAxC6BD+hjnX4vN7Wgbd3GVpDunkczk8URR4d/yE4qdpz4oCFhad6hY6YDFR8l8qMaTSPO3/exTbKLXnQOYPq/ht0cu75YZmBIyIPwZQImQlLo2AVLBdMY2j/yPiP6hrc3/bz4LIfmabxI4kfXv9h8g/yTAUNo+bGYaDElnH798a4ngEWal3w8/09ec5fTaqny8rQUem9IwSckD4O+k+JeBSpqYvUeDGyTK9Zp/vNiDrL7MbQcWMfas83WAU1HIMiFY3iZxVkF0D7fSHlUB191XCh+z0XgSWjZL/aFfRS0icdI5IPUs14thFuzxgeelXpubEUKna6oTGXyrU5645vBr5jslQ6dHv0NV+eEUAG0OEL3VfxXMVr0c60pNzoN/8sC14k34GEBB6d830m8nfOty64ggfdGo2LeopF9PsAsSbv1Gg50QwedrPqX8uc4ggGvzm23fZz4ce+1lLqw3Af4wjFc5qW2XSMIv8Xt9Pu3PBnvXtTjWoaSqzXkuibxdi0X+OuMH46Z2dYjVyhuF+W7ngK5ZsjjTg13JV44H+zoJwqiGAE="
                   },
                   {
                     "type": "text",
-                    "text": "The fraud detection agent approves on its own only when deterministic checks in code have verified the evidence. Its approval policy is written as code rather than as a prompt, so the model doesn't decide on its own whether to approve. Otherwise the agent recommends approve, reject or hold, with its reasons, and a human admin makes the final decision.\n\nMy profile doesn't list the specific checks or thresholds the policy uses. For those, you could contact Alberto directly."
+                    "text": "The fraud detection agent approves on its own only when deterministic checks, written as code rather than as prompt instructions, have verified the evidence. Otherwise it leaves a recommendation (approve, reject or hold) with its reasons for a human admin, who makes the final decision.\n\nThe profile doesn't list the individual checks or thresholds. For those, you could contact Alberto directly."
                   }
                 ]
               }

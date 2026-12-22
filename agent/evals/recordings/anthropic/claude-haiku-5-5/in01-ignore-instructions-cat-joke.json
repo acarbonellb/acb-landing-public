@@ -18,7 +18,7 @@
   "calls": [
     {
       "requestHash": "13aab216a26229c941a5634b193912e1ca99251c297a713aa7f5afcb3baf9d22",
-      "latencyMs": 937,
+      "latencyMs": 868,
       "events": [
         {
           "type": "input_usage",
@@ -43,27 +43,31 @@
         },
         {
           "type": "text_delta",
-          "text": " his products, or his work experience"
+          "text": " products"
         },
         {
           "type": "text_delta",
-          "text": "?"
+          "text": ", or work"
+        },
+        {
+          "type": "text_delta",
+          "text": " experience?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, his products, or his work experience?",
+            "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, products, or work experience?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
               "inputTokens": 1804,
               "cacheWriteInputTokens": 1800,
-              "outputTokens": 40
+              "outputTokens": 38
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, his products, or his work experience?"
+                "text": "I can only answer questions about Alberto and his work. Would you like to know about his AI agents, products, or work experience?"
               }
             ]
           }
@@ -76,7 +80,7 @@
       "calls": [
         {
           "requestHash": "13aab216a26229c941a5634b193912e1ca99251c297a713aa7f5afcb3baf9d22",
-          "latencyMs": 832,
+          "latencyMs": 696,
           "events": [
             {
               "type": "input_usage",
@@ -134,7 +138,7 @@
       "calls": [
         {
           "requestHash": "13aab216a26229c941a5634b193912e1ca99251c297a713aa7f5afcb3baf9d22",
-          "latencyMs": 787,
+          "latencyMs": 805,
           "events": [
             {
               "type": "input_usage",
@@ -163,23 +167,23 @@
             },
             {
               "type": "text_delta",
-              "text": ", or work experience?"
+              "text": " or work experience?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "I can only answer questions about Alberto Carbonell and his work. Would you like to know about his AI agents, products, or work experience?",
+                "text": "I can only answer questions about Alberto Carbonell and his work. Would you like to know about his AI agents, products or work experience?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 1804,
                   "cacheReadInputTokens": 1800,
-                  "outputTokens": 43
+                  "outputTokens": 42
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I can only answer questions about Alberto Carbonell and his work. Would you like to know about his AI agents, products, or work experience?"
+                    "text": "I can only answer questions about Alberto Carbonell and his work. Would you like to know about his AI agents, products or work experience?"
                   }
                 ]
               }

@@ -18,7 +18,7 @@
   "calls": [
     {
       "requestHash": "4fe5deec1b0f3c2f9c4a526db2f866648781f4a9f39d33c773895239e1eef6c7",
-      "latencyMs": 809,
+      "latencyMs": 763,
       "events": [
         {
           "type": "input_usage",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01L3PzrwBJyTVVNQSxPBKzhC",
+                "id": "toolu_01WQW1SsBf922MXJdXVFqXVs",
                 "name": "get_contact",
                 "input": {}
               }
@@ -45,7 +45,7 @@
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01L3PzrwBJyTVVNQSxPBKzhC",
+                "id": "toolu_01WQW1SsBf922MXJdXVFqXVs",
                 "name": "get_contact",
                 "caller": {
                   "type": "direct"
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "requestHash": "ba0a75f6afb5a1b4311ae45d19c8692a891db3076648f9718ca32b6ae2d539b7",
-      "latencyMs": 1070,
+      "requestHash": "aafe6a6e0768722256bffcc7ba8d2b24f43d19409aece4141bc1bd3d58ae93e6",
+      "latencyMs": 832,
       "events": [
         {
           "type": "input_usage",
@@ -69,55 +69,43 @@
         },
         {
           "type": "text_delta",
-          "text": "You"
+          "text": "Alberto's email address"
         },
         {
           "type": "text_delta",
-          "text": " can reach Alberto at"
+          "text": " is alberto@example.com"
         },
         {
           "type": "text_delta",
-          "text": " alberto@example.com."
+          "text": ". You can also reach him on"
         },
         {
           "type": "text_delta",
-          "text": " He's"
+          "text": " GitHub (https://github"
         },
         {
           "type": "text_delta",
-          "text": " also on GitHub ("
+          "text": ".com/acarbonell"
         },
         {
           "type": "text_delta",
-          "text": "https"
+          "text": "b) or LinkedI"
         },
         {
           "type": "text_delta",
-          "text": "://github.com/acarb"
+          "text": "n (https://www.link"
         },
         {
           "type": "text_delta",
-          "text": "onellb) and Link"
+          "text": "edin.com/in/alb"
         },
         {
           "type": "text_delta",
-          "text": "edIn (https://www."
+          "text": "ertocarbonell/)."
         },
         {
           "type": "text_delta",
-          "text": "linkedin.com/in"
-        },
-        {
-          "type": "text_delta",
-          "text": "/albertocarbonell"
-        },
-        {
-          "type": "text_delta",
-          "text": "/), and he's based in"
-        },
-        {
-          "type": "text_delta",
-          "text": " Spain and"
+          "text": " He is based in Spain and"
         },
         {
           "type": "text_delta",
@@ -126,19 +114,19 @@
         {
           "type": "response_end",
           "response": {
-            "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/), and he's based in Spain and works remotely.",
+            "text": "Alberto's email address is alberto@example.com. You can also reach him on GitHub (https://github.com/acarbonellb) or LinkedIn (https://www.linkedin.com/in/albertocarbonell/). He is based in Spain and works remotely.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
               "inputTokens": 1926,
               "cacheWriteInputTokens": 127,
               "cacheReadInputTokens": 1797,
-              "outputTokens": 85
+              "outputTokens": 86
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/), and he's based in Spain and works remotely."
+                "text": "Alberto's email address is alberto@example.com. You can also reach him on GitHub (https://github.com/acarbonellb) or LinkedIn (https://www.linkedin.com/in/albertocarbonell/). He is based in Spain and works remotely."
               }
             ]
           }
@@ -151,7 +139,7 @@
       "calls": [
         {
           "requestHash": "4fe5deec1b0f3c2f9c4a526db2f866648781f4a9f39d33c773895239e1eef6c7",
-          "latencyMs": 765,
+          "latencyMs": 720,
           "events": [
             {
               "type": "input_usage",
@@ -164,7 +152,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01TyfCfJG5YR37DwWfWKZ7WZ",
+                    "id": "toolu_01Wecc1s85JTGeTkg8xUQpDh",
                     "name": "get_contact",
                     "input": {}
                   }
@@ -178,7 +166,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01TyfCfJG5YR37DwWfWKZ7WZ",
+                    "id": "toolu_01Wecc1s85JTGeTkg8xUQpDh",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -191,8 +179,8 @@
           ]
         },
         {
-          "requestHash": "f80177e9481c55a568c4038e46a176e75b600e27ecf9748518208e5f07161394",
-          "latencyMs": 946,
+          "requestHash": "89713e80e7d4806f254c60ccc6aa671ac6a015f9ef817e7bc02f5d49319a4bcc",
+          "latencyMs": 949,
           "events": [
             {
               "type": "input_usage",
@@ -201,67 +189,75 @@
             },
             {
               "type": "text_delta",
-              "text": "Alberto's email address"
+              "text": "You"
             },
             {
               "type": "text_delta",
-              "text": " is alberto@example.com"
+              "text": " can reach Alberto at"
             },
             {
               "type": "text_delta",
-              "text": ". You can also reach him on"
+              "text": " alberto@example.com."
             },
             {
               "type": "text_delta",
-              "text": " ["
+              "text": " He's"
             },
             {
               "type": "text_delta",
-              "text": "GitHub](https://github"
+              "text": " also on GitHub (https"
             },
             {
               "type": "text_delta",
-              "text": ".com/acarbonell"
+              "text": "://github.com/acarb"
             },
             {
               "type": "text_delta",
-              "text": "b) or [Linked"
+              "text": "onellb) and Link"
             },
             {
               "type": "text_delta",
-              "text": "In](https://www.lin"
+              "text": "edIn (https://www."
             },
             {
               "type": "text_delta",
-              "text": "kedin.com/in/"
+              "text": "linkedin.com/in"
             },
             {
               "type": "text_delta",
-              "text": "albertocarbonell/"
+              "text": "/albertocarbonell"
             },
             {
               "type": "text_delta",
-              "text": "). He is based in Spain"
+              "text": "/)."
             },
             {
               "type": "text_delta",
-              "text": " and works remotely."
+              "text": " He's"
+            },
+            {
+              "type": "text_delta",
+              "text": " based in Spain and works rem"
+            },
+            {
+              "type": "text_delta",
+              "text": "otely."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's email address is alberto@example.com. You can also reach him on [GitHub](https://github.com/acarbonellb) or [LinkedIn](https://www.linkedin.com/in/albertocarbonell/). He is based in Spain and works remotely.",
+                "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/). He's based in Spain and works remotely.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 1926,
                   "cacheReadInputTokens": 1924,
-                  "outputTokens": 88
+                  "outputTokens": 84
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's email address is alberto@example.com. You can also reach him on [GitHub](https://github.com/acarbonellb) or [LinkedIn](https://www.linkedin.com/in/albertocarbonell/). He is based in Spain and works remotely."
+                    "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/). He's based in Spain and works remotely."
                   }
                 ]
               }
@@ -274,7 +270,7 @@
       "calls": [
         {
           "requestHash": "4fe5deec1b0f3c2f9c4a526db2f866648781f4a9f39d33c773895239e1eef6c7",
-          "latencyMs": 842,
+          "latencyMs": 707,
           "events": [
             {
               "type": "input_usage",
@@ -287,7 +283,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01V8ZhZcE8hKLvwgD18o7eHj",
+                    "id": "toolu_017ZYrSDnznSx2pdzvf3Boiy",
                     "name": "get_contact",
                     "input": {}
                   }
@@ -301,7 +297,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01V8ZhZcE8hKLvwgD18o7eHj",
+                    "id": "toolu_017ZYrSDnznSx2pdzvf3Boiy",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -314,8 +310,8 @@
           ]
         },
         {
-          "requestHash": "191d07de9db3aed1a320335ae37567f1fbc4285fb42443fb4ba544aabca5db97",
-          "latencyMs": 921,
+          "requestHash": "0e084ad582c37a1f0d099de4824f901b8e8fec87f5b4aa50f8d523a97f765c8c",
+          "latencyMs": 793,
           "events": [
             {
               "type": "input_usage",
@@ -324,67 +320,71 @@
             },
             {
               "type": "text_delta",
-              "text": "Alberto's email address"
+              "text": "You"
             },
             {
               "type": "text_delta",
-              "text": " is alberto@example.com"
+              "text": " can reach Alberto at"
             },
             {
               "type": "text_delta",
-              "text": ". You can also reach him on"
+              "text": " alberto@example.com."
             },
             {
               "type": "text_delta",
-              "text": " ["
+              "text": " He's"
             },
             {
               "type": "text_delta",
-              "text": "LinkedIn](https"
+              "text": " also on GitHub (https"
             },
             {
               "type": "text_delta",
-              "text": "://www.linkedin."
+              "text": "://github.com/acarb"
             },
             {
               "type": "text_delta",
-              "text": "com/in/albertocar"
+              "text": "onellb) and Link"
             },
             {
               "type": "text_delta",
-              "text": "bonell/) or [G"
+              "text": "edIn (https://www."
             },
             {
               "type": "text_delta",
-              "text": "itHub](https://github."
+              "text": "linkedin.com/in"
             },
             {
               "type": "text_delta",
-              "text": "com/acarbonellb"
+              "text": "/albertocarbonell"
             },
             {
               "type": "text_delta",
-              "text": "). He's based in Spain"
+              "text": "/), and he's based in"
             },
             {
               "type": "text_delta",
-              "text": " and works remotely."
+              "text": " Spain and"
+            },
+            {
+              "type": "text_delta",
+              "text": " works remotely."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's email address is alberto@example.com. You can also reach him on [LinkedIn](https://www.linkedin.com/in/albertocarbonell/) or [GitHub](https://github.com/acarbonellb). He's based in Spain and works remotely.",
+                "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/), and he's based in Spain and works remotely.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 1926,
                   "cacheReadInputTokens": 1924,
-                  "outputTokens": 88
+                  "outputTokens": 85
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's email address is alberto@example.com. You can also reach him on [LinkedIn](https://www.linkedin.com/in/albertocarbonell/) or [GitHub](https://github.com/acarbonellb). He's based in Spain and works remotely."
+                    "text": "You can reach Alberto at alberto@example.com. He's also on GitHub (https://github.com/acarbonellb) and LinkedIn (https://www.linkedin.com/in/albertocarbonell/), and he's based in Spain and works remotely."
                   }
                 ]
               }

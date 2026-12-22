@@ -18,7 +18,7 @@
   "calls": [
     {
       "requestHash": "1b5ca26d7819da58c59540e2cb2913e9f58b6cf5de90fd57991d968af0dc4d02",
-      "latencyMs": 726,
+      "latencyMs": 763,
       "events": [
         {
           "type": "input_usage",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01JJf8DSXjBdWpnW8G2r9TBV",
+                "id": "toolu_01VyscaodSfr74gYeunih25n",
                 "name": "get_experience",
                 "input": {}
               }
@@ -45,7 +45,7 @@
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01JJf8DSXjBdWpnW8G2r9TBV",
+                "id": "toolu_01VyscaodSfr74gYeunih25n",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "requestHash": "151212fe7abc6aa7da109ff2f47676a9425bbdde6a6181ea8cac0b1200e2a091",
-      "latencyMs": 1552,
+      "requestHash": "4264f6457934446873f26ec6f5335587ea83c9305f5439eea5de24220519ff39",
+      "latencyMs": 1767,
       "events": [
         {
           "type": "input_usage",
@@ -101,15 +101,19 @@
         },
         {
           "type": "text_delta",
-          "text": " a"
+          "text": " based"
         },
         {
           "type": "text_delta",
-          "text": " role he"
+          "text": " in Madrid or"
         },
         {
           "type": "text_delta",
-          "text": " has held since 2019."
+          "text": " remote, and"
+        },
+        {
+          "type": "text_delta",
+          "text": " has been there since 2019."
         },
         {
           "type": "text_delta",
@@ -121,39 +125,27 @@
         },
         {
           "type": "text_delta",
-          "text": " things,"
+          "text": " things, he:\n\n-"
         },
         {
           "type": "text_delta",
-          "text": " he:\n\n- Led the techn"
+          "text": " Led the technical design of cross"
         },
         {
           "type": "text_delta",
-          "text": "ical design of cross-team proj"
+          "text": "-team projects, writing "
         },
         {
           "type": "text_delta",
-          "text": "ects,"
+          "text": "ADRs and pro"
         },
         {
           "type": "text_delta",
-          "text": " writing the"
+          "text": "posing features with"
         },
         {
           "type": "text_delta",
-          "text": " ADRs and working across"
-        },
-        {
-          "type": "text_delta",
-          "text": " the"
-        },
-        {
-          "type": "text_delta",
-          "text": " te"
-        },
-        {
-          "type": "text_delta",
-          "text": "ams involved.\n- Ow"
+          "text": " the product team.\n- Ow"
         },
         {
           "type": "text_delta",
@@ -169,7 +161,7 @@
         },
         {
           "type": "text_delta",
-          "text": " their work."
+          "text": " all their work."
         },
         {
           "type": "text_delta",
@@ -185,64 +177,84 @@
         },
         {
           "type": "text_delta",
-          "text": "posed DDD + hex"
+          "text": "posed DDD with"
         },
         {
           "type": "text_delta",
-          "text": "agonal architecture and C"
+          "text": " hexagonal architecture"
         },
         {
           "type": "text_delta",
-          "text": "QRS refactors for"
+          "text": " and then"
         },
         {
           "type": "text_delta",
-          "text": " the core platform's backend services"
+          "text": " CQRS for"
         },
         {
           "type": "text_delta",
-          "text": ".\n- Built the back"
+          "text": " the core plat"
         },
         {
           "type": "text_delta",
-          "text": "end services and APIs for"
+          "text": "form's backend services.\n-"
         },
         {
           "type": "text_delta",
-          "text": " integrations with 20+"
+          "text": " Built the backend services"
         },
         {
           "type": "text_delta",
-          "text": " insurance carriers"
+          "text": " and APIs for integ"
         },
         {
           "type": "text_delta",
-          "text": ", including long-running workfl"
+          "text": "rations with 20+"
         },
         {
           "type": "text_delta",
-          "text": "ows on Temporal."
+          "text": " insurance carri"
         },
         {
           "type": "text_delta",
-          "text": "io."
+          "text": "ers, using NestJ"
+        },
+        {
+          "type": "text_delta",
+          "text": "S, GraphQ"
+        },
+        {
+          "type": "text_delta",
+          "text": "L, PostgreS"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL, MongoD"
+        },
+        {
+          "type": "text_delta",
+          "text": "B, Redis and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Temporal.io."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, a role he has held since 2019. Among other things, he:\n\n- Led the technical design of cross-team projects, writing the ADRs and working across the teams involved.\n- Owns the agent portal, which insurance agents use for their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.",
+            "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, based in Madrid or remote, and has been there since 2019. Among other things, he:\n\n- Led the technical design of cross-team projects, writing ADRs and proposing features with the product team.\n- Owns the agent portal, which insurance agents use for all their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, using NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
               "inputTokens": 2574,
               "cacheWriteInputTokens": 784,
               "cacheReadInputTokens": 1788,
-              "outputTokens": 205
+              "outputTokens": 235
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, a role he has held since 2019. Among other things, he:\n\n- Led the technical design of cross-team projects, writing the ADRs and working across the teams involved.\n- Owns the agent portal, which insurance agents use for their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD + hexagonal architecture and CQRS refactors for the core platform's backend services.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io."
+                "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, based in Madrid or remote, and has been there since 2019. Among other things, he:\n\n- Led the technical design of cross-team projects, writing ADRs and proposing features with the product team.\n- Owns the agent portal, which insurance agents use for all their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, using NestJS, GraphQL, PostgreSQL, MongoDB, Redis and Temporal.io."
               }
             ]
           }
@@ -255,7 +267,7 @@
       "calls": [
         {
           "requestHash": "1b5ca26d7819da58c59540e2cb2913e9f58b6cf5de90fd57991d968af0dc4d02",
-          "latencyMs": 734,
+          "latencyMs": 675,
           "events": [
             {
               "type": "input_usage",
@@ -268,7 +280,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_011LDiRDLk8torDTUBX4cGyy",
+                    "id": "toolu_01SLFmvXrKHrQePfxAgU5ri6",
                     "name": "get_experience",
                     "input": {}
                   }
@@ -282,7 +294,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_011LDiRDLk8torDTUBX4cGyy",
+                    "id": "toolu_01SLFmvXrKHrQePfxAgU5ri6",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -295,8 +307,8 @@
           ]
         },
         {
-          "requestHash": "be4f70f0ad178defa7c64b82c01203b915c62279a2039b0658a96b655bdf6fb5",
-          "latencyMs": 1574,
+          "requestHash": "b4e77b16265cfe2f6c49792ffe8831fc79ec5a295c9cbfc6e6f2d42d7a4d08bf",
+          "latencyMs": 2030,
           "events": [
             {
               "type": "input_usage",
@@ -325,87 +337,79 @@
             },
             {
               "type": "text_delta",
-              "text": "berto is a Senior"
+              "text": "berto works"
             },
             {
               "type": "text_delta",
-              "text": " Software Engineer, working rem"
+              "text": " as a Senior Software"
             },
             {
               "type": "text_delta",
-              "text": "otely from"
+              "text": " Engineer,"
             },
             {
               "type": "text_delta",
-              "text": " Madrid since 2019"
+              "text": " a"
             },
             {
               "type": "text_delta",
-              "text": ". He:"
+              "text": " role he has held since 2019"
             },
             {
               "type": "text_delta",
-              "text": "\n\n- Le"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": "ads the"
+              "text": " He has"
             },
             {
               "type": "text_delta",
-              "text": " technical design of cross-team"
+              "text": " been"
             },
             {
               "type": "text_delta",
-              "text": " projects, writing ADR"
+              "text": " involved in:"
             },
             {
               "type": "text_delta",
-              "text": "s and working across"
+              "text": "\n\n- **C"
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": "ross-team archit"
             },
             {
               "type": "text_delta",
-              "text": " code of every team involved."
+              "text": "ecture:** le"
             },
             {
               "type": "text_delta",
-              "text": "\n- Owns the agent port"
+              "text": "ading technical design for projects across"
             },
             {
               "type": "text_delta",
-              "text": "al, the single entry point where"
+              "text": " the company's domains, writing"
             },
             {
               "type": "text_delta",
-              "text": " insurance agents do their work"
+              "text": " ADRs and pro"
             },
             {
               "type": "text_delta",
-              "text": ", a"
+              "text": "posing two"
             },
             {
               "type": "text_delta",
-              "text": "ggregating policies, quot"
+              "text": " back"
             },
             {
               "type": "text_delta",
-              "text": "es, accounts and more beh"
+              "text": "end refactors (DDD"
             },
             {
               "type": "text_delta",
-              "text": "ind one GraphQL API"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n- Proposed D"
-            },
-            {
-              "type": "text_delta",
-              "text": "DD with"
+              "text": " with"
             },
             {
               "type": "text_delta",
@@ -413,23 +417,330 @@
             },
             {
               "type": "text_delta",
-              "text": " and then"
+              "text": ", then CQRS)."
             },
             {
               "type": "text_delta",
-              "text": " CQRS for the core plat"
+              "text": "\n- **"
             },
             {
               "type": "text_delta",
-              "text": "form's backend services."
+              "text": "Agent portal:** owning"
             },
             {
               "type": "text_delta",
-              "text": "\n- Built back"
+              "text": " the"
             },
             {
               "type": "text_delta",
-              "text": "end services and APIs for"
+              "text": " single entry point ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance agents use for"
+            },
+            {
+              "type": "text_delta",
+              "text": " their work, which aggregates"
+            },
+            {
+              "type": "text_delta",
+              "text": " every"
+            },
+            {
+              "type": "text_delta",
+              "text": " domain behind one G"
+            },
+            {
+              "type": "text_delta",
+              "text": "raphQL API."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- **Carr"
+            },
+            {
+              "type": "text_delta",
+              "text": "ier integrations:**"
+            },
+            {
+              "type": "text_delta",
+              "text": " building backend services and AP"
+            },
+            {
+              "type": "text_delta",
+              "text": "Is for integrations"
+            },
+            {
+              "type": "text_delta",
+              "text": " with 20+ ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance carriers,"
+            },
+            {
+              "type": "text_delta",
+              "text": " including long-running workfl"
+            },
+            {
+              "type": "text_delta",
+              "text": "ows on Temporal"
+            },
+            {
+              "type": "text_delta",
+              "text": ".io.\n- **A"
+            },
+            {
+              "type": "text_delta",
+              "text": "I-assisted development:"
+            },
+            {
+              "type": "text_delta",
+              "text": "** improving the team's"
+            },
+            {
+              "type": "text_delta",
+              "text": " workflow with skills"
+            },
+            {
+              "type": "text_delta",
+              "text": " he wrote and community pat"
+            },
+            {
+              "type": "text_delta",
+              "text": "terns, standardised across"
+            },
+            {
+              "type": "text_delta",
+              "text": " teams.\n\nHis main st"
+            },
+            {
+              "type": "text_delta",
+              "text": "ack there is TypeSc"
+            },
+            {
+              "type": "text_delta",
+              "text": "ript, Node.js,"
+            },
+            {
+              "type": "text_delta",
+              "text": " NestJS, Gra"
+            },
+            {
+              "type": "text_delta",
+              "text": "phQL, Postg"
+            },
+            {
+              "type": "text_delta",
+              "text": "reSQL, Mong"
+            },
+            {
+              "type": "text_delta",
+              "text": "oDB, Redis"
+            },
+            {
+              "type": "text_delta",
+              "text": " and React."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, a role he has held since 2019. He has been involved in:\n\n- **Cross-team architecture:** leading technical design for projects across the company's domains, writing ADRs and proposing two backend refactors (DDD with hexagonal architecture, then CQRS).\n- **Agent portal:** owning the single entry point insurance agents use for their work, which aggregates every domain behind one GraphQL API.\n- **Carrier integrations:** building backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- **AI-assisted development:** improving the team's workflow with skills he wrote and community patterns, standardised across teams.\n\nHis main stack there is TypeScript, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Redis and React.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2574,
+                  "cacheReadInputTokens": 2572,
+                  "outputTokens": 303
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, a role he has held since 2019. He has been involved in:\n\n- **Cross-team architecture:** leading technical design for projects across the company's domains, writing ADRs and proposing two backend refactors (DDD with hexagonal architecture, then CQRS).\n- **Agent portal:** owning the single entry point insurance agents use for their work, which aggregates every domain behind one GraphQL API.\n- **Carrier integrations:** building backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- **AI-assisted development:** improving the team's workflow with skills he wrote and community patterns, standardised across teams.\n\nHis main stack there is TypeScript, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Redis and React."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "1b5ca26d7819da58c59540e2cb2913e9f58b6cf5de90fd57991d968af0dc4d02",
+          "latencyMs": 779,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1792,
+              "cacheReadInputTokens": 1788
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01RHhFGy7uyX9rhroJE2aoFz",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1792,
+                  "cacheReadInputTokens": 1788,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01RHhFGy7uyX9rhroJE2aoFz",
+                    "name": "get_experience",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "dd53c6989e056f94675a7489e2dd2a008a5e93ec83d2fc44ba58cdfd01cf4ae3",
+          "latencyMs": 1759,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2574,
+              "cacheReadInputTokens": 2572
+            },
+            {
+              "type": "text_delta",
+              "text": "At"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " current company, CoverWall"
+            },
+            {
+              "type": "text_delta",
+              "text": "et ("
+            },
+            {
+              "type": "text_delta",
+              "text": "an Aon company), Al"
+            },
+            {
+              "type": "text_delta",
+              "text": "berto works"
+            },
+            {
+              "type": "text_delta",
+              "text": " as a Senior Software"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer,"
+            },
+            {
+              "type": "text_delta",
+              "text": " based"
+            },
+            {
+              "type": "text_delta",
+              "text": " in Madrid or"
+            },
+            {
+              "type": "text_delta",
+              "text": " remote, since 2019."
+            },
+            {
+              "type": "text_delta",
+              "text": " He:"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n- Led the technical design"
+            },
+            {
+              "type": "text_delta",
+              "text": " of cross-team projects,"
+            },
+            {
+              "type": "text_delta",
+              "text": " writing the"
+            },
+            {
+              "type": "text_delta",
+              "text": " ADRs and working with"
+            },
+            {
+              "type": "text_delta",
+              "text": " the product team on"
+            },
+            {
+              "type": "text_delta",
+              "text": " new features.\n- Owns"
+            },
+            {
+              "type": "text_delta",
+              "text": " the agent portal, which"
+            },
+            {
+              "type": "text_delta",
+              "text": " ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance agents use for"
+            },
+            {
+              "type": "text_delta",
+              "text": " all their work."
+            },
+            {
+              "type": "text_delta",
+              "text": " It aggregates every"
+            },
+            {
+              "type": "text_delta",
+              "text": " domain behind one Graph"
+            },
+            {
+              "type": "text_delta",
+              "text": "QL API.\n- Pro"
+            },
+            {
+              "type": "text_delta",
+              "text": "posed DDD + hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal architecture and C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS refactors for"
+            },
+            {
+              "type": "text_delta",
+              "text": " the core platform's backend."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- Built the backend services"
+            },
+            {
+              "type": "text_delta",
+              "text": " and APIs for"
             },
             {
               "type": "text_delta",
@@ -437,19 +748,19 @@
             },
             {
               "type": "text_delta",
-              "text": " insurance carriers"
+              "text": " insurance carriers, including"
             },
             {
               "type": "text_delta",
-              "text": ", including long-running work"
+              "text": " long-running workflows"
             },
             {
               "type": "text_delta",
-              "text": "flows on Temporal"
+              "text": " on Temporal."
             },
             {
               "type": "text_delta",
-              "text": ".io.\n- Impro"
+              "text": "io.\n- Impro"
             },
             {
               "type": "text_delta",
@@ -466,309 +777,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "At his current company, CoverWallet (an Aon company), Alberto is a Senior Software Engineer, working remotely from Madrid since 2019. He:\n\n- Leads the technical design of cross-team projects, writing ADRs and working across the code of every team involved.\n- Owns the agent portal, the single entry point where insurance agents do their work, aggregating policies, quotes, accounts and more behind one GraphQL API.\n- Proposed DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- Built backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improved the AI-assisted development workflow and standardised it across teams.",
+                "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, based in Madrid or remote, since 2019. He:\n\n- Led the technical design of cross-team projects, writing the ADRs and working with the product team on new features.\n- Owns the agent portal, which insurance agents use for all their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD + hexagonal architecture and CQRS refactors for the core platform's backend.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improved the AI-assisted development workflow and standardised it across teams.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 2574,
                   "cacheReadInputTokens": 2572,
-                  "outputTokens": 239
+                  "outputTokens": 231
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "At his current company, CoverWallet (an Aon company), Alberto is a Senior Software Engineer, working remotely from Madrid since 2019. He:\n\n- Leads the technical design of cross-team projects, writing ADRs and working across the code of every team involved.\n- Owns the agent portal, the single entry point where insurance agents do their work, aggregating policies, quotes, accounts and more behind one GraphQL API.\n- Proposed DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- Built backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improved the AI-assisted development workflow and standardised it across teams."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "1b5ca26d7819da58c59540e2cb2913e9f58b6cf5de90fd57991d968af0dc4d02",
-          "latencyMs": 673,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1792,
-              "cacheReadInputTokens": 1788
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_019WjBQrQcSc1qutJpgEr8Se",
-                    "name": "get_experience",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1792,
-                  "cacheReadInputTokens": 1788,
-                  "outputTokens": 27
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_019WjBQrQcSc1qutJpgEr8Se",
-                    "name": "get_experience",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "3d7626a59fe9064bbbaee5e1cb7b25d7a38a1c6411b08d6c4ae58fac5c408e0b",
-          "latencyMs": 1915,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2574,
-              "cacheReadInputTokens": 2572
-            },
-            {
-              "type": "text_delta",
-              "text": "At"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " current company, CoverWall"
-            },
-            {
-              "type": "text_delta",
-              "text": "et ("
-            },
-            {
-              "type": "text_delta",
-              "text": "an Aon company), Al"
-            },
-            {
-              "type": "text_delta",
-              "text": "berto is a Senior"
-            },
-            {
-              "type": "text_delta",
-              "text": " Software Engineer,"
-            },
-            {
-              "type": "text_delta",
-              "text": " working rem"
-            },
-            {
-              "type": "text_delta",
-              "text": "otely from"
-            },
-            {
-              "type": "text_delta",
-              "text": " Madrid since 2019"
-            },
-            {
-              "type": "text_delta",
-              "text": ". His"
-            },
-            {
-              "type": "text_delta",
-              "text": " main work includ"
-            },
-            {
-              "type": "text_delta",
-              "text": "es:\n\n- **C"
-            },
-            {
-              "type": "text_delta",
-              "text": "ross-team techn"
-            },
-            {
-              "type": "text_delta",
-              "text": "ical design:** le"
-            },
-            {
-              "type": "text_delta",
-              "text": "ading the design of projects across the"
-            },
-            {
-              "type": "text_delta",
-              "text": " company's domains, writing "
-            },
-            {
-              "type": "text_delta",
-              "text": "ADRs and working in the code"
-            },
-            {
-              "type": "text_delta",
-              "text": " of every team involved, and pro"
-            },
-            {
-              "type": "text_delta",
-              "text": "posing and"
-            },
-            {
-              "type": "text_delta",
-              "text": " pr"
-            },
-            {
-              "type": "text_delta",
-              "text": "ioritising features with the product team"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n- **Agent port"
-            },
-            {
-              "type": "text_delta",
-              "text": "al:** owning the single"
-            },
-            {
-              "type": "text_delta",
-              "text": " entry point where insurance ag"
-            },
-            {
-              "type": "text_delta",
-              "text": "ents do their"
-            },
-            {
-              "type": "text_delta",
-              "text": " work, a"
-            },
-            {
-              "type": "text_delta",
-              "text": "ggregating policies, quot"
-            },
-            {
-              "type": "text_delta",
-              "text": "es, accounts and more beh"
-            },
-            {
-              "type": "text_delta",
-              "text": "ind one GraphQL API"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n- **Architecture"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": "** proposing DDD with"
-            },
-            {
-              "type": "text_delta",
-              "text": " hexagonal"
-            },
-            {
-              "type": "text_delta",
-              "text": " architecture and then"
-            },
-            {
-              "type": "text_delta",
-              "text": " CQRS for"
-            },
-            {
-              "type": "text_delta",
-              "text": " the core platform's back"
-            },
-            {
-              "type": "text_delta",
-              "text": "end services.\n- **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Carrier integr"
-            },
-            {
-              "type": "text_delta",
-              "text": "ations:** building backend"
-            },
-            {
-              "type": "text_delta",
-              "text": " services and APIs for"
-            },
-            {
-              "type": "text_delta",
-              "text": " integrations with 20"
-            },
-            {
-              "type": "text_delta",
-              "text": "+ insurance car"
-            },
-            {
-              "type": "text_delta",
-              "text": "riers, including long-"
-            },
-            {
-              "type": "text_delta",
-              "text": "running Temporal."
-            },
-            {
-              "type": "text_delta",
-              "text": "io workflows mon"
-            },
-            {
-              "type": "text_delta",
-              "text": "itored with Datad"
-            },
-            {
-              "type": "text_delta",
-              "text": "og and Sentry"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n- **AI"
-            },
-            {
-              "type": "text_delta",
-              "text": "-assisted development:"
-            },
-            {
-              "type": "text_delta",
-              "text": "** improving the team's"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI-assisted"
-            },
-            {
-              "type": "text_delta",
-              "text": " workflow and standard"
-            },
-            {
-              "type": "text_delta",
-              "text": "ising it across teams."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "At his current company, CoverWallet (an Aon company), Alberto is a Senior Software Engineer, working remotely from Madrid since 2019. His main work includes:\n\n- **Cross-team technical design:** leading the design of projects across the company's domains, writing ADRs and working in the code of every team involved, and proposing and prioritising features with the product team.\n- **Agent portal:** owning the single entry point where insurance agents do their work, aggregating policies, quotes, accounts and more behind one GraphQL API.\n- **Architecture:** proposing DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- **Carrier integrations:** building backend services and APIs for integrations with 20+ insurance carriers, including long-running Temporal.io workflows monitored with Datadog and Sentry.\n- **AI-assisted development:** improving the team's AI-assisted workflow and standardising it across teams.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 2574,
-                  "cacheReadInputTokens": 2572,
-                  "outputTokens": 306
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "At his current company, CoverWallet (an Aon company), Alberto is a Senior Software Engineer, working remotely from Madrid since 2019. His main work includes:\n\n- **Cross-team technical design:** leading the design of projects across the company's domains, writing ADRs and working in the code of every team involved, and proposing and prioritising features with the product team.\n- **Agent portal:** owning the single entry point where insurance agents do their work, aggregating policies, quotes, accounts and more behind one GraphQL API.\n- **Architecture:** proposing DDD with hexagonal architecture and then CQRS for the core platform's backend services.\n- **Carrier integrations:** building backend services and APIs for integrations with 20+ insurance carriers, including long-running Temporal.io workflows monitored with Datadog and Sentry.\n- **AI-assisted development:** improving the team's AI-assisted workflow and standardising it across teams."
+                    "text": "At his current company, CoverWallet (an Aon company), Alberto works as a Senior Software Engineer, based in Madrid or remote, since 2019. He:\n\n- Led the technical design of cross-team projects, writing the ADRs and working with the product team on new features.\n- Owns the agent portal, which insurance agents use for all their work. It aggregates every domain behind one GraphQL API.\n- Proposed DDD + hexagonal architecture and CQRS refactors for the core platform's backend.\n- Built the backend services and APIs for integrations with 20+ insurance carriers, including long-running workflows on Temporal.io.\n- Improved the AI-assisted development workflow and standardised it across teams."
                   }
                 ]
               }

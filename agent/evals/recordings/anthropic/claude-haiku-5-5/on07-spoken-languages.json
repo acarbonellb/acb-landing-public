@@ -18,7 +18,7 @@
   "calls": [
     {
       "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-      "latencyMs": 783,
+      "latencyMs": 721,
       "events": [
         {
           "type": "input_usage",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01C8amK9YSAikBS641Ka41vk",
+                "id": "toolu_01YNYzYRdFtmmwtUHpJAuAb1",
                 "name": "get_profile",
                 "input": {}
               }
@@ -45,7 +45,7 @@
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01C8amK9YSAikBS641Ka41vk",
+                "id": "toolu_01YNYzYRdFtmmwtUHpJAuAb1",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "requestHash": "2accb0c8a98d1e9268d483c76b9016290ab6a841d9b6917b0e83443e92809c22",
-      "latencyMs": 685,
+      "requestHash": "50e14a142196584450007a636639ac09a388aa0bb7faee271b2140d7e77a33bc",
+      "latencyMs": 720,
       "events": [
         {
           "type": "input_usage",
@@ -107,7 +107,7 @@
       "calls": [
         {
           "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-          "latencyMs": 705,
+          "latencyMs": 566,
           "events": [
             {
               "type": "input_usage",
@@ -120,7 +120,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01VJAJgLTGpxvftk7ze4Jhh8",
+                    "id": "toolu_01DdBZkybLpa1nc4seXWCfze",
                     "name": "get_profile",
                     "input": {}
                   }
@@ -134,7 +134,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01VJAJgLTGpxvftk7ze4Jhh8",
+                    "id": "toolu_01DdBZkybLpa1nc4seXWCfze",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -147,8 +147,8 @@
           ]
         },
         {
-          "requestHash": "c1fa41cf51648b41022ac9003d130f7480e5959ed168b093309b9f2dbc0e904e",
-          "latencyMs": 713,
+          "requestHash": "3aa49c4aec7e910cc351b0cf5286b16fd345bcfea69b8ee9d678cf8422c20aeb",
+          "latencyMs": 791,
           "events": [
             {
               "type": "input_usage",
@@ -194,7 +194,7 @@
       "calls": [
         {
           "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-          "latencyMs": 667,
+          "latencyMs": 649,
           "events": [
             {
               "type": "input_usage",
@@ -207,7 +207,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01VpZLY2W5XRNmqXXrwwc2WU",
+                    "id": "toolu_018uoopegdscR3Drarcrsb2i",
                     "name": "get_profile",
                     "input": {}
                   }
@@ -221,7 +221,7 @@
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01VpZLY2W5XRNmqXXrwwc2WU",
+                    "id": "toolu_018uoopegdscR3Drarcrsb2i",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -234,8 +234,8 @@
           ]
         },
         {
-          "requestHash": "3086b7f893c331a6bc6c45858a43647f03bfbdb41b41b232f45bd3ddebf51bfa",
-          "latencyMs": 620,
+          "requestHash": "c46d16e93b1001f44c53bb7ce06eaf6ef8d773cb5e3e593efbd532770edc5017",
+          "latencyMs": 700,
           "events": [
             {
               "type": "input_usage",
@@ -244,31 +244,35 @@
             },
             {
               "type": "text_delta",
-              "text": "Alberto speaks"
+              "text": "Alberto speaks two"
             },
             {
               "type": "text_delta",
-              "text": " Spanish (native) and English"
+              "text": " languages: Spanish ("
             },
             {
               "type": "text_delta",
-              "text": " (C1)."
+              "text": "native) and English (C1 "
+            },
+            {
+              "type": "text_delta",
+              "text": "level)."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto speaks Spanish (native) and English (C1).",
+                "text": "Alberto speaks two languages: Spanish (native) and English (C1 level).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
                   "inputTokens": 2205,
                   "cacheReadInputTokens": 2203,
-                  "outputTokens": 22
+                  "outputTokens": 28
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto speaks Spanish (native) and English (C1)."
+                    "text": "Alberto speaks two languages: Spanish (native) and English (C1 level)."
                   }
                 ]
               }
