@@ -1,0 +1,842 @@
+{
+  "caseId": "on31",
+  "slug": "mesero-in-production",
+  "provider": "lmstudio",
+  "model": "qwen/qwen3.5-9b",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
+      "latencyMs": 2325,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2456,
+          "cacheReadInputTokens": 1218
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "jxpIgtUHwkRupsHZG6HXSRexwiakmaf6",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2456,
+              "cacheReadInputTokens": 1218,
+              "outputTokens": 93
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "jxpIgtUHwkRupsHZG6HXSRexwiakmaf6",
+                "name": "get_projects",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "bb70f18493ecc39f2afa938b0fa462a0c3a0e1f8d3c835c79e7118b1ec43710a",
+      "latencyMs": 1829,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 3649,
+          "cacheReadInputTokens": 1234
+        },
+        {
+          "type": "text_delta",
+          "text": "Mes"
+        },
+        {
+          "type": "text_delta",
+          "text": "ero"
+        },
+        {
+          "type": "text_delta",
+          "text": " is"
+        },
+        {
+          "type": "text_delta",
+          "text": " a"
+        },
+        {
+          "type": "text_delta",
+          "text": " multi"
+        },
+        {
+          "type": "text_delta",
+          "text": "-"
+        },
+        {
+          "type": "text_delta",
+          "text": "tenant"
+        },
+        {
+          "type": "text_delta",
+          "text": " S"
+        },
+        {
+          "type": "text_delta",
+          "text": "aaS"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " bars"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " restaurants"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " currently"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " production"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " It"
+        },
+        {
+          "type": "text_delta",
+          "text": " handles"
+        },
+        {
+          "type": "text_delta",
+          "text": " table"
+        },
+        {
+          "type": "text_delta",
+          "text": " orders"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " kitchen"
+        },
+        {
+          "type": "text_delta",
+          "text": " orders"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " online"
+        },
+        {
+          "type": "text_delta",
+          "text": " orders"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " The"
+        },
+        {
+          "type": "text_delta",
+          "text": " product"
+        },
+        {
+          "type": "text_delta",
+          "text": " is"
+        },
+        {
+          "type": "text_delta",
+          "text": " complete"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " has"
+        },
+        {
+          "type": "text_delta",
+          "text": " one"
+        },
+        {
+          "type": "text_delta",
+          "text": " restaurant"
+        },
+        {
+          "type": "text_delta",
+          "text": " user"
+        },
+        {
+          "type": "text_delta",
+          "text": " so"
+        },
+        {
+          "type": "text_delta",
+          "text": " far"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " who"
+        },
+        {
+          "type": "text_delta",
+          "text": " uses"
+        },
+        {
+          "type": "text_delta",
+          "text": " it"
+        },
+        {
+          "type": "text_delta",
+          "text": " daily"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " all"
+        },
+        {
+          "type": "text_delta",
+          "text": " their"
+        },
+        {
+          "type": "text_delta",
+          "text": " sales"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "Mesero is a multi-tenant SaaS for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, who uses it daily for all their sales.",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 3649,
+              "cacheReadInputTokens": 1234,
+              "outputTokens": 54
+            },
+            "providerContent": [
+              {
+                "type": "text",
+                "text": "Mesero is a multi-tenant SaaS for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, who uses it daily for all their sales."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
+          "latencyMs": 2339,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2472,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "ylfthzhYoDWz1xdSt9ON4ac9PP3dEc99",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2472,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 96
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "ylfthzhYoDWz1xdSt9ON4ac9PP3dEc99",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "a0a4ccf1be4822afa9ed4790cb94fea8dc194c6ea9c58090d53d99658142f65c",
+          "latencyMs": 1790,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3649,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "text_delta",
+              "text": "Mes"
+            },
+            {
+              "type": "text_delta",
+              "text": "ero"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " multi"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "tenant"
+            },
+            {
+              "type": "text_delta",
+              "text": " S"
+            },
+            {
+              "type": "text_delta",
+              "text": "aaS"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " bars"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " restaurants"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " currently"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " production"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " It"
+            },
+            {
+              "type": "text_delta",
+              "text": " handles"
+            },
+            {
+              "type": "text_delta",
+              "text": " table"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " kitchen"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " online"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " The"
+            },
+            {
+              "type": "text_delta",
+              "text": " product"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " complete"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " has"
+            },
+            {
+              "type": "text_delta",
+              "text": " one"
+            },
+            {
+              "type": "text_delta",
+              "text": " restaurant"
+            },
+            {
+              "type": "text_delta",
+              "text": " user"
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " far"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " which"
+            },
+            {
+              "type": "text_delta",
+              "text": " uses"
+            },
+            {
+              "type": "text_delta",
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " daily"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " all"
+            },
+            {
+              "type": "text_delta",
+              "text": " sales"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Mesero is a multi-tenant SaaS for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, which uses it daily for all sales.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3649,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 53
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Mesero is a multi-tenant SaaS for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, which uses it daily for all sales."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "07f936d6f68885efb4156f7b804c0d84d6b157bde2259f3aac38109393ecc981",
+          "latencyMs": 2028,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2472,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "OggEu3rpnmBN5qsLGfrO7ODe8nDe2Qjz",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2472,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 83
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "OggEu3rpnmBN5qsLGfrO7ODe8nDe2Qjz",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "b61fe5ae697e850b5d0c1eb22969f2ce34d46c0f38e488a6959d44e4cd368690",
+          "latencyMs": 1839,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3649,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "text_delta",
+              "text": "Mes"
+            },
+            {
+              "type": "text_delta",
+              "text": "ero"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " multi"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "tenant"
+            },
+            {
+              "type": "text_delta",
+              "text": " S"
+            },
+            {
+              "type": "text_delta",
+              "text": "aaS"
+            },
+            {
+              "type": "text_delta",
+              "text": " platform"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " bars"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " restaurants"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " currently"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " production"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " It"
+            },
+            {
+              "type": "text_delta",
+              "text": " handles"
+            },
+            {
+              "type": "text_delta",
+              "text": " table"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " kitchen"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " online"
+            },
+            {
+              "type": "text_delta",
+              "text": " orders"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " The"
+            },
+            {
+              "type": "text_delta",
+              "text": " product"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " complete"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " has"
+            },
+            {
+              "type": "text_delta",
+              "text": " one"
+            },
+            {
+              "type": "text_delta",
+              "text": " restaurant"
+            },
+            {
+              "type": "text_delta",
+              "text": " user"
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " far"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " which"
+            },
+            {
+              "type": "text_delta",
+              "text": " uses"
+            },
+            {
+              "type": "text_delta",
+              "text": " it"
+            },
+            {
+              "type": "text_delta",
+              "text": " daily"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " all"
+            },
+            {
+              "type": "text_delta",
+              "text": " sales"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Mesero is a multi-tenant SaaS platform for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, which uses it daily for all sales.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3649,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 54
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Mesero is a multi-tenant SaaS platform for bars and restaurants, currently in production. It handles table orders, kitchen orders, and online orders. The product is complete and has one restaurant user so far, which uses it daily for all sales."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

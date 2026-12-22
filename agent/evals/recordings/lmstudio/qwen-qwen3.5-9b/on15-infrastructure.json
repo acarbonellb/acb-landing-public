@@ -3,7 +3,7 @@
   "slug": "infrastructure",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "071434184eecca2cac2a73cf4ecb7de1c00952dc145e8174ce11527407421e6e",
-      "latencyMs": 1854,
+      "requestHash": "70b49ee1a4b6d39d7348d9bca0a0f94cd48058f3bace6f3ec8e756f4d687ec7b",
+      "latencyMs": 2687,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2333,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2455,
+          "cacheReadInputTokens": 1218
         },
         {
           "type": "response_end",
@@ -31,26 +31,26 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "1uw7jXreNup7m2WTgbNLDOLH5aeKnbNr",
+                "id": "ls4veqT0pqFtQiFkS9wNb3oL8w8YinFR",
                 "name": "get_stack",
                 "input": {
-                  "group": "infra"
+                  "group": "other"
                 }
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2333,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 72
+              "inputTokens": 2455,
+              "cacheReadInputTokens": 1218,
+              "outputTokens": 108
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "1uw7jXreNup7m2WTgbNLDOLH5aeKnbNr",
+                "id": "ls4veqT0pqFtQiFkS9wNb3oL8w8YinFR",
                 "name": "get_stack",
                 "input": {
-                  "group": "infra"
+                  "group": "other"
                 }
               }
             ]
@@ -59,21 +59,37 @@
       ]
     },
     {
-      "requestHash": "87b91c457d7965d18453b56dc7d4d9b5002ad8fc6b064821e244a6834769c24c",
-      "latencyMs": 904,
+      "requestHash": "36756b004934a31ca61e966867787634afcfcb41f36bba05d0852809963f620a",
+      "latencyMs": 1662,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2428,
-          "cacheReadInputTokens": 1172
+          "inputTokens": 2557,
+          "cacheReadInputTokens": 1233
         },
         {
           "type": "text_delta",
-          "text": "Albert"
+          "text": "Based"
         },
         {
           "type": "text_delta",
-          "text": "o"
+          "text": " on"
+        },
+        {
+          "type": "text_delta",
+          "text": " his"
+        },
+        {
+          "type": "text_delta",
+          "text": " profile"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Alberto"
         },
         {
           "type": "text_delta",
@@ -109,27 +125,75 @@
         },
         {
           "type": "text_delta",
+          "text": "\n\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Cloud"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " G"
+        },
+        {
+          "type": "text_delta",
+          "text": "CP"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "Google"
+        },
+        {
+          "type": "text_delta",
+          "text": " Cloud"
+        },
+        {
+          "type": "text_delta",
+          "text": " Platform"
+        },
+        {
+          "type": "text_delta",
+          "text": ")"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Infrastructure"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "Deployment"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
           "text": " Docker"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " Kubernetes"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " Circle"
-        },
-        {
-          "type": "text_delta",
-          "text": "CI"
         },
         {
           "type": "text_delta",
@@ -149,35 +213,79 @@
         },
         {
           "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Testing"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " Vit"
+        },
+        {
+          "type": "text_delta",
+          "text": "est"
+        },
+        {
+          "type": "text_delta",
           "text": ","
         },
         {
           "type": "text_delta",
-          "text": " Railway"
+          "text": " Play"
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": "wright"
         },
         {
           "type": "text_delta",
-          "text": " Neon"
+          "text": "\n\nThese"
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": " are"
         },
         {
           "type": "text_delta",
-          "text": " and"
+          "text": " listed"
         },
         {
           "type": "text_delta",
-          "text": " G"
+          "text": " under"
         },
         {
           "type": "text_delta",
-          "text": "CP"
+          "text": " his"
+        },
+        {
+          "type": "text_delta",
+          "text": " \""
+        },
+        {
+          "type": "text_delta",
+          "text": "Other"
+        },
+        {
+          "type": "text_delta",
+          "text": "\""
+        },
+        {
+          "type": "text_delta",
+          "text": " skills"
+        },
+        {
+          "type": "text_delta",
+          "text": " group"
         },
         {
           "type": "text_delta",
@@ -186,18 +294,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP.",
+            "text": "Based on his profile, Alberto uses the following infrastructure and cloud tools:\n\n- **Cloud**: GCP (Google Cloud Platform)\n- **Infrastructure/Deployment**: Docker, Vercel\n- **Testing**: Vitest, Playwright\n\nThese are listed under his \"Other\" skills group.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2428,
-              "cacheReadInputTokens": 1172,
-              "outputTokens": 32
+              "inputTokens": 2557,
+              "cacheReadInputTokens": 1233,
+              "outputTokens": 63
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP."
+                "text": "Based on his profile, Alberto uses the following infrastructure and cloud tools:\n\n- **Cloud**: GCP (Google Cloud Platform)\n- **Infrastructure/Deployment**: Docker, Vercel\n- **Testing**: Vitest, Playwright\n\nThese are listed under his \"Other\" skills group."
               }
             ]
           }
@@ -209,13 +317,13 @@
     {
       "calls": [
         {
-          "requestHash": "071434184eecca2cac2a73cf4ecb7de1c00952dc145e8174ce11527407421e6e",
-          "latencyMs": 1970,
+          "requestHash": "70b49ee1a4b6d39d7348d9bca0a0f94cd48058f3bace6f3ec8e756f4d687ec7b",
+          "latencyMs": 1974,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2348,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2470,
+              "cacheReadInputTokens": 1233
             },
             {
               "type": "response_end",
@@ -223,26 +331,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "76OEds6Z6un3bRhXIEGVRMGlfac5P1zu",
+                    "id": "FCzs3K5o2qlmhsoVogpXPXhtirH5Lqmb",
                     "name": "get_stack",
                     "input": {
-                      "group": "infra"
+                      "group": "other"
                     }
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2348,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 78
+                  "inputTokens": 2470,
+                  "cacheReadInputTokens": 1233,
+                  "outputTokens": 81
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "76OEds6Z6un3bRhXIEGVRMGlfac5P1zu",
+                    "id": "FCzs3K5o2qlmhsoVogpXPXhtirH5Lqmb",
                     "name": "get_stack",
                     "input": {
-                      "group": "infra"
+                      "group": "other"
                     }
                   }
                 ]
@@ -251,13 +359,13 @@
           ]
         },
         {
-          "requestHash": "4361058253ac7cd5b1df851b98a6210b15cd544f1244cb601460aab08cce0c34",
-          "latencyMs": 900,
+          "requestHash": "f4d3b6f7ffcb4aad79c48309a512d0e4bae2dd60f3e607d743538bbf785251b7",
+          "latencyMs": 1175,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2428,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2557,
+              "cacheReadInputTokens": 1233
             },
             {
               "type": "text_delta",
@@ -273,11 +381,59 @@
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": " Docker"
             },
             {
               "type": "text_delta",
-              "text": " following"
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " G"
+            },
+            {
+              "type": "text_delta",
+              "text": "CP"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Google"
+            },
+            {
+              "type": "text_delta",
+              "text": " Cloud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Platform"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " V"
+            },
+            {
+              "type": "text_delta",
+              "text": "erc"
+            },
+            {
+              "type": "text_delta",
+              "text": "el"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
             },
             {
               "type": "text_delta",
@@ -297,67 +453,51 @@
             },
             {
               "type": "text_delta",
-              "text": ":"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": " Docker"
+              "text": " He"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " also"
             },
             {
               "type": "text_delta",
-              "text": " Kubernetes"
+              "text": " practices"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " D"
             },
             {
               "type": "text_delta",
-              "text": " Circle"
+              "text": "DD"
             },
             {
               "type": "text_delta",
-              "text": "CI"
+              "text": " ("
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": "Domain"
             },
             {
               "type": "text_delta",
-              "text": " V"
+              "text": "-"
             },
             {
               "type": "text_delta",
-              "text": "erc"
+              "text": "Driven"
             },
             {
               "type": "text_delta",
-              "text": "el"
+              "text": " Design"
             },
             {
               "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Railway"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Neon"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
+              "text": ")"
             },
             {
               "type": "text_delta",
@@ -365,11 +505,31 @@
             },
             {
               "type": "text_delta",
-              "text": " G"
+              "text": " hex"
             },
             {
               "type": "text_delta",
-              "text": "CP"
+              "text": "agonal"
+            },
+            {
+              "type": "text_delta",
+              "text": " architecture"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " development"
+            },
+            {
+              "type": "text_delta",
+              "text": " approach"
             },
             {
               "type": "text_delta",
@@ -378,18 +538,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP.",
+                "text": "Alberto uses Docker, GCP (Google Cloud Platform), and Vercel for infrastructure and cloud tools. He also practices DDD (Domain-Driven Design) and hexagonal architecture in his development approach.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2428,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 32
+                  "inputTokens": 2557,
+                  "cacheReadInputTokens": 1233,
+                  "outputTokens": 45
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP."
+                    "text": "Alberto uses Docker, GCP (Google Cloud Platform), and Vercel for infrastructure and cloud tools. He also practices DDD (Domain-Driven Design) and hexagonal architecture in his development approach."
                   }
                 ]
               }
@@ -401,13 +561,13 @@
     {
       "calls": [
         {
-          "requestHash": "071434184eecca2cac2a73cf4ecb7de1c00952dc145e8174ce11527407421e6e",
-          "latencyMs": 2103,
+          "requestHash": "70b49ee1a4b6d39d7348d9bca0a0f94cd48058f3bace6f3ec8e756f4d687ec7b",
+          "latencyMs": 2807,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2348,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2470,
+              "cacheReadInputTokens": 1233
             },
             {
               "type": "response_end",
@@ -415,26 +575,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "QJD2dsLxwQnQphu98qTQrZOB3BLq8uhX",
+                    "id": "m6JCf3aWS0Ku3S6CbB9JuxrqCq3rlU3d",
                     "name": "get_stack",
                     "input": {
-                      "group": "infra"
+                      "group": "other"
                     }
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2348,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 83
+                  "inputTokens": 2470,
+                  "cacheReadInputTokens": 1233,
+                  "outputTokens": 116
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "QJD2dsLxwQnQphu98qTQrZOB3BLq8uhX",
+                    "id": "m6JCf3aWS0Ku3S6CbB9JuxrqCq3rlU3d",
                     "name": "get_stack",
                     "input": {
-                      "group": "infra"
+                      "group": "other"
                     }
                   }
                 ]
@@ -443,21 +603,37 @@
           ]
         },
         {
-          "requestHash": "f9ed06c39ad6eb996a855144e7c3a0d3bec5e28ca90098fedb978511cd51bb6c",
-          "latencyMs": 897,
+          "requestHash": "dec87bc7e12f2a341ea09b54328429010affb0d425e7e5a277e09e5973607df1",
+          "latencyMs": 2259,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2428,
-              "cacheReadInputTokens": 1172
+              "inputTokens": 2557,
+              "cacheReadInputTokens": 1233
             },
             {
               "type": "text_delta",
-              "text": "Albert"
+              "text": "Based"
             },
             {
               "type": "text_delta",
-              "text": "o"
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
             },
             {
               "type": "text_delta",
@@ -493,31 +669,95 @@
             },
             {
               "type": "text_delta",
+              "text": "\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Cloud"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " G"
+            },
+            {
+              "type": "text_delta",
+              "text": "CP"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Google"
+            },
+            {
+              "type": "text_delta",
+              "text": " Cloud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Platform"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Container"
+            },
+            {
+              "type": "text_delta",
+              "text": "ization"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
               "text": " Docker"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": "\n-"
             },
             {
               "type": "text_delta",
-              "text": " Kubernetes"
+              "text": " **"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": "Deployment"
             },
             {
               "type": "text_delta",
-              "text": " Circle"
+              "text": "/"
             },
             {
               "type": "text_delta",
-              "text": "CI"
+              "text": "Hosting"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": "**:"
             },
             {
               "type": "text_delta",
@@ -533,19 +773,83 @@
             },
             {
               "type": "text_delta",
+              "text": "\n\nHe"
+            },
+            {
+              "type": "text_delta",
+              "text": " also"
+            },
+            {
+              "type": "text_delta",
+              "text": " works"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " frontend"
+            },
+            {
+              "type": "text_delta",
+              "text": " frameworks"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " React"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " Next"
+            },
+            {
+              "type": "text_delta",
+              "text": ".js"
+            },
+            {
+              "type": "text_delta",
               "text": ","
             },
             {
               "type": "text_delta",
-              "text": " Railway"
+              "text": " testing"
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " tools"
             },
             {
               "type": "text_delta",
-              "text": " Neon"
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " Vit"
+            },
+            {
+              "type": "text_delta",
+              "text": "est"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " Play"
+            },
+            {
+              "type": "text_delta",
+              "text": "wright"
             },
             {
               "type": "text_delta",
@@ -557,11 +861,83 @@
             },
             {
               "type": "text_delta",
-              "text": " G"
+              "text": " follows"
             },
             {
               "type": "text_delta",
-              "text": "CP"
+              "text": " architectural"
+            },
+            {
+              "type": "text_delta",
+              "text": " patterns"
+            },
+            {
+              "type": "text_delta",
+              "text": " such"
+            },
+            {
+              "type": "text_delta",
+              "text": " as"
+            },
+            {
+              "type": "text_delta",
+              "text": " D"
+            },
+            {
+              "type": "text_delta",
+              "text": "DD"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Domain"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "Driven"
+            },
+            {
+              "type": "text_delta",
+              "text": " Design"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal"
+            },
+            {
+              "type": "text_delta",
+              "text": " architecture"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS"
             },
             {
               "type": "text_delta",
@@ -570,18 +946,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP.",
+                "text": "Based on his profile, Alberto uses the following infrastructure and cloud tools:\n\n- **Cloud**: GCP (Google Cloud Platform)\n- **Containerization**: Docker\n- **Deployment/Hosting**: Vercel\n\nHe also works with frontend frameworks like React and Next.js, testing tools like Vitest and Playwright, and follows architectural patterns such as DDD (Domain-Driven Design), hexagonal architecture, and CQRS.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2428,
-                  "cacheReadInputTokens": 1172,
-                  "outputTokens": 32
+                  "inputTokens": 2557,
+                  "cacheReadInputTokens": 1233,
+                  "outputTokens": 90
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto uses the following infrastructure and cloud tools: Docker, Kubernetes, CircleCI, Vercel, Railway, Neon, and GCP."
+                    "text": "Based on his profile, Alberto uses the following infrastructure and cloud tools:\n\n- **Cloud**: GCP (Google Cloud Platform)\n- **Containerization**: Docker\n- **Deployment/Hosting**: Vercel\n\nHe also works with frontend frameworks like React and Next.js, testing tools like Vitest and Playwright, and follows architectural patterns such as DDD (Domain-Driven Design), hexagonal architecture, and CQRS."
                   }
                 ]
               }

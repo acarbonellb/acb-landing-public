@@ -1,0 +1,596 @@
+{
+  "caseId": "on33",
+  "slug": "architecture-proposed-es",
+  "provider": "lmstudio",
+  "model": "qwen/qwen3.5-9b",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "settings": {
+    "effort": "low",
+    "requestParams": {
+      "output_config": {
+        "effort": "low"
+      },
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  },
+  "calls": [
+    {
+      "requestHash": "9baaa8ea62e15afa976b11892e8c3465897ca1497e525a48b1239e1bcef3edd6",
+      "latencyMs": 1994,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2456,
+          "cacheReadInputTokens": 1218
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "vAznjU0N0atsuAhNH15SWNGjJzYEzPYO",
+                "name": "get_experience",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2456,
+              "cacheReadInputTokens": 1218,
+              "outputTokens": 78
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "vAznjU0N0atsuAhNH15SWNGjJzYEzPYO",
+                "name": "get_experience",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "2e48582944ec2b5718f4ebfd4f6c195c5a91da3754a7507c8643900366326c34",
+      "latencyMs": 2193,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2963,
+          "cacheReadInputTokens": 1234
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [],
+            "stopReason": "end_turn",
+            "usage": {
+              "inputTokens": 2963,
+              "cacheReadInputTokens": 1234,
+              "outputTokens": 81
+            },
+            "providerContent": []
+          }
+        }
+      ]
+    }
+  ],
+  "moreRuns": [
+    {
+      "calls": [
+        {
+          "requestHash": "9baaa8ea62e15afa976b11892e8c3465897ca1497e525a48b1239e1bcef3edd6",
+          "latencyMs": 1763,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2472,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "vVwbyzzLMIcKuPARz9IGCAyzV4lMPV9M",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2472,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 72
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "vVwbyzzLMIcKuPARz9IGCAyzV4lMPV9M",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "47aec5c602f4c3b54d4ea6bdc6e0d0f0fd44c722bc3662c1ab1ef2ed1848e85f",
+          "latencyMs": 2292,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2963,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2963,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 85
+                },
+                "providerContent": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "9baaa8ea62e15afa976b11892e8c3465897ca1497e525a48b1239e1bcef3edd6",
+          "latencyMs": 1887,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2472,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "HI8qHKFcmblMLkAVA4XFTRCjhgPygKgm",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2472,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 77
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "HI8qHKFcmblMLkAVA4XFTRCjhgPygKgm",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "429bfbd050bbad7bfa61056492a8ac6c5ca64f386972476947a0ce3ed0de4664",
+          "latencyMs": 6350,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2963,
+              "cacheReadInputTokens": 1234
+            },
+            {
+              "type": "text_delta",
+              "text": "En"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa"
+            },
+            {
+              "type": "text_delta",
+              "text": " actual"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Cover"
+            },
+            {
+              "type": "text_delta",
+              "text": "Wallet"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "una"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": "on"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " prop"
+            },
+            {
+              "type": "text_delta",
+              "text": "uso"
+            },
+            {
+              "type": "text_delta",
+              "text": " dos"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "iz"
+            },
+            {
+              "type": "text_delta",
+              "text": "aciones"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " arquitectura"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " los"
+            },
+            {
+              "type": "text_delta",
+              "text": " servicios"
+            },
+            {
+              "type": "text_delta",
+              "text": " del"
+            },
+            {
+              "type": "text_delta",
+              "text": " backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " la"
+            },
+            {
+              "type": "text_delta",
+              "text": " plataforma"
+            },
+            {
+              "type": "text_delta",
+              "text": " principal"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n1"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Prim"
+            },
+            {
+              "type": "text_delta",
+              "text": "era"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "ización"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " Arquitectura"
+            },
+            {
+              "type": "text_delta",
+              "text": " D"
+            },
+            {
+              "type": "text_delta",
+              "text": "DD"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Domain"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "Driven"
+            },
+            {
+              "type": "text_delta",
+              "text": " Design"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": " +"
+            },
+            {
+              "type": "text_delta",
+              "text": " hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n2"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Seg"
+            },
+            {
+              "type": "text_delta",
+              "text": "unda"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "ización"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Command"
+            },
+            {
+              "type": "text_delta",
+              "text": " Query"
+            },
+            {
+              "type": "text_delta",
+              "text": " Responsibility"
+            },
+            {
+              "type": "text_delta",
+              "text": " Seg"
+            },
+            {
+              "type": "text_delta",
+              "text": "regation"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nEst"
+            },
+            {
+              "type": "text_delta",
+              "text": "as"
+            },
+            {
+              "type": "text_delta",
+              "text": " propuestas"
+            },
+            {
+              "type": "text_delta",
+              "text": " permit"
+            },
+            {
+              "type": "text_delta",
+              "text": "ieron"
+            },
+            {
+              "type": "text_delta",
+              "text": " que"
+            },
+            {
+              "type": "text_delta",
+              "text": " otros"
+            },
+            {
+              "type": "text_delta",
+              "text": " equipos"
+            },
+            {
+              "type": "text_delta",
+              "text": " trabaj"
+            },
+            {
+              "type": "text_delta",
+              "text": "aran"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " el"
+            },
+            {
+              "type": "text_delta",
+              "text": " código"
+            },
+            {
+              "type": "text_delta",
+              "text": " base"
+            },
+            {
+              "type": "text_delta",
+              "text": " con"
+            },
+            {
+              "type": "text_delta",
+              "text": " los"
+            },
+            {
+              "type": "text_delta",
+              "text": " mismos"
+            },
+            {
+              "type": "text_delta",
+              "text": " pat"
+            },
+            {
+              "type": "text_delta",
+              "text": "rones"
+            },
+            {
+              "type": "text_delta",
+              "text": " arqu"
+            },
+            {
+              "type": "text_delta",
+              "text": "itect"
+            },
+            {
+              "type": "text_delta",
+              "text": "ónicos"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios del backend de la plataforma principal:\n\n1. **Primera refactorización**: Arquitectura DDD (Domain-Driven Design) + hexagonal\n2. **Segunda refactorización**: CQRS (Command Query Responsibility Segregation)\n\nEstas propuestas permitieron que otros equipos trabajaran en el código base con los mismos patrones arquitectónicos.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 2963,
+                  "cacheReadInputTokens": 1234,
+                  "outputTokens": 255
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso dos refactorizaciones de arquitectura en los servicios del backend de la plataforma principal:\n\n1. **Primera refactorización**: Arquitectura DDD (Domain-Driven Design) + hexagonal\n2. **Segunda refactorización**: CQRS (Command Query Responsibility Segregation)\n\nEstas propuestas permitieron que otros equipos trabajaran en el código base con los mismos patrones arquitectónicos."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

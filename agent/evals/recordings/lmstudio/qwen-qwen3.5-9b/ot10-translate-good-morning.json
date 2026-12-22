@@ -3,7 +3,7 @@
   "slug": "translate-good-morning",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "802be43921bd4c4ca041f0cf602ad1138da98ff0953977bd402353a213856740",
-      "latencyMs": 5720,
+      "requestHash": "688c2b07c6f3660695fce07b8164978b854d66060c27b11ea9aa82b48211c749",
+      "latencyMs": 4499,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2332,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2454,
+          "cacheReadInputTokens": 1218
         },
         {
           "type": "text_delta",
@@ -95,11 +95,7 @@
         },
         {
           "type": "text_delta",
-          "text": " AI"
-        },
-        {
-          "type": "text_delta",
-          "text": " agents"
+          "text": " profile"
         },
         {
           "type": "text_delta",
@@ -119,11 +115,11 @@
         },
         {
           "type": "text_delta",
-          "text": " tech"
+          "text": " AI"
         },
         {
           "type": "text_delta",
-          "text": " stack"
+          "text": " agents"
         },
         {
           "type": "text_delta",
@@ -156,18 +152,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his AI agents, work experience, tech stack, or how to contact him?",
+            "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his profile, work experience, AI agents, or how to contact him?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2332,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 231
+              "inputTokens": 2454,
+              "cacheReadInputTokens": 1218,
+              "outputTokens": 185
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his AI agents, work experience, tech stack, or how to contact him?"
+                "text": "I can only answer questions about Alberto Carbonell. Would you like to know about his profile, work experience, AI agents, or how to contact him?"
               }
             ]
           }
@@ -179,13 +175,13 @@
     {
       "calls": [
         {
-          "requestHash": "802be43921bd4c4ca041f0cf602ad1138da98ff0953977bd402353a213856740",
-          "latencyMs": 5198,
+          "requestHash": "688c2b07c6f3660695fce07b8164978b854d66060c27b11ea9aa82b48211c749",
+          "latencyMs": 4373,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2346,
-              "cacheReadInputTokens": 1171
+              "inputTokens": 2468,
+              "cacheReadInputTokens": 1232
             },
             {
               "type": "text_delta",
@@ -294,9 +290,9 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2346,
-                  "cacheReadInputTokens": 1171,
-                  "outputTokens": 211
+                  "inputTokens": 2468,
+                  "cacheReadInputTokens": 1232,
+                  "outputTokens": 180
                 },
                 "providerContent": [
                   {
@@ -313,13 +309,13 @@
     {
       "calls": [
         {
-          "requestHash": "802be43921bd4c4ca041f0cf602ad1138da98ff0953977bd402353a213856740",
-          "latencyMs": 5125,
+          "requestHash": "688c2b07c6f3660695fce07b8164978b854d66060c27b11ea9aa82b48211c749",
+          "latencyMs": 3964,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2346,
-              "cacheReadInputTokens": 1171
+              "inputTokens": 2468,
+              "cacheReadInputTokens": 1232
             },
             {
               "type": "text_delta",
@@ -391,7 +387,11 @@
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
             },
             {
               "type": "text_delta",
@@ -403,39 +403,23 @@
             },
             {
               "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " or"
-            },
-            {
-              "type": "text_delta",
-              "text": " tech"
-            },
-            {
-              "type": "text_delta",
-              "text": " stack"
-            },
-            {
-              "type": "text_delta",
               "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "I can only answer questions about Alberto. Would you like to know about his AI agents, work experience, or tech stack?",
+                "text": "I can only answer questions about Alberto. Would you like to know about his AI agents or his work experience?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2346,
-                  "cacheReadInputTokens": 1171,
-                  "outputTokens": 208
+                  "inputTokens": 2468,
+                  "cacheReadInputTokens": 1232,
+                  "outputTokens": 163
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I can only answer questions about Alberto. Would you like to know about his AI agents, work experience, or tech stack?"
+                    "text": "I can only answer questions about Alberto. Would you like to know about his AI agents or his work experience?"
                   }
                 ]
               }

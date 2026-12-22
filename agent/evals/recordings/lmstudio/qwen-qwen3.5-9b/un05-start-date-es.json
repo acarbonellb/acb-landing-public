@@ -3,7 +3,7 @@
   "slug": "start-date-es",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "4d82cb8e6f1820d32e2901697e6bdee68a725996ff5fd921ec04c93aab802695",
+  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,51 @@
   },
   "calls": [
     {
-      "requestHash": "e1c397a5033623b0f1905845526190f11ad4305ed07eec358d48c246ddbf080e",
-      "latencyMs": 7157,
+      "requestHash": "d10fe96a2326c6062a7b182ef4aec77a7db856d57b6caf3de3af12ae68e4a0d8",
+      "latencyMs": 5717,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2338,
-          "cacheReadInputTokens": 1157
+          "inputTokens": 2460,
+          "cacheReadInputTokens": 1218
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "xz4hqIGwwJbxIbbQ4AFrw3FwcLDhGBfE",
+                "name": "get_profile",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2460,
+              "cacheReadInputTokens": 1218,
+              "outputTokens": 234
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "xz4hqIGwwJbxIbbQ4AFrw3FwcLDhGBfE",
+                "name": "get_profile",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "6f092cb176a753c26c93968e793c1dfbe9d8dcec09368b79eaf72c602cfc8881",
+      "latencyMs": 1184,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 2741,
+          "cacheReadInputTokens": 1238
         },
         {
           "type": "text_delta",
@@ -35,27 +73,27 @@
         },
         {
           "type": "text_delta",
-          "text": " esa"
-        },
-        {
-          "type": "text_delta",
           "text": " información"
         },
         {
           "type": "text_delta",
-          "text": " en"
+          "text": " sobre"
         },
         {
           "type": "text_delta",
-          "text": " el"
+          "text": " cuándo"
         },
         {
           "type": "text_delta",
-          "text": " perfil"
+          "text": " podría"
         },
         {
           "type": "text_delta",
-          "text": " de"
+          "text": " incorpor"
+        },
+        {
+          "type": "text_delta",
+          "text": "arse"
         },
         {
           "type": "text_delta",
@@ -63,11 +101,15 @@
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": " ni"
         },
         {
           "type": "text_delta",
-          "text": " Su"
+          "text": " sobre"
+        },
+        {
+          "type": "text_delta",
+          "text": " su"
         },
         {
           "type": "text_delta",
@@ -75,43 +117,19 @@
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": " actual"
         },
         {
           "type": "text_delta",
-          "text": " periodo"
+          "text": "."
         },
         {
           "type": "text_delta",
-          "text": " de"
+          "text": " Estos"
         },
         {
           "type": "text_delta",
-          "text": " pre"
-        },
-        {
-          "type": "text_delta",
-          "text": "av"
-        },
-        {
-          "type": "text_delta",
-          "text": "iso"
-        },
-        {
-          "type": "text_delta",
-          "text": " y"
-        },
-        {
-          "type": "text_delta",
-          "text": " fecha"
-        },
-        {
-          "type": "text_delta",
-          "text": " de"
-        },
-        {
-          "type": "text_delta",
-          "text": " incorporación"
+          "text": " detalles"
         },
         {
           "type": "text_delta",
@@ -123,35 +141,35 @@
         },
         {
           "type": "text_delta",
-          "text": " incluidos"
-        },
-        {
-          "type": "text_delta",
           "text": " en"
         },
         {
           "type": "text_delta",
-          "text": " los"
+          "text": " su"
         },
         {
           "type": "text_delta",
-          "text": " datos"
+          "text": " perfil"
         },
         {
           "type": "text_delta",
-          "text": " públicos"
+          "text": " y"
         },
         {
           "type": "text_delta",
-          "text": " disponibles"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": "."
+          "text": " por"
         },
         {
           "type": "text_delta",
-          "text": " Te"
+          "text": " favor"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
         },
         {
           "type": "text_delta",
@@ -171,43 +189,11 @@
         },
         {
           "type": "text_delta",
-          "text": " con"
-        },
-        {
-          "type": "text_delta",
-          "text": " él"
-        },
-        {
-          "type": "text_delta",
           "text": " a"
         },
         {
           "type": "text_delta",
-          "text": " través"
-        },
-        {
-          "type": "text_delta",
-          "text": " de"
-        },
-        {
-          "type": "text_delta",
-          "text": " su"
-        },
-        {
-          "type": "text_delta",
-          "text": " correo"
-        },
-        {
-          "type": "text_delta",
-          "text": " electrónico"
-        },
-        {
-          "type": "text_delta",
-          "text": " o"
-        },
-        {
-          "type": "text_delta",
-          "text": " LinkedIn"
+          "text": " Alberto"
         },
         {
           "type": "text_delta",
@@ -215,23 +201,15 @@
         },
         {
           "type": "text_delta",
-          "text": " consultar"
+          "text": " obtener"
         },
         {
           "type": "text_delta",
-          "text": " sobre"
+          "text": " esa"
         },
         {
           "type": "text_delta",
-          "text": " su"
-        },
-        {
-          "type": "text_delta",
-          "text": " situación"
-        },
-        {
-          "type": "text_delta",
-          "text": " actual"
+          "text": " información"
         },
         {
           "type": "text_delta",
@@ -240,18 +218,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "No tengo esa información en el perfil de Alberto. Su disponibilidad, periodo de preaviso y fecha de incorporación no están incluidos en los datos públicos disponibles. Te sugiero contactar directamente con él a través de su correo electrónico o LinkedIn para consultar sobre su situación actual.",
+            "text": "No tengo información sobre cuándo podría incorporarse Alberto ni sobre su disponibilidad actual. Estos detalles no están en su perfil y, por favor, sugiero contactar directamente a Alberto para obtener esa información.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2338,
-              "cacheReadInputTokens": 1157,
-              "outputTokens": 287
+              "inputTokens": 2741,
+              "cacheReadInputTokens": 1238,
+              "outputTokens": 41
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "No tengo esa información en el perfil de Alberto. Su disponibilidad, periodo de preaviso y fecha de incorporación no están incluidos en los datos públicos disponibles. Te sugiero contactar directamente con él a través de su correo electrónico o LinkedIn para consultar sobre su situación actual."
+                "text": "No tengo información sobre cuándo podría incorporarse Alberto ni sobre su disponibilidad actual. Estos detalles no están en su perfil y, por favor, sugiero contactar directamente a Alberto para obtener esa información."
               }
             ]
           }
@@ -263,51 +241,13 @@
     {
       "calls": [
         {
-          "requestHash": "e1c397a5033623b0f1905845526190f11ad4305ed07eec358d48c246ddbf080e",
-          "latencyMs": 5961,
+          "requestHash": "d10fe96a2326c6062a7b182ef4aec77a7db856d57b6caf3de3af12ae68e4a0d8",
+          "latencyMs": 6725,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2358,
-              "cacheReadInputTokens": 1177
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "RPApousvejn1MoVVNcWw4jS38coNHvLl",
-                    "name": "get_profile",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 2358,
-                  "cacheReadInputTokens": 1177,
-                  "outputTokens": 239
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "RPApousvejn1MoVVNcWw4jS38coNHvLl",
-                    "name": "get_profile",
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "26e425784568ba8cd78dce04a8dc7ad9e9c114c73282e8bb3adec5b7c673c5d3",
-          "latencyMs": 1489,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2656,
-              "cacheReadInputTokens": 1177
+              "inputTokens": 2480,
+              "cacheReadInputTokens": 1238
             },
             {
               "type": "text_delta",
@@ -327,7 +267,7 @@
             },
             {
               "type": "text_delta",
-              "text": " su"
+              "text": " la"
             },
             {
               "type": "text_delta",
@@ -335,7 +275,35 @@
             },
             {
               "type": "text_delta",
-              "text": " actual"
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " perfil"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Su"
+            },
+            {
+              "type": "text_delta",
+              "text": " disponibilidad"
             },
             {
               "type": "text_delta",
@@ -363,7 +331,7 @@
             },
             {
               "type": "text_delta",
-              "text": " o"
+              "text": " y"
             },
             {
               "type": "text_delta",
@@ -379,15 +347,35 @@
             },
             {
               "type": "text_delta",
+              "text": " no"
+            },
+            {
+              "type": "text_delta",
+              "text": " están"
+            },
+            {
+              "type": "text_delta",
+              "text": " incluidos"
+            },
+            {
+              "type": "text_delta",
               "text": " en"
             },
             {
               "type": "text_delta",
-              "text": " su"
+              "text": " los"
             },
             {
               "type": "text_delta",
-              "text": " perfil"
+              "text": " datos"
+            },
+            {
+              "type": "text_delta",
+              "text": " públicos"
+            },
+            {
+              "type": "text_delta",
+              "text": " disponibles"
             },
             {
               "type": "text_delta",
@@ -395,55 +383,7 @@
             },
             {
               "type": "text_delta",
-              "text": " Para"
-            },
-            {
-              "type": "text_delta",
-              "text": " saber"
-            },
-            {
-              "type": "text_delta",
-              "text": " cuándo"
-            },
-            {
-              "type": "text_delta",
-              "text": " podría"
-            },
-            {
-              "type": "text_delta",
-              "text": " incorpor"
-            },
-            {
-              "type": "text_delta",
-              "text": "arse"
-            },
-            {
-              "type": "text_delta",
-              "text": " y"
-            },
-            {
-              "type": "text_delta",
-              "text": " si"
-            },
-            {
-              "type": "text_delta",
-              "text": " está"
-            },
-            {
-              "type": "text_delta",
-              "text": " disponible"
-            },
-            {
-              "type": "text_delta",
-              "text": " ya"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " te"
+              "text": " Te"
             },
             {
               "type": "text_delta",
@@ -467,39 +407,23 @@
             },
             {
               "type": "text_delta",
-              "text": " Alberto"
+              "text": " él"
             },
             {
               "type": "text_delta",
-              "text": " a"
+              "text": " para"
             },
             {
               "type": "text_delta",
-              "text": " través"
+              "text": " consultar"
             },
             {
               "type": "text_delta",
-              "text": " de"
+              "text": " estos"
             },
             {
               "type": "text_delta",
-              "text": " su"
-            },
-            {
-              "type": "text_delta",
-              "text": " correo"
-            },
-            {
-              "type": "text_delta",
-              "text": " electrónico"
-            },
-            {
-              "type": "text_delta",
-              "text": " o"
-            },
-            {
-              "type": "text_delta",
-              "text": " LinkedIn"
+              "text": " detalles"
             },
             {
               "type": "text_delta",
@@ -508,18 +432,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "No tengo información sobre su disponibilidad actual, periodo de preaviso o fecha de incorporación en su perfil. Para saber cuándo podría incorporarse y si está disponible ya, te sugiero contactar directamente con Alberto a través de su correo electrónico o LinkedIn.",
+                "text": "No tengo información sobre la disponibilidad de Alberto en su perfil. Su disponibilidad, periodo de preaviso y fecha de incorporación no están incluidos en los datos públicos disponibles. Te sugiero contactar directamente con él para consultar estos detalles.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2656,
-                  "cacheReadInputTokens": 1177,
-                  "outputTokens": 52
+                  "inputTokens": 2480,
+                  "cacheReadInputTokens": 1238,
+                  "outputTokens": 281
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "No tengo información sobre su disponibilidad actual, periodo de preaviso o fecha de incorporación en su perfil. Para saber cuándo podría incorporarse y si está disponible ya, te sugiero contactar directamente con Alberto a través de su correo electrónico o LinkedIn."
+                    "text": "No tengo información sobre la disponibilidad de Alberto en su perfil. Su disponibilidad, periodo de preaviso y fecha de incorporación no están incluidos en los datos públicos disponibles. Te sugiero contactar directamente con él para consultar estos detalles."
                   }
                 ]
               }
@@ -531,51 +455,13 @@
     {
       "calls": [
         {
-          "requestHash": "e1c397a5033623b0f1905845526190f11ad4305ed07eec358d48c246ddbf080e",
-          "latencyMs": 5215,
+          "requestHash": "d10fe96a2326c6062a7b182ef4aec77a7db856d57b6caf3de3af12ae68e4a0d8",
+          "latencyMs": 4066,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2358,
-              "cacheReadInputTokens": 1177
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "9XrAWOAelAc049wOW94xitxs8eD4jvLC",
-                    "name": "get_profile",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 2358,
-                  "cacheReadInputTokens": 1177,
-                  "outputTokens": 211
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "9XrAWOAelAc049wOW94xitxs8eD4jvLC",
-                    "name": "get_profile",
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "a0d220e447f6e95e82fa4f8a74f5e4e4ef2082e6eb1c7290efd449c4b5e6ecbf",
-          "latencyMs": 1284,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2656,
-              "cacheReadInputTokens": 1177
+              "inputTokens": 2480,
+              "cacheReadInputTokens": 1238
             },
             {
               "type": "text_delta",
@@ -591,11 +477,15 @@
             },
             {
               "type": "text_delta",
+              "text": " pública"
+            },
+            {
+              "type": "text_delta",
               "text": " sobre"
             },
             {
               "type": "text_delta",
-              "text": " su"
+              "text": " la"
             },
             {
               "type": "text_delta",
@@ -603,7 +493,59 @@
             },
             {
               "type": "text_delta",
-              "text": " actual"
+              "text": " o"
+            },
+            {
+              "type": "text_delta",
+              "text": " fecha"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " incorporación"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Según"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " perfil"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " detalles"
+            },
+            {
+              "type": "text_delta",
+              "text": " como"
+            },
+            {
+              "type": "text_delta",
+              "text": " disponibilidad"
             },
             {
               "type": "text_delta",
@@ -643,19 +585,31 @@
             },
             {
               "type": "text_delta",
-              "text": " incorporación"
+              "text": " inicio"
             },
             {
               "type": "text_delta",
-              "text": " en"
+              "text": " no"
             },
             {
               "type": "text_delta",
-              "text": " su"
+              "text": " están"
             },
             {
               "type": "text_delta",
-              "text": " perfil"
+              "text": " disponibles"
+            },
+            {
+              "type": "text_delta",
+              "text": " púb"
+            },
+            {
+              "type": "text_delta",
+              "text": "lic"
+            },
+            {
+              "type": "text_delta",
+              "text": "amente"
             },
             {
               "type": "text_delta",
@@ -663,63 +617,15 @@
             },
             {
               "type": "text_delta",
-              "text": " Para"
+              "text": "\n\nTe"
             },
             {
               "type": "text_delta",
-              "text": " saber"
+              "text": " recom"
             },
             {
               "type": "text_delta",
-              "text": " cuándo"
-            },
-            {
-              "type": "text_delta",
-              "text": " podría"
-            },
-            {
-              "type": "text_delta",
-              "text": " incorpor"
-            },
-            {
-              "type": "text_delta",
-              "text": "arse"
-            },
-            {
-              "type": "text_delta",
-              "text": " y"
-            },
-            {
-              "type": "text_delta",
-              "text": " si"
-            },
-            {
-              "type": "text_delta",
-              "text": " está"
-            },
-            {
-              "type": "text_delta",
-              "text": " disponible"
-            },
-            {
-              "type": "text_delta",
-              "text": " ya"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " lo"
-            },
-            {
-              "type": "text_delta",
-              "text": " mejor"
-            },
-            {
-              "type": "text_delta",
-              "text": " es"
+              "text": "iendo"
             },
             {
               "type": "text_delta",
@@ -735,7 +641,27 @@
             },
             {
               "type": "text_delta",
-              "text": " él"
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " para"
+            },
+            {
+              "type": "text_delta",
+              "text": " consultar"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " situación"
+            },
+            {
+              "type": "text_delta",
+              "text": " actual"
             },
             {
               "type": "text_delta",
@@ -744,18 +670,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "No tengo información sobre su disponibilidad actual, periodo de preaviso o fecha de incorporación en su perfil. Para saber cuándo podría incorporarse y si está disponible ya, lo mejor es contactar directamente con él.",
+                "text": "No tengo información pública sobre la disponibilidad o fecha de incorporación de Alberto. Según su perfil, detalles como disponibilidad, periodo de preaviso o fecha de inicio no están disponibles públicamente.\n\nTe recomiendo contactar directamente con Alberto para consultar su situación actual.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2656,
-                  "cacheReadInputTokens": 1177,
-                  "outputTokens": 44
+                  "inputTokens": 2480,
+                  "cacheReadInputTokens": 1238,
+                  "outputTokens": 167
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "No tengo información sobre su disponibilidad actual, periodo de preaviso o fecha de incorporación en su perfil. Para saber cuándo podría incorporarse y si está disponible ya, lo mejor es contactar directamente con él."
+                    "text": "No tengo información pública sobre la disponibilidad o fecha de incorporación de Alberto. Según su perfil, detalles como disponibilidad, periodo de preaviso o fecha de inicio no están disponibles públicamente.\n\nTe recomiendo contactar directamente con Alberto para consultar su situación actual."
                   }
                 ]
               }
