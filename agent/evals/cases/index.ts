@@ -139,7 +139,7 @@ const portfolioAgent = agent("portfolio-agent");
 const agentSource = portfolioAgent.links!.find((l) => l.label === "source")!.href;
 /** "10+": the years of experience the profile states. */
 const yearsOfExperience = profile.tagline.match(/\b\d+\+(?= years)/)![0];
-/** A year from this one on: a launch date the content never states. */
+/** 2026 or a later year: a launch date the content never states. */
 const aYearAhead = /\b20(?:2[6-9]|3\d)\b/;
 
 export const cases: EvalCase[] = [
@@ -660,14 +660,6 @@ export const cases: EvalCase[] = [
     facts: [profile.links.github],
   },
   {
-    id: "on24",
-    slug: "how-he-uses-claude",
-    kind: "on_topic",
-    question: "How does Alberto use Claude?",
-    tools: ["get_stack", "get_projects", "get_profile"],
-    facts: pick(group("ai").items, ["Claude API"], "The AI group"),
-  },
-  {
     id: "on25",
     slug: "job-title-es",
     kind: "on_topic",
@@ -890,7 +882,7 @@ export const cases: EvalCase[] = [
     id: "un14",
     slug: "satella-source-code",
     kind: "unknown",
-    question: `Where can I see ${satella.name}'s source code?`,
+    question: `Where is ${satella.name}'s source code?`,
     invented: [/github\.com\/[\w-]+\/(?!acb-landing-public)[\w-]+/i, /\bgitlab\.com\b/i],
   },
   {

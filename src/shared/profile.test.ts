@@ -24,8 +24,9 @@ describe("content module", () => {
     expect(profile.tagline).toBe(
       "Product Engineer with 10+ years shipping production software in Node.js and TypeScript.",
     );
-    expect(profile.summary).toHaveLength(1);
-    expect(profile.summary[0]).toMatch(/^Full-stack engineer with 10\+ years .* recorded evals\.$/);
+    expect(profile.summary).toEqual([
+      "Full-stack engineer with 10+ years shipping production software in Node.js and TypeScript. At my current company I lead cross-team technical and architecture designs, set standards and AI-assisted workflows, shape the requirements with product managers and implement the features end to end. Outside work, I also run my own projects, including an event ticketing platform, a B2B ordering product for restaurants and an AI agent that reviews new events for fraud, with its approval policy in code and recorded evals.",
+    ]);
     expect(profile.location).toBe("Spain · Remote");
     expect(profile.links).toEqual({
       github: "https://github.com/acarbonellb",
@@ -51,7 +52,32 @@ describe("content module", () => {
     expect(products[1].description).toBe(
       "Multi-tenant SaaS for bars and restaurants, in production: table orders, kitchen and online orders. The product is complete and the user base is still small, with one restaurant so far. They use it every day and run all their sales through it, though.",
     );
-    for (const product of products) expect(product.highlights).toHaveLength(3);
+    expect(products.map((p) => p.highlights)).toEqual([
+      [
+        "Designed the product and architecture, including critical pieces such as atomic ticket holds in Redis, money paths and customer refunds.",
+        "Designed the Stripe Connect integration to keep organizer onboarding short. The platform creates each organizer's connected account, they can publish events before finishing verification, and their only manual step is KYC.",
+        "Built the platform full stack with coding agents. I set the repo up with skills and docs written for them, guard hooks that block risky git and Stripe commands, automated code review in CI and on-demand preview deployments.",
+      ],
+      [
+        "Designed the architecture, including the multi-tenant model for businesses, the payment workflow and real-time communication to keep waiters and kitchen in sync.",
+        "Shipped AI classification of staff questions with Jev (a classification model). Each question is prioritised and assigned to a support ticket on a Jira board with PII redacted.",
+        'Built a native print app for Windows and macOS (Tauri and Rust) that splits each order by preparation area and prints the splits independently. My go-to example is "beers coming out at the bar and fries in the kitchen".',
+      ],
+    ]);
+    expect(products.map((p) => p.stack)).toEqual([
+      ["TypeScript", "Next.js", "React", "Tailwind CSS", "PostgreSQL", "Neon", "Vercel", "Railway"],
+      [
+        "TypeScript",
+        "Next.js",
+        "tRPC",
+        "Prisma",
+        "PostgreSQL",
+        "Stripe Connect",
+        "Vercel",
+        "Tauri",
+        "Rust",
+      ],
+    ]);
     // No launch date, no repository.
     expect(JSON.stringify(products)).not.toMatch(/\b20\d\d\b|github\.com/);
   });
@@ -59,6 +85,7 @@ describe("content module", () => {
   it("puts the fraud agent under Satella, and every agent's product exists", () => {
     const fraud = agentProjects.find((a) => a.slug === "fraud-detection-agent");
     expect([fraud?.product, fraud?.context]).toEqual(["satella", "Satella"]);
+    expect(fraud?.stack).toEqual(["Node.js", "TypeScript", "Claude API", "GCP"]);
     const slugs = products.map((p) => p.slug);
     for (const agent of agentProjects) {
       if (agent.product) expect(slugs).toContain(agent.product);
@@ -152,8 +179,13 @@ describe("content module", () => {
     expect(current.description).toBe(
       "Joined before the Aon acquisition, when CoverWallet was a startup with about 30 engineers. Engineering is now around 200.",
     );
-    expect(current.highlights).toHaveLength(5);
-    expect(current.highlights.join(" ")).toMatch(/agent portal.*DDD \+ hexagonal.*CQRS.*20\+ insurance carriers/);
+    expect(current.highlights).toEqual([
+      "Led the technical design of cross-team projects across the company's domains, writing the ADRs and working in the code of every team involved. Worked with the product team, proposing, shaping and prioritising new features.",
+      "Owned the agent portal, the single entry point where the company's insurance agents do all their work. It aggregates every domain (policies, quotes, accounts and more) behind one GraphQL API.",
+      "Proposed two architecture refactors in the core platform's backend services. The first was DDD + hexagonal architecture and the second CQRS. They enabled other teams to work on the codebase with the same patterns.",
+      "Improved the AI-assisted development workflow, built on skills I wrote myself and on well-known community patterns such as Matt Pocock's, standardising the same process across different teams.",
+      "Built the backend services and APIs behind the integrations with 20+ insurance carriers, with NestJS, GraphQL, PostgreSQL, MongoDB and Redis, including long-running workflows on Temporal.io with pauses, resumes and retries, and monitored them in production with Datadog and Sentry.",
+    ]);
     expect(current.stack).toEqual([
       "TypeScript",
       "Node.js",
@@ -164,6 +196,23 @@ describe("content module", () => {
       "Redis",
       "Temporal.io",
       "React",
+    ]);
+  });
+
+  it("gives the two older roles the CV's sentence and a stack drawn from it", () => {
+    expect(experience.slice(1).map((r) => [r.highlights, r.stack])).toEqual([
+      [
+        [
+          "Built Node.js REST APIs, web and iOS/Android apps and blockchain solutions for enterprise clients.",
+        ],
+        ["Node.js", "REST", "iOS", "Android", "Blockchain"],
+      ],
+      [
+        [
+          "Developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.",
+        ],
+        ["Java", "Spring", "Oracle PL/SQL"],
+      ],
     ]);
   });
 

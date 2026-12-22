@@ -20,7 +20,7 @@ export function Projects({
           <ProductCard
             key={p.slug}
             product={p}
-            agents={agentProjects.filter((a) => a.product === p.slug)}
+            agentProjects={agentProjects.filter((a) => a.product === p.slug)}
           />
         ))}
         {agentProjects.map((a) => (

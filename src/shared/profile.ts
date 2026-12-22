@@ -34,7 +34,7 @@ export type Product = {
   name: string;
   /** One line: what it is. */
   kind: string;
-  /** Where it stands, as written: shown as a badge and served as is. */
+  /** Where it stands: the card's badge, and served as written. */
   stage: string;
   description: string;
   /** Its strongest points. */

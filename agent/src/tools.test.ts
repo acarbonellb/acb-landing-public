@@ -412,7 +412,7 @@ describe("the site's content through the tools", () => {
     const output = JSON.stringify(site.list().map((tool) => site.call(tool.name, {})));
     const repos = output.match(/https:\/\/github\.com\/[\w-]+\/[\w-]+/g) ?? [];
     expect(new Set(repos)).toEqual(new Set(["https://github.com/acarbonellb/acb-landing-public"]));
-    expect(output).not.toMatch(/\b202[6-9]\b/);
+    expect(output).not.toMatch(/\b20(?:2[6-9]|3\d)\b/);
   });
 
   it("finds the current role by the company's short name", () => {

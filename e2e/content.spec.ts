@@ -24,16 +24,17 @@ test("shows the real CV content", async ({ page }) => {
   ]) {
     const card = page.getByRole("article", { name: `./${product}` });
     await expect(card).toBeVisible();
-    await expect(card.getByRole("link", { name: new RegExp(`^${host}`) })).toHaveAttribute(
+    await expect(card.getByRole("link", { name: `./${product}` })).toHaveAttribute(
       "href",
       `https://${host}`,
     );
   }
   const satella = page.getByRole("article", { name: "./Satella" });
-  await expect(satella.getByRole("link", { name: "Fraud Detection Agent" })).toHaveAttribute(
-    "href",
-    "#agent-fraud-detection-agent",
-  );
+  const fraudLink = satella.getByRole("link", { name: "Fraud Detection Agent" });
+  await expect(fraudLink).toHaveAttribute("href", "#agent-fraud-detection-agent");
+  // It stays clickable over the card's own link.
+  await fraudLink.click();
+  await expect(page).toHaveURL(/#agent-fraud-detection-agent$/);
   await expect(
     page.getByRole("article", { name: "./Fraud Detection Agent" }).getByText("Satella", { exact: true }),
   ).toBeVisible();

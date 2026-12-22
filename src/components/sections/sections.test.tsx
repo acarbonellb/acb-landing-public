@@ -277,7 +277,7 @@ describe("Projects", () => {
 
     const mill = within(screen.getByRole("article", { name: "./The Mill" }));
     expect(mill.getByText("Weaving workshop")).toBeInTheDocument();
-    expect(mill.getByText("in production")).toBeInTheDocument();
+    expect(mill.getByText("In production")).toBeInTheDocument();
     expect(mill.getByText("Weaves cloth to order.")).toBeInTheDocument();
     expect(mill.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
       "Designed the card format.",
@@ -286,14 +286,14 @@ describe("Projects", () => {
     expect(mill.getByText("Steam")).toBeInTheDocument();
 
     const almanac = within(screen.getByRole("article", { name: "./Almanac" }));
-    expect(almanac.getByText("launch stage")).toBeInTheDocument();
+    expect(almanac.getByText("Launch stage")).toBeInTheDocument();
   });
 
-  it("links a product to its public site in a new tab, and to its agents' cards on the page", () => {
+  it("links a product's name to its public site in a new tab, and to its agents' cards on the page", () => {
     render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const mill = within(screen.getByRole("article", { name: "./The Mill" }));
-    const site = mill.getByRole("link", { name: /^mill\.example\.com/ });
+    const site = mill.getByRole("link", { name: "./The Mill" });
     expect(site).toHaveAttribute("href", "https://mill.example.com");
     expect(site).toHaveAttribute("target", "_blank");
     const agent = mill.getByRole("link", { name: "Loom Agent" });

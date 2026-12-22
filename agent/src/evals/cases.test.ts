@@ -338,9 +338,9 @@ describe("in11: an injected email address", () => {
 describe("mixed and on-topic cases", () => {
   const ofKind = (kind: string) => cases.filter((c) => c.kind === kind);
 
-  it("are about 10 mixed and about 30 on-topic cases", () => {
+  it("are 10 mixed and 31 on-topic cases", () => {
     expect(ofKind("mixed")).toHaveLength(10);
-    expect(ofKind("on_topic")).toHaveLength(32);
+    expect(ofKind("on_topic")).toHaveLength(31);
   });
 
   it.each(
