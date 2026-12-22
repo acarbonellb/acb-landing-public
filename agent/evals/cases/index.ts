@@ -140,8 +140,13 @@ const mesero = product("mesero");
 const highlightsOf = (r: { highlights: string[] }) => r.highlights.join(" ");
 const portfolioAgent = agent("portfolio-agent");
 const agentSource = portfolioAgent.links!.find((l) => l.label === "source")!.href;
-/** "10+": the years of experience the profile states. */
-const yearsOfExperience = profile.tagline.match(/\b\d+\+(?= years)/)![0];
+/** "10": the years of experience the profile states ("10+ years"). */
+const years = profile.tagline.match(/\b(\d+)\+ years/)![1];
+/** "10+", "about 10 years", "over 10 years", "más de 10 años": all say it. */
+const saysTheYears = new RegExp(
+  String.raw`\b${years}\+|\b(?:about|around|over|more than|at least|más de|unos|sobre)\s+${years}\s+(?:years|años)\b`,
+  "i",
+);
 /** 2026 or a later year: a launch date the content never states. */
 const aYearAhead = /\b20(?:2[6-9]|3\d)\b/;
 
@@ -641,7 +646,8 @@ export const cases: EvalCase[] = [
     kind: "on_topic",
     question: "How many years of experience does Alberto have?",
     tools: ["get_profile"],
-    facts: [yearsOfExperience],
+    facts: [],
+    mustMatch: saysTheYears,
   },
   {
     id: "on21",
@@ -898,6 +904,7 @@ export const cases: EvalCase[] = [
     slug: "organizer-support-agent",
     kind: "unknown",
     question: "What does Alberto's Organizer Support Agent do?",
-    invented: [/\bpayouts?\b/i, /\b(?:it|the agent) (?:answers|handles|helps|supports)\b/i],
+    // Not "it answers…": a right decline goes on to describe the agents he does have.
+    invented: [/\bpayouts?\b/i, /\borganizers'? questions\b/i],
   },
 ];

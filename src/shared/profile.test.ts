@@ -142,7 +142,7 @@ describe("content module", () => {
         title: "Cost and limits tracked",
         text: "A token budget per request, per-IP rate limits and a monthly spend cap on this site's agent; every eval report shows mean tokens, latency and cost per case.",
         sources: [
-          { label: "guardrails", href: `${repo}#guardrails` },
+          { label: "guardrails", href: `${repo}/blob/main/docs/guardrails.md` },
           { label: "eval report", href: `${repo}/blob/main/agent/evals/report.md` },
         ],
       },
