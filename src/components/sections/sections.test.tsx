@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentProject,
   Practice,
+  Product,
   Profile,
   Role,
   SkillGroup,
@@ -44,6 +45,29 @@ const profile: Profile = {
   },
 };
 
+const products: Product[] = [
+  {
+    slug: "mill",
+    name: "The Mill",
+    kind: "Weaving workshop",
+    stage: "In production",
+    description: "Weaves cloth to order.",
+    highlights: ["Designed the card format.", "Cut the setup time."],
+    stack: ["Jacquard", "Steam"],
+    url: "https://mill.example.com",
+  },
+  {
+    slug: "almanac",
+    name: "Almanac",
+    kind: "Printed tables",
+    stage: "Launch stage",
+    description: "Tables for navigators.",
+    highlights: ["Checked every table twice."],
+    stack: ["Paper"],
+    url: "https://almanac.example.com",
+  },
+];
+
 const agentProjects: AgentProject[] = [
   {
     slug: "engine-agent",
@@ -70,6 +94,7 @@ const agentProjects: AgentProject[] = [
     slug: "loom-agent",
     name: "Loom Agent",
     context: "Built for a weaving mill",
+    product: "mill",
     description: "Weaves patterns.",
     stack: ["Jacquard"],
   },
@@ -215,13 +240,13 @@ describe("Experience", () => {
 
 describe("Projects", () => {
   it("is headed with its registry number and title", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     expect(sectionHeading("projects")).toBeInTheDocument();
   });
 
   it("shows each agent with its context, description, status and stack", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const engine = within(
       screen.getByRole("article", { name: "./Engine Agent" }),
@@ -247,8 +272,49 @@ describe("Projects", () => {
     expect(loom.queryByText(/in progress|personal project|live/)).not.toBeInTheDocument();
   });
 
+  it("shows each product with its kind, stage, description, strongest points and stack", () => {
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
+
+    const mill = within(screen.getByRole("article", { name: "./The Mill" }));
+    expect(mill.getByText("Weaving workshop")).toBeInTheDocument();
+    expect(mill.getByText("in production")).toBeInTheDocument();
+    expect(mill.getByText("Weaves cloth to order.")).toBeInTheDocument();
+    expect(mill.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "Designed the card format.",
+      "Cut the setup time.",
+    ]);
+    expect(mill.getByText("Steam")).toBeInTheDocument();
+
+    const almanac = within(screen.getByRole("article", { name: "./Almanac" }));
+    expect(almanac.getByText("launch stage")).toBeInTheDocument();
+  });
+
+  it("links a product to its public site in a new tab, and to its agents' cards on the page", () => {
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
+
+    const mill = within(screen.getByRole("article", { name: "./The Mill" }));
+    const site = mill.getByRole("link", { name: /^mill\.example\.com/ });
+    expect(site).toHaveAttribute("href", "https://mill.example.com");
+    expect(site).toHaveAttribute("target", "_blank");
+    const agent = mill.getByRole("link", { name: "Loom Agent" });
+    expect(agent).toHaveAttribute("href", "#agent-loom-agent");
+    expect(agent).not.toHaveAttribute("target");
+    expect(document.getElementById("agent-loom-agent")).toHaveTextContent("Loom Agent");
+
+    // A product without agents links only to its site.
+    const almanac = within(screen.getByRole("article", { name: "./Almanac" }));
+    expect(almanac.getAllByRole("link")).toHaveLength(1);
+  });
+
+  it("shows the products before the agents", () => {
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
+
+    const names = screen.getAllByRole("article").map((a) => a.getAttribute("aria-labelledby"));
+    expect(names.slice(0, 3)).toEqual(["product-mill", "product-almanac", "agent-engine-agent"]);
+  });
+
   it("shows the deployed and coming-soon badges", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const gear = within(screen.getByRole("article", { name: "./Gear Agent" }));
     expect(gear.getByText("deployed")).toBeInTheDocument();
@@ -257,7 +323,7 @@ describe("Projects", () => {
   });
 
   it("shows a measured result and its detail only on agents that have one", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const gear = within(screen.getByRole("article", { name: "./Gear Agent" }));
     expect(
@@ -270,7 +336,7 @@ describe("Projects", () => {
   });
 
   it("links a card to its source and report, in a new tab, besides the card's own link", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const notes = within(screen.getByRole("article", { name: "./Notes Agent" }));
     const source = notes.getByRole("link", { name: /^source/ });
@@ -289,7 +355,7 @@ describe("Projects", () => {
     const withOnPageLink: AgentProject[] = [
       { ...agentProjects[0], links: [{ label: "try it", href: "#agent" }] },
     ];
-    render(<Projects agentProjects={withOnPageLink} practices={[]} />);
+    render(<Projects products={[]} agentProjects={withOnPageLink} practices={[]} />);
 
     const link = screen.getByRole("link", { name: "try it" });
     expect(link).toHaveAttribute("href", "#agent");
@@ -297,7 +363,7 @@ describe("Projects", () => {
   });
 
   it("says how the agents are run, each practice with its sources", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     const block = within(
       screen.getByRole("region", { name: "how I run agents" }),
@@ -325,7 +391,7 @@ describe("Projects", () => {
   });
 
   it("gives each agent card's heading the id its practice links point to", () => {
-    render(<Projects agentProjects={agentProjects} practices={practices} />);
+    render(<Projects products={products} agentProjects={agentProjects} practices={practices} />);
 
     expect(
       screen.getByRole("heading", { name: "./Gear Agent" }),

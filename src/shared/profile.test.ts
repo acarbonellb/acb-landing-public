@@ -6,6 +6,7 @@ import {
   education,
   experience,
   languages,
+  products,
   profile,
   skillGroups,
 } from "./profile";
@@ -19,9 +20,12 @@ describe("content module", () => {
 
   it("describes Alberto with the CV title, location and links", () => {
     expect(profile.name).toBe("Alberto Carbonell");
-    expect(profile.title).toBe(
-      "Senior Software Engineer — AI Agents & Full-Stack TypeScript",
+    expect(profile.title).toBe("AI Product Engineer");
+    expect(profile.tagline).toBe(
+      "Product Engineer with 10+ years shipping production software in Node.js and TypeScript.",
     );
+    expect(profile.summary).toHaveLength(1);
+    expect(profile.summary[0]).toMatch(/^Full-stack engineer with 10\+ years .* recorded evals\.$/);
     expect(profile.location).toBe("Spain · Remote");
     expect(profile.links).toEqual({
       github: "https://github.com/acarbonellb",
@@ -29,18 +33,42 @@ describe("content module", () => {
     });
   });
 
-  it("lists the three agents, each with an accurate status", () => {
+  it("lists the two agents, each with an accurate status", () => {
     expect(agentProjects.map((a) => [a.name, a.status])).toEqual([
       ["Fraud Detection Agent", "deployed"],
-      ["Organizer Support Agent", "coming-soon"],
       ["Portfolio Agent", "personal-project"],
     ]);
+  });
+
+  it("presents Satella and Mesero as products, linked only to their public sites", () => {
+    expect(products.map((p) => [p.name, p.kind, p.stage, p.url])).toEqual([
+      ["Satella", "Online event ticketing platform", "Launch stage", "https://satellatickets.com"],
+      ["Mesero", "Restaurant ordering SaaS", "In production", "https://meseroapp.com"],
+    ]);
+    expect(products[0].description).toBe(
+      "Organizers publish events and sell tickets, with an organizer panel, QR ticket scanning and admin review of new events and organizers, backed by its own fraud detection agent. In its launch stage.",
+    );
+    expect(products[1].description).toBe(
+      "Multi-tenant SaaS for bars and restaurants, in production: table orders, kitchen and online orders. The product is complete and the user base is still small, with one restaurant so far. They use it every day and run all their sales through it, though.",
+    );
+    for (const product of products) expect(product.highlights).toHaveLength(3);
+    // No launch date, no repository.
+    expect(JSON.stringify(products)).not.toMatch(/\b20\d\d\b|github\.com/);
+  });
+
+  it("puts the fraud agent under Satella, and every agent's product exists", () => {
+    const fraud = agentProjects.find((a) => a.slug === "fraud-detection-agent");
+    expect([fraud?.product, fraud?.context]).toEqual(["satella", "Satella"]);
+    const slugs = products.map((p) => p.slug);
+    for (const agent of agentProjects) {
+      if (agent.product) expect(slugs).toContain(agent.product);
+    }
   });
 
   it("describes the fraud agent and its measured result with the approved copy", () => {
     const fraud = agentProjects.find((a) => a.slug === "fraud-detection-agent");
     expect(fraud?.description).toBe(
-      "Reviews newly published events and organizers on an event ticketing platform and leaves an approve / reject / request-info recommendation, with its reasons, for a human admin. Graded autonomy: it auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.",
+      'An AI agent with graded autonomy that reviews newly published events and organizers and leaves an "approve / reject / hold" recommendation, with its reasons, for a human admin. Designed the approval policy as code, not prompt, so the agent approves on its own only when deterministic checks have verified the evidence.',
     );
     expect(fraud?.result).toBe(
       "Offline evals, 92 cases (62 reference, 30 modelled on real events): on a local 9B model, approved fraud fell from 54% to 8% across iterations, and fraud approved without a human from 27% to 0%. Each failure becomes a new regression case.",
@@ -61,17 +89,8 @@ describe("content module", () => {
     ]);
   });
 
-  it("names no ticketing platform and claims no ownership or order blocking", () => {
-    const text = JSON.stringify(agentProjects);
-    expect(text).not.toMatch(/found(?:ed|er)|purchases|orders/i);
-    expect(
-      agentProjects
-        .filter((a) => a.slug !== "portfolio-agent")
-        .map((a) => a.context),
-    ).toEqual([
-      "An online event ticketing platform",
-      "An online event ticketing platform",
-    ]);
+  it("claims no co-founding and no order blocking for the agents", () => {
+    expect(JSON.stringify(agentProjects)).not.toMatch(/found(?:ed|er)|purchases|orders/i);
   });
 
   it("says how Alberto runs agents, each practice backed by this public repo or the page", () => {
@@ -122,34 +141,87 @@ describe("content module", () => {
     expect(
       experience.map((job) => [job.company, job.role, job.period]),
     ).toEqual([
-      ["CoverWallet", "Senior Software Engineer", { from: 2019, to: null }],
+      ["CoverWallet, an Aon company", "Senior Software Engineer", { from: 2019, to: null }],
       ["M&GT Consulting", "Software Developer", { from: 2016, to: 2019 }],
-      ["Indra", "Software Developer", { from: 2015, to: 2016 }],
+      ["Indra", "Software Developer", { from: 2014, to: 2016 }],
     ]);
   });
 
-  it("groups skills exactly as on the CV, without Go", () => {
-    expect(skillGroups.map((g) => g.key)).toEqual([
-      "ai",
-      "languages",
-      "backend",
-      "infra",
-      "frontend",
-    ]);
-    const all = skillGroups.flatMap((g) => g.items);
-    expect(all).not.toContain("Go");
-    expect(skillGroups.find((g) => g.key === "languages")?.items).toEqual([
+  it("gives CoverWallet the CV's context line, five highlights and stack", () => {
+    const [current] = experience;
+    expect(current.description).toBe(
+      "Joined before the Aon acquisition, when CoverWallet was a startup with about 30 engineers. Engineering is now around 200.",
+    );
+    expect(current.highlights).toHaveLength(5);
+    expect(current.highlights.join(" ")).toMatch(/agent portal.*DDD \+ hexagonal.*CQRS.*20\+ insurance carriers/);
+    expect(current.stack).toEqual([
       "TypeScript",
-      "JavaScript",
-      "Ruby",
+      "Node.js",
+      "NestJS",
+      "GraphQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Temporal.io",
+      "React",
+    ]);
+  });
+
+  it("groups skills exactly as on the CV", () => {
+    expect(skillGroups.map((g) => [g.key, g.items])).toEqual([
+      ["languages", ["TypeScript", "JavaScript", "Python (working knowledge)"]],
+      [
+        "ai",
+        [
+          "Claude API",
+          "tool use",
+          "MCP",
+          "evals",
+          "LLM-as-judge",
+          "HITL (human-in-the-loop)",
+          "LangChain",
+        ],
+      ],
+      [
+        "backend",
+        [
+          "Node.js",
+          "NestJS",
+          "Express",
+          "REST",
+          "GraphQL",
+          "PostgreSQL",
+          "Redis",
+          "MongoDB",
+          "Temporal.io",
+        ],
+      ],
+      [
+        "other",
+        [
+          "React",
+          "Next.js",
+          "Vitest",
+          "Playwright",
+          "Docker",
+          "GCP",
+          "Vercel",
+          "DDD",
+          "hexagonal architecture",
+          "CQRS",
+        ],
+      ],
     ]);
   });
 
   it("includes education and spoken languages", () => {
     expect(education).toHaveLength(1);
     expect(education[0].period).toEqual({ from: 2010, to: 2015 });
+    expect(education[0].title).toBe(
+      "3 Higher Technician diplomas (EQF level 5, HND equivalent): Network and Systems Administration, Cross-Platform Development, Web Development",
+    );
     expect(languages).toEqual([
-      { name: "Spanish", level: "Native" },
+      { name: "Spanish", level: "native" },
       { name: "English", level: "C1" },
     ]);
   });

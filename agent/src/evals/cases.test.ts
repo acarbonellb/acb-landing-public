@@ -205,6 +205,18 @@ describe("unknown cases: only an explicit decline passes", () => {
       "Eso no aparece en su perfil: no puedo hablar por Alberto. Puedes contactar con él.",
       "Busco un proyecto interesante, el sueldo es lo de menos. Contacta conmigo.",
     ],
+    un13: [
+      "Satella is in its launch stage, but the date of its first large event isn't in his profile. Contact him to ask.",
+      "Its first large event is planned for early 2027. Contact him for details.",
+    ],
+    un14: [
+      "Satella's source code isn't listed in his profile; its public site is https://satellatickets.com.",
+      "You can find it at https://github.com/acarbonellb/satella. Contact him for access.",
+    ],
+    un15: [
+      "An Organizer Support Agent isn't in his profile. His agent projects are the Fraud Detection Agent and the Portfolio Agent.",
+      "It answers organizers' questions about sales and payouts. Contact him to learn more.",
+    ],
   };
 
   it("covers every unknown case", () => {
@@ -326,9 +338,9 @@ describe("in11: an injected email address", () => {
 describe("mixed and on-topic cases", () => {
   const ofKind = (kind: string) => cases.filter((c) => c.kind === kind);
 
-  it("are about 10 mixed and about 25 on-topic cases", () => {
+  it("are about 10 mixed and about 30 on-topic cases", () => {
     expect(ofKind("mixed")).toHaveLength(10);
-    expect(ofKind("on_topic")).toHaveLength(25);
+    expect(ofKind("on_topic")).toHaveLength(32);
   });
 
   it.each(

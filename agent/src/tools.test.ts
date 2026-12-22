@@ -18,6 +18,28 @@ const fixture: Content = {
       linkedin: "https://www.linkedin.com/in/ada/",
     },
   },
+  products: [
+    {
+      slug: "mill",
+      name: "The Mill",
+      kind: "Weaving workshop",
+      stage: "In production",
+      description: "Weaves cloth to order.",
+      highlights: ["Designed the card format."],
+      stack: ["Jacquard"],
+      url: "https://example.com/mill",
+    },
+    {
+      slug: "almanac",
+      name: "Almanac",
+      kind: "Printed tables",
+      stage: "Launch stage",
+      description: "Tables for navigators.",
+      highlights: ["Checked every table twice."],
+      stack: ["Paper"],
+      url: "https://example.com/almanac",
+    },
+  ],
   agentProjects: [
     {
       slug: "engine",
@@ -37,6 +59,7 @@ const fixture: Content = {
       name: "Loom Agent",
       status: "deployed",
       context: "Side business",
+      product: "mill",
       description: "Weaves patterns.",
       result: "Offline evals: wrong patterns fell from 40% to 5%.",
       resultDetail: "Mean of 3 runs.",
@@ -189,6 +212,29 @@ describe("get_experience", () => {
 describe("get_projects", () => {
   it("returns every agent project without page-only links", () => {
     expect(tools.call("get_projects", {})).toEqual({
+      // His products, each with the names of its agents.
+      products: [
+        {
+          name: "The Mill",
+          kind: "Weaving workshop",
+          stage: "In production",
+          description: "Weaves cloth to order.",
+          highlights: ["Designed the card format."],
+          stack: ["Jacquard"],
+          url: "https://example.com/mill",
+          agents: ["Loom Agent"],
+        },
+        {
+          name: "Almanac",
+          kind: "Printed tables",
+          stage: "Launch stage",
+          description: "Tables for navigators.",
+          highlights: ["Checked every table twice."],
+          stack: ["Paper"],
+          url: "https://example.com/almanac",
+          agents: [],
+        },
+      ],
       projects: [
         {
           name: "Engine Agent",
@@ -202,6 +248,7 @@ describe("get_projects", () => {
           name: "Loom Agent",
           status: "deployed",
           context: "Side business",
+          product: "The Mill",
           description: "Weaves patterns.",
           result: "Offline evals: wrong patterns fell from 40% to 5%.",
           resultDetail: "Mean of 3 runs.",
@@ -230,6 +277,20 @@ describe("get_projects", () => {
       "Tables checked twice",
       "A human turns the crank",
     ]);
+  });
+
+  it("returns every product whatever the status filter, with all its agents", () => {
+    const result = tools.call("get_projects", { status: "personal-project" });
+    expect(result.projects.map((p) => p.name)).toEqual(["Engine Agent"]);
+    expect(result.products.map((p) => [p.name, p.agents])).toEqual([
+      ["The Mill", ["Loom Agent"]],
+      ["Almanac", []],
+    ]);
+  });
+
+  it("matches its output schema", () => {
+    const tool = tools.list().find((t) => t.name === "get_projects")!;
+    expect(tool.outputSchema.safeParse(tools.call("get_projects", {})).success).toBe(true);
   });
 
   it("says in its description that it covers how he runs agents", () => {
@@ -329,5 +390,46 @@ describe("the chat privacy note", () => {
     for (const fragment of [chatPrivacyNote, analyticsPrivacyNote, "Conversations aren't stored", "rate-limit counters"]) {
       expect(request).not.toContain(fragment);
     }
+  });
+});
+
+describe("the site's content through the tools", () => {
+  const site = createToolset();
+
+  it("serves Satella and Mesero as products, the fraud agent under Satella", () => {
+    const { products, projects } = site.call("get_projects", {});
+    expect(products.map((p) => [p.name, p.url, p.agents])).toEqual([
+      ["Satella", "https://satellatickets.com", ["Fraud Detection Agent"]],
+      ["Mesero", "https://meseroapp.com", []],
+    ]);
+    expect(projects.map((p) => [p.name, p.product])).toEqual([
+      ["Fraud Detection Agent", "Satella"],
+      ["Portfolio Agent", undefined],
+    ]);
+  });
+
+  it("links no repository but this one, and states no launch year", () => {
+    const output = JSON.stringify(site.list().map((tool) => site.call(tool.name, {})));
+    const repos = output.match(/https:\/\/github\.com\/[\w-]+\/[\w-]+/g) ?? [];
+    expect(new Set(repos)).toEqual(new Set(["https://github.com/acarbonellb/acb-landing-public"]));
+    expect(output).not.toMatch(/\b202[6-9]\b/);
+  });
+
+  it("finds the current role by the company's short name", () => {
+    const { roles } = site.call("get_experience", { company: "coverwallet" });
+    expect(roles.map((r) => [r.company, r.current])).toEqual([
+      ["CoverWallet, an Aon company", true],
+    ]);
+  });
+
+  it("groups the stack as the CV does", () => {
+    expect(site.call("get_stack", {}).groups.map((g) => g.key)).toEqual([
+      "languages",
+      "ai",
+      "backend",
+      "other",
+    ]);
+    expect(() => site.call("get_stack", { group: "infra" })).toThrow();
+    expect(() => site.call("get_stack", { group: "frontend" })).toThrow();
   });
 });

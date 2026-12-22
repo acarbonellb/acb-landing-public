@@ -10,24 +10,40 @@ test("shows the real CV content", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Alberto Carbonell" }),
   ).toBeVisible();
   await expect(
-    page.getByText(
-      "Senior Software Engineer — AI Agents & Full-Stack TypeScript",
-    ),
+    page.getByText("AI Product Engineer", { exact: true }),
   ).toBeVisible();
 
-  for (const company of ["CoverWallet", "M&GT Consulting", "Indra"]) {
+  for (const company of ["CoverWallet, an Aon company", "M&GT Consulting", "Indra"]) {
     await expect(page.getByText(`@ ${company}`)).toBeVisible();
   }
 
-  for (const agent of [
-    "Fraud Detection Agent",
-    "Organizer Support Agent",
-    "Portfolio Agent",
+  // The two products, each linked to its public site; Satella to its agent's card.
+  for (const [product, host] of [
+    ["Satella", "satellatickets.com"],
+    ["Mesero", "meseroapp.com"],
   ]) {
+    const card = page.getByRole("article", { name: `./${product}` });
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("link", { name: new RegExp(`^${host}`) })).toHaveAttribute(
+      "href",
+      `https://${host}`,
+    );
+  }
+  const satella = page.getByRole("article", { name: "./Satella" });
+  await expect(satella.getByRole("link", { name: "Fraud Detection Agent" })).toHaveAttribute(
+    "href",
+    "#agent-fraud-detection-agent",
+  );
+  await expect(
+    page.getByRole("article", { name: "./Fraud Detection Agent" }).getByText("Satella", { exact: true }),
+  ).toBeVisible();
+
+  for (const agent of ["Fraud Detection Agent", "Portfolio Agent"]) {
     await expect(
       page.getByRole("heading", { name: `./${agent}` }),
     ).toBeVisible();
   }
+  await expect(page.getByText("Organizer Support Agent")).toHaveCount(0);
 
   // The Portfolio Agent card: eval results from the summary, its detail line, and
   // links to its source and report that stay clickable over the card's link.

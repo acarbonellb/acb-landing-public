@@ -6,6 +6,8 @@ describe("link hosts", () => {
     expect([...linkHosts].sort()).toEqual([
       "albertocarbonell.dev",
       "github.com",
+      "meseroapp.com",
+      "satellatickets.com",
       "www.linkedin.com",
     ]);
   });

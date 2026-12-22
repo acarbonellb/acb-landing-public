@@ -25,6 +25,25 @@ export type Profile = {
   links: { github: string; linkedin: string };
 };
 
+/**
+ * One of Alberto's own products: a short presentation, not the CV's full list.
+ * It links only to its public site: the repos are private and never linked.
+ */
+export type Product = {
+  slug: string;
+  name: string;
+  /** One line: what it is. */
+  kind: string;
+  /** Where it stands, as written: shown as a badge and served as is. */
+  stage: string;
+  description: string;
+  /** Its strongest points. */
+  highlights: string[];
+  stack: string[];
+  /** Its public site. */
+  url: string;
+};
+
 /** Statuses the CV states; a project without one makes no status claim. */
 export const agentStatuses = [
   "in-progress",
@@ -40,6 +59,8 @@ export type AgentProject = {
   status?: AgentStatus;
   /** Who it was built for. */
   context: string;
+  /** The slug of the product it belongs to, if any. */
+  product?: string;
   description: string;
   /** Measured result, one line: what the evals showed. */
   result?: string;
@@ -99,13 +120,12 @@ export type SpokenLanguage = { name: string; level: string };
 export const profile: Profile = {
   name: "Alberto Carbonell",
   handle: "acarbonellb",
-  title: "Senior Software Engineer — AI Agents & Full-Stack TypeScript",
+  title: "AI Product Engineer",
   location: "Spain · Remote",
   tagline:
-    "Senior engineer, 10+ years with TypeScript, Node.js and PostgreSQL. I build AI agents that do real work end to end.",
+    "Product Engineer with 10+ years shipping production software in Node.js and TypeScript.",
   summary: [
-    "Senior engineer with 10+ years shipping production software in TypeScript, Node.js and PostgreSQL. Lately my focus has been building AI agents that handle real work end to end, wired into the tools and data a business already uses. With AI in the loop I ramp up fast on any new stack; what never changes is the fundamentals: clean design, tests and code that's easy to maintain.",
-    "I work closely with non-technical teams to find where agents save time or money, then build, deploy and monitor them. I use Claude daily: through its API to build agents, and in my own engineering workflow via Claude Code and OpenCode.",
+    "Full-stack engineer with 10+ years shipping production software in Node.js and TypeScript. At my current company I lead cross-team technical and architecture designs, set standards and AI-assisted workflows, shape the requirements with product managers and implement the features end to end. Outside work, I also run my own projects, including an event ticketing platform, a B2B ordering product for restaurants and an AI agent that reviews new events for fraud, with its approval policy in code and recorded evals.",
   ],
   contactNote: "Drop me a line:",
   links: {
@@ -114,7 +134,57 @@ export const profile: Profile = {
   },
 };
 
-const ticketing = "An online event ticketing platform";
+export const products: Product[] = [
+  {
+    slug: "satella",
+    name: "Satella",
+    kind: "Online event ticketing platform",
+    stage: "Launch stage",
+    description:
+      "Organizers publish events and sell tickets, with an organizer panel, QR ticket scanning and admin review of new events and organizers, backed by its own fraud detection agent. In its launch stage.",
+    highlights: [
+      "Designed the product and architecture, including critical pieces such as atomic ticket holds in Redis, money paths and customer refunds.",
+      "Designed the Stripe Connect integration to keep organizer onboarding short. The platform creates each organizer's connected account, they can publish events before finishing verification, and their only manual step is KYC.",
+      "Built the platform full stack with coding agents. I set the repo up with skills and docs written for them, guard hooks that block risky git and Stripe commands, automated code review in CI and on-demand preview deployments.",
+    ],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Neon",
+      "Vercel",
+      "Railway",
+    ],
+    url: "https://satellatickets.com",
+  },
+  {
+    slug: "mesero",
+    name: "Mesero",
+    kind: "Restaurant ordering SaaS",
+    stage: "In production",
+    description:
+      "Multi-tenant SaaS for bars and restaurants, in production: table orders, kitchen and online orders. The product is complete and the user base is still small, with one restaurant so far. They use it every day and run all their sales through it, though.",
+    highlights: [
+      "Designed the architecture, including the multi-tenant model for businesses, the payment workflow and real-time communication to keep waiters and kitchen in sync.",
+      "Shipped AI classification of staff questions with Jev (a classification model). Each question is prioritised and assigned to a support ticket on a Jira board with PII redacted.",
+      'Built a native print app for Windows and macOS (Tauri and Rust) that splits each order by preparation area and prints the splits independently. My go-to example is "beers coming out at the bar and fries in the kitchen".',
+    ],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "tRPC",
+      "Prisma",
+      "PostgreSQL",
+      "Stripe Connect",
+      "Vercel",
+      "Tauri",
+      "Rust",
+    ],
+    url: "https://meseroapp.com",
+  },
+];
 
 const repo = "https://github.com/acarbonellb/acb-landing-public";
 
@@ -123,23 +193,15 @@ export const agentProjects: AgentProject[] = [
     slug: "fraud-detection-agent",
     name: "Fraud Detection Agent",
     status: "deployed",
-    context: ticketing,
+    context: "Satella",
+    product: "satella",
     description:
-      "Reviews newly published events and organizers on an event ticketing platform and leaves an approve / reject / request-info recommendation, with its reasons, for a human admin. Graded autonomy: it auto-approves only on evidence verified in code, and web sources can hold a decision back but never approve it.",
+      'An AI agent with graded autonomy that reviews newly published events and organizers and leaves an "approve / reject / hold" recommendation, with its reasons, for a human admin. Designed the approval policy as code, not prompt, so the agent approves on its own only when deterministic checks have verified the evidence.',
     result:
       "Offline evals, 92 cases (62 reference, 30 modelled on real events): on a local 9B model, approved fraud fell from 54% to 8% across iterations, and fraud approved without a human from 27% to 0%. Each failure becomes a new regression case.",
     resultDetail:
       "Claude Haiku 5.5, the deployed model, on the reference set: 92% accuracy vs 68%, 0% of fraud approved vs 8%, fewer cases escalated to a human (60% vs 76%), about $0.002 per review. Haiku: mean of 3 runs; local model: 1 run.",
-    stack: ["TypeScript", "PostgreSQL", "GCP"],
-  },
-  {
-    slug: "organizer-support-agent",
-    name: "Organizer Support Agent",
-    status: "coming-soon",
-    context: ticketing,
-    description:
-      "Answers event organizers' questions about sales, payouts and setup without human review, pulling live data from PostgreSQL and the payments API.",
-    stack: ["TypeScript", "Tool calling", "MCP", "PostgreSQL"],
+    stack: ["Node.js", "TypeScript", "Claude API", "GCP"],
   },
   {
     slug: "portfolio-agent",
@@ -148,7 +210,7 @@ export const agentProjects: AgentProject[] = [
     context: "This portfolio site",
     description:
       "Agent on my portfolio site that answers visitors' questions about my experience and projects in natural language. Also exposed as an MCP server so external agents can query it.",
-    stack: ["TypeScript", "Claude", "MCP"],
+    stack: ["TypeScript", "Next.js", "Claude", "MCP"],
     href: "#agent",
     // No `result` here, on purpose: the page adds the eval results line at
     // build time (src/lib/eval-results.ts), from the eval history a live run
@@ -202,19 +264,30 @@ export const experience: Role[] = [
   {
     slug: "coverwallet",
     hash: "a1f3c9e",
-    company: "CoverWallet",
+    company: "CoverWallet, an Aon company",
     role: "Senior Software Engineer",
     place: "Madrid / Remote",
     period: { from: 2019, to: null },
     description:
-      "Insurtech platform integrating external insurance carriers into a single commerce flow.",
+      "Joined before the Aon acquisition, when CoverWallet was a startup with about 30 engineers. Engineering is now around 200.",
     highlights: [
-      "Led multiple cross-team projects end to end, from architecture to production, in React, Node.js/TypeScript and Ruby on Rails.",
-      "Integrated third-party insurance carrier APIs into the core platform.",
-      "Introduced AI agents into the team's engineering workflow (code review, refactoring, docs) and set guidelines to use them well and avoid common agentic-coding pitfalls.",
-      "Mentored new hires and drove engineering standards.",
+      "Led the technical design of cross-team projects across the company's domains, writing the ADRs and working in the code of every team involved. Worked with the product team, proposing, shaping and prioritising new features.",
+      "Owned the agent portal, the single entry point where the company's insurance agents do all their work. It aggregates every domain (policies, quotes, accounts and more) behind one GraphQL API.",
+      "Proposed two architecture refactors in the core platform's backend services. The first was DDD + hexagonal architecture and the second CQRS. They enabled other teams to work on the codebase with the same patterns.",
+      "Improved the AI-assisted development workflow, built on skills I wrote myself and on well-known community patterns such as Matt Pocock's, standardising the same process across different teams.",
+      "Built the backend services and APIs behind the integrations with 20+ insurance carriers, with NestJS, GraphQL, PostgreSQL, MongoDB and Redis, including long-running workflows on Temporal.io with pauses, resumes and retries, and monitored them in production with Datadog and Sentry.",
     ],
-    stack: ["TypeScript", "Node.js", "React", "Ruby on Rails"],
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "GraphQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Temporal.io",
+      "React",
+    ],
   },
   {
     slug: "mgt-consulting",
@@ -224,10 +297,9 @@ export const experience: Role[] = [
     place: "Madrid",
     period: { from: 2016, to: 2019 },
     highlights: [
-      "Built REST APIs in Node.js and web/mobile apps (iOS/Android) for large international clients.",
-      "Delivered blockchain solutions on Hyperledger Fabric and Ethereum.",
+      "Built Node.js REST APIs, web and iOS/Android apps and blockchain solutions for enterprise clients.",
     ],
-    stack: ["Node.js", "REST", "iOS", "Android", "Hyperledger Fabric", "Ethereum"],
+    stack: ["Node.js", "REST", "iOS", "Android", "Blockchain"],
   },
   {
     slug: "indra",
@@ -235,9 +307,9 @@ export const experience: Role[] = [
     company: "Indra",
     role: "Software Developer",
     place: "A Coruña",
-    period: { from: 2015, to: 2016 },
+    period: { from: 2014, to: 2016 },
     highlights: [
-      "Java/Spring and Oracle PL/SQL for telecom clients; QA and hotfixes.",
+      "Developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.",
     ],
     stack: ["Java", "Spring", "Oracle PL/SQL"],
   },
@@ -245,59 +317,67 @@ export const experience: Role[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
+    key: "languages",
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "Python (working knowledge)"],
+  },
+  {
     key: "ai",
-    label: "AI / agents",
+    label: "AI",
     items: [
-      "Claude",
-      "Grok",
-      "Open-source models (cloud and local via Ollama)",
-      "Tool calling",
+      "Claude API",
+      "tool use",
       "MCP",
-      "Agent evals and monitoring",
+      "evals",
+      "LLM-as-judge",
+      "HITL (human-in-the-loop)",
+      "LangChain",
     ],
   },
   {
-    key: "languages",
-    label: "Languages",
-    items: ["TypeScript", "JavaScript", "Ruby"],
-  },
-  {
     key: "backend",
-    label: "Backend & data",
+    label: "Backend",
     items: [
       "Node.js",
       "NestJS",
       "Express",
-      "Next.js",
       "REST",
       "GraphQL",
       "PostgreSQL",
+      "Redis",
       "MongoDB",
+      "Temporal.io",
     ],
   },
   {
-    key: "infra",
-    label: "Infra",
-    items: ["Docker", "Kubernetes", "CircleCI", "Vercel", "Railway", "Neon", "GCP"],
-  },
-  {
-    key: "frontend",
-    label: "Frontend",
-    items: ["React", "React Native", "Angular"],
+    key: "other",
+    label: "Other",
+    items: [
+      "React",
+      "Next.js",
+      "Vitest",
+      "Playwright",
+      "Docker",
+      "GCP",
+      "Vercel",
+      "DDD",
+      "hexagonal architecture",
+      "CQRS",
+    ],
   },
 ];
 
 export const education: Education[] = [
   {
     title:
-      "Higher Technical Diplomas (CFGS) in Web Development, Multiplatform Development and Systems Administration",
+      "3 Higher Technician diplomas (EQF level 5, HND equivalent): Network and Systems Administration, Cross-Platform Development, Web Development",
     school: "CIFP Rodolfo Ucha Piñeiro",
-    place: "A Coruña",
+    place: "A Coruña (Spain)",
     period: { from: 2010, to: 2015 },
   },
 ];
 
 export const languages: SpokenLanguage[] = [
-  { name: "Spanish", level: "Native" },
+  { name: "Spanish", level: "native" },
   { name: "English", level: "C1" },
 ];

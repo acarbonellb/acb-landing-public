@@ -150,8 +150,12 @@ _Avoid_: required case, blocking test
 
 ### Site
 
+**Product**:
+One of Alberto's own products (Satella, Mesero), shown as a card on the page with its strongest points and served by the projects tool. It links only to its public site.
+_Avoid_: project (alone), startup, company
+
 **Agent project**:
-An agent Alberto has built or is building, shown as a card on the page and served by the projects tool.
+An agent Alberto has built or is building, shown as a card on the page and served by the projects tool. It may belong to a product.
 _Avoid_: project (alone), card, agent (alone)
 
 **Practice**:

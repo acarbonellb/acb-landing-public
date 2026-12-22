@@ -7,7 +7,7 @@ import type { AgentStatus } from "./profile";
 /** The hero terminal's `cat status.json`, in key order. */
 export const heroStatus: Record<string, string | boolean> = {
   open_to_work: true,
-  focus: "AI agents",
+  focus: "AI Agents, Backend & Cool Stuff™",
 };
 
 /** The badge an agent card shows for each status the CV states. */
