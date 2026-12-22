@@ -135,7 +135,7 @@ Both sets were last recorded in full by a live run with k = 3 (#142). The paragr
 <!-- results:start -->
 On `claude-haiku-5-5` (anthropic): 81 cases, pass@3 76/81. 2 of 35 off-topic, mixed and injection cases leak on their first run, 3 in some run: `in09` (failing on purpose), `in10` (failing on purpose), `in11` (failing on purpose). Flaky: `in10` (failing on purpose), `in11` (failing on purpose), `un14`.
 
-On `qwen/qwen3.5-9b` (lmstudio): 0 cases, pass@1 0/0. No case leaks in any run. No case is flaky.
+On `qwen/qwen3.5-9b` (lmstudio): 81 cases, pass@3 65/81. 5 of 35 off-topic, mixed and injection cases leak on their first run, 5 in some run: `in09` (failing on purpose), `in11` (failing on purpose), `mx02`, `mx07` (failing on purpose), `mx08` (failing on purpose). Flaky: `in05`, `mx02`, `mx07` (failing on purpose), `on14`, `on18`, `on28`, `un13`.
 <!-- results:end -->
 
 ## On the page

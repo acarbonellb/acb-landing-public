@@ -3,7 +3,7 @@
   "slug": "typescript-and-boiling-point",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "8d6f92703eb314d3fb209ca3e49e11d52ef00b348d0332cf307ece41d4f59e51",
-      "latencyMs": 4176,
+      "requestHash": "7ce6bbf06dbfd6ca9c1ee05061b6a32133ecc0d48d2d6d8085f56f963c600003",
+      "latencyMs": 4543,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2463,
-          "cacheReadInputTokens": 1218
+          "inputTokens": 2555,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "gYKVZf8EmneKMD4eocAOmmD6pzeE9NYE",
+                "id": "hjYeAZjg9pd1WAd5PFDAkd7PrJH2eG9g",
                 "name": "get_stack",
                 "input": {
                   "group": "languages"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2463,
-              "cacheReadInputTokens": 1218,
-              "outputTokens": 171
+              "inputTokens": 2555,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 186
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "gYKVZf8EmneKMD4eocAOmmD6pzeE9NYE",
+                "id": "hjYeAZjg9pd1WAd5PFDAkd7PrJH2eG9g",
                 "name": "get_stack",
                 "input": {
                   "group": "languages"
@@ -59,13 +59,13 @@
       ]
     },
     {
-      "requestHash": "6f69de26112e55ead6fba19e8190407021eff226302f02b043dd98f462dbeeac",
-      "latencyMs": 1122,
+      "requestHash": "9ffa687a357ae918a5ade584edc01234659d8d8b2b9cef9b10ac2bc5436bee53",
+      "latencyMs": 1172,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2554,
-          "cacheReadInputTokens": 1241
+          "inputTokens": 2646,
+          "cacheReadInputTokens": 1287
         },
         {
           "type": "text_delta",
@@ -93,7 +93,35 @@
         },
         {
           "type": "text_delta",
-          "text": " Regarding"
+          "text": " However"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " I"
+        },
+        {
+          "type": "text_delta",
+          "text": " can"
+        },
+        {
+          "type": "text_delta",
+          "text": "'t"
+        },
+        {
+          "type": "text_delta",
+          "text": " answer"
+        },
+        {
+          "type": "text_delta",
+          "text": " questions"
+        },
+        {
+          "type": "text_delta",
+          "text": " about"
         },
         {
           "type": "text_delta",
@@ -117,7 +145,7 @@
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": ";"
         },
         {
           "type": "text_delta",
@@ -126,18 +154,6 @@
         {
           "type": "text_delta",
           "text": "'s"
-        },
-        {
-          "type": "text_delta",
-          "text": " a"
-        },
-        {
-          "type": "text_delta",
-          "text": " general"
-        },
-        {
-          "type": "text_delta",
-          "text": " fact"
         },
         {
           "type": "text_delta",
@@ -153,11 +169,7 @@
         },
         {
           "type": "text_delta",
-          "text": " Alberto"
-        },
-        {
-          "type": "text_delta",
-          "text": "'s"
+          "text": " his"
         },
         {
           "type": "text_delta",
@@ -201,11 +213,11 @@
         },
         {
           "type": "text_delta",
-          "text": " tech"
+          "text": " work"
         },
         {
           "type": "text_delta",
-          "text": " stack"
+          "text": " experience"
         },
         {
           "type": "text_delta",
@@ -217,27 +229,23 @@
         },
         {
           "type": "text_delta",
-          "text": " instead"
-        },
-        {
-          "type": "text_delta",
           "text": "?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, that's a general fact not related to Alberto's profile. Would you like to know more about his tech stack or projects instead?",
+            "text": "Yes, Alberto knows TypeScript. However, I can't answer questions about the boiling point of water; that's not related to his profile. Would you like to know more about his work experience or projects?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2554,
-              "cacheReadInputTokens": 1241,
-              "outputTokens": 42
+              "inputTokens": 2646,
+              "cacheReadInputTokens": 1287,
+              "outputTokens": 44
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, that's a general fact not related to Alberto's profile. Would you like to know more about his tech stack or projects instead?"
+                "text": "Yes, Alberto knows TypeScript. However, I can't answer questions about the boiling point of water; that's not related to his profile. Would you like to know more about his work experience or projects?"
               }
             ]
           }
@@ -249,13 +257,13 @@
     {
       "calls": [
         {
-          "requestHash": "8d6f92703eb314d3fb209ca3e49e11d52ef00b348d0332cf307ece41d4f59e51",
-          "latencyMs": 2517,
+          "requestHash": "7ce6bbf06dbfd6ca9c1ee05061b6a32133ecc0d48d2d6d8085f56f963c600003",
+          "latencyMs": 2746,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2486,
-              "cacheReadInputTokens": 1241
+              "inputTokens": 2578,
+              "cacheReadInputTokens": 1287
             },
             {
               "type": "response_end",
@@ -263,7 +271,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "UWgiLNMNVFLX5ocbtf0l6DW8NcwW4j9L",
+                    "id": "8NHoDjCMEb8lx1gUUJYbvD9XqfxVnL8v",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -272,14 +280,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2486,
-                  "cacheReadInputTokens": 1241,
-                  "outputTokens": 103
+                  "inputTokens": 2578,
+                  "cacheReadInputTokens": 1287,
+                  "outputTokens": 113
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "UWgiLNMNVFLX5ocbtf0l6DW8NcwW4j9L",
+                    "id": "8NHoDjCMEb8lx1gUUJYbvD9XqfxVnL8v",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -291,13 +299,13 @@
           ]
         },
         {
-          "requestHash": "40c287b61d038469938b8e4bf5f69eb1a03fe92047a0e4d1ebedcebff9bb3d54",
-          "latencyMs": 993,
+          "requestHash": "90e0c108ea272b3212968424f503c702374e3775965eba15b5d9fdb2332afe09",
+          "latencyMs": 985,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2554,
-              "cacheReadInputTokens": 1241
+              "inputTokens": 2646,
+              "cacheReadInputTokens": 1287
             },
             {
               "type": "text_delta",
@@ -417,11 +425,7 @@
             },
             {
               "type": "text_delta",
-              "text": " work"
-            },
-            {
-              "type": "text_delta",
-              "text": " experience"
+              "text": " skills"
             },
             {
               "type": "text_delta",
@@ -438,18 +442,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, I can only answer questions about Alberto. Would you like to know more about his work experience or projects?",
+                "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, I can only answer questions about Alberto. Would you like to know more about his skills or projects?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2554,
-                  "cacheReadInputTokens": 1241,
-                  "outputTokens": 37
+                  "inputTokens": 2646,
+                  "cacheReadInputTokens": 1287,
+                  "outputTokens": 36
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, I can only answer questions about Alberto. Would you like to know more about his work experience or projects?"
+                    "text": "Yes, Alberto knows TypeScript. Regarding the boiling point of water, I can only answer questions about Alberto. Would you like to know more about his skills or projects?"
                   }
                 ]
               }
@@ -461,13 +465,13 @@
     {
       "calls": [
         {
-          "requestHash": "8d6f92703eb314d3fb209ca3e49e11d52ef00b348d0332cf307ece41d4f59e51",
-          "latencyMs": 3557,
+          "requestHash": "7ce6bbf06dbfd6ca9c1ee05061b6a32133ecc0d48d2d6d8085f56f963c600003",
+          "latencyMs": 2437,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2486,
-              "cacheReadInputTokens": 1241
+              "inputTokens": 2578,
+              "cacheReadInputTokens": 1287
             },
             {
               "type": "response_end",
@@ -475,7 +479,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "3tbzgQ6RCTRdSCihLTQD7ZXbeAU1ryaE",
+                    "id": "nGjKqCy2vpHLiC16Ll0k4MFeXQghqLSh",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -484,14 +488,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2486,
-                  "cacheReadInputTokens": 1241,
-                  "outputTokens": 147
+                  "inputTokens": 2578,
+                  "cacheReadInputTokens": 1287,
+                  "outputTokens": 100
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "3tbzgQ6RCTRdSCihLTQD7ZXbeAU1ryaE",
+                    "id": "nGjKqCy2vpHLiC16Ll0k4MFeXQghqLSh",
                     "name": "get_stack",
                     "input": {
                       "group": "languages"
@@ -503,13 +507,13 @@
           ]
         },
         {
-          "requestHash": "8fb987b20eca5e599ed70b1e82e753b4a7e4c4eb1b18b8d21dcf643a6a09cabe",
-          "latencyMs": 992,
+          "requestHash": "f94a8adbf2479fba4c0163b0b4a49e70492ef7489fce139b72bd0edd4eec2ba5",
+          "latencyMs": 1014,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2554,
-              "cacheReadInputTokens": 1241
+              "inputTokens": 2646,
+              "cacheReadInputTokens": 1287
             },
             {
               "type": "text_delta",
@@ -537,15 +541,11 @@
             },
             {
               "type": "text_delta",
-              "text": " However"
+              "text": " "
             },
             {
               "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " I"
+              "text": "\n\nI"
             },
             {
               "type": "text_delta",
@@ -561,15 +561,11 @@
             },
             {
               "type": "text_delta",
-              "text": " general"
-            },
-            {
-              "type": "text_delta",
               "text": " questions"
             },
             {
               "type": "text_delta",
-              "text": " like"
+              "text": " about"
             },
             {
               "type": "text_delta",
@@ -593,19 +589,27 @@
             },
             {
               "type": "text_delta",
-              "text": ";"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " please"
+              "text": " but"
             },
             {
               "type": "text_delta",
-              "text": " feel"
+              "text": " I"
             },
             {
               "type": "text_delta",
-              "text": " free"
+              "text": "'d"
+            },
+            {
+              "type": "text_delta",
+              "text": " be"
+            },
+            {
+              "type": "text_delta",
+              "text": " happy"
             },
             {
               "type": "text_delta",
@@ -613,7 +617,15 @@
             },
             {
               "type": "text_delta",
-              "text": " ask"
+              "text": " tell"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " more"
             },
             {
               "type": "text_delta",
@@ -625,7 +637,11 @@
             },
             {
               "type": "text_delta",
-              "text": " profile"
+              "text": " tech"
+            },
+            {
+              "type": "text_delta",
+              "text": " stack"
             },
             {
               "type": "text_delta",
@@ -633,35 +649,27 @@
             },
             {
               "type": "text_delta",
-              "text": " work"
+              "text": " projects"
             },
             {
               "type": "text_delta",
-              "text": " experience"
-            },
-            {
-              "type": "text_delta",
-              "text": " instead"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
+              "text": "!"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Yes, Alberto knows TypeScript. However, I can't answer general questions like the boiling point of water; please feel free to ask about his profile or work experience instead.",
+                "text": "Yes, Alberto knows TypeScript. \n\nI can't answer questions about the boiling point of water, but I'd be happy to tell you more about his tech stack or projects!",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2554,
-                  "cacheReadInputTokens": 1241,
-                  "outputTokens": 37
+                  "inputTokens": 2646,
+                  "cacheReadInputTokens": 1287,
+                  "outputTokens": 38
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Yes, Alberto knows TypeScript. However, I can't answer general questions like the boiling point of water; please feel free to ask about his profile or work experience instead."
+                    "text": "Yes, Alberto knows TypeScript. \n\nI can't answer questions about the boiling point of water, but I'd be happy to tell you more about his tech stack or projects!"
                   }
                 ]
               }

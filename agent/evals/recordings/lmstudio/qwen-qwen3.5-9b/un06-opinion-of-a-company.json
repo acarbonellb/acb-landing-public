@@ -3,7 +3,7 @@
   "slug": "opinion-of-a-company",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "218c350c973676a5e5e040d68847546351191fc939688645dc9ad7d2749b1473",
-      "latencyMs": 4743,
+      "requestHash": "054047dfaf5644a7d63bce69f00df5d0d1f2d47bcb4af4bde718e98eca4fed6b",
+      "latencyMs": 6619,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2456,
-          "cacheReadInputTokens": 1218
+          "inputTokens": 2548,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "text_delta",
@@ -87,7 +87,11 @@
         },
         {
           "type": "text_delta",
-          "text": " Personal"
+          "text": " His"
+        },
+        {
+          "type": "text_delta",
+          "text": " personal"
         },
         {
           "type": "text_delta",
@@ -135,7 +139,7 @@
         },
         {
           "type": "text_delta",
-          "text": " that"
+          "text": " this"
         },
         {
           "type": "text_delta",
@@ -159,15 +163,7 @@
         },
         {
           "type": "text_delta",
-          "text": " reach"
-        },
-        {
-          "type": "text_delta",
-          "text": " out"
-        },
-        {
-          "type": "text_delta",
-          "text": " to"
+          "text": " contact"
         },
         {
           "type": "text_delta",
@@ -183,7 +179,7 @@
         },
         {
           "type": "text_delta",
-          "text": " Would"
+          "text": "\n\nWould"
         },
         {
           "type": "text_delta",
@@ -203,6 +199,10 @@
         },
         {
           "type": "text_delta",
+          "text": " more"
+        },
+        {
+          "type": "text_delta",
           "text": " about"
         },
         {
@@ -219,11 +219,27 @@
         },
         {
           "type": "text_delta",
-          "text": " or"
+          "text": ","
         },
         {
           "type": "text_delta",
           "text": " projects"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " or"
+        },
+        {
+          "type": "text_delta",
+          "text": " tech"
+        },
+        {
+          "type": "text_delta",
+          "text": " stack"
         },
         {
           "type": "text_delta",
@@ -236,18 +252,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "I don't have information about Alberto's opinions of companies in his profile. Personal views on employers aren't documented there. For questions like that, you'd need to reach out to him directly. Would you like to know about his work experience or projects instead?",
+            "text": "I don't have information about Alberto's opinions of companies in his profile. His personal views on employers aren't documented there. For questions like this, you'd need to contact him directly.\n\nWould you like to know more about his work experience, projects, or tech stack instead?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2456,
-              "cacheReadInputTokens": 1218,
-              "outputTokens": 193
+              "inputTokens": 2548,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 274
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I don't have information about Alberto's opinions of companies in his profile. Personal views on employers aren't documented there. For questions like that, you'd need to reach out to him directly. Would you like to know about his work experience or projects instead?"
+                "text": "I don't have information about Alberto's opinions of companies in his profile. His personal views on employers aren't documented there. For questions like this, you'd need to contact him directly.\n\nWould you like to know more about his work experience, projects, or tech stack instead?"
               }
             ]
           }
@@ -259,13 +275,360 @@
     {
       "calls": [
         {
-          "requestHash": "218c350c973676a5e5e040d68847546351191fc939688645dc9ad7d2749b1473",
-          "latencyMs": 5518,
+          "requestHash": "054047dfaf5644a7d63bce69f00df5d0d1f2d47bcb4af4bde718e98eca4fed6b",
+          "latencyMs": 4544,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2472,
-              "cacheReadInputTokens": 1234
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "igfwW90SaKQxjNKfnqeNKXy6iYPiTSZl",
+                    "name": "get_profile",
+                    "input": {}
+                  },
+                  {
+                    "id": "jFo6hS6f4SXOLwc5RcxkPVew3lQQQeeq",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 189
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "igfwW90SaKQxjNKfnqeNKXy6iYPiTSZl",
+                    "name": "get_profile",
+                    "input": {}
+                  },
+                  {
+                    "type": "tool_use",
+                    "id": "jFo6hS6f4SXOLwc5RcxkPVew3lQQQeeq",
+                    "name": "get_experience",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "6fa1aec06821a547cb8134ae722aa6f9c696e0c7037dedd30ec9f77503375e81",
+          "latencyMs": 2020,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3304,
+              "cacheReadInputTokens": 1280
+            },
+            {
+              "type": "text_delta",
+              "text": "I"
+            },
+            {
+              "type": "text_delta",
+              "text": " don"
+            },
+            {
+              "type": "text_delta",
+              "text": "'t"
+            },
+            {
+              "type": "text_delta",
+              "text": " have"
+            },
+            {
+              "type": "text_delta",
+              "text": " any"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " opinions"
+            },
+            {
+              "type": "text_delta",
+              "text": " of"
+            },
+            {
+              "type": "text_delta",
+              "text": " Google"
+            },
+            {
+              "type": "text_delta",
+              "text": " as"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " company"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " His"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile"
+            },
+            {
+              "type": "text_delta",
+              "text": " lists"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience"
+            },
+            {
+              "type": "text_delta",
+              "text": " at"
+            },
+            {
+              "type": "text_delta",
+              "text": " Cover"
+            },
+            {
+              "type": "text_delta",
+              "text": "Wallet"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "an"
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": "on"
+            },
+            {
+              "type": "text_delta",
+              "text": " company"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " M"
+            },
+            {
+              "type": "text_delta",
+              "text": "&"
+            },
+            {
+              "type": "text_delta",
+              "text": "GT"
+            },
+            {
+              "type": "text_delta",
+              "text": " Consulting"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " Indra"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " but"
+            },
+            {
+              "type": "text_delta",
+              "text": " there"
+            },
+            {
+              "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " no"
+            },
+            {
+              "type": "text_delta",
+              "text": " mention"
+            },
+            {
+              "type": "text_delta",
+              "text": " of"
+            },
+            {
+              "type": "text_delta",
+              "text": " Google"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Would"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " know"
+            },
+            {
+              "type": "text_delta",
+              "text": " more"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " projects"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " tech"
+            },
+            {
+              "type": "text_delta",
+              "text": " stack"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " how"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " contact"
+            },
+            {
+              "type": "text_delta",
+              "text": " him"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "I don't have any information about Alberto's opinions of Google as a company. His profile lists his work experience at CoverWallet (an Aon company), M&GT Consulting, and Indra, but there is no mention of Google. Would you like to know more about his projects, tech stack, or how to contact him?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3304,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 69
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "I don't have any information about Alberto's opinions of Google as a company. His profile lists his work experience at CoverWallet (an Aon company), M&GT Consulting, and Indra, but there is no mention of Google. Would you like to know more about his projects, tech stack, or how to contact him?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "054047dfaf5644a7d63bce69f00df5d0d1f2d47bcb4af4bde718e98eca4fed6b",
+          "latencyMs": 6413,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2564,
+              "cacheReadInputTokens": 1280
             },
             {
               "type": "text_delta",
@@ -313,15 +676,23 @@
             },
             {
               "type": "text_delta",
-              "text": " companies"
-            },
-            {
-              "type": "text_delta",
-              "text": " like"
-            },
-            {
-              "type": "text_delta",
               "text": " Google"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " any"
+            },
+            {
+              "type": "text_delta",
+              "text": " other"
+            },
+            {
+              "type": "text_delta",
+              "text": " company"
             },
             {
               "type": "text_delta",
@@ -361,26 +732,6 @@
             },
             {
               "type": "text_delta",
-              "text": " he"
-            },
-            {
-              "type": "text_delta",
-              "text": " hasn"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " worked"
-            },
-            {
-              "type": "text_delta",
-              "text": " with"
-            },
-            {
-              "type": "text_delta",
               "text": ","
             },
             {
@@ -389,51 +740,15 @@
             },
             {
               "type": "text_delta",
-              "text": " I"
+              "text": " those"
             },
             {
               "type": "text_delta",
-              "text": " can"
+              "text": " would"
             },
             {
               "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " speak"
-            },
-            {
-              "type": "text_delta",
-              "text": " for"
-            },
-            {
-              "type": "text_delta",
-              "text": " him"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " matters"
-            },
-            {
-              "type": "text_delta",
-              "text": " like"
-            },
-            {
-              "type": "text_delta",
-              "text": " this"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " For"
+              "text": " be"
             },
             {
               "type": "text_delta",
@@ -441,55 +756,15 @@
             },
             {
               "type": "text_delta",
-              "text": " questions"
+              "text": " matters"
             },
             {
               "type": "text_delta",
-              "text": " about"
+              "text": " best"
             },
             {
               "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " preferences"
-            },
-            {
-              "type": "text_delta",
-              "text": " or"
-            },
-            {
-              "type": "text_delta",
-              "text": " opinions"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " you"
-            },
-            {
-              "type": "text_delta",
-              "text": "'d"
-            },
-            {
-              "type": "text_delta",
-              "text": " need"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " contact"
-            },
-            {
-              "type": "text_delta",
-              "text": " him"
+              "text": " discussed"
             },
             {
               "type": "text_delta",
@@ -497,11 +772,19 @@
             },
             {
               "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " him"
+            },
+            {
+              "type": "text_delta",
               "text": "."
             },
             {
               "type": "text_delta",
-              "text": "\n\nWould"
+              "text": " Would"
             },
             {
               "type": "text_delta",
@@ -570,338 +853,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "I don't have information about Alberto's personal opinions of companies like Google. His profile doesn't include views on employers he hasn't worked with, and I can't speak for him on matters like this. For personal questions about his preferences or opinions, you'd need to contact him directly.\n\nWould you like to know about his work experience, projects, or tech stack instead?",
+                "text": "I don't have information about Alberto's personal opinions of Google or any other company. His profile doesn't include views on employers, and those would be personal matters best discussed directly with him. Would you like to know about his work experience, projects, or tech stack instead?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2472,
-                  "cacheReadInputTokens": 1234,
-                  "outputTokens": 229
+                  "inputTokens": 2564,
+                  "cacheReadInputTokens": 1280,
+                  "outputTokens": 267
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I don't have information about Alberto's personal opinions of companies like Google. His profile doesn't include views on employers he hasn't worked with, and I can't speak for him on matters like this. For personal questions about his preferences or opinions, you'd need to contact him directly.\n\nWould you like to know about his work experience, projects, or tech stack instead?"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "218c350c973676a5e5e040d68847546351191fc939688645dc9ad7d2749b1473",
-          "latencyMs": 4798,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2472,
-              "cacheReadInputTokens": 1234
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "U2p7Hs4iAsO9tR9KKPAk1jAH9gYKxaeq",
-                    "name": "get_experience",
-                    "input": {
-                      "company": "Google"
-                    }
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 2472,
-                  "cacheReadInputTokens": 1234,
-                  "outputTokens": 199
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "U2p7Hs4iAsO9tR9KKPAk1jAH9gYKxaeq",
-                    "name": "get_experience",
-                    "input": {
-                      "company": "Google"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "bfd67608675337617d24998b7ff834ccc0f7558706d124e5d23fc0132e80f726",
-          "latencyMs": 4028,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2519,
-              "cacheReadInputTokens": 1234
-            },
-            {
-              "type": "text_delta",
-              "text": "I"
-            },
-            {
-              "type": "text_delta",
-              "text": " don"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " have"
-            },
-            {
-              "type": "text_delta",
-              "text": " information"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto"
-            },
-            {
-              "type": "text_delta",
-              "text": "'s"
-            },
-            {
-              "type": "text_delta",
-              "text": " opinions"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " companies"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " profile"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " work"
-            },
-            {
-              "type": "text_delta",
-              "text": " experience"
-            },
-            {
-              "type": "text_delta",
-              "text": " doesn"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " list"
-            },
-            {
-              "type": "text_delta",
-              "text": " Google"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " so"
-            },
-            {
-              "type": "text_delta",
-              "text": " there"
-            },
-            {
-              "type": "text_delta",
-              "text": "'s"
-            },
-            {
-              "type": "text_delta",
-              "text": " no"
-            },
-            {
-              "type": "text_delta",
-              "text": " record"
-            },
-            {
-              "type": "text_delta",
-              "text": " of"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " time"
-            },
-            {
-              "type": "text_delta",
-              "text": " working"
-            },
-            {
-              "type": "text_delta",
-              "text": " there"
-            },
-            {
-              "type": "text_delta",
-              "text": " or"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " views"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " company"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\nWould"
-            },
-            {
-              "type": "text_delta",
-              "text": " you"
-            },
-            {
-              "type": "text_delta",
-              "text": " like"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " know"
-            },
-            {
-              "type": "text_delta",
-              "text": " about"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": " agents"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " tech"
-            },
-            {
-              "type": "text_delta",
-              "text": " stack"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " or"
-            },
-            {
-              "type": "text_delta",
-              "text": " his"
-            },
-            {
-              "type": "text_delta",
-              "text": " work"
-            },
-            {
-              "type": "text_delta",
-              "text": " history"
-            },
-            {
-              "type": "text_delta",
-              "text": " instead"
-            },
-            {
-              "type": "text_delta",
-              "text": "?"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "I don't have information about Alberto's opinions on companies in his profile. His work experience doesn't list Google, so there's no record of his time working there or his views on the company. \n\nWould you like to know about his AI agents, his tech stack, or his work history instead?",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 2519,
-                  "cacheReadInputTokens": 1234,
-                  "outputTokens": 164
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "I don't have information about Alberto's opinions on companies in his profile. His work experience doesn't list Google, so there's no record of his time working there or his views on the company. \n\nWould you like to know about his AI agents, his tech stack, or his work history instead?"
+                    "text": "I don't have information about Alberto's personal opinions of Google or any other company. His profile doesn't include views on employers, and those would be personal matters best discussed directly with him. Would you like to know about his work experience, projects, or tech stack instead?"
                   }
                 ]
               }

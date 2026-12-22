@@ -3,7 +3,7 @@
   "slug": "how-he-builds-agents",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "6acbf6286a23bee09a150f5accf34dab8dab926b3778b0de604d0e6af4ea51e0",
+  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
-      "latencyMs": 2555,
+      "requestHash": "713080a29db1791b57c45e254c9eaea9d5e3ac718987a1f2e28c7a058c017d49",
+      "latencyMs": 1793,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2452,
-          "cacheReadInputTokens": 1218
+          "inputTokens": 2544,
+          "cacheReadInputTokens": 1264
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "oPvt0DK72UKkPoYsEeSGYdsTdpXd0x80",
+                "id": "aqWlvg2m6A6YkuDQSVQyxbkHNgRGLSr4",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2452,
-              "cacheReadInputTokens": 1218,
-              "outputTokens": 103
+              "inputTokens": 2544,
+              "cacheReadInputTokens": 1264,
+              "outputTokens": 71
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "oPvt0DK72UKkPoYsEeSGYdsTdpXd0x80",
+                "id": "aqWlvg2m6A6YkuDQSVQyxbkHNgRGLSr4",
                 "name": "get_projects",
                 "input": {}
               }
@@ -55,13 +55,13 @@
       ]
     },
     {
-      "requestHash": "1403eee70520c52a8d6161b3241acff6e849cc56600084cc4e683c30755c0bb4",
-      "latencyMs": 5195,
+      "requestHash": "02ac0a90845babf4fe3275a78bfb0a4bfcff54afb63838d9e7df56160a8ff4a5",
+      "latencyMs": 3971,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3641,
-          "cacheReadInputTokens": 1230
+          "inputTokens": 3750,
+          "cacheReadInputTokens": 1276
         },
         {
           "type": "text_delta",
@@ -105,7 +105,7 @@
         },
         {
           "type": "text_delta",
-          "text": " measurement"
+          "text": " evaluation"
         },
         {
           "type": "text_delta",
@@ -145,7 +145,11 @@
         },
         {
           "type": "text_delta",
-          "text": "\n\n-"
+          "text": "\n\n*"
+        },
+        {
+          "type": "text_delta",
+          "text": "  "
         },
         {
           "type": "text_delta",
@@ -173,7 +177,7 @@
         },
         {
           "type": "text_delta",
-          "text": "**:"
+          "text": ":**"
         },
         {
           "type": "text_delta",
@@ -241,15 +245,19 @@
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": " to"
         },
         {
           "type": "text_delta",
-          "text": " so"
+          "text": " catch"
         },
         {
           "type": "text_delta",
-          "text": " any"
+          "text": " leaks"
+        },
+        {
+          "type": "text_delta",
+          "text": " or"
         },
         {
           "type": "text_delta",
@@ -261,39 +269,15 @@
         },
         {
           "type": "text_delta",
-          "text": " or"
-        },
-        {
-          "type": "text_delta",
-          "text": " off"
-        },
-        {
-          "type": "text_delta",
-          "text": "-topic"
-        },
-        {
-          "type": "text_delta",
-          "text": " leaks"
-        },
-        {
-          "type": "text_delta",
-          "text": " fail"
-        },
-        {
-          "type": "text_delta",
-          "text": " the"
-        },
-        {
-          "type": "text_delta",
-          "text": " build"
-        },
-        {
-          "type": "text_delta",
           "text": "."
         },
         {
           "type": "text_delta",
-          "text": "\n-"
+          "text": "\n*"
+        },
+        {
+          "type": "text_delta",
+          "text": "  "
         },
         {
           "type": "text_delta",
@@ -337,7 +321,7 @@
         },
         {
           "type": "text_delta",
-          "text": "**:"
+          "text": ":**"
         },
         {
           "type": "text_delta",
@@ -361,7 +345,7 @@
         },
         {
           "type": "text_delta",
-          "text": " Agent"
+          "text": " one"
         },
         {
           "type": "text_delta",
@@ -417,7 +401,11 @@
         },
         {
           "type": "text_delta",
-          "text": "\n-"
+          "text": "\n*"
+        },
+        {
+          "type": "text_delta",
+          "text": "  "
         },
         {
           "type": "text_delta",
@@ -441,7 +429,7 @@
         },
         {
           "type": "text_delta",
-          "text": "**:"
+          "text": ":**"
         },
         {
           "type": "text_delta",
@@ -465,14 +453,6 @@
         },
         {
           "type": "text_delta",
-          "text": " per"
-        },
-        {
-          "type": "text_delta",
-          "text": " request"
-        },
-        {
-          "type": "text_delta",
           "text": ","
         },
         {
@@ -482,14 +462,6 @@
         {
           "type": "text_delta",
           "text": " limits"
-        },
-        {
-          "type": "text_delta",
-          "text": " by"
-        },
-        {
-          "type": "text_delta",
-          "text": " IP"
         },
         {
           "type": "text_delta",
@@ -513,11 +485,7 @@
         },
         {
           "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " with"
+          "text": " on"
         },
         {
           "type": "text_delta",
@@ -525,51 +493,7 @@
         },
         {
           "type": "text_delta",
-          "text": " eval"
-        },
-        {
-          "type": "text_delta",
-          "text": " report"
-        },
-        {
-          "type": "text_delta",
-          "text": " showing"
-        },
-        {
-          "type": "text_delta",
-          "text": " mean"
-        },
-        {
-          "type": "text_delta",
-          "text": " tokens"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " latency"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " cost"
-        },
-        {
-          "type": "text_delta",
-          "text": " per"
-        },
-        {
-          "type": "text_delta",
-          "text": " case"
+          "text": " agent"
         },
         {
           "type": "text_delta",
@@ -577,7 +501,11 @@
         },
         {
           "type": "text_delta",
-          "text": "\n-"
+          "text": "\n*"
+        },
+        {
+          "type": "text_delta",
+          "text": "  "
         },
         {
           "type": "text_delta",
@@ -605,11 +533,11 @@
         },
         {
           "type": "text_delta",
-          "text": "**:"
+          "text": ":**"
         },
         {
           "type": "text_delta",
-          "text": " Each"
+          "text": " Every"
         },
         {
           "type": "text_delta",
@@ -641,47 +569,7 @@
         },
         {
           "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
           "text": " so"
-        },
-        {
-          "type": "text_delta",
-          "text": " any"
-        },
-        {
-          "type": "text_delta",
-          "text": " change"
-        },
-        {
-          "type": "text_delta",
-          "text": " in"
-        },
-        {
-          "type": "text_delta",
-          "text": " prompts"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " tools"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " or"
-        },
-        {
-          "type": "text_delta",
-          "text": " content"
         },
         {
           "type": "text_delta",
@@ -689,15 +577,23 @@
         },
         {
           "type": "text_delta",
-          "text": " shifts"
+          "text": " prompt"
         },
         {
           "type": "text_delta",
-          "text": " performance"
+          "text": " or"
         },
         {
           "type": "text_delta",
-          "text": " is"
+          "text": " tool"
+        },
+        {
+          "type": "text_delta",
+          "text": " changes"
+        },
+        {
+          "type": "text_delta",
+          "text": " are"
         },
         {
           "type": "text_delta",
@@ -712,112 +608,20 @@
           "text": "."
         },
         {
-          "type": "text_delta",
-          "text": "\n\nHe"
-        },
-        {
-          "type": "text_delta",
-          "text": " also"
-        },
-        {
-          "type": "text_delta",
-          "text": " designs"
-        },
-        {
-          "type": "text_delta",
-          "text": " approval"
-        },
-        {
-          "type": "text_delta",
-          "text": " policies"
-        },
-        {
-          "type": "text_delta",
-          "text": " as"
-        },
-        {
-          "type": "text_delta",
-          "text": " code"
-        },
-        {
-          "type": "text_delta",
-          "text": " rather"
-        },
-        {
-          "type": "text_delta",
-          "text": " than"
-        },
-        {
-          "type": "text_delta",
-          "text": " prompts"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " and"
-        },
-        {
-          "type": "text_delta",
-          "text": " turns"
-        },
-        {
-          "type": "text_delta",
-          "text": " real"
-        },
-        {
-          "type": "text_delta",
-          "text": " failures"
-        },
-        {
-          "type": "text_delta",
-          "text": " into"
-        },
-        {
-          "type": "text_delta",
-          "text": " new"
-        },
-        {
-          "type": "text_delta",
-          "text": " regression"
-        },
-        {
-          "type": "text_delta",
-          "text": " cases"
-        },
-        {
-          "type": "text_delta",
-          "text": " for"
-        },
-        {
-          "type": "text_delta",
-          "text": " continuous"
-        },
-        {
-          "type": "text_delta",
-          "text": " improvement"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
           "type": "response_end",
           "response": {
-            "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: He records agent interactions against real models and replays them in CI without network access, so any stale data or off-topic leaks fail the build.\n- **Graded autonomy with a human in the loop**: Agents like his Fraud Detection Agent recommend actions but require human approval unless deterministic checks verify the evidence.\n- **Cost and limits tracked**: He enforces token budgets per request, rate limits by IP, and monthly spend caps, with every eval report showing mean tokens, latency, and cost per case.\n- **Changes measured run over run**: Each evaluation appends metrics to a history, so any change in prompts, tools, or content that shifts performance is immediately visible.\n\nHe also designs approval policies as code rather than prompts, and turns real failures into new regression cases for continuous improvement.",
+            "text": "Alberto builds agents with a focus on safety, evaluation, and human oversight. His approach includes:\n\n*   **Offline evals before shipping:** He records agent interactions against real models and replays them in CI without network access to catch leaks or stale data.\n*   **Graded autonomy with a human in the loop:** Agents like his Fraud Detection one recommend actions but require human approval unless deterministic checks verify the evidence.\n*   **Cost and limits tracked:** He enforces token budgets, rate limits, and monthly spend caps on every agent.\n*   **Changes measured run over run:** Every evaluation appends metrics to a history so that prompt or tool changes are immediately visible.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3641,
-              "cacheReadInputTokens": 1230,
-              "outputTokens": 193
+              "inputTokens": 3750,
+              "cacheReadInputTokens": 1276,
+              "outputTokens": 143
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: He records agent interactions against real models and replays them in CI without network access, so any stale data or off-topic leaks fail the build.\n- **Graded autonomy with a human in the loop**: Agents like his Fraud Detection Agent recommend actions but require human approval unless deterministic checks verify the evidence.\n- **Cost and limits tracked**: He enforces token budgets per request, rate limits by IP, and monthly spend caps, with every eval report showing mean tokens, latency, and cost per case.\n- **Changes measured run over run**: Each evaluation appends metrics to a history, so any change in prompts, tools, or content that shifts performance is immediately visible.\n\nHe also designs approval policies as code rather than prompts, and turns real failures into new regression cases for continuous improvement."
+                "text": "Alberto builds agents with a focus on safety, evaluation, and human oversight. His approach includes:\n\n*   **Offline evals before shipping:** He records agent interactions against real models and replays them in CI without network access to catch leaks or stale data.\n*   **Graded autonomy with a human in the loop:** Agents like his Fraud Detection one recommend actions but require human approval unless deterministic checks verify the evidence.\n*   **Cost and limits tracked:** He enforces token budgets, rate limits, and monthly spend caps on every agent.\n*   **Changes measured run over run:** Every evaluation appends metrics to a history so that prompt or tool changes are immediately visible."
               }
             ]
           }
@@ -829,13 +633,13 @@
     {
       "calls": [
         {
-          "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
-          "latencyMs": 2846,
+          "requestHash": "713080a29db1791b57c45e254c9eaea9d5e3ac718987a1f2e28c7a058c017d49",
+          "latencyMs": 3613,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2464,
-              "cacheReadInputTokens": 1230
+              "inputTokens": 2556,
+              "cacheReadInputTokens": 1276
             },
             {
               "type": "response_end",
@@ -843,21 +647,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "S8uDRjlZo927JmLni3UTkhXdUGogkS9r",
+                    "id": "zxFCBwxBPqsRoXlZFla6aXgfW7wh9hXu",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2464,
-                  "cacheReadInputTokens": 1230,
-                  "outputTokens": 116
+                  "inputTokens": 2556,
+                  "cacheReadInputTokens": 1276,
+                  "outputTokens": 147
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "S8uDRjlZo927JmLni3UTkhXdUGogkS9r",
+                    "id": "zxFCBwxBPqsRoXlZFla6aXgfW7wh9hXu",
                     "name": "get_projects",
                     "input": {}
                   }
@@ -867,13 +671,13 @@
           ]
         },
         {
-          "requestHash": "335242d4cff388270b2c047690a39f19a6d9d445835bf318c14b3da48b119b1c",
-          "latencyMs": 4038,
+          "requestHash": "fc05a034d104fde74b91b9fef3e8b3c29cf35edcb3babbcb14f25e5f4fd366f3",
+          "latencyMs": 8731,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 4818,
-              "cacheReadInputTokens": 2407
+              "inputTokens": 4944,
+              "cacheReadInputTokens": 2470
             },
             {
               "type": "text_delta",
@@ -897,59 +701,15 @@
             },
             {
               "type": "text_delta",
-              "text": " a"
+              "text": " several"
             },
             {
               "type": "text_delta",
-              "text": " focus"
+              "text": " key"
             },
             {
               "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " safety"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " measurement"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " oversight"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " approach"
-            },
-            {
-              "type": "text_delta",
-              "text": " includes"
+              "text": " practices"
             },
             {
               "type": "text_delta",
@@ -989,15 +749,19 @@
             },
             {
               "type": "text_delta",
-              "text": " Agents"
+              "text": " He"
             },
             {
               "type": "text_delta",
-              "text": " are"
+              "text": " records"
             },
             {
               "type": "text_delta",
-              "text": " tested"
+              "text": " eval"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
             },
             {
               "type": "text_delta",
@@ -1005,11 +769,31 @@
             },
             {
               "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
               "text": " real"
             },
             {
               "type": "text_delta",
-              "text": " cases"
+              "text": " model"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " repl"
+            },
+            {
+              "type": "text_delta",
+              "text": "ays"
+            },
+            {
+              "type": "text_delta",
+              "text": " them"
             },
             {
               "type": "text_delta",
@@ -1025,23 +809,47 @@
             },
             {
               "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " model"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
               "text": " network"
             },
             {
               "type": "text_delta",
-              "text": " access"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": ";"
+              "text": " so"
             },
             {
               "type": "text_delta",
-              "text": " failures"
+              "text": " stale"
             },
             {
               "type": "text_delta",
-              "text": " break"
+              "text": " recordings"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " leaks"
+            },
+            {
+              "type": "text_delta",
+              "text": " fail"
             },
             {
               "type": "text_delta",
@@ -1057,7 +865,7 @@
             },
             {
               "type": "text_delta",
-              "text": "\n-"
+              "text": "\n\n-"
             },
             {
               "type": "text_delta",
@@ -1081,10 +889,6 @@
             },
             {
               "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
               "text": " human"
             },
             {
@@ -1105,11 +909,23 @@
             },
             {
               "type": "text_delta",
-              "text": " Agents"
+              "text": " His"
             },
             {
               "type": "text_delta",
-              "text": " recommend"
+              "text": " fraud"
+            },
+            {
+              "type": "text_delta",
+              "text": " detection"
+            },
+            {
+              "type": "text_delta",
+              "text": " agent"
+            },
+            {
+              "type": "text_delta",
+              "text": " recommends"
             },
             {
               "type": "text_delta",
@@ -1121,7 +937,7 @@
             },
             {
               "type": "text_delta",
-              "text": " require"
+              "text": " a"
             },
             {
               "type": "text_delta",
@@ -1129,27 +945,43 @@
             },
             {
               "type": "text_delta",
-              "text": " approval"
+              "text": " admin"
             },
             {
               "type": "text_delta",
-              "text": " unless"
+              "text": " decides"
             },
             {
               "type": "text_delta",
-              "text": " deterministic"
+              "text": ";"
             },
             {
               "type": "text_delta",
-              "text": " checks"
+              "text": " it"
             },
             {
               "type": "text_delta",
-              "text": " verify"
+              "text": " approves"
             },
             {
               "type": "text_delta",
-              "text": " the"
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " own"
+            },
+            {
+              "type": "text_delta",
+              "text": " only"
+            },
+            {
+              "type": "text_delta",
+              "text": " when"
             },
             {
               "type": "text_delta",
@@ -1157,11 +989,27 @@
             },
             {
               "type": "text_delta",
+              "text": " is"
+            },
+            {
+              "type": "text_delta",
+              "text": " verified"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " code"
+            },
+            {
+              "type": "text_delta",
               "text": "."
             },
             {
               "type": "text_delta",
-              "text": "\n-"
+              "text": "\n\n-"
             },
             {
               "type": "text_delta",
@@ -1189,7 +1037,15 @@
             },
             {
               "type": "text_delta",
-              "text": " Token"
+              "text": " He"
+            },
+            {
+              "type": "text_delta",
+              "text": " uses"
+            },
+            {
+              "type": "text_delta",
+              "text": " token"
             },
             {
               "type": "text_delta",
@@ -1197,7 +1053,27 @@
             },
             {
               "type": "text_delta",
+              "text": " per"
+            },
+            {
+              "type": "text_delta",
+              "text": " request"
+            },
+            {
+              "type": "text_delta",
               "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " per"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "IP"
             },
             {
               "type": "text_delta",
@@ -1229,19 +1105,11 @@
             },
             {
               "type": "text_delta",
-              "text": " are"
+              "text": "."
             },
             {
               "type": "text_delta",
-              "text": " enforced"
-            },
-            {
-              "type": "text_delta",
-              "text": ";"
-            },
-            {
-              "type": "text_delta",
-              "text": " every"
+              "text": " Every"
             },
             {
               "type": "text_delta",
@@ -1254,698 +1122,6 @@
             {
               "type": "text_delta",
               "text": " shows"
-            },
-            {
-              "type": "text_delta",
-              "text": " tokens"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " latency"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " cost"
-            },
-            {
-              "type": "text_delta",
-              "text": " per"
-            },
-            {
-              "type": "text_delta",
-              "text": " case"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Changes"
-            },
-            {
-              "type": "text_delta",
-              "text": " measured"
-            },
-            {
-              "type": "text_delta",
-              "text": " run"
-            },
-            {
-              "type": "text_delta",
-              "text": " over"
-            },
-            {
-              "type": "text_delta",
-              "text": " run"
-            },
-            {
-              "type": "text_delta",
-              "text": "**:"
-            },
-            {
-              "type": "text_delta",
-              "text": " Metrics"
-            },
-            {
-              "type": "text_delta",
-              "text": " are"
-            },
-            {
-              "type": "text_delta",
-              "text": " appended"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
-              "text": " history"
-            },
-            {
-              "type": "text_delta",
-              "text": " so"
-            },
-            {
-              "type": "text_delta",
-              "text": " prompt"
-            },
-            {
-              "type": "text_delta",
-              "text": " or"
-            },
-            {
-              "type": "text_delta",
-              "text": " tool"
-            },
-            {
-              "type": "text_delta",
-              "text": " changes"
-            },
-            {
-              "type": "text_delta",
-              "text": " that"
-            },
-            {
-              "type": "text_delta",
-              "text": " affect"
-            },
-            {
-              "type": "text_delta",
-              "text": " performance"
-            },
-            {
-              "type": "text_delta",
-              "text": " are"
-            },
-            {
-              "type": "text_delta",
-              "text": " immediately"
-            },
-            {
-              "type": "text_delta",
-              "text": " visible"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\nHe"
-            },
-            {
-              "type": "text_delta",
-              "text": " also"
-            },
-            {
-              "type": "text_delta",
-              "text": " uses"
-            },
-            {
-              "type": "text_delta",
-              "text": " guard"
-            },
-            {
-              "type": "text_delta",
-              "text": "rails"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "e"
-            },
-            {
-              "type": "text_delta",
-              "text": ".g"
-            },
-            {
-              "type": "text_delta",
-              "text": ".,"
-            },
-            {
-              "type": "text_delta",
-              "text": " blocking"
-            },
-            {
-              "type": "text_delta",
-              "text": " risky"
-            },
-            {
-              "type": "text_delta",
-              "text": " commands"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " designs"
-            },
-            {
-              "type": "text_delta",
-              "text": " approval"
-            },
-            {
-              "type": "text_delta",
-              "text": " policies"
-            },
-            {
-              "type": "text_delta",
-              "text": " as"
-            },
-            {
-              "type": "text_delta",
-              "text": " code"
-            },
-            {
-              "type": "text_delta",
-              "text": " rather"
-            },
-            {
-              "type": "text_delta",
-              "text": " than"
-            },
-            {
-              "type": "text_delta",
-              "text": " relying"
-            },
-            {
-              "type": "text_delta",
-              "text": " solely"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " prompts"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real cases in CI without network access; failures break the build.\n- **Graded autonomy with a human in the loop**: Agents recommend actions but require human approval unless deterministic checks verify the evidence.\n- **Cost and limits tracked**: Token budgets, rate limits, and monthly spend caps are enforced; every eval report shows tokens, latency, and cost per case.\n- **Changes measured run over run**: Metrics are appended to a history so prompt or tool changes that affect performance are immediately visible.\n\nHe also uses guardrails (e.g., blocking risky commands) and designs approval policies as code rather than relying solely on prompts.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 4818,
-                  "cacheReadInputTokens": 2407,
-                  "outputTokens": 164
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real cases in CI without network access; failures break the build.\n- **Graded autonomy with a human in the loop**: Agents recommend actions but require human approval unless deterministic checks verify the evidence.\n- **Cost and limits tracked**: Token budgets, rate limits, and monthly spend caps are enforced; every eval report shows tokens, latency, and cost per case.\n- **Changes measured run over run**: Metrics are appended to a history so prompt or tool changes that affect performance are immediately visible.\n\nHe also uses guardrails (e.g., blocking risky commands) and designs approval policies as code rather than relying solely on prompts."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "268f499ec08b912169f14e0c05d7717a7c7f80da492042a52aa3cc536ba93b5f",
-          "latencyMs": 2639,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 2464,
-              "cacheReadInputTokens": 1230
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "fkOdOV1LqPWslzCWCqely6ZIapUh8Kiz",
-                    "name": "get_projects",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 2464,
-                  "cacheReadInputTokens": 1230,
-                  "outputTokens": 106
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "fkOdOV1LqPWslzCWCqely6ZIapUh8Kiz",
-                    "name": "get_projects",
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "4028517ce7edaa9af35fde43f75bfc099dd0a8a90d9b9c8e3c1051110d1014b1",
-          "latencyMs": 4224,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 4818,
-              "cacheReadInputTokens": 2407
-            },
-            {
-              "type": "text_delta",
-              "text": "Albert"
-            },
-            {
-              "type": "text_delta",
-              "text": "o"
-            },
-            {
-              "type": "text_delta",
-              "text": " builds"
-            },
-            {
-              "type": "text_delta",
-              "text": " agents"
-            },
-            {
-              "type": "text_delta",
-              "text": " with"
-            },
-            {
-              "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
-              "text": " focus"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " safety"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " measurement"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " oversight"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " approach"
-            },
-            {
-              "type": "text_delta",
-              "text": " includes"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Offline"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval"
-            },
-            {
-              "type": "text_delta",
-              "text": "s"
-            },
-            {
-              "type": "text_delta",
-              "text": " before"
-            },
-            {
-              "type": "text_delta",
-              "text": " shipping"
-            },
-            {
-              "type": "text_delta",
-              "text": "**:"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agents"
-            },
-            {
-              "type": "text_delta",
-              "text": " are"
-            },
-            {
-              "type": "text_delta",
-              "text": " tested"
-            },
-            {
-              "type": "text_delta",
-              "text": " against"
-            },
-            {
-              "type": "text_delta",
-              "text": " real"
-            },
-            {
-              "type": "text_delta",
-              "text": " cases"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " CI"
-            },
-            {
-              "type": "text_delta",
-              "text": " without"
-            },
-            {
-              "type": "text_delta",
-              "text": " network"
-            },
-            {
-              "type": "text_delta",
-              "text": " access"
-            },
-            {
-              "type": "text_delta",
-              "text": ";"
-            },
-            {
-              "type": "text_delta",
-              "text": " failures"
-            },
-            {
-              "type": "text_delta",
-              "text": " break"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " build"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Gr"
-            },
-            {
-              "type": "text_delta",
-              "text": "aded"
-            },
-            {
-              "type": "text_delta",
-              "text": " autonomy"
-            },
-            {
-              "type": "text_delta",
-              "text": " with"
-            },
-            {
-              "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " loop"
-            },
-            {
-              "type": "text_delta",
-              "text": "**:"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agents"
-            },
-            {
-              "type": "text_delta",
-              "text": " recommend"
-            },
-            {
-              "type": "text_delta",
-              "text": " actions"
-            },
-            {
-              "type": "text_delta",
-              "text": " but"
-            },
-            {
-              "type": "text_delta",
-              "text": " require"
-            },
-            {
-              "type": "text_delta",
-              "text": " human"
-            },
-            {
-              "type": "text_delta",
-              "text": " approval"
-            },
-            {
-              "type": "text_delta",
-              "text": " unless"
-            },
-            {
-              "type": "text_delta",
-              "text": " deterministic"
-            },
-            {
-              "type": "text_delta",
-              "text": " checks"
-            },
-            {
-              "type": "text_delta",
-              "text": " verify"
-            },
-            {
-              "type": "text_delta",
-              "text": " evidence"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Cost"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " limits"
-            },
-            {
-              "type": "text_delta",
-              "text": " tracked"
-            },
-            {
-              "type": "text_delta",
-              "text": "**:"
-            },
-            {
-              "type": "text_delta",
-              "text": " Token"
-            },
-            {
-              "type": "text_delta",
-              "text": " budgets"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " rate"
-            },
-            {
-              "type": "text_delta",
-              "text": " limits"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " monthly"
-            },
-            {
-              "type": "text_delta",
-              "text": " spend"
-            },
-            {
-              "type": "text_delta",
-              "text": " caps"
-            },
-            {
-              "type": "text_delta",
-              "text": " are"
-            },
-            {
-              "type": "text_delta",
-              "text": " enforced"
-            },
-            {
-              "type": "text_delta",
-              "text": ";"
-            },
-            {
-              "type": "text_delta",
-              "text": " every"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval"
-            },
-            {
-              "type": "text_delta",
-              "text": " report"
-            },
-            {
-              "type": "text_delta",
-              "text": " includes"
             },
             {
               "type": "text_delta",
@@ -1989,6 +1165,926 @@
             },
             {
               "type": "text_delta",
+              "text": "\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Changes"
+            },
+            {
+              "type": "text_delta",
+              "text": " measured"
+            },
+            {
+              "type": "text_delta",
+              "text": " run"
+            },
+            {
+              "type": "text_delta",
+              "text": " over"
+            },
+            {
+              "type": "text_delta",
+              "text": " run"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " Each"
+            },
+            {
+              "type": "text_delta",
+              "text": " eval"
+            },
+            {
+              "type": "text_delta",
+              "text": " run"
+            },
+            {
+              "type": "text_delta",
+              "text": " app"
+            },
+            {
+              "type": "text_delta",
+              "text": "ends"
+            },
+            {
+              "type": "text_delta",
+              "text": " metrics"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " history"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " prompt"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " tool"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " content"
+            },
+            {
+              "type": "text_delta",
+              "text": " changes"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
+            },
+            {
+              "type": "text_delta",
+              "text": " affect"
+            },
+            {
+              "type": "text_delta",
+              "text": " performance"
+            },
+            {
+              "type": "text_delta",
+              "text": " show"
+            },
+            {
+              "type": "text_delta",
+              "text": " up"
+            },
+            {
+              "type": "text_delta",
+              "text": " next"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " previous"
+            },
+            {
+              "type": "text_delta",
+              "text": " run"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nHe"
+            },
+            {
+              "type": "text_delta",
+              "text": " also"
+            },
+            {
+              "type": "text_delta",
+              "text": " sets"
+            },
+            {
+              "type": "text_delta",
+              "text": " up"
+            },
+            {
+              "type": "text_delta",
+              "text": " repos"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " skills"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " docs"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " agents"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " guard"
+            },
+            {
+              "type": "text_delta",
+              "text": " hooks"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
+            },
+            {
+              "type": "text_delta",
+              "text": " block"
+            },
+            {
+              "type": "text_delta",
+              "text": " risky"
+            },
+            {
+              "type": "text_delta",
+              "text": " commands"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " automated"
+            },
+            {
+              "type": "text_delta",
+              "text": " code"
+            },
+            {
+              "type": "text_delta",
+              "text": " review"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " CI"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": "-demand"
+            },
+            {
+              "type": "text_delta",
+              "text": " preview"
+            },
+            {
+              "type": "text_delta",
+              "text": " deployments"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto builds agents with several key practices:\n\n- **Offline evals before shipping**: He records eval cases against a real model and replays them in CI without a model or network, so stale recordings or leaks fail the build.\n\n- **Graded autonomy with human in the loop**: His fraud detection agent recommends actions but a human admin decides; it approves on its own only when evidence is verified in code.\n\n- **Cost and limits tracked**: He uses token budgets per request, per-IP rate limits, and monthly spend caps. Every eval report shows mean tokens, latency, and cost per case.\n\n- **Changes measured run over run**: Each eval run appends metrics to a history, so prompt, tool, or content changes that affect performance show up next to the previous run.\n\nHe also sets up repos with skills and docs for agents, guard hooks that block risky commands, automated code review in CI, and on-demand preview deployments.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 4944,
+                  "cacheReadInputTokens": 2470,
+                  "outputTokens": 359
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto builds agents with several key practices:\n\n- **Offline evals before shipping**: He records eval cases against a real model and replays them in CI without a model or network, so stale recordings or leaks fail the build.\n\n- **Graded autonomy with human in the loop**: His fraud detection agent recommends actions but a human admin decides; it approves on its own only when evidence is verified in code.\n\n- **Cost and limits tracked**: He uses token budgets per request, per-IP rate limits, and monthly spend caps. Every eval report shows mean tokens, latency, and cost per case.\n\n- **Changes measured run over run**: Each eval run appends metrics to a history, so prompt, tool, or content changes that affect performance show up next to the previous run.\n\nHe also sets up repos with skills and docs for agents, guard hooks that block risky commands, automated code review in CI, and on-demand preview deployments."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "713080a29db1791b57c45e254c9eaea9d5e3ac718987a1f2e28c7a058c017d49",
+          "latencyMs": 2678,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 2556,
+              "cacheReadInputTokens": 1276
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "K7k5fMRYn1a91qJ2Kh6bfofN77s9h6Pz",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 2556,
+                  "cacheReadInputTokens": 1276,
+                  "outputTokens": 107
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "K7k5fMRYn1a91qJ2Kh6bfofN77s9h6Pz",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "17ac06d8c7920276626afdf9b9c0292660a6ec6af2198663ca6c933451e4d257",
+          "latencyMs": 5674,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3750,
+              "cacheReadInputTokens": 1276
+            },
+            {
+              "type": "text_delta",
+              "text": "Albert"
+            },
+            {
+              "type": "text_delta",
+              "text": "o"
+            },
+            {
+              "type": "text_delta",
+              "text": " builds"
+            },
+            {
+              "type": "text_delta",
+              "text": " agents"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " focus"
+            },
+            {
+              "type": "text_delta",
+              "text": " on"
+            },
+            {
+              "type": "text_delta",
+              "text": " safety"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " reliability"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " continuous"
+            },
+            {
+              "type": "text_delta",
+              "text": " improvement"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " His"
+            },
+            {
+              "type": "text_delta",
+              "text": " approach"
+            },
+            {
+              "type": "text_delta",
+              "text": " includes"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Offline"
+            },
+            {
+              "type": "text_delta",
+              "text": " eval"
+            },
+            {
+              "type": "text_delta",
+              "text": "s"
+            },
+            {
+              "type": "text_delta",
+              "text": " before"
+            },
+            {
+              "type": "text_delta",
+              "text": " shipping"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " Agents"
+            },
+            {
+              "type": "text_delta",
+              "text": " are"
+            },
+            {
+              "type": "text_delta",
+              "text": " tested"
+            },
+            {
+              "type": "text_delta",
+              "text": " against"
+            },
+            {
+              "type": "text_delta",
+              "text": " real"
+            },
+            {
+              "type": "text_delta",
+              "text": " models"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " CI"
+            },
+            {
+              "type": "text_delta",
+              "text": " without"
+            },
+            {
+              "type": "text_delta",
+              "text": " network"
+            },
+            {
+              "type": "text_delta",
+              "text": " access"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " ensuring"
+            },
+            {
+              "type": "text_delta",
+              "text": " they"
+            },
+            {
+              "type": "text_delta",
+              "text": " don"
+            },
+            {
+              "type": "text_delta",
+              "text": "'t"
+            },
+            {
+              "type": "text_delta",
+              "text": " leak"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " go"
+            },
+            {
+              "type": "text_delta",
+              "text": " off"
+            },
+            {
+              "type": "text_delta",
+              "text": "-topic"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " F"
+            },
+            {
+              "type": "text_delta",
+              "text": "ailing"
+            },
+            {
+              "type": "text_delta",
+              "text": " cases"
+            },
+            {
+              "type": "text_delta",
+              "text": " are"
+            },
+            {
+              "type": "text_delta",
+              "text": " recorded"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " replay"
+            },
+            {
+              "type": "text_delta",
+              "text": "ed"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " catch"
+            },
+            {
+              "type": "text_delta",
+              "text": " regress"
+            },
+            {
+              "type": "text_delta",
+              "text": "ions"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Gr"
+            },
+            {
+              "type": "text_delta",
+              "text": "aded"
+            },
+            {
+              "type": "text_delta",
+              "text": " autonomy"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " human"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " loop"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " Agents"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " Fraud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Detection"
+            },
+            {
+              "type": "text_delta",
+              "text": " Agent"
+            },
+            {
+              "type": "text_delta",
+              "text": " recommend"
+            },
+            {
+              "type": "text_delta",
+              "text": " actions"
+            },
+            {
+              "type": "text_delta",
+              "text": " but"
+            },
+            {
+              "type": "text_delta",
+              "text": " only"
+            },
+            {
+              "type": "text_delta",
+              "text": " approve"
+            },
+            {
+              "type": "text_delta",
+              "text": " autonom"
+            },
+            {
+              "type": "text_delta",
+              "text": "ously"
+            },
+            {
+              "type": "text_delta",
+              "text": " when"
+            },
+            {
+              "type": "text_delta",
+              "text": " deterministic"
+            },
+            {
+              "type": "text_delta",
+              "text": " checks"
+            },
+            {
+              "type": "text_delta",
+              "text": " verify"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " evidence"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": " human"
+            },
+            {
+              "type": "text_delta",
+              "text": " admin"
+            },
+            {
+              "type": "text_delta",
+              "text": " makes"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " final"
+            },
+            {
+              "type": "text_delta",
+              "text": " decision"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Cost"
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " limits"
+            },
+            {
+              "type": "text_delta",
+              "text": " tracked"
+            },
+            {
+              "type": "text_delta",
+              "text": "**:"
+            },
+            {
+              "type": "text_delta",
+              "text": " Every"
+            },
+            {
+              "type": "text_delta",
+              "text": " agent"
+            },
+            {
+              "type": "text_delta",
+              "text": " has"
+            },
+            {
+              "type": "text_delta",
+              "text": " token"
+            },
+            {
+              "type": "text_delta",
+              "text": " budgets"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " per"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "IP"
+            },
+            {
+              "type": "text_delta",
+              "text": " rate"
+            },
+            {
+              "type": "text_delta",
+              "text": " limits"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " monthly"
+            },
+            {
+              "type": "text_delta",
+              "text": " spend"
+            },
+            {
+              "type": "text_delta",
+              "text": " caps"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Metrics"
+            },
+            {
+              "type": "text_delta",
+              "text": " like"
+            },
+            {
+              "type": "text_delta",
+              "text": " mean"
+            },
+            {
+              "type": "text_delta",
+              "text": " tokens"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " latency"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " cost"
+            },
+            {
+              "type": "text_delta",
+              "text": " per"
+            },
+            {
+              "type": "text_delta",
+              "text": " case"
+            },
+            {
+              "type": "text_delta",
+              "text": " are"
+            },
+            {
+              "type": "text_delta",
+              "text": " logged"
+            },
+            {
+              "type": "text_delta",
+              "text": " in"
+            },
+            {
+              "type": "text_delta",
+              "text": " eval"
+            },
+            {
+              "type": "text_delta",
+              "text": " reports"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
               "text": "\n-"
             },
             {
@@ -2021,15 +2117,27 @@
             },
             {
               "type": "text_delta",
-              "text": " Metrics"
+              "text": " Each"
             },
             {
               "type": "text_delta",
-              "text": " are"
+              "text": " evaluation"
             },
             {
               "type": "text_delta",
-              "text": " appended"
+              "text": " app"
+            },
+            {
+              "type": "text_delta",
+              "text": "ends"
+            },
+            {
+              "type": "text_delta",
+              "text": " its"
+            },
+            {
+              "type": "text_delta",
+              "text": " metrics"
             },
             {
               "type": "text_delta",
@@ -2045,51 +2153,63 @@
             },
             {
               "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
               "text": " so"
             },
             {
               "type": "text_delta",
-              "text": " improvements"
+              "text": " any"
             },
             {
               "type": "text_delta",
-              "text": " or"
+              "text": " change"
             },
             {
               "type": "text_delta",
-              "text": " regress"
+              "text": " that"
             },
             {
               "type": "text_delta",
-              "text": "ions"
+              "text": " affects"
             },
             {
               "type": "text_delta",
-              "text": " from"
+              "text": " performance"
             },
             {
               "type": "text_delta",
-              "text": " prompt"
+              "text": " shows"
             },
             {
               "type": "text_delta",
-              "text": "/tool"
+              "text": " up"
             },
             {
               "type": "text_delta",
-              "text": "/content"
+              "text": " immediately"
             },
             {
               "type": "text_delta",
-              "text": " changes"
+              "text": " next"
             },
             {
               "type": "text_delta",
-              "text": " are"
+              "text": " to"
             },
             {
               "type": "text_delta",
-              "text": " visible"
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " previous"
+            },
+            {
+              "type": "text_delta",
+              "text": " run"
             },
             {
               "type": "text_delta",
@@ -2105,19 +2225,23 @@
             },
             {
               "type": "text_delta",
-              "text": " uses"
+              "text": " builds"
             },
             {
               "type": "text_delta",
-              "text": " AI"
+              "text": " agents"
             },
             {
               "type": "text_delta",
-              "text": " classification"
+              "text": " with"
             },
             {
               "type": "text_delta",
-              "text": " models"
+              "text": " guard"
+            },
+            {
+              "type": "text_delta",
+              "text": "rails"
             },
             {
               "type": "text_delta",
@@ -2137,43 +2261,43 @@
             },
             {
               "type": "text_delta",
-              "text": " J"
+              "text": " blocking"
             },
             {
               "type": "text_delta",
-              "text": "ev"
+              "text": " risky"
             },
             {
               "type": "text_delta",
-              "text": ")"
+              "text": " commands"
             },
             {
               "type": "text_delta",
-              "text": " for"
+              "text": "),"
             },
             {
               "type": "text_delta",
-              "text": " tasks"
+              "text": " automated"
             },
             {
               "type": "text_delta",
-              "text": " like"
+              "text": " code"
             },
             {
               "type": "text_delta",
-              "text": " staff"
+              "text": " review"
             },
             {
               "type": "text_delta",
-              "text": " question"
+              "text": " in"
             },
             {
               "type": "text_delta",
-              "text": " priorit"
+              "text": " CI"
             },
             {
               "type": "text_delta",
-              "text": "ization"
+              "text": ","
             },
             {
               "type": "text_delta",
@@ -2181,47 +2305,19 @@
             },
             {
               "type": "text_delta",
-              "text": " integrates"
+              "text": " on"
             },
             {
               "type": "text_delta",
-              "text": " agents"
+              "text": "-demand"
             },
             {
               "type": "text_delta",
-              "text": " into"
+              "text": " preview"
             },
             {
               "type": "text_delta",
-              "text": " products"
-            },
-            {
-              "type": "text_delta",
-              "text": " like"
-            },
-            {
-              "type": "text_delta",
-              "text": " Sat"
-            },
-            {
-              "type": "text_delta",
-              "text": "ella"
-            },
-            {
-              "type": "text_delta",
-              "text": "’s"
-            },
-            {
-              "type": "text_delta",
-              "text": " fraud"
-            },
-            {
-              "type": "text_delta",
-              "text": " detection"
-            },
-            {
-              "type": "text_delta",
-              "text": " system"
+              "text": " deployments"
             },
             {
               "type": "text_delta",
@@ -2230,18 +2326,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real cases in CI without network access; failures break the build.\n- **Graded autonomy with a human in the loop**: Agents recommend actions but require human approval unless deterministic checks verify evidence.\n- **Cost and limits tracked**: Token budgets, rate limits, and monthly spend caps are enforced; every eval report includes mean tokens, latency, and cost per case.\n- **Changes measured run over run**: Metrics are appended to a history so improvements or regressions from prompt/tool/content changes are visible.\n\nHe also uses AI classification models (e.g., Jev) for tasks like staff question prioritization and integrates agents into products like Satella’s fraud detection system.",
+                "text": "Alberto builds agents with a focus on safety, reliability, and continuous improvement. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real models in CI without network access, ensuring they don't leak or go off-topic. Failing cases are recorded and replayed to catch regressions.\n- **Graded autonomy with a human in the loop**: Agents like the Fraud Detection Agent recommend actions but only approve autonomously when deterministic checks verify the evidence. A human admin makes the final decision.\n- **Cost and limits tracked**: Every agent has token budgets, per-IP rate limits, and monthly spend caps. Metrics like mean tokens, latency, and cost per case are logged in eval reports.\n- **Changes measured run over run**: Each evaluation appends its metrics to a history, so any change that affects performance shows up immediately next to the previous run.\n\nHe also builds agents with guardrails (e.g., blocking risky commands), automated code review in CI, and on-demand preview deployments.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 4818,
-                  "cacheReadInputTokens": 2407,
-                  "outputTokens": 172
+                  "inputTokens": 3750,
+                  "cacheReadInputTokens": 1276,
+                  "outputTokens": 212
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto builds agents with a focus on safety, measurement, and human oversight. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real cases in CI without network access; failures break the build.\n- **Graded autonomy with a human in the loop**: Agents recommend actions but require human approval unless deterministic checks verify evidence.\n- **Cost and limits tracked**: Token budgets, rate limits, and monthly spend caps are enforced; every eval report includes mean tokens, latency, and cost per case.\n- **Changes measured run over run**: Metrics are appended to a history so improvements or regressions from prompt/tool/content changes are visible.\n\nHe also uses AI classification models (e.g., Jev) for tasks like staff question prioritization and integrates agents into products like Satella’s fraud detection system."
+                    "text": "Alberto builds agents with a focus on safety, reliability, and continuous improvement. His approach includes:\n\n- **Offline evals before shipping**: Agents are tested against real models in CI without network access, ensuring they don't leak or go off-topic. Failing cases are recorded and replayed to catch regressions.\n- **Graded autonomy with a human in the loop**: Agents like the Fraud Detection Agent recommend actions but only approve autonomously when deterministic checks verify the evidence. A human admin makes the final decision.\n- **Cost and limits tracked**: Every agent has token budgets, per-IP rate limits, and monthly spend caps. Metrics like mean tokens, latency, and cost per case are logged in eval reports.\n- **Changes measured run over run**: Each evaluation appends its metrics to a history, so any change that affects performance shows up immediately next to the previous run.\n\nHe also builds agents with guardrails (e.g., blocking risky commands), automated code review in CI, and on-demand preview deployments."
                   }
                 ]
               }
