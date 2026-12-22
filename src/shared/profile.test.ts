@@ -125,7 +125,7 @@ describe("content module", () => {
     expect(practices).toEqual([
       {
         title: "Offline evals before shipping",
-        text: "This site's agent records its eval cases against a real model and replays them in CI, with no model or network: a stale recording or an off-topic leak fails the build.",
+        text: "This site's agent records its eval cases against a real model and replays them in CI, with no model or network: a stale recording or a new off-topic leak fails the build. Known leaks stay listed as failing cases until they are fixed.",
         sources: [
           {
             label: "ADR 0001",
