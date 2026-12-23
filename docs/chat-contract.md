@@ -4,7 +4,7 @@ How the site talks to the [agent service](agent.md) over `POST /chat`: the reque
 
 ## The loop behind it
 
-The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result.
+The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result. The answer's text goes through the [link filter](agent.md#the-link-filter) before it is streamed; the model is sent its own words unfiltered.
 
 ## Request
 
@@ -49,7 +49,7 @@ Otherwise `200` with `Content-Type: text/event-stream`. Each SSE frame has `even
 
 | `type` | Meaning |
 | --- | --- |
-| `text` | A piece of the answer; append it |
+| `text` | A piece of the answer; append it. `[link removed]` in it stands for a link the visitor may have dictated ([link filter](agent.md#the-link-filter)) |
 | `tool_call` | The agent calls a tool, e.g. `get_projects({"status":"in-progress"})` |
 | `tool_result` | That tool's result (`output` is the tool's JSON, or `{error}`) |
 | `usage` | Tokens spent by one model call |
@@ -60,7 +60,7 @@ Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopRea
 
 ## Signed answers
 
-The agent keeps no conversation, so a chat request could otherwise carry answers the agent never gave, e.g. a made-up one telling it to ignore its instructions. So it signs every answer it gives ([ADR 0004](adr/0004-signed-answers.md)): the `done` event's `signature` is `<conversation>.<position>.<mac>`, where `mac` is an HMAC-SHA256 (base64url), keyed by `ANSWER_SIGNING_KEY`, over the answer's text (the `text` deltas joined) as it goes back in the conversation (`answerForHistory` in `src/shared/chat-contract.ts`) together with its place: the conversation's id (22 random base64url characters, made with its first answer), the answer's position in it (1, 2, ...) and the question it answered.
+The agent keeps no conversation, so a chat request could otherwise carry answers the agent never gave, e.g. a made-up one telling it to ignore its instructions. So it signs every answer it gives ([ADR 0004](adr/0004-signed-answers.md)): the `done` event's `signature` is `<conversation>.<position>.<mac>`, where `mac` is an HMAC-SHA256 (base64url), keyed by `ANSWER_SIGNING_KEY`, over the answer's text (the `text` deltas joined, so after the link filter) as it goes back in the conversation (`answerForHistory` in `src/shared/chat-contract.ts`) together with its place: the conversation's id (22 random base64url characters, made with its first answer), the answer's position in it (1, 2, ...) and the question it answered.
 
 The site keeps it with the answer and sends both back; an answer that ended in an `error` event has no signature and isn't sent. The agent checks every earlier answer before the request counts against any spend limit, and refuses the request with `400 invalid_request`, without calling the model, if one is unsigned or doesn't match, follows a question it didn't answer, comes from another conversation, or isn't after the answers before it (positions must grow; gaps are fine, as the site leaves out turns it can't send back and, past the message cap, the oldest ones). The new answer is signed in the same conversation, one position after the last earlier answer.
 

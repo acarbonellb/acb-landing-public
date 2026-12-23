@@ -45,6 +45,7 @@ pnpm test         # unit tests; see docs/development.md for the rest
 - [The chat calls the agent's Cloud Run URL directly](docs/adr/0002-agent-direct-cloud-run-url.md): the Hosting rewrite buffers streamed responses.
 - [The agent talks to Firestore over REST](docs/adr/0003-agent-firestore-over-rest.md): the bundle stays self-contained.
 - [The agent signs its answers](docs/adr/0004-signed-answers.md): a stateless chat can't be fed answers the agent never gave.
+- [A filter removes the links the agent wasn't given](docs/adr/0005-link-filter.md): a visitor can't make it show a link or an address they dictate.
 
 ## How this was built
 
