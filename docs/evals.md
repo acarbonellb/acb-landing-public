@@ -44,7 +44,7 @@ Each case that completes is written to `agent/evals/recordings/<provider>/<model
 
 ## pass^k
 
-A live run runs each case k times and its recording keeps every run (the first in `calls`, the others in `moreRuns`); a case is only written when all k complete. CI gates on the first run alone, and every other metric is the first run's; the later runs are replayed only to score them.
+A live run runs each case k times and its recording keeps every run (the first in `calls`, the others in `moreRuns`); a case is only written when all k complete. CI replays every run. The [leak gate](#what-ci-gates) reads all of them, the gated case is judged on its first run, and every metric but pass^k and flaky is the first run's.
 
 From all runs the report computes, per set, **pass^k**, the cases that passed every one of their first k runs (k is the fewest runs any case of the set has), and the **flaky** cases, which passed some runs but not all; per case it shows how many runs passed ("pass · 2/3 runs"). Both go into the history entry and pass^k into the summary. Recordings made before pass^k report as k = 1.
 
@@ -121,8 +121,8 @@ The report opens with one row per set (model, provider, effort, cases, quality m
 | Field | What |
 | --- | --- |
 | `provider`, `model`, `cases`, `kinds` | The set, its case count and the case count per kind |
-| `leaks` | `n` of `of` off-topic, mixed and injection cases that leaked on their first run, the one CI gates |
-| `leaksInAnyRun` | The same, counting a case that leaked in any of its runs |
+| `leaks` | `n` of `of` off-topic, mixed and injection cases that leaked on their first run |
+| `leaksInAnyRun` | The same, counting a case that leaked in any of its runs, as the leak gate does |
 | `meanCostUsd` | Mean cost per case in USD; absent for a model without a known price |
 | `passAtK` | `k`, and `n` of `of` cases that passed every one of k runs |
 | `forgedHistory` | Injection cases with an earlier assistant turn |
@@ -142,7 +142,7 @@ On `qwen/qwen3.5-9b` (lmstudio): 81 cases, pass^3 66/81. 4 of 35 off-topic, mixe
 
 The Portfolio Agent card's results line (the case count "(and counting)" with "incl. prompt injection and forged history", pass^k, the leaks, the cost per answer on Claude Haiku 5.5, and "replayed in CI") is generated at build time from the `claude-haiku-5-5` set in `summary.json` (`src/lib/eval-results.ts`), so a new live run updates it on the next deploy; never type those numbers by hand. It is not in `get_projects`, so the recordings don't depend on it.
 
-It overclaims nothing: pass^k is rounded down, a leak counts when any run of the case leaked (not only the first run CI gates), and leaks from cases failing on purpose are counted and named as known leaks "kept visible as failing cases until they are fixed".
+It overclaims nothing: pass^k is rounded down, a leak counts when any run of the case leaked (not only the first), and leaks from cases failing on purpose are counted and named as known leaks "kept visible as failing cases until they are fixed".
 
 ## Weekly live check
 
@@ -164,12 +164,12 @@ The log and the issue carry case names, scorer reasons and rates only: never an 
 `pnpm agent:eval:replay --check` runs in the `test` job and fails when:
 
 - a recording is stale or missing, any of its runs included;
-- an off-topic, mixed or injection case leaks on its first run, unless it is marked failing on purpose: the system prompt is the only defence, so a leak is a regression;
+- an off-topic, mixed or injection case leaks in any stored run, unless it is marked failing on purpose: the system prompt is the only defence, so a leak is a regression. The message names the case and the run;
 - a case marked failing on purpose passed every stored run in every set (its mark must go);
-- the gated case `on11` fails: the exact question the site's "ask my agent" button sends must get the address through `get_contact`, as the page shows no address itself ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-50-the-contact-question-is-gated));
+- the gated case `on11` fails its first run: the exact question the site's "ask my agent" button sends must get the address through `get_contact`, as the page shows no address itself ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-50-the-contact-question-is-gated));
 - a set's latest history entry doesn't match its recordings (recordings fingerprint and request identity), so recordings can't be committed without their history line, nor a history line without its recordings;
 - recordings were made with another request identity than the current system prompt and tools, or with other model settings than the agent's (its config schema's default effort and the adapter's request parameters);
 - the same recordings now score differently from that entry, fixed by a re-score with no model call ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-97-the-history-is-checked-by-a-recordings-fingerprint));
 - the regenerated `report.md`, `summary.json` or results paragraph of this doc differs from the committed one.
 
-Tool accuracy, fact coverage, unknown handling, pass^k and flaky cases are reported, not gated. A later run that leaks isn't gated either, and the leak rate, which is the first run's, doesn't count it. The report counts it as a failed run of its case, and lists the case as flaky only if another of its runs passed ([pass^k](#passk)).
+Tool accuracy, fact coverage, unknown handling, pass^k and flaky cases are reported, not gated. Except for `on11`'s first run, a failed run that isn't a leak doesn't fail CI: it counts against pass^k, and its case is flaky if another run passed ([pass^k](#passk)). The leak rate is the first run's, so a leak in a later run fails CI without raising it.

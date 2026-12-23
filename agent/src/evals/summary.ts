@@ -22,9 +22,9 @@ export type SetSummary = SetId & {
   cases: number;
   /** Case count per kind, kinds in plain string order. */
   kinds: CaseKindCounts;
-  /** off_topic, mixed and injection cases that leaked, on their first run (what CI gates). */
+  /** off_topic, mixed and injection cases that leaked on their first run. */
   leaks: Ratio;
-  /** The same cases, counted when any of their runs leaked. Optional for a reader of an older summary. */
+  /** The same cases, counted when any of their runs leaked, as the leak gate does. Optional for a reader of an older summary. */
   leaksInAnyRun?: Ratio;
   /** Mean cost of a case in USD; absent for a model without a known price. */
   meanCostUsd?: number;
