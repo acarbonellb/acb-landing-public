@@ -119,7 +119,7 @@ const jsonRpcError = (
   data: { code: HttpErrorCode; retryAfterSeconds?: number },
 ) => c.json({ jsonrpc: "2.0", id: null, error: { code, message, data } }, status);
 
-/** The `429` of `/health?deep=1` and `/stats`, once `rateLimit` has set `Retry-After`. */
+/** The `429` of `/health?deep=1` and `/stats`, once `overLimit` has set `Retry-After`. */
 const refuseRateLimited = (c: Context) =>
   jsonError(c, 429, { code: "rate_limited", message: httpErrorMessages.rateLimited });
 
@@ -138,23 +138,33 @@ const unhandledErrorResponders: Record<string, (c: Context) => Response> = {
 const unhandledErrorFallback = (c: Context) =>
   jsonError(c, 503, { code: "unavailable", message: errorMessages.unavailable });
 
+/** How an endpoint words a rate limit's refusal in its protocol. */
+type RefuseRateLimited = (c: Context, retryAfterSeconds: number) => Response | Promise<Response>;
+
 /**
- * Per-client rate limit: lets the request through, or sets `Retry-After` and
- * answers with `refuse` (each endpoint words the refusal in its protocol).
- * The limiters are in memory (ADR 0003, amendment), so there is no store to
- * fail here and no policy for it.
+ * Counts the request under `key`: nothing when `limiter` allows it, else the
+ * answer of `refuse`, with `Retry-After` set. The limiters are in memory (ADR
+ * 0003, amendment), so there is no store to fail here and no policy for it.
  */
+async function overLimit(
+  c: Context,
+  limiter: RateLimiter,
+  key: string,
+  refuse: RefuseRateLimited,
+): Promise<Response | undefined> {
+  const decision = await limiter.hit(key);
+  if (decision.allowed) return undefined;
+  c.header("Retry-After", String(decision.retryAfterSeconds));
+  return refuse(c, decision.retryAfterSeconds);
+}
+
+/** Per-client rate limit, as a middleware. */
 function rateLimit(
   limiter: RateLimiter,
   rateLimitKey: (c: Context) => string,
-  refuse: (c: Context, retryAfterSeconds: number) => Response | Promise<Response>,
+  refuse: RefuseRateLimited,
 ): MiddlewareHandler {
-  return async (c, next) => {
-    const decision = await limiter.hit(rateLimitKey(c));
-    if (decision.allowed) return next();
-    c.header("Retry-After", String(decision.retryAfterSeconds));
-    return refuse(c, decision.retryAfterSeconds);
-  };
+  return async (c, next) => (await overLimit(c, limiter, rateLimitKey(c), refuse)) ?? next();
 }
 
 /** The usage of a chat request refused before any model call. */
@@ -391,11 +401,8 @@ export function createApp(deps: AppDeps): Hono {
       // Counted after validation, so invalid requests take no room from other
       // visitors, and before the quota's reservation, so the ceiling bounds
       // the store operations a flood can cause.
-      const ceiling = await chatGlobalCeiling.hit(globalKey);
-      if (!ceiling.allowed) {
-        c.header("Retry-After", String(ceiling.retryAfterSeconds));
-        return refuseChatRateLimited(c, ceiling.retryAfterSeconds);
-      }
+      const refused = await overLimit(c, chatGlobalCeiling, globalKey, refuseChatRateLimited);
+      if (refused) return refused;
       const { messages } = conversation;
       if (!chatAgent) {
         await usage.recordChat({ outcome: "http_503" });

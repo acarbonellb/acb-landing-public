@@ -41,10 +41,10 @@ function chat(url: string, ip = "203.0.113.7") {
 
 /** Chat bodies the route refuses, with the status each gets. */
 const invalidChats = [
-  { body: "", status: 400 },
-  { body: '{"messages":[]}', status: 400 },
+  { kind: "with an empty body", body: "", status: 400 },
+  { kind: "without messages", body: '{"messages":[]}', status: 400 },
   {
-    // An earlier answer without its signature.
+    kind: "with an unsigned earlier answer",
     body: JSON.stringify({
       messages: [
         { role: "user", content: "Hi" },
@@ -54,7 +54,7 @@ const invalidChats = [
     }),
     status: 400,
   },
-  { body: "x".repeat(maxChatBodyBytes + 1), status: 413 },
+  { kind: "with a body over the size limit", body: "x".repeat(maxChatBodyBytes + 1), status: 413 },
 ];
 
 async function mcpClient(url: string, ip = "203.0.113.7") {
@@ -360,7 +360,9 @@ describe("global rate-limit ceilings", () => {
     expect((await chat(url, "198.51.100.2")).status).toBe(200);
   });
 
-  it("counts toward /chat's ceiling only valid requests: ten invalid ones from one key leave it to another key", async () => {
+  // Ten of one kind, as many as the ceiling: each check that refuses a request
+  // has to run before the ceiling counts it.
+  it.each(invalidChats)("leaves /chat's ceiling to another key after ten requests $kind from one", async ({ body, status }) => {
     // A per-key limit of 10, so it's the order that keeps the ceiling free.
     const url = await start({
       modelClient: createFakeModel([{ text: "Hi." }]),
@@ -368,7 +370,6 @@ describe("global rate-limit ceilings", () => {
     });
 
     for (let i = 0; i < 10; i++) {
-      const { body, status } = invalidChats[i % invalidChats.length]!;
       expect((await postChat(url, "198.51.100.1", body)).status).toBe(status);
     }
 
