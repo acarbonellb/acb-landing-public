@@ -10,7 +10,7 @@ The Design System artifact (`artifact` in [`sources.json`](sources.json)) is gen
 - `scripts/detect.mjs`, after a `gh pr merge`, a `git fetch` or `git pull`, and at session start. When a file of `sources.json` changed between the `ds-synced` tag and `origin/main`, it runs the sync command and gives you the instruction below.
 - `scripts/verify.mjs`, after the artifact connector's `list_files` and `list_assets` on the artifact, and its `read_file` of the index. It compares every sha256 with the sync manifest of the commit the local `origin/main` points at. On a full match it moves `ds-synced` to that commit and pushes it. Otherwise it gives you the next calls towards one. A manifest of any other commit never moves the tag.
 
-The index, `project/design-system.json`, is a merge: the artifact's page owns its `sections`, `blobs` and `docs`, and the repo owns the rest. The site icon is an upload in the artifact's asset store, which the index names by its id. Only `verify.mjs` writes the index, from the live index and the asset listing you get for it.
+The index, `project/design-system.json`, is a merge: the artifact's page owns its `sections`, `blobs` and `docs`, and the repo owns the rest. The site icon is an upload in the artifact's asset store, which the index names by its id. A file only the page's `docs` names, such as a section of the brand book added there, stays in the artifact. Only `verify.mjs` writes the index, from the live index and the asset listing you get for it.
 
 The sync is done when `verify.mjs` reports `ds-synced moved to <commit> and pushed`. Only that hook moves the tag.
 
@@ -30,8 +30,8 @@ Every `list_files` brings a message from `verify.mjs`. When one brings none, the
 
 `verify.mjs` can also report:
 
-- **Files that still differ after the publish**, or a refused publish: list again and make the call it gives, once. If that fails too, run the manual sync below once, then tell the user which paths differ.
-- **The same read or upload asked for again** right after you made it: tell the user that the hook does not see the call, or that the artifact lists something else than what you read or sent. The first thing to check is again the matcher.
+- **Files that still differ after a publish**, also after a refused one: make the call it gives. When it asks for a publish for the third time, don't make that call: tell the user which paths differ, and stop.
+- **The same read or upload asked for again** right after you made it: don't make that call. Tell the user that the hook does not see the call, or that the artifact lists something else than what you read or sent, and stop. The first thing to check is again the matcher.
 - **A live index that is not a JSON object**: tell the user. The page's keys can't be kept, so the index has to be repaired in the artifact first.
 - **Matched, but the tag push failed**: tell the user the reason it gives. The next trigger syncs again.
 - **Unknown shape**: tell the user. The connector's answer changed, and `verify.mjs` and its fixture need an update in a pull request.
@@ -54,4 +54,4 @@ The same sync the hook runs, for after a fix or when the user asks. From any wor
 ## Known limits
 
 - **The upload a changed icon replaces stays in the asset store**, named by nothing. The artifact type leaves deleting an upload to the user.
-- **An edit made on the artifact's page to anything but the index's `sections`, `blobs` and `docs`** is overwritten by the next sync, an asset added to a group there included. Make those edits in the repo.
+- **An edit made on the artifact's page to anything but the index's `sections`, `blobs` and `docs`, and the files only that `docs` names,** is overwritten by the next sync, an asset added to a group there included. Make those edits in the repo.

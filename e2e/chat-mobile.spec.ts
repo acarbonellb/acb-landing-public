@@ -4,8 +4,8 @@ import { done } from "../src/testing/agent-fakes";
 import { ask, conversation, expect, type OpenChat, test } from "./fixtures";
 
 // The chat on a phone while an answer streams: the transcript follows its end
-// only while the visitor is there, and the text field stays in view. Runs on
-// Chromium and on the iPhone (WebKit) profile.
+// only while the visitor is there, and the text field stays in view. Runs in
+// both projects of playwright.config.ts.
 
 test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
 
@@ -260,6 +260,35 @@ test.describe("the text field on a large phone", () => {
     await expect(conversation(page).getByText("Piece 300.", { exact: true })).toBeAttached();
     await drawn(page);
     expect((await visibleArea(page)).holdsField).toBe(true);
+  });
+
+  test("doesn't move the page when the chat's code loads after the visitor scrolled", async ({
+    page,
+    agent,
+  }) => {
+    const usage = await agent.stats("unreachable", { hold: true });
+    let deliver = () => {};
+    const delivered = new Promise<void>((resolve) => (deliver = resolve));
+    await page.route("**/_next/static/**/*.js", async (route) => {
+      await delivered;
+      await route.fallback();
+    });
+    // The page's load event would wait for the held scripts.
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    // The start of the transcript is in view, and the field still below it.
+    await field(page).evaluate((input) => {
+      const { bottom } = input.getBoundingClientRect();
+      window.scrollBy(0, bottom - window.innerHeight - 30);
+    });
+    await expect(field(page)).not.toBeInViewport();
+    const scrolledTo = await page.evaluate(() => window.scrollY);
+
+    deliver();
+    // The page asks for the usage stats once its components are mounted.
+    await expect.poll(() => usage.requests.length).toBe(1);
+    await drawn(page);
+
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
   });
 
   test("doesn't pull back a visitor who scrolled the page away from it", async ({

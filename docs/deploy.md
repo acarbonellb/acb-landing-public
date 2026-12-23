@@ -73,7 +73,7 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | `AGENT_STORE` | The repository variable of the same name: `firestore` when unset, never `memory` ([Shared store](guardrails.md#shared-store)), with `FIRESTORE_PROJECT_ID` set to `GCP_PROJECT_ID` |
 | Model and its prices | The code defaults ([configuration](agent.md#configuration)) |
 
-The contact address never goes through GitHub variables or the workflow, as the repo and its Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
+The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
 
 The rollout keeps the serving revision until the new one has passed:
 

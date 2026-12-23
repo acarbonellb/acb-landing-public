@@ -352,6 +352,22 @@ describe("the index's page-owned keys", () => {
     expect(remoteTag(origin)).toBe(commit);
   });
 
+  it("keep the files they name: the sync removes none of them, only a file nothing names", () => {
+    const { origin, clone, commit } = repo();
+    manifest(clone, commit);
+    run(listingAssets(clone));
+    run(reading(clone, edited));
+    const added = (path: string) => ({ path, sha256: sha256(path) });
+    const onPage = [...withIndex(edited), added("project/voice.md")];
+    const { out } = run(input(clone, [...onPage, added("project/old.md")]));
+    expect(publishCall(context(out)).remove).toEqual(["project/old.md"]);
+    const { files, remove } = publishCall(context(run(input(clone, onPage)).out));
+    expect(files).toEqual([{ as: index, path: join(rootOf(clone), index) }]);
+    expect(remove).toBeUndefined();
+    run(input(clone, [...withIndex(published(clone)), added("project/voice.md")]));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
   it("stop the publish until the live index is read", () => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);

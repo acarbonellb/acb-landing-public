@@ -47,7 +47,7 @@ How one chat request ended, as the usage stats count it: answered, cut off by a 
 _Avoid_: status, result
 
 **Global ceiling**:
-The most requests one endpoint takes a minute from every rate-limit key together, so rotating keys can't multiply what one source gets.
+The most requests one endpoint takes a minute from every rate-limit key together, so rotating keys can't multiply what one source gets. The chat's counts only valid requests.
 _Avoid_: global limit, total cap
 
 **Durable state**:
