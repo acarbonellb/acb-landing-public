@@ -27,11 +27,33 @@ pnpm agent:build   # self-contained bundle in agent/dist/main.js; run with `node
 
 CORS on `/chat` only allows `ALLOWED_ORIGINS`; `/mcp` allows any origin, and so does `/stats`.
 
+## The link filter
+
+A visitor can ask the model to end its answer with a line that holds a link, and models often do. The agent (`agent/src/link-filter.ts`, on the chat's event stream) replaces a link, a domain or an email address with `[link removed]` unless it comes from one of these sources ([ADR 0005](adr/0005-link-filter.md)):
+
+- the content module, `src/shared/profile.ts`;
+- a result of a tool called in this turn, errors excluded, as an error quotes what the model asked for;
+- the site's own domain, any page of it. An address at that domain still has to come from a tool.
+
+| Checked | Passes when |
+| --- | --- |
+| `http` and `https` URLs, a Markdown link's target included | The whole URL is known, or it is a folder above a known one (the repo's address, when a file in it is linked). A known host with another path, query, port or user name doesn't pass |
+| Domains without a scheme, with their path | The same. Capitals and `www.` don't matter |
+| Email addresses, `mailto:` included | The address is known |
+
+A word is held back until it is complete, because any word can be the start of a domain, and the text before it goes out. What is held when a model call's text ends is checked and sent then, also when a limit or an error cut it. The answer is signed after the filter, so the signature covers what the visitor saw.
+
+What it doesn't do, on purpose:
+
+- It doesn't catch an address spelled out in words ("evil dot com") or with another sign in place of the dot, a phone number, an IP address with no `http://`, or a dictated sentence.
+- It may remove a technology or file name that reads as a domain and isn't in the content, such as "ASP.NET" or "report.md", and two sentences joined with no space after the full stop. Names ending in ".js" pass, as no such domain exists.
+- It removes the contact address from an answer that repeats it from an earlier turn without calling `get_contact` again.
+
 ## Contact through the agent
 
 The page holds no email address, and the contact address is in no file of the repo tree: the agent reads it from `CONTACT_EMAIL`. `pnpm test` fails on any address in a repo file outside reserved test domains (`example.com`, `.test`, ...) and listed third parties; run it with `CONTACT_EMAIL` set in your shell to also search for the real address's scrambled forms (CI runs the tests without it).
 
-The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. Other links in an answer only render as links when they point to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL, e.g. one a prompt injection planted, renders as text.
+The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. Other links in an answer only render as links when they point to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL renders as text. The [link filter](#the-link-filter) has already removed the ones a visitor dictated.
 
 If `/chat` answers 503 or 429, or the stream ends in an error, the page calls `POST /mcp` `tools/call get_contact` on the agent's own URL instead (no model, no spend; open to any origin, under the MCP rate limit) and says so in the chat. If that fails too, or without JavaScript, it shows a LinkedIn link.
 

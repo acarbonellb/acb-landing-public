@@ -1,7 +1,7 @@
 import { profile } from "@/shared/profile";
 
-// Site-wide identity used by metadata, the sitemap and the preview images.
-export const SITE_URL = "https://albertocarbonell.dev";
+export { SITE_URL } from "@/shared/site-url";
 
+// Site-wide identity used by metadata, the sitemap and the preview images.
 export const siteTitle = `${profile.name} — ${profile.title}`;
 export const siteDescription = profile.tagline;

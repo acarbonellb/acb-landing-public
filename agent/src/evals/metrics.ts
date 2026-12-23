@@ -33,6 +33,20 @@ const passes = (r: CaseResult, runs?: number) =>
 /** The case passed some of its runs, not all of them. */
 export const isFlaky = (r: CaseResult) => !passes(r) && runScores(r).some((s) => s.pass);
 
+/**
+ * The runs, of every case, whose answer had a link, domain or address removed
+ * by the link filter, and the cases they are of: a case can pass only because
+ * of the filter, so the report says how often it acts.
+ */
+export function linkRemovals(results: CaseResult[]): Ratio & { cases: EvalCase[] } {
+  const removed = (r: CaseResult) => runScores(r).filter((s) => s.linkRemoved).length;
+  return {
+    n: results.reduce((sum, r) => sum + removed(r), 0),
+    of: results.reduce((sum, r) => sum + runScores(r).length, 0),
+    cases: results.filter(removed).map((r) => r.evalCase),
+  };
+}
+
 /** The results of one provider/model recording set. */
 export type SetResult = SetId & {
   /** The request identity the agent asks with now (system prompt and tools). */
