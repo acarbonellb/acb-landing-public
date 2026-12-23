@@ -41,6 +41,8 @@ function blocks(text: string): Block[] {
 // counts at word edges, so "5 * 3" and snake_case stay plain text. A link's
 // URL may hold one level of balanced parentheses. A bare email address's
 // domain must not end in a dot, so a sentence's full stop stays out.
+// The agent's link filter reads a link's end by the same rule (`labelEnd` in
+// `agent/src/link-filter.ts`), so a change to one needs the other.
 const span =
   /`([^`]+)`|\[([^\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)|\*\*(\S(?:.*?\S)?)\*\*|__(\S(?:.*?\S)?)__|\*(\S(?:.*?\S)?)\*|(?<!\w)_(\S(?:.*?\S)?)_(?!\w)|(?<![\w.+-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
 

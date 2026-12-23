@@ -193,8 +193,9 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
     | { callNumber: number; maxTokens: number; input?: InputUsage }
     | undefined;
   let lastInputTokens = 0;
-  // Every text of the model's goes through it; the model itself is sent its
-  // own words back unfiltered, so the filter changes no request.
+  // Every text of the model's goes through it, and so do the tool calls the
+  // page prints. The tools and the model itself get the model's own words
+  // unfiltered, so the filter changes no request.
   const links = createLinkFilter();
 
   try {
@@ -238,7 +239,12 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
       const results: ToolResult[] = [];
       if (canRunTools) {
         for (const call of response.toolCalls) {
-          yield { type: "tool_call", ...call };
+          yield {
+            type: "tool_call",
+            id: call.id,
+            name: links.filter(call.name),
+            input: links.filter(call.input),
+          };
           const { result, event } = runTool(toolset, call);
           // An error quotes the input the model wrote, which a visitor can dictate.
           if (!result.isError) links.allow(event.output);
