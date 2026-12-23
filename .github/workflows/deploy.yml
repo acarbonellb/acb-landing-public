@@ -255,13 +255,14 @@ jobs:
           echo "CANDIDATE_REVISION=$(jq -er .revisionName <<<"$candidate")" >> "$GITHUB_ENV"
           echo "CANDIDATE_URL=$(jq -er .url <<<"$candidate")" >> "$GITHUB_ENV"
 
-      # Never calls the model: health (the deep check too, so a revision whose
-      # store or config is broken never takes traffic), MCP tools, the usage
-      # stats, CORS and validation only. The site's /mcp rewrite still reaches the serving
-      # revision, so it's checked after the move. The deep check runs here
-      # only: on the live URL a flood could 429 it and roll the deploy back. So
-      # does one anonymous read of Firestore, with no credentials, that must
-      # be refused.
+      # Health (the deep check too, so a revision whose store or config is
+      # broken never takes traffic), MCP tools, the usage stats, CORS,
+      # validation, and one real question to the model, so a wrong key or a
+      # retired model id stops the deploy here. The site's /mcp rewrite still
+      # reaches the serving revision, so it's checked after the move. The deep
+      # check runs here only: on the live URL a flood could 429 it and roll the
+      # deploy back. So do the question and one anonymous read of Firestore,
+      # with no credentials, that must be refused.
       - name: Smoke check the candidate
         run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL" "$PROJECT"
 

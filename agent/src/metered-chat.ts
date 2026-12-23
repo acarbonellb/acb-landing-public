@@ -16,6 +16,8 @@ export type MeteredChatOptions = {
   usage: UsageRecorder;
   /** When the request arrived (`performance.now()`), for its latency. */
   startedAt: number;
+  /** A check question: charged like any other request, but not counted in the usage stats. */
+  checkQuestion?: boolean;
   /** Aborts the model call. The run keeps draining: the cut-off call still reports its usage. */
   signal?: AbortSignal;
 };
@@ -26,7 +28,7 @@ export type MeteredChatOptions = {
  */
 export async function* meteredChat(
   messages: ChatMessage[],
-  { agent, reservation, usage, startedAt, signal }: MeteredChatOptions,
+  { agent, reservation, usage, startedAt, checkQuestion, signal }: MeteredChatOptions,
 ): AsyncGenerator<ChatRunEvent> {
   const elapsed = () => Math.round(performance.now() - startedAt);
   // What `usage.ts` records once the run ends: no content. A run that never
@@ -48,6 +50,13 @@ export async function* meteredChat(
     }
   } finally {
     await reservation.settle(spent);
-    await usage.recordChat({ outcome, usage: spent, totalMs: elapsed(), firstTextMs, modelCalls });
+    await usage.recordChat({
+      outcome,
+      usage: spent,
+      totalMs: elapsed(),
+      firstTextMs,
+      modelCalls,
+      checkQuestion,
+    });
   }
 }

@@ -10,6 +10,8 @@ Each MCP HTTP request served is counted, nothing more (a client's session is sev
 
 `mcp.unknownGoogleHops` counts `/mcp` requests, those refused by the rate limit included, whose right-most `X-Forwarded-For` hop is a Google address (in `goog.json`, not in `cloud.json`) outside the user-triggered fetchers ranges: where Hosting's peer would show up if it moved outside the snapshot, so its visitors share one rate-limit key (see [Client IP](guardrails.md#client-ip)). Google Cloud's ranges (`cloud.json`) are left out on purpose: any Google Cloud customer can send from them, so counting them would be noise, not a sign of Hosting moving. It should stay at 0; if it doesn't, refresh the snapshot.
 
+[Check questions](chat-contract.md#check-questions), the ones a deploy asks, aren't counted: neither their outcome, tokens, cost and latency here, nor their errors in the `chat_error_rate` alert's window. Their cost is still charged to the [spend limits](guardrails.md), so the month's charged spend can be higher than the stats' cost.
+
 The address itself is never kept. **No message content and no IPs** are ever recorded. Recording is best effort: a failure is logged and the request goes on.
 
 ## Batching
