@@ -193,11 +193,11 @@ The artifact on claude.ai that shows the site's tokens, fonts, icon and real com
 _Avoid_: style guide, component library, design canvas (a canvas is per-task scratch space built from it)
 
 **Sync**:
-Bringing the Design System up to one commit of `main`: the sync command builds the whole `project/` folder from that commit in a temporary worktree and writes the sync manifest, then the agent publishes the manifest and lists the artifact's files to confirm it.
+Bringing the Design System up to one commit of `main`: the sync command builds the whole `project/` folder from that commit in a temporary worktree and writes the sync manifest, then the agent publishes the files that differ from the artifact's file listing and lists the files again to confirm it.
 _Avoid_: deploy, update, refresh
 
 **Sync manifest**:
-The list of every file one sync publishes, with its published path, local file, content type and sha256, plus the publish call itself. It is stored under the git common directory as `design-system-sync/<commit>.json`, so every worktree of the clone finds it.
+The list of every file the Design System holds after one sync, with its published path, local file, content type and sha256, plus the publish call for them. It is stored under the git common directory as `design-system-sync/<commit>.json`, so every worktree of the clone finds it.
 _Avoid_: publish list, file list
 
 **Synced marker**:
