@@ -1,17 +1,19 @@
 // PostToolUse hook on the artifact connector's `list_files`, `read_file` and
 // `list_assets`: verifies a sync from the connector's real answers, so
-// "synced" never rests on the agent's word. The client names the server, so neither the matcher in
-// .claude/settings.json nor this script looks at that part of the tool name.
-// It acts only on calls about the Design System (sources.json `slug`), and
-// with one sync manifest only: the one for the commit the local `origin/main`
-// ref points at (manifest.mjs). No network until the marker moves.
+// "synced" never rests on the agent's word. The client names the server, so
+// neither the matcher in .claude/settings.json nor this script looks at that
+// part of the tool name. It acts only on calls about the Design System
+// (sources.json `slug`), and with one sync manifest only: the one for the
+// commit the local `origin/main` ref points at (manifest.mjs). No network until
+// the marker moves.
 //
 // After a `read_file` of the index it keeps the text (live.mjs) and says
 // nothing. After a `list_assets` it keeps the uploads, and gives the
 // `upload_asset` call for a repo asset that none of them was uploaded from.
-// No other message proposes an upload, so a repeated step can't make a second
-// one. After a `list_files` it compares the listing with the manifest,
-// and the index with the merge of the repo's and the live one:
+// No other message asks for an upload, so a sync that stopped after one and
+// starts again asks for no second. After a `list_files` it compares the listing
+// with the manifest, and the index with the merge of the repo's and the live
+// one:
 //
 // - every file listed as it should be, with no leftover under `project/`:
 //   moves the synced marker (marker.mjs) to that commit and pushes it;
