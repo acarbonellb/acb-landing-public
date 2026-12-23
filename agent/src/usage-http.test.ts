@@ -225,14 +225,14 @@ describe("usage recording", () => {
     });
   });
 
-  it("counts MCP requests, but not the stats' own", async () => {
+  it("counts MCP requests, but not a 405 or the stats' own", async () => {
     const { url } = await start([]);
-    let sent = 0;
+    const sent: string[] = [];
     const client = new Client({ name: "test-client", version: "1.0.0" });
     await client.connect(
       new StreamableHTTPClientTransport(new URL(paths.mcp, url), {
         fetch: (input, init) => {
-          sent++;
+          sent.push(init?.method ?? "GET");
           return fetch(input, init);
         },
       }),
@@ -242,9 +242,11 @@ describe("usage recording", () => {
     await stats(url);
 
     const { current } = await stats(url);
-    // Every HTTP request of the session: initialize, tools/list...
-    expect(sent).toBeGreaterThanOrEqual(3);
-    expect(current.mcp.requests).toBe(sent);
+    // The session's POSTs: initialize, initialized, tools/list. Not the GET
+    // the client tries in between, which is answered 405.
+    expect(sent).toContain("GET");
+    expect(sent.filter((method) => method === "POST")).toHaveLength(3);
+    expect(current.mcp.requests).toBe(3);
     expect(current.chat.requests).toBe(0);
   });
 

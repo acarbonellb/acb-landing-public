@@ -10,6 +10,7 @@ import { ChatTranscript } from "./chat-transcript";
 import { McpConnect } from "./mcp-connect";
 import { TerminalButton } from "./ui";
 import { useAgentChat } from "./use-agent-chat";
+import { useFieldInView, useFollowEnd } from "./use-chat-scroll";
 
 export function AgentChat({
   chatUrl,
@@ -25,22 +26,25 @@ export function AgentChat({
   const analytics = Boolean(posthogKey());
   const { turns, notice, busy, ask } = useAgentChat({ chatUrl, fetch });
   const [draft, setDraft] = useState("");
-  const logRef = useRef<HTMLDivElement>(null);
+  const { logRef, onScroll, resume } = useFollowEnd(turns);
   const inputRef = useRef<HTMLInputElement>(null);
+  const holdField = useFieldInView(logRef, inputRef, turns);
   const bridge = useRef<ReturnType<typeof connectChat> | null>(null);
   const inputId = useId();
 
-  useEffect(() => {
-    const el = logRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [turns]);
+  /** Sends a question; the transcript goes back to its end to show it. */
+  function send(...args: Parameters<typeof ask>) {
+    resume();
+    holdField();
+    void ask(...args);
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const question = draft.trim();
     if (!question || busy) return;
     setDraft("");
-    void ask(question);
+    send(question);
   }
 
   // A question from outside the chat ("ask my agent" in the contact section):
@@ -50,7 +54,7 @@ export function AgentChat({
     if (busy) return;
     logRef.current?.closest("section")?.scrollIntoView?.({ block: "start" });
     inputRef.current?.focus({ preventScroll: true });
-    void ask(question, { ...options, source: "contact" });
+    send(question, { ...options, source: "contact" });
   });
 
   useEffect(() => {
@@ -68,7 +72,7 @@ export function AgentChat({
 
   return (
     <div className="space-y-6">
-      <ChatTranscript ref={logRef} turns={turns} busy={busy} />
+      <ChatTranscript ref={logRef} turns={turns} busy={busy} onScroll={onScroll} />
 
       {notice && <ChatNotice notice={notice} mcpUrl={mcpUrl} />}
 

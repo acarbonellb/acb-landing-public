@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import type { Ref, UIEventHandler } from "react";
 import type { Turn } from "@/lib/chat-session";
 import type { ChatStopReason } from "@/shared/chat-contract";
 import { ContactFallbackAnswer } from "./contact-fallback";
@@ -18,15 +18,18 @@ const stopNotes: Partial<Record<ChatStopReason, string>> = {
 export function ChatTranscript({
   turns,
   busy,
+  onScroll,
   ref,
 }: {
   turns: Turn[];
   busy: boolean;
+  onScroll?: UIEventHandler<HTMLDivElement>;
   ref?: Ref<HTMLDivElement>;
 }) {
   return (
     <div
       ref={ref}
+      onScroll={onScroll}
       role="log"
       aria-label="Conversation with the agent"
       aria-busy={busy}

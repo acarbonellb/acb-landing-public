@@ -13,6 +13,7 @@ const fixture = (name: string) => JSON.parse(readFileSync(resolve(__dirname, "sc
 const bash = fixture("bash-post-tool-use.json");
 const sessionStart = fixture("session-start.json");
 const artifact = "https://claude.ai/artifact/9dpLiwikKeXPNuD9Cj4uUz";
+const slug = "45ed0f31-3d7e-4dd6-8fc0-3be894dbd09f";
 const skillDir = ".claude/skills/design-system-sync";
 
 const dirs: string[] = [];
@@ -30,16 +31,22 @@ function write(root: string, path: string, text: string) {
   writeFileSync(join(root, path), text);
 }
 
-// A build.mjs that writes a two-file project folder, as the real one writes many.
+// A build.mjs that writes the index and a one-file project folder, as the real one writes many.
 const stubBuild = `import { mkdirSync, writeFileSync } from "node:fs";
+const [out, , index] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+writeFileSync(index, "{}\\n");
+writeFileSync(out + "/README.md", "# Stub\\n");
+`;
+// The build.mjs from before the index was kept apart from the folder.
+const oldBuild = `import { mkdirSync, writeFileSync } from "node:fs";
 const out = process.argv[2];
 mkdirSync(out, { recursive: true });
 writeFileSync(out + "/design-system.json", "{}\\n");
-writeFileSync(out + "/README.md", "# Stub\\n");
 `;
 
 /** Writes the files of a commit with the sync pipeline (or without it). */
-function populate(clone: string, { pipeline = true } = {}) {
+function populate(clone: string, { pipeline = true, slugged = true, build = stubBuild } = {}) {
   write(clone, "package.json", '{ "name": "stub", "private": true }\n');
   write(clone, "src/app/globals.css", "a {}\n");
   write(clone, "src/shared/profile.ts", "export {};\n");
@@ -49,12 +56,14 @@ function populate(clone: string, { pipeline = true } = {}) {
     `${skillDir}/sources.json`,
     JSON.stringify({
       artifact,
+      ...(slugged && { slug }),
       tokens: ["src/app/globals.css"],
       content: ["src/shared/profile.ts"],
       skill: [`${skillDir}/scripts/build.mjs`],
     }),
   );
-  write(clone, `${skillDir}/scripts/build.mjs`, stubBuild);
+  write(clone, `${skillDir}/scripts/build.mjs`, build);
+  write(clone, `${skillDir}/index.json`, JSON.stringify({ uploads: { "assets/Brand/icon.svg": "src/app/globals.css" } }));
   if (pipeline) {
     write(clone, `${skillDir}/scripts/sync.mjs`, "// the sync command\n");
     write(clone, `${skillDir}/scripts/manifest.mjs`, "// the manifest\n");
@@ -66,7 +75,7 @@ function populate(clone: string, { pipeline = true } = {}) {
  * both; origin/main is a second commit that changes `change` (a listed file
  * by default). The scratchpad is a folder of its own.
  */
-function repo({ change = "src/app/globals.css", pipeline = true } = {}) {
+function repo({ change = "src/app/globals.css", pipeline = true, slugged = true, build = stubBuild } = {}) {
   const base = mkdtempSync(join(tmpdir(), "ds-detect-"));
   dirs.push(base);
   const origin = join(base, "origin.git");
@@ -76,7 +85,7 @@ function repo({ change = "src/app/globals.css", pipeline = true } = {}) {
   git(base, "init", "--quiet", "--bare", "-b", "main", origin);
   git(base, "init", "--quiet", "-b", "main", clone);
   git(clone, "remote", "add", "origin", origin);
-  populate(clone, { pipeline });
+  populate(clone, { pipeline, slugged, build });
   git(clone, "add", "-A");
   git(clone, "commit", "--quiet", "-m", "synced");
   const synced = git(clone, "rev-parse", "HEAD");
@@ -111,11 +120,57 @@ describe("the session-start hook", () => {
     expect(path).toContain(main);
     const manifest = JSON.parse(readFileSync(path, "utf8"));
     expect(manifest.commit).toBe(main);
-    expect(manifest.publish.root.startsWith(scratchpad)).toBe(true);
-    expect(existsSync(join(manifest.publish.root, "project/design-system.json"))).toBe(true);
-    expect(text).toContain(artifact);
-    expect(text).toMatch(/"read".*no path/);
-    expect(text).toMatch(/"list".*scope "files"/);
+    expect(manifest.root.startsWith(scratchpad)).toBe(true);
+    expect(existsSync(join(manifest.root, "project/README.md"))).toBe(true);
+    expect(text).toMatch(new RegExp(`^1\\. .*list_files.*${slug}`, "m"));
+    expect(text).toMatch(/^2\. .*publish_files/m);
+    expect(text).toMatch(/^3\. .*list_files/m);
+    expect(text).toMatch(new RegExp(`^4\\. .*git rev-parse .*ds-synced.*${main}`, "m"));
+  });
+
+  it("says that a sync already built for the same commit never moved ds-synced", () => {
+    const { clone, scratchpad, main } = repo();
+    const first = run(atStart(clone, scratchpad)).out;
+    expect(first?.systemMessage).not.toMatch(/did not run/);
+    expect(context(first)).not.toMatch(/did not run or did not pass/);
+    const second = run(atStart(clone, scratchpad)).out;
+    for (const text of [second?.systemMessage ?? "", context(second)]) {
+      expect(text).toMatch(/did not run or did not pass/);
+      expect(text).toContain(main.slice(0, 7));
+    }
+    // It still syncs.
+    expect(manifestIn(context(second))).toContain(main);
+  });
+
+  it("says nothing of an unverified sync once a later commit is the one to sync", () => {
+    const { base, origin, clone, scratchpad } = repo();
+    run(atStart(clone, scratchpad));
+    mergeElsewhere(base, origin, "src/app/globals.css");
+    const { out } = run(atStart(clone, scratchpad));
+    expect(out?.systemMessage).not.toMatch(/did not run/);
+  });
+
+  it("tells the user why, and the agent nothing, when origin/main names no slug to publish to", () => {
+    const { clone, scratchpad } = repo({ slugged: false });
+    const { out } = run(atStart(clone, scratchpad));
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/no slug/);
+  });
+
+  it("tells the user why, and the agent nothing, when origin/main builds the index as a file to publish", () => {
+    const { clone, scratchpad } = repo({ build: oldBuild });
+    const { out } = run(atStart(clone, scratchpad));
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/overwrite the keys the artifact's page owns/);
+  });
+
+  it("drops what an earlier sync of the same commit saw of the live version", () => {
+    const { clone, scratchpad, main } = repo();
+    run(atStart(clone, scratchpad));
+    const seen = join(scratchpad, "design-system-sync", main, "live/design-system.json");
+    write(dirname(seen), "design-system.json", "{}");
+    run(atStart(clone, scratchpad));
+    expect(existsSync(seen)).toBe(false);
   });
 
   it("counts a content file", () => {
@@ -271,7 +326,7 @@ describe("where the sync writes", () => {
   it("writes into the session's scratchpad, one folder per commit", () => {
     const { clone, scratchpad, main } = repo();
     const manifest = JSON.parse(readFileSync(manifestIn(context(run(afterBash(clone, scratchpad, "git fetch")).out)), "utf8"));
-    expect(manifest.publish.root).toBe(join(scratchpad, "design-system-sync", main));
+    expect(manifest.root).toBe(join(scratchpad, "design-system-sync", main));
     expect(existsSync(join(scratchpad, "design-system-sync", main, "project/README.md"))).toBe(true);
   });
 
@@ -283,7 +338,7 @@ describe("where the sync writes", () => {
     delete input.scratchpad_dir;
     const manifest = JSON.parse(readFileSync(manifestIn(context(run(input).out)), "utf8"));
     expect(manifest.commit).toBe(main);
-    expect(manifest.publish.root).toBe(join(linked, "node_modules/.cache/design-system-sync", main));
+    expect(manifest.root).toBe(join(linked, "node_modules/.cache/design-system-sync", main));
   });
 });
 

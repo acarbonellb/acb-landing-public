@@ -5,27 +5,41 @@
 // full sha, so every worktree of the clone finds the same file:
 //
 //   {
-//     "format": 1,
+//     "format": 4,
 //     "commit": "<full sha>",
 //     "ref": "main@<short sha>",            // tokens.json meta.ref
 //     "artifact": "https://claude.ai/artifact/<id>",
 //     "root": "<dir holding project/>",
-//     "files": [                             // every file of project/, sorted
+//     "index": { "v": 3 },                   // the repo's design-system.json, whole
+//     "uploads": [                           // the assets the index names, as repo files
+//       { "path": "assets/Brand/icon.svg", "file": "<absolute path>", "sha256": "<64 hex>" }
+//     ],
+//     "files": [                             // every other file of project/, sorted
 //       { "path": "project/tokens.json", "file": "<absolute path>",
 //         "contentType": "application/json", "sha256": "<64 hex>" }
 //     ],
-//     "publish": {                           // the Artifact call, as is
-//       "url": "<artifact>", "root": "<root>",
-//       "file_path": "<root>/project/design-system.json",
-//       "files": { "project/tokens.json": { "from": "project/tokens.json", "contentType": "application/json" } }
+//     "publish": {                           // the connector's publish_files call
+//       "slug": "<uuid>", "mode": "patch",
+//       "files": [{ "as": "project/tokens.json", "path": "<absolute path>" }]
 //     }
 //   }
+//
+// `index` is not a file, so it can't be published as it is: verify.mjs merges
+// it with the live one (live.mjs) and writes the merge into the folder. The
+// index lacks the records of `uploads`, which the same merge adds.
+// `publish` lists every other file and has no `base_version`: verify.mjs
+// narrows it to the files that differ from a listing, adds the index when it
+// differs too, and the version listed. The connector takes each content type
+// from the extension.
 //
 // DS_SYNC_STORE names another folder for the store, so tests never write to
 // the clone's real one.
 import { readFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { commonDir } from "./git.mjs";
+
+/** The manifest's format. A reader refuses another one, which an older sync command wrote. */
+export const FORMAT = 4;
 
 /** The folder holding every sync manifest of the clone at `cwd`, from any of its worktrees. */
 export function manifestStore(cwd = process.cwd()) {

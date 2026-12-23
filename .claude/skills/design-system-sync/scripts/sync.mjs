@@ -15,8 +15,12 @@
 // (`git rev-parse --git-common-dir`, shared by every worktree):
 //   design-system-sync/<commit>.json      the sync manifest (manifest.mjs)
 //   design-system-sync/<commit>/project/  the folder it lists, unless --out
-// --out <dir> writes the folder to <dir>/project instead (a session's
-// scratchpad, which the Artifact tool can publish from); the manifest stays
+//   design-system-sync/<commit>/uploads/  the assets to upload when they change
+// The index, project/design-system.json, goes into the manifest and not into
+// the folder: the verification hook writes it there once merged with the live
+// one, whose copy (live.mjs) a new run drops.
+// --out <dir> writes both folders to <dir> instead (a session's
+// scratchpad, which the connector can publish from); the manifest stays
 // where it is. DS_SYNC_STORE moves the whole store (manifest.mjs), as the
 // tests do. The last line of stdout is `manifest: <path>`.
 //
@@ -24,12 +28,14 @@
 //
 // Every step has a timeout (DS_SYNC_<STEP>_TIMEOUT_MS overrides one, in ms).
 // A failure exits 1 with the reason on stderr.
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { hashes } from "./components.mjs";
 import { MAIN, run, shortSha, SKILL, timedOut } from "./git.mjs";
-import { contentType, manifestPath, manifestStore } from "./manifest.mjs";
+import { INDEX, LIVE } from "./live.mjs";
+import { contentType, FORMAT, manifestPath, manifestStore } from "./manifest.mjs";
 
 const started = Date.now();
 const args = process.argv.slice(2);
@@ -142,18 +148,35 @@ try {
   // it is complete, so a concurrent or failed run never leaves half a folder.
   const staging = join(temp, "project");
   const skill = join(worktree, SKILL);
-  const built = step("build.mjs", timeouts.build, "node", [join(skill, "scripts/build.mjs"), staging], worktree);
+  const indexFile = join(temp, "index.json");
+  const built = step("build.mjs", timeouts.build, "node", [join(skill, "scripts/build.mjs"), staging, "--index", indexFile], worktree);
   if (built) console.log(built);
-  const { artifact } = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
+  const { artifact, slug } = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
+  if (!slug) throw new Error(`sources.json at ${ref} (${shortSha(commit)}) gives no slug to publish to`);
+
+  // A commit from before the index was kept apart writes it into the folder.
+  if (!existsSync(indexFile))
+    throw new Error(`${ref} (${shortSha(commit)}) builds ${INDEX} as a file to publish, which would overwrite the keys the artifact's page owns`);
+  const index = JSON.parse(readFileSync(indexFile, "utf8"));
 
   const project = join(root, "project");
   rmSync(project, { recursive: true, force: true });
+  rmSync(join(root, LIVE), { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
   try {
     renameSync(staging, project);
   } catch {
     cpSync(staging, project, { recursive: true });
   }
+
+  const { uploads: sources } = JSON.parse(readFileSync(join(skill, "index.json"), "utf8"));
+  rmSync(join(root, "uploads"), { recursive: true, force: true });
+  const uploads = Object.entries(sources).map(([path, source]) => {
+    const file = join(root, "uploads", path);
+    mkdirSync(dirname(file), { recursive: true });
+    cpSync(join(worktree, source), file);
+    return { path, file, sha256: createHash("sha256").update(readFileSync(file)).digest("hex") };
+  });
 
   const short = shortSha(commit);
   const files = Object.entries(hashes(project))
@@ -165,19 +188,15 @@ try {
     }))
     .sort((a, b) => (a.path < b.path ? -1 : 1));
   const manifest = {
-    format: 1,
+    format: FORMAT,
     commit,
     ref: `main@${short}`,
     artifact,
     root,
+    index,
+    uploads,
     files,
-    // The Artifact call that publishes it, as is.
-    publish: {
-      url: artifact,
-      root,
-      file_path: join(project, "design-system.json"),
-      files: Object.fromEntries(files.map((f) => [f.path, { from: f.path, contentType: f.contentType }])),
-    },
+    publish: { slug, mode: "patch", files: files.map((f) => ({ as: f.path, path: f.file })) },
   };
   mkdirSync(store, { recursive: true });
   const partial = `${manifestFile}.${process.pid}`;

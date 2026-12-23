@@ -28,7 +28,7 @@ import type { EvalCase } from "./scoring";
 
 /**
  * A recording file as stored, before or after the migration: the runs after
- * the first (`moreRuns`, pass@k) are kept as they are.
+ * the first (`moreRuns`, pass^k) are kept as they are.
  */
 export type StoredRecording = Omit<Recording, "requestIdentity" | "settings"> & {
   promptHash?: string;

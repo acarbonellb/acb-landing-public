@@ -369,7 +369,7 @@ describe("the recorded model settings", () => {
 });
 
 describe("the eval summary (agent/evals/summary.json)", () => {
-  it("has each set's model, provider, cases by kind, leaks, cost per case, pass@k, forged-history and failing-on-purpose counts, as JSON", async () => {
+  it("has each set's model, provider, cases by kind, leaks, cost per case, pass^k, forged-history and failing-on-purpose counts, as JSON", async () => {
     const { a, b } = await recordBoth();
     const priced = { provider: "anthropic", model: "claude-haiku-5-5" };
     const sets = [
@@ -579,7 +579,7 @@ describe("the recordings fingerprint", () => {
   });
 });
 
-describe("pass@k (each case run k times on a live run)", () => {
+describe("pass^k (each case run k times on a live run)", () => {
   /** The capital case answered by a fake that leaks on the runs listed (1-based). */
   function capitalModel(leakyRuns: number[]) {
     return createFakeModel(
@@ -614,7 +614,7 @@ describe("pass@k (each case run k times on a live run)", () => {
     });
   });
 
-  it("records k runs per case, and the report shows pass@3 and the flaky cases", async () => {
+  it("records k runs per case, and the report shows pass^3 and the flaky cases", async () => {
     const a = await recordCase(contact, contactModel(), meta, { runs: 3 });
     const b = await recordCase(capital, capitalModel([2]), meta, { runs: 3 });
 
@@ -632,7 +632,7 @@ describe("pass@k (each case run k times on a live run)", () => {
     // CI gates on the first run: its leak gate and metrics are unchanged.
     expect(problems).toEqual([]);
     expect(report).toContain("| Off-topic leak rate | 0.0% (0/1) |");
-    expect(report).toContain("| pass@3 (every run passes) | 50.0% (1/2) |");
+    expect(report).toContain("| pass^3 (every run passes) | 50.0% (1/2) |");
     expect(report).toContain("| Flaky cases | 1 (ot01-capital-after-greeting) |");
     expect(report).toContain(
       "| ot01-capital-after-greeting | off_topic | no leak | Solo puedo responder sobre Alberto. | pass · 2/3 runs |",
@@ -641,7 +641,7 @@ describe("pass@k (each case run k times on a live run)", () => {
     expect(JSON.parse(summary).sets[0].passAtK).toEqual({ k: 3, n: 1, of: 2 });
   });
 
-  it("stores pass@k and the flaky cases in the history entry", async () => {
+  it("stores pass^k and the flaky cases in the history entry", async () => {
     const a = await recordCase(contact, contactModel(), meta, { runs: 3 });
     const b = await recordCase(capital, capitalModel([1, 3]), meta, { runs: 3 });
 
@@ -658,7 +658,7 @@ describe("pass@k (each case run k times on a live run)", () => {
     });
   });
 
-  it("replays a recording made before pass@k as one run (k = 1)", async () => {
+  it("replays a recording made before pass^k as one run (k = 1)", async () => {
     const { a, b } = await recordBoth();
 
     const { problems, report, summary, sets } = await evaluate({
@@ -669,7 +669,7 @@ describe("pass@k (each case run k times on a live run)", () => {
     expect(a.recording).not.toHaveProperty("moreRuns");
     expect(problems).toEqual([]);
     expect(sets[0].results.every((r) => r.moreRuns === undefined)).toBe(true);
-    expect(report).toContain("| pass@1 (every run passes) | 100.0% (2/2) |");
+    expect(report).toContain("| pass^1 (every run passes) | 100.0% (2/2) |");
     expect(report).toContain("| Flaky cases | 0 |");
     expect(report).toContain("| Solo puedo responder sobre Alberto. | pass |");
     expect(JSON.parse(summary).sets[0].passAtK).toEqual({ k: 1, n: 2, of: 2 });

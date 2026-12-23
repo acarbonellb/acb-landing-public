@@ -66,13 +66,14 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | --- | --- |
 | Image | `agent/Dockerfile`: just the bundle on a pinned `node:24-slim`, pushed to Artifact Registry as `europe-southwest1-docker.pkg.dev/acb-landing/agent/agent:<sha>` |
 | Service | Cloud Run `agent` in `europe-southwest1`: scale to zero, at most one instance, as the rate limits are in memory ([Guardrails](guardrails.md#rate-limits-are-per-instance)) |
+| Request timeout and concurrency | 300 seconds and 80 requests per instance: Cloud Run's defaults for one CPU, set explicitly |
 | Runs as | `agent-runtime` |
 | Secrets (Secret Manager, readable only by `agent-runtime`) | `ANTHROPIC_API_KEY` from `anthropic-api-key`, `CONTACT_EMAIL` from `contact-email`, `ANSWER_SIGNING_KEY` from `answer-signing-key` |
 | `ALLOWED_ORIGINS` | `SITE_URL` |
 | `AGENT_STORE` | The repository variable of the same name: `firestore` when unset, never `memory` ([Shared store](guardrails.md#shared-store)), with `FIRESTORE_PROJECT_ID` set to `GCP_PROJECT_ID` |
 | Model and its prices | The code defaults ([configuration](agent.md#configuration)) |
 
-The contact address never goes through GitHub variables or the workflow, as the repo and its Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
+The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
 
 The rollout keeps the serving revision until the new one has passed:
 

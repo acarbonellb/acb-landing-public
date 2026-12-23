@@ -42,8 +42,8 @@ describe("the hooks", () => {
   it("are the detection hooks and the verification hook, and nothing on file edits", () => {
     const wired = hooks.map((h) => `${h.event} ${h.matcher ?? "*"} ${h.command.match(/scripts\/(\w+\.mjs)/)?.[1]}`);
     expect(wired.sort()).toEqual([
-      "PostToolUse Artifact verify.mjs",
       "PostToolUse Bash detect.mjs",
+      "PostToolUse ^mcp__.+__(list_files|read_file|list_assets)$ verify.mjs",
       "SessionStart * detect.mjs",
     ]);
   });

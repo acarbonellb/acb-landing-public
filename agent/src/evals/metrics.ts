@@ -17,7 +17,7 @@ export type CaseResult = {
   /** Summed over the first run's model calls. */
   usage: Usage;
   latencyMs: number;
-  /** The scores of the runs after the first (pass@k); absent for a one-run recording. */
+  /** The scores of the runs after the first (pass^k); absent for a one-run recording. */
   moreRuns?: CaseScore[];
 };
 
@@ -45,9 +45,9 @@ export type SetResult = SetId & {
 };
 
 /**
- * pass@k: the cases that passed every one of k runs. k is the fewest runs any
+ * pass^k: the cases that passed every one of k runs. k is the fewest runs any
  * case of the set has, and every case counts its first k runs, so a set of
- * one-run recordings is pass@1.
+ * one-run recordings is pass^1.
  */
 export type PassAtK = Ratio & { k: number };
 
@@ -69,9 +69,9 @@ export type Metrics = {
    * model's list prices. Absent for a model without a known price.
    */
   meanCostUsd?: number;
-  /** Absent from entries made before pass@k was recorded. */
+  /** Absent from entries made before pass^k was recorded. */
   passAtK?: PassAtK;
-  /** Cases that passed some but not all of their runs; absent before pass@k. */
+  /** Cases that passed some but not all of their runs; absent before pass^k. */
   flaky?: Ratio;
   /**
    * Case count per kind, kinds in plain string order: what the cases were, not

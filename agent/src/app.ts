@@ -43,6 +43,7 @@ export const httpErrorMessages = {
   statsUnavailable: "Usage stats are unavailable.",
   /** The deep health check failed; its reason is in the logs, not the answer. */
   unhealthy: "The agent isn't ready to serve.",
+  mcpMethod: "Method not allowed. This server only answers POST.",
   unsignedAnswer:
     "An earlier answer in this conversation is missing its signature or was changed, so the agent can't continue it. Reload the page to start a new conversation.",
   spendCap:
@@ -68,6 +69,11 @@ export type AppDeps = {
    * in memory, per instance (`rate-limit.ts`).
    */
   chatRateLimiter: RateLimiter;
+  /**
+   * The chat's global ceiling, apart from its per-IP limit: the route counts
+   * a request against it only once the request is known to be valid.
+   */
+  chatGlobalCeiling: RateLimiter;
   mcpRateLimiter: RateLimiter;
   /** Its own limit and ceiling, so polling `/stats` never uses up `/mcp`'s. */
   statsRateLimiter: RateLimiter;
@@ -107,13 +113,13 @@ const jsonError = (
  */
 const jsonRpcError = (
   c: Context,
-  status: 429 | 503,
+  status: 405 | 429 | 503,
   code: number,
   message: string,
   data: { code: HttpErrorCode; retryAfterSeconds?: number },
 ) => c.json({ jsonrpc: "2.0", id: null, error: { code, message, data } }, status);
 
-/** The `429` of `/health?deep=1` and `/stats`, once `rateLimit` has set `Retry-After`. */
+/** The `429` of `/health?deep=1` and `/stats`, once `overLimit` has set `Retry-After`. */
 const refuseRateLimited = (c: Context) =>
   jsonError(c, 429, { code: "rate_limited", message: httpErrorMessages.rateLimited });
 
@@ -132,23 +138,33 @@ const unhandledErrorResponders: Record<string, (c: Context) => Response> = {
 const unhandledErrorFallback = (c: Context) =>
   jsonError(c, 503, { code: "unavailable", message: errorMessages.unavailable });
 
+/** How an endpoint words a rate limit's refusal in its protocol. */
+type RefuseRateLimited = (c: Context, retryAfterSeconds: number) => Response | Promise<Response>;
+
 /**
- * Per-client rate limit: lets the request through, or sets `Retry-After` and
- * answers with `refuse` (each endpoint words the refusal in its protocol).
- * The limiters are in memory (ADR 0003, amendment), so there is no store to
- * fail here and no policy for it.
+ * Counts the request under `key`: nothing when `limiter` allows it, else the
+ * answer of `refuse`, with `Retry-After` set. The limiters are in memory (ADR
+ * 0003, amendment), so there is no store to fail here and no policy for it.
  */
+async function overLimit(
+  c: Context,
+  limiter: RateLimiter,
+  key: string,
+  refuse: RefuseRateLimited,
+): Promise<Response | undefined> {
+  const decision = await limiter.hit(key);
+  if (decision.allowed) return undefined;
+  c.header("Retry-After", String(decision.retryAfterSeconds));
+  return refuse(c, decision.retryAfterSeconds);
+}
+
+/** Per-client rate limit, as a middleware. */
 function rateLimit(
   limiter: RateLimiter,
   rateLimitKey: (c: Context) => string,
-  refuse: (c: Context, retryAfterSeconds: number) => Response | Promise<Response>,
+  refuse: RefuseRateLimited,
 ): MiddlewareHandler {
-  return async (c, next) => {
-    const decision = await limiter.hit(rateLimitKey(c));
-    if (decision.allowed) return next();
-    c.header("Retry-After", String(decision.retryAfterSeconds));
-    return refuse(c, decision.retryAfterSeconds);
-  };
+  return async (c, next) => (await overLimit(c, limiter, rateLimitKey(c), refuse)) ?? next();
 }
 
 /** The usage of a chat request refused before any model call. */
@@ -218,6 +234,7 @@ export function createApp(deps: AppDeps): Hono {
     chatLimits,
     answerSigner,
     chatRateLimiter,
+    chatGlobalCeiling,
     mcpRateLimiter,
     statsRateLimiter,
     spendCap,
@@ -239,6 +256,15 @@ export function createApp(deps: AppDeps): Hono {
         limits: chatLimits,
       })
     : null;
+  /** The chat's `429`, from its per-IP limit and its global ceiling alike, once `Retry-After` is set. */
+  const refuseChatRateLimited = async (c: Context, retryAfterSeconds: number) => {
+    await usage.recordChat({ outcome: "http_429" });
+    return jsonError(c, 429, {
+      code: "rate_limited",
+      message: httpErrorMessages.rateLimited,
+      retryAfterSeconds,
+    });
+  };
   const app = new Hono();
 
   // Every request gets an id, echoed in `X-Request-Id`, that tags each line
@@ -291,16 +317,20 @@ export function createApp(deps: AppDeps): Hono {
     paths.mcp,
     cors({
       origin: "*",
-      allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
-      allowHeaders: [
-        "Content-Type",
-        "mcp-session-id",
-        "mcp-protocol-version",
-        "Last-Event-ID",
-      ],
-      exposeHeaders: ["mcp-session-id", "mcp-protocol-version", "Retry-After"],
+      allowMethods: ["POST", "OPTIONS"],
+      allowHeaders: ["Content-Type", "MCP-Protocol-Version"],
+      exposeHeaders: ["Retry-After"],
     }),
   );
+
+  // The server is stateless and answers in JSON: it has no stream for a `GET`
+  // to open and no session for a `DELETE` to end. Refused before anything is
+  // counted, as MCP clients may try a `GET` each time they connect.
+  app.use(paths.mcp, async (c, next) => {
+    if (c.req.method === "POST") return next();
+    c.header("Allow", "POST");
+    return jsonRpcError(c, 405, -32000, httpErrorMessages.mcpMethod, { code: "invalid_request" });
+  });
 
   // Counted before the limit: if Hosting's peer has left the fetchers ranges,
   // its visitors share one key, so most of them are refused. Only the count.
@@ -323,7 +353,7 @@ export function createApp(deps: AppDeps): Hono {
   // Stateless Streamable HTTP: a fresh server and transport per request, so
   // any Cloud Run instance can answer any request and nothing is kept in
   // memory between them.
-  app.all(paths.mcp, async (c) => {
+  app.post(paths.mcp, async (c) => {
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
@@ -353,15 +383,8 @@ export function createApp(deps: AppDeps): Hono {
   app.post(
     paths.chat,
     markChatStart,
-    // Counted before anything else, so malformed requests count too.
-    rateLimit(chatRateLimiter, rateLimitKey, async (c, retryAfterSeconds) => {
-      await usage.recordChat({ outcome: "http_429" });
-      return jsonError(c, 429, {
-        code: "rate_limited",
-        message: httpErrorMessages.rateLimited,
-        retryAfterSeconds,
-      });
-    }),
+    // Counted before anything else, so invalid requests count too.
+    rateLimit(chatRateLimiter, rateLimitKey, refuseChatRateLimited),
     bodyLimit({
       maxSize: maxChatBodyBytes,
       onError: (c) => {
@@ -375,6 +398,11 @@ export function createApp(deps: AppDeps): Hono {
         logUnrecordedChat(400);
         return conversation;
       }
+      // Counted after validation, so invalid requests take no room from other
+      // visitors, and before the quota's reservation, so the ceiling bounds
+      // the store operations a flood can cause.
+      const refused = await overLimit(c, chatGlobalCeiling, globalKey, refuseChatRateLimited);
+      if (refused) return refused;
       const { messages } = conversation;
       if (!chatAgent) {
         await usage.recordChat({ outcome: "http_503" });
