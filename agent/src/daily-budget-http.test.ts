@@ -6,16 +6,9 @@ import { createMemoryDailyQuota } from "./daily-quota";
 import { createMemoryDocumentStore } from "./document-store";
 import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { createStoreSpendCap, spendPath } from "./spend-cap";
-import { testAppDeps } from "./test-deps";
+import { chatLimits, fullAnswer, pricing, testAppDeps } from "./test-deps";
 
 const origin = "https://albertocarbonell.dev";
-
-// One model call of at most 1,000 output tokens, at $20/MTok output and no
-// input price: each chat request's worst case is $0.02, and a call that uses
-// all 1,000 output tokens spends exactly that.
-const pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 20 };
-const chatLimits = { maxModelCalls: 1, maxTokens: 1000, maxRequestTokens: 1000 };
-const fullAnswer: ScriptedResponse = { text: "Hi.", usage: { inputTokens: 100, outputTokens: 1000 } };
 
 /** A shared store and a clock moved by hand, with instances of the agent on both. */
 function service(iso: string, caps: { capUsd: number; dailyBudgetUsd?: number }) {

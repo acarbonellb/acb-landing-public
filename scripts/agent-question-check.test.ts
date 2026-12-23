@@ -91,6 +91,8 @@ describe("the question check", () => {
     ["an empty body", plain(200, ""), "without a done event"],
     ["a 503 with no reopening time", refuse(503, { code: "unavailable" }), "503 with no reopening time"],
     ["a 503 that isn't the agent's", plain(503, secret), "503 with no reopening time"],
+    ["a 429 that isn't the agent's", plain(429, secret), "429 that isn't the agent's"],
+    ["a 429 in JSON that isn't the agent's", plain(429, `{"error":{"code":429,"message":"${secret}"}}`), "429 that isn't"],
     ["any other status", refuse(400, { code: "invalid_request" }), "answered 400"],
     ["a dropped connection", (res) => void res.socket?.destroy(), "couldn't reach"],
   ])("fails on %s after three tries, printing nothing of the body", async (_, reply, reason) => {
@@ -129,9 +131,29 @@ describe("the question check", () => {
   });
 
   const resetsAt = "2026-11-16T00:00:00.000Z";
+  const rateLimited = refuse(429, { code: "rate_limited", retryAfterSeconds: 30 });
+  it.each<[string, Reply[]]>([
+    ["a rate limit", [stream(failed), rateLimited]],
+    ["the chat closed for today", [stream(failed), refuse(503, { code: "daily_budget_reached", resetsAt })]],
+    ["a rate limit at the third try", [stream(failed), stream(failed), rateLimited]],
+  ])("fails when %s comes after a failed try: the limit doesn't hide the failure", async (_, replies) => {
+    const agent = await stubAgent(...replies);
+    const { code, output } = await check(agent.url);
+
+    expect(output).not.toContain(secret);
+    expect(output).not.toContain("::warning::");
+    expect(output).toContain("::error::");
+    expect(code).toBe(1);
+    expect(agent.requests).toHaveLength(3);
+  });
+
+  it("passes on an answer after a failed try and a limit", async () => {
+    const agent = await stubAgent(stream(failed), rateLimited, answered);
+    expect((await check(agent.url)).code).toBe(0);
+  });
+
   it.each<[string, Reply, string]>([
-    ["a rate limit", refuse(429, { code: "rate_limited", retryAfterSeconds: 30 }), "rate limited"],
-    ["a 429 that isn't the agent's", plain(429, secret), "rate limited"],
+    ["a rate limit", rateLimited, "rate limited"],
     ["closed for today", refuse(503, { code: "daily_budget_reached", resetsAt }), "closed for today"],
     ["the spend cap reached", refuse(503, { code: "unavailable", resetsAt }), "spend cap reached"],
   ])("passes with a warning on %s, asking once and printing nothing of the body", async (_, reply, reason) => {

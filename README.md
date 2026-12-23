@@ -19,7 +19,8 @@ A static Next.js site (React, TypeScript, Tailwind CSS) on Firebase Hosting, and
                                                      │
                                                      ▼
                                               Firestore (spend cap,
-                                              daily quota, usage)
+                                              daily budget, daily
+                                              quota, usage)
 
  GitHub Actions: lint, unit, agent and browser tests, eval replay
    ──► build once ──► deploy the tested artifacts (agent, then site)

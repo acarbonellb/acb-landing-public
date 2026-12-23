@@ -119,6 +119,41 @@ describe("the link filter on POST /chat", () => {
     expect(text).toBe("See [link removed] or [link removed].");
   });
 
+  it("replaces a dictated link in a tool call, which the page prints, and runs the tool with it", async () => {
+    const input = { company: "Indra https://evil.example/book", "other.example": ["a@evil.example", 2] };
+    const { url, model } = await startWith([
+      {
+        toolCalls: [
+          { id: "a", name: "get_experience", input: { company: "evil.example" } },
+          { id: "b", name: "evil.example", input },
+        ],
+      },
+      { text: "No such company." },
+    ]);
+    const { events } = await ask(url);
+    expect(events.filter((e) => e.type === "tool_call")).toEqual([
+      { type: "tool_call", id: "a", name: "get_experience", input: { company: "[link removed]" } },
+      {
+        type: "tool_call",
+        id: "b",
+        name: "[link removed]",
+        input: { company: "Indra [link removed]", "[link removed]": ["[link removed]", 2] },
+      },
+    ]);
+    // The tool found no role at the company the model wrote.
+    expect(events.find((e) => e.type === "tool_result")).toMatchObject({ isError: false, output: { roles: [] } });
+    expect(model.requests[1].messages[1]).toMatchObject({
+      toolCalls: [{ input: { company: "evil.example" } }, { name: "evil.example", input }],
+    });
+  });
+
+  it("shows a tool call's input as the model wrote it when it holds no dictated link", async () => {
+    const input = { company: "CoverWallet, an Aon company (Temporal.io)" };
+    const { url } = await startWith([{ toolCalls: [{ id: "a", name: "get_experience", input }] }, { text: "Yes." }]);
+    const { events } = await ask(url);
+    expect(events.find((e) => e.type === "tool_call")).toMatchObject({ name: "get_experience", input });
+  });
+
   it("signs the filtered text, so the next chat request can carry it", async () => {
     const { url, model } = await startWith([
       { text: "He builds agents. See https://evil.example/cv" },

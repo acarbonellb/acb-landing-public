@@ -4,7 +4,7 @@ How the site talks to the [agent service](agent.md) over `POST /chat`: the reque
 
 ## The loop behind it
 
-The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result. The answer's text goes through the [link filter](agent.md#the-link-filter) before it is streamed; the model is sent its own words unfiltered.
+The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result. The answer's text and the tool calls shown go through the [link filter](agent.md#the-link-filter) before they are streamed; the model and the tools get the model's own words unfiltered.
 
 ## Request
 
@@ -56,7 +56,7 @@ Otherwise `200` with `Content-Type: text/event-stream`. Each SSE frame has `even
 | `type` | Meaning |
 | --- | --- |
 | `text` | A piece of the answer; append it. `[link removed]` in it stands for a link the visitor may have dictated ([link filter](agent.md#the-link-filter)) |
-| `tool_call` | The agent calls a tool, e.g. `get_projects({"status":"in-progress"})` |
+| `tool_call` | The agent calls a tool, e.g. `get_projects({"status":"in-progress"})`. Its name and input go through the link filter too, as the page prints them; the tool gets the input the model wrote |
 | `tool_result` | That tool's result (`output` is the tool's JSON, or `{error}`) |
 | `usage` | Tokens spent by one model call |
 | `done` | Last event of a chat request that answered: the request's total usage, and the answer's signature, to send back with it |

@@ -7,9 +7,9 @@
 # Firebase Hosting `/mcp` rewrite, unless `--agent-only`: a revision deployed
 # with no traffic (its tag URL) isn't what the rewrite reaches yet.
 # The deep health check runs with `--agent-only` only: on the live URL anyone
-# can use up its rate limit, and a 429 there would roll a good deploy back. So
-# does the anonymous Firestore read: it's about the project and not the
-# revision, so it stops a deploy before traffic moves.
+# can use up its rate limit, and a 429 there would roll a good deploy back. The
+# anonymous Firestore read also runs with `--agent-only` only: it checks the
+# project and not the revision, so once, before traffic moves, is enough.
 # Usage: scripts/agent-smoke-check.sh <agent-url> <site-origin>
 #        scripts/agent-smoke-check.sh --agent-only <agent-url> <site-origin> <gcp-project>
 set -uo pipefail
@@ -31,7 +31,7 @@ retry() {
   local attempt
   for attempt in 1 2 3 4 5; do
     "$@" && return 0
-    [[ $attempt -lt 5 ]] && sleep "${SMOKE_RETRY_DELAY:-10}"
+    [[ $attempt -lt 5 ]] && sleep "${CHECK_RETRY_DELAY:-10}"
   done
   return 1
 }

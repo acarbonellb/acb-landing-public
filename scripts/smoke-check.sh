@@ -19,7 +19,7 @@ retry() {
   local attempt
   for attempt in 1 2 3 4 5; do
     "$@" && return 0
-    [[ $attempt -lt 5 ]] && sleep "${SMOKE_RETRY_DELAY:-10}"
+    [[ $attempt -lt 5 ]] && sleep "${CHECK_RETRY_DELAY:-10}"
   done
   return 1
 }

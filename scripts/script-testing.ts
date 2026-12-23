@@ -23,7 +23,7 @@ export async function closeServers(): Promise<void> {
 /** Runs a script with no wait between tries: its exit code and all it printed. */
 export async function runScript(script: string, args: string[], env: Record<string, string> = {}) {
   const { code, stdout, stderr } = await promisify(execFile)("bash", [script, ...args], {
-    env: { ...process.env, SMOKE_RETRY_DELAY: "0", ...env },
+    env: { ...process.env, CHECK_RETRY_DELAY: "0", ...env },
   }).then(
     (done) => ({ code: 0, ...done }),
     (error: { code: number; stdout: string; stderr: string }) => error,

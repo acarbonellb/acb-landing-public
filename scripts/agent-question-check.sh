@@ -7,8 +7,9 @@
 # public.
 # Usage: scripts/agent-question-check.sh <agent-url>
 # Exits 0 if the agent answered, and also, with a warning, if one of our own
-# limits refused the question: that says nothing about the model. Exits 1 if
-# none of three tries got an answer.
+# limits refused the first try: that says nothing about the model. After a
+# failed try such a refusal is one more try without an answer, so it can't hide
+# the failure. Exits 1 if none of three tries got an answer.
 set -uo pipefail
 
 agent="${1:?usage: agent-question-check.sh <agent-url>}"
@@ -37,8 +38,15 @@ closed_by() {
     else "spend cap reached" end' <<<"$1" 2>/dev/null
 }
 
-# inconclusive REASON: ends the check, passed with a warning.
+# rate_limited BODY: a 429 is the agent's own, not Cloud Run's or a proxy's.
+rate_limited() {
+  jq -e '.error.code == "rate_limited"' <<<"$1" >/dev/null 2>&1
+}
+
+# inconclusive REASON: one of our own limits refused the try. On the first, it
+# ends the check, passed with a warning. Later ones only follow a failed try.
 inconclusive() {
+  (( try == 1 )) || { echo "  one of our own limits refused the question ($1)"; return 1; }
   echo "::warning::the question to the agent is inconclusive ($1): it didn't get to the model"
   exit 0
 }
@@ -54,9 +62,13 @@ ask() {
   case "$status" in
     200) ;;
     000) echo "  couldn't reach /chat"; return 1 ;;
-    429) inconclusive "rate limited" ;;
+    429)
+      rate_limited "$body" && { inconclusive "rate limited"; return 1; }
+      echo "  /chat answered a 429 that isn't the agent's"
+      return 1
+      ;;
     503)
-      limit=$(closed_by "$body") && inconclusive "$limit"
+      limit=$(closed_by "$body") && { inconclusive "$limit"; return 1; }
       echo "  /chat answered 503 with no reopening time"
       return 1
       ;;
@@ -76,7 +88,7 @@ ask() {
 }
 
 for (( try = 1; try <= tries; try++ )); do
-  (( try == 1 )) || sleep "${SMOKE_RETRY_DELAY:-10}"
+  (( try == 1 )) || sleep "${CHECK_RETRY_DELAY:-10}"
   ask && { echo "  the agent answered"; exit 0; }
 done
 echo "::error::the agent didn't answer a question in $tries tries"

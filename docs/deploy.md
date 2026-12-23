@@ -118,8 +118,8 @@ A wrong Anthropic key or a retired model id passes every other check, so the las
 | The agent answers | Result |
 | --- | --- |
 | A stream that ends in `done` with some text | Passes |
-| `429`, or a `503` with `resetsAt` (closed for today, or the spend cap is reached) | Passes with a warning: our own limits refused the question, which says nothing about the model |
-| An `error` event, an empty answer, a `503` without `resetsAt`, any other status, or no end within 60 seconds | Tried again, 10 seconds apart. The third failure fails the deploy, and the previous revision keeps serving |
+| The agent's own `429` (its body has the code `rate_limited`), or a `503` with `resetsAt` (closed for today, or the spend cap is reached) | On the first try, passes with a warning: our own limits refused the question, which says nothing about the model. After a failed try it is one more try without an answer, so it can't hide the failure |
+| An `error` event, an empty answer, a `503` without `resetsAt`, a `429` that isn't the agent's (Cloud Run has one), any other status, or no end within 60 seconds | Tried again, 10 seconds apart. The third failure fails the deploy, and the previous revision keeps serving |
 
 The log says which of these happened and never prints the answer or any other part of a body, as the Actions logs are public. A wrong key or a retired model id is an `error` event with the code `internal`, and the provider's error is in the candidate revision's `chat_failed` line ([Logs and alerts](logs-and-alerts.md#request-events)). `unavailable` means that Claude was overloaded or unreachable, or that the provider's spend limit is reached.
 
@@ -266,7 +266,7 @@ It uses only the default `GITHUB_TOKEN` (contents and pull-requests write, plus 
 
 ## Daily question
 
-`.github/workflows/daily-question.yml` asks the live agent at `AGENT_URL` one real question every day at 06:17 UTC, so an outage of the chat on a quiet site is noticed within a day. It runs the script the deploy runs on the candidate, so the outcomes are [the same](#the-question-to-the-model): an answer passes, one of our own limits passes with a warning, and anything else fails the run after three tries. The question is charged to the spend limits and left out of the usage stats.
+`.github/workflows/daily-question.yml` asks the live agent at `AGENT_URL` one real question every day at 06:17 UTC, so an outage of the chat on a quiet site is noticed within a day. It runs the script the deploy runs on the candidate, so the outcomes are [the same](#the-question-to-the-model): an answer passes, one of our own limits on the first try passes with a warning, and anything else fails the run after three tries. The question is charged to the spend limits and left out of the usage stats.
 
 It reads no secret and can only read the repo. Without the variable `AGENT_URL`, as in a fork, the job is skipped like the deploy jobs, so deleting the variable also stops this check without a failure. To run it by hand: `gh workflow run daily-question.yml --ref main`.
 
@@ -277,7 +277,8 @@ When it fails, GitHub's failed-run email is the notification. The run's log says
 | An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy |
 | An `error` event with the code `unavailable` | Claude is overloaded or unreachable, or the [provider's spend limit](guardrails.md#provider-spend-limit) is reached. Look for a `provider_limit` alert, then check Claude's status page |
 | `503` with no reopening time | The chat [closes when the store fails](guardrails.md#when-the-store-fails). Read the `store_error` and `unhandled_error` lines |
-| `/chat` can't be reached, or any other status or ending | Check the `agent` service in the Cloud Run console, and that `AGENT_URL` is its URL |
+| One of our own limits, after a failed try | It only cost a try. The cause is in the tries before it |
+| `/chat` can't be reached, or any other status or ending, a `429` that isn't the agent's included | Check the `agent` service in the Cloud Run console, and that `AGENT_URL` is its URL |
 
 After the fix, run it by hand and check that it is green.
 

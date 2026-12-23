@@ -56,6 +56,16 @@ export const httpErrorMessages = {
     "The agent has used up its budget for this month, so it's resting until next month. You can still read everything on this page or contact Alberto directly.",
 } as const;
 
+/** How the chat refuses a request that one of these limits has no room for, and the outcome it counts as. */
+const spendRefusals = {
+  spend_cap: { outcome: "http_503", code: "unavailable", message: httpErrorMessages.spendCap },
+  daily_budget: {
+    outcome: "daily_budget_reached",
+    code: "daily_budget_reached",
+    message: httpErrorMessages.dailyBudget,
+  },
+} as const;
+
 /**
  * Everything the service depends on, all required: production builds them
  * from the configuration (`compose.ts`), tests from the memory adapters and
@@ -451,13 +461,9 @@ export function createApp(deps: AppDeps): Hono {
       }
       if (spend.exhausted) {
         await quota.reservation.settle(nothingSpent);
-        const forToday = spend.limit === "daily_budget";
-        await recordRefusal(c, forToday ? "daily_budget_reached" : "http_503");
-        return jsonError(c, 503, {
-          code: forToday ? "daily_budget_reached" : "unavailable",
-          message: forToday ? httpErrorMessages.dailyBudget : httpErrorMessages.spendCap,
-          resetsAt: spend.resetsAt,
-        });
+        const { outcome, ...error } = spendRefusals[spend.limit];
+        await recordRefusal(c, outcome);
+        return jsonError(c, 503, { ...error, resetsAt: spend.resetsAt });
       }
 
       // A closed connection aborts the model call, so nobody pays for an

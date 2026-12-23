@@ -1,15 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { workflowCode } from "./repo-files";
 
 // Only the last step of the weekly live check, the one that runs the evals,
 // has the Anthropic key in its environment. At job or workflow level the key
 // would also reach the dependency install and the third-party actions.
-const root = resolve(__dirname, "..");
-const workflow = readFileSync(join(root, ".github/workflows/live-eval.yml"), "utf8")
-  .split("\n")
-  .filter((line) => !/^\s*#/.test(line))
-  .join("\n");
+const workflow = workflowCode("live-eval.yml");
 const lastStepStart = workflow.lastIndexOf("\n      - ");
 const beforeLastStep = workflow.slice(0, lastStepStart);
 const lastStep = workflow.slice(lastStepStart);

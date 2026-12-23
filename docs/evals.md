@@ -19,7 +19,7 @@ The evals check that a real model follows the system prompt, which the unit test
 | `--rerun` | `agent:eval` | Records a deliberate re-run at a commit that already has a live run of the set, which is otherwise refused (commit your change first); the history and the report mark it `rerun` |
 | `--paid` | `agent:eval`, `agent:eval:check` | Required for any server but a local one ([Paid runs](#paid-runs)) |
 | `--provider name` | `agent:eval` | The set's provider label; else `AGENT_EVAL_PROVIDER`, else from the server (`lmstudio` on localhost, `anthropic` otherwise) |
-| `--note "..."` | `agent:eval:rescore` | What changed in the scoring ([When to re-score](#when-to-re-score)) |
+| `--note "..."` | `agent:eval:rescore` | What changed in the scoring or the link filter ([When to re-score](#when-to-re-score)) |
 | `--issue` | `agent:eval:check` | Opens the check's issue, or comments on the open one, when it raises |
 
 ## The cases
@@ -65,7 +65,7 @@ A recording is only valid for the exact request it answered. Changing the system
 
 ## When to re-score
 
-Changing how answers are scored (`agent/src/evals/scoring.ts`) or what a case expects (its facts, tools or forbidden patterns, which never reach the model) leaves the recordings valid but changes their scores, so `--check` fails with "scored differently: re-score". Run `pnpm agent:eval:rescore --note "what changed"`: it scores the stored recordings again, appends one `rescored` entry per set with the note (the report lists it under the set's history), and regenerates the report and summary. Commit those three files.
+Changing how answers are scored (`agent/src/evals/scoring.ts`), what a case expects (its facts, tools or forbidden patterns, which never reach the model) or what the [link filter](agent.md#the-link-filter) removes leaves the recordings valid but can change their scores. Then `--check` fails with "scored differently: re-score". Run `pnpm agent:eval:rescore --note "what changed"`: it scores the stored recordings again, appends one `rescored` entry per set with the note (the report lists it under the set's history), and regenerates the report and summary. Commit those three files.
 
 Without a note it only adds fingerprints to old entries and refuses changed scores. It also refuses recordings that changed since the latest entry: those need a live run. A scorer changes either before the run it applies to or through a noted re-score, never loosened right after a miss without that note ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-99-the-rule-for-changing-a-scorer)).
 

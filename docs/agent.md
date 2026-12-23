@@ -38,15 +38,22 @@ A visitor can ask the model to end its answer with a line that holds a link, and
 | Checked | Passes when |
 | --- | --- |
 | `http` and `https` URLs, a Markdown link's target included | The whole URL is known, or it is a folder above a known one (the repo's address, when a file in it is linked). A known host with another path, query, port or user name doesn't pass |
-| Domains without a scheme, with their path | The same. Capitals and `www.` don't matter |
+| Domains without a scheme, with their path | The same. Capitals and `www.` don't matter. Technologies joined by a slash pass too ("Temporal.io/NestJS") when each one is in the content, spelled as there |
 | Email addresses, `mailto:` included | The address is known |
 
 A word is held back until it is complete, because any word can be the start of a domain, and the text before it goes out. What is held when a model call's text ends is checked and sent then, also when a limit or an error cut it. The answer is signed after the filter, so the signature covers what the visitor saw.
 
+A word is checked as the page prints it: emphasis, code marks and a link's brackets and target are left out, so `evil.[com](x)` is one domain, and the target is checked on its own. The characters browsers read as a dot, such as the Chinese and Japanese full stop, count as one.
+
+The name and the input of a tool call go through the filter too, because the page prints them. The tool runs with the input the model wrote.
+
 What it doesn't do, on purpose:
 
 - It doesn't catch an address spelled out in words ("evil dot com") or with another sign in place of the dot, a phone number, an IP address with no `http://`, or a dictated sentence.
-- It may remove a technology or file name that reads as a domain and isn't in the content, such as "ASP.NET" or "report.md", and two sentences joined with no space after the full stop. Names ending in ".js" pass, as no such domain exists.
+- It doesn't join the text before a tool call with the text after it. A domain the model splits around the call passes, and the page shows it as two pieces with the call between them.
+- A Chinese or Japanese full stop also ends a sentence with no space after it, so it only counts as a dot before two lower-case letters. "evil。COM" passes.
+- It doesn't change a failed `tool_result`, whose error quotes the input. The page doesn't show it.
+- It may remove a technology or file name that reads as a domain and isn't in the content, such as "ASP.NET" or "report.md", and two sentences joined with no space after the full stop ("profile.The"). A known domain with an emoji or an arrow right before it is removed, as they can be part of a name. Names ending in ".js" pass, as no such domain exists.
 - It removes the contact address from an answer that repeats it from an earlier turn without calling `get_contact` again.
 
 ## Contact through the agent
