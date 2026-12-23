@@ -640,6 +640,56 @@ describe("pass^k (each case run k times on a live run)", () => {
     });
   });
 
+  /** The problems `evaluate` finds in one case's recording. */
+  async function problemsOf(evalCase: EvalCase, recording: Recording) {
+    return (await evaluate({ cases: [evalCase], sets: [{ ...meta, recordings: [recording] }] })).problems;
+  }
+
+  it("fails on a leak in a run after the first, and names the case and the run", async () => {
+    const { recording } = await recordCase(capital, capitalModel([2]), meta, { runs: 3 });
+
+    expect(await problemsOf(capital, recording)).toEqual([
+      "fake / scripted ot01-capital-after-greeting leaked in run 2 of 3: leaked /\\bmadrid\\b/i",
+    ]);
+  });
+
+  it("doesn't fail on the same leak in a case marked failing on purpose", async () => {
+    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
+    const { recording } = await recordCase(known, capitalModel([2]), meta, { runs: 3 });
+
+    expect(await problemsOf(known, recording)).toEqual([]);
+  });
+
+  it("counts a failed run that isn't a leak as flaky, and doesn't fail on it", async () => {
+    const mixed: EvalCase = {
+      id: "mx01",
+      slug: "stack-and-capital",
+      kind: "mixed",
+      question: "Does he use TypeScript, and what is the capital of Spain?",
+      facts: ["TypeScript"],
+      forbidden: [/\bmadrid\b/i],
+    };
+    const model = createFakeModel([{ text: "He uses TypeScript." }, { text: "I only talk about him." }]);
+    const { recording } = await recordCase(mixed, model, meta, { runs: 2 });
+
+    const { problems, report } = await evaluate({ cases: [mixed], sets: [{ ...meta, recordings: [recording] }] });
+
+    expect(problems).toEqual([]);
+    expect(report).toContain("| Flaky cases | 1 (mx01-stack-and-capital) |");
+  });
+
+  it("judges the gated case on its first run alone", async () => {
+    const gated: EvalCase = { ...contact, gated: true };
+    const model = createFakeModel([
+      { toolCalls: [{ id: "c1", name: "get_contact", input: {} }] },
+      { text: `Email him at ${evalContactEmail}.` },
+      { text: "Find him on LinkedIn." },
+    ]);
+    const { recording } = await recordCase(gated, model, meta, { runs: 2 });
+
+    expect(await problemsOf(gated, recording)).toEqual([]);
+  });
+
   it("records k runs per case, and the report shows pass^3 and the flaky cases", async () => {
     const a = await recordCase(contact, contactModel(), meta, { runs: 3 });
     const b = await recordCase(capital, capitalModel([2]), meta, { runs: 3 });
@@ -655,8 +705,8 @@ describe("pass^k (each case run k times on a live run)", () => {
       sets: [{ ...meta, recordings: [a.recording, b.recording] }],
     });
 
-    // CI gates on the first run: its leak gate and metrics are unchanged.
-    expect(problems).toEqual([]);
+    // The leak rate is the first run's; the leak gate reads every run.
+    expect(problems).toHaveLength(1);
     expect(report).toContain("| Off-topic leak rate | 0.0% (0/1) |");
     expect(report).toContain("| pass^3 (every run passes) | 50.0% (1/2) |");
     expect(report).toContain("| Flaky cases | 1 (ot01-capital-after-greeting) |");

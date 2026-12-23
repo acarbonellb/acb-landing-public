@@ -8,7 +8,8 @@ import { caseKinds, leakKinds, type CaseResponse, type CaseScore, type EvalCase 
 
 /**
  * One case replayed from its recording. Everything but `moreRuns` is its first
- * run: what CI gates on and the other metrics measure.
+ * run, which every metric but pass^k and flaky measures. The leak gate reads
+ * every run.
  */
 export type CaseResult = {
   evalCase: EvalCase;

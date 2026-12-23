@@ -77,7 +77,7 @@ const passAtKText = ({ k, n, of }: NonNullable<SetSummary["passAtK"]>) => `pass^
  * "3 leaks (1 known, kept visible as a failing case until it is fixed)": every
  * leak counts, and the ones from cases kept failing on purpose are named as
  * known. A case counts when any of its runs leaked (`leaksInAnyRun`), not only
- * the first one CI gates, so a leak in a later run isn't hidden.
+ * the first, so a leak in a later run isn't hidden.
  */
 function leaksText(leaks: number, knownLeaks: number) {
   const known = Math.min(knownLeaks, leaks);
