@@ -15,6 +15,9 @@
 // (`git rev-parse --git-common-dir`, shared by every worktree):
 //   design-system-sync/<commit>.json      the sync manifest (manifest.mjs)
 //   design-system-sync/<commit>/project/  the folder it lists, unless --out
+// The index, project/design-system.json, goes into the manifest and not into
+// the folder: the verification hook writes it there once merged with the live
+// one, whose copy (live.mjs) a new run drops.
 // --out <dir> writes the folder to <dir>/project instead (a session's
 // scratchpad, which the connector can publish from); the manifest stays
 // where it is. DS_SYNC_STORE moves the whole store (manifest.mjs), as the
@@ -29,6 +32,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { hashes } from "./components.mjs";
 import { MAIN, run, shortSha, SKILL, timedOut } from "./git.mjs";
+import { INDEX, LIVE } from "./live.mjs";
 import { contentType, FORMAT, manifestPath, manifestStore } from "./manifest.mjs";
 
 const started = Date.now();
@@ -142,13 +146,20 @@ try {
   // it is complete, so a concurrent or failed run never leaves half a folder.
   const staging = join(temp, "project");
   const skill = join(worktree, SKILL);
-  const built = step("build.mjs", timeouts.build, "node", [join(skill, "scripts/build.mjs"), staging], worktree);
+  const indexFile = join(temp, "index.json");
+  const built = step("build.mjs", timeouts.build, "node", [join(skill, "scripts/build.mjs"), staging, "--index", indexFile], worktree);
   if (built) console.log(built);
   const { artifact, slug } = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
   if (!slug) throw new Error(`sources.json at ${ref} (${shortSha(commit)}) gives no slug to publish to`);
 
+  // A commit from before the index was kept apart writes it into the folder.
+  if (!existsSync(indexFile))
+    throw new Error(`${ref} (${shortSha(commit)}) builds ${INDEX} as a file to publish, which would overwrite the keys the artifact's page owns`);
+  const index = JSON.parse(readFileSync(indexFile, "utf8"));
+
   const project = join(root, "project");
   rmSync(project, { recursive: true, force: true });
+  rmSync(join(root, LIVE), { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
   try {
     renameSync(staging, project);
@@ -171,6 +182,7 @@ try {
     ref: `main@${short}`,
     artifact,
     root,
+    index,
     files,
     publish: { slug, mode: "patch", files: files.map((f) => ({ as: f.path, path: f.file })) },
   };

@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -15,7 +16,14 @@ const answer = JSON.parse(body.text);
 const listed: { path: string; sha256: string; of_type?: boolean }[] = answer.files;
 const slug: string = recorded.tool_input.slug;
 const artifact = "https://claude.ai/artifact/9dpLiwikKeXPNuD9Cj4uUz";
-const projectFiles = listed.filter((f) => f.path.startsWith("project/"));
+const index = "project/design-system.json";
+// What the sync publishes as it was built: every file but the index.
+const projectFiles = listed.filter((f) => f.path.startsWith("project/") && f.path !== index);
+// The index as read_file answered it on the same version: the notice, a
+// summary, the text in a tag the connector names, and a closing warning.
+const recordedRead = JSON.parse(readFileSync(resolve(__dirname, "scripts/fixtures/artifact-read-index.json"), "utf8"));
+const [, summary, wrapped, warning] = recordedRead.tool_response as { type: string; text: string }[];
+const [, tag, liveIndex] = /^<([\w-]+)>([^]*)<\/\1>$/.exec(wrapped.text)!;
 
 const dirs: string[] = [];
 afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -46,10 +54,12 @@ function repo() {
   return { origin, clone, old, commit };
 }
 
-const root = "/tmp/ds-sync";
+/** The folder a clone's sync wrote, beside the clone. */
+const rootOf = (clone: string) => join(clone, "../out");
 
 /** Writes the sync manifest for `commit` listing `files`, where sync.mjs puts it. */
-function manifest(clone: string, commit: string, files = projectFiles, format = 2) {
+function manifest(clone: string, commit: string, files = projectFiles, format = 3) {
+  const root = rootOf(clone);
   const common = git(clone, "rev-parse", "--path-format=absolute", "--git-common-dir");
   const entries = files.map((f) => ({ path: f.path, file: join(root, f.path), contentType: "text/plain", sha256: f.sha256 }));
   const path = join(common, "design-system-sync", `${commit}.json`);
@@ -63,6 +73,7 @@ function manifest(clone: string, commit: string, files = projectFiles, format = 
       artifact,
       root,
       files: entries,
+      index: JSON.parse(liveIndex),
       publish: { slug, mode: "patch", files: entries.map((e) => ({ as: e.path, path: e.file })) },
     }),
   );
@@ -79,6 +90,18 @@ function input(cwd: string, files: unknown = listed, overrides: Record<string, u
   return { ...recorded, cwd, tool_response: answering({ files }), ...overrides };
 }
 
+/** The hook's input after read_file answered `text` for the index, called with `args`. */
+const reading = (cwd: string, text = liveIndex, args: Record<string, unknown> = {}) => ({
+  ...recordedRead,
+  cwd,
+  tool_input: { ...recordedRead.tool_input, ...args },
+  tool_response: [notice, summary, { type: "text", text: `<${tag}>${text}</${tag}>` }, warning],
+});
+
+const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+/** The recorded listing with an index holding `text`. */
+const withIndex = (text: string) => listed.map((f) => (f.path === index ? { ...f, sha256: sha256(text) } : f));
+
 function run(stdin: unknown) {
   const r = spawnSync("node", [hook], { input: JSON.stringify(stdin), encoding: "utf8", timeout: 30_000 });
   return { status: r.status, stdout: r.stdout, out: r.stdout.trim() ? JSON.parse(r.stdout) : undefined };
@@ -88,9 +111,15 @@ const remoteTag = (origin: string) => git(origin, "rev-parse", "refs/tags/ds-syn
 const context = (out: { hookSpecificOutput?: { additionalContext?: string } }) => out.hookSpecificOutput?.additionalContext ?? "";
 
 describe("the verification hook", () => {
+  /** Writes the manifest and has the hook see the live index, as listed. */
+  const readied = (clone: string, commit: string, files = projectFiles) => {
+    manifest(clone, commit, files);
+    run(reading(clone));
+  };
+
   it("moves ds-synced to the manifest's commit and pushes it when the listing matches", () => {
     const { origin, clone, commit } = repo();
-    manifest(clone, commit);
+    readied(clone, commit);
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(commit);
@@ -132,7 +161,7 @@ describe("the verification hook", () => {
 
   it("leaves ds-synced and gives the publish call for the files that differ, over the version listed", () => {
     const { origin, clone, old, commit } = repo();
-    manifest(clone, commit);
+    readied(clone, commit);
     const stale = listed
       .filter((f) => f.path !== "project/tokens.json")
       .map((f) => (f.path === "project/components/bundle.js" ? { ...f, sha256: "0".repeat(64) } : f));
@@ -145,8 +174,8 @@ describe("the verification hook", () => {
       base_version: "1797956032-ce3f",
       mode: "patch",
       files: [
-        { as: "project/components/bundle.js", path: "/tmp/ds-sync/project/components/bundle.js" },
-        { as: "project/tokens.json", path: "/tmp/ds-sync/project/tokens.json" },
+        { as: "project/components/bundle.js", path: join(rootOf(clone), "project/components/bundle.js") },
+        { as: "project/tokens.json", path: join(rootOf(clone), "project/tokens.json") },
       ],
     });
     expect(out.systemMessage).toMatch(/not verified/i);
@@ -155,7 +184,7 @@ describe("the verification hook", () => {
   it("leaves ds-synced and removes a file the manifest doesn't list in the publish call", () => {
     const { origin, clone, old, commit } = repo();
     const gone = "project/components/Tag/preview.html";
-    manifest(clone, commit, projectFiles.filter((f) => f.path !== gone));
+    readied(clone, commit, projectFiles.filter((f) => f.path !== gone));
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
@@ -169,9 +198,9 @@ describe("the verification hook", () => {
     });
   });
 
-  it("asks for a new sync when the manifest is from before the connector's publish call", () => {
+  it("asks for a new sync when an older sync command wrote the manifest", () => {
     const { origin, clone, old, commit } = repo();
-    manifest(clone, commit, projectFiles, 1);
+    manifest(clone, commit, projectFiles, 2);
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
@@ -181,7 +210,7 @@ describe("the verification hook", () => {
 
   it("reports a failed push without blocking and leaves the local tag", () => {
     const { clone, old, commit } = repo();
-    manifest(clone, commit);
+    readied(clone, commit);
     git(clone, "remote", "set-url", "origin", join(clone, "no-such-origin.git"));
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
@@ -190,7 +219,7 @@ describe("the verification hook", () => {
     expect(out).not.toHaveProperty("decision");
   });
 
-  it("runs after a file listing from any server name, with a timeout, from the project settings", () => {
+  it("runs after a file listing and a file read from any server name, with a timeout, from the project settings", () => {
     const settings = JSON.parse(readFileSync(resolve(__dirname, "../../settings.json"), "utf8"));
     type Entry = { matcher: string; hooks: { command: string; timeout: number }[] };
     const ours = (settings.hooks.PostToolUse as Entry[]).filter((e) =>
@@ -201,9 +230,14 @@ describe("the verification hook", () => {
     // a regular expression to Claude Code; any other is compared as a whole name.
     expect(ours[0].matcher).toMatch(/[^\w\-,| ]/);
     const matcher = new RegExp(ours[0].matcher);
-    for (const name of [recorded.tool_name, "mcp__artifacts__list_files", "mcp__plugin_some-plugin_artifacts__list_files"])
+    for (const name of [
+      recorded.tool_name,
+      recordedRead.tool_name,
+      "mcp__artifacts__list_files",
+      "mcp__plugin_some-plugin_artifacts__list_files",
+    ])
       expect(matcher.test(name), name).toBe(true);
-    for (const name of ["mcp__claude-artifacts__publish_files", "mcp__claude-artifacts__read_file", "Bash"])
+    for (const name of ["mcp__claude-artifacts__publish_files", "mcp__drive__read_file_content", "Read", "Bash"])
       expect(matcher.test(name), name).toBe(false);
     expect(ours[0].hooks[0].timeout).toBeGreaterThan(0);
     expect(ours[0].hooks[0].timeout).toBeLessThanOrEqual(60);
@@ -215,7 +249,7 @@ describe("the verification hook", () => {
     ["the link's id as the slug", { tool_input: { slug: "9dpLiwikKeXPNuD9Cj4uUz" } }],
   ])("moves ds-synced after a listing called with %s", (_, overrides) => {
     const { origin, clone, commit } = repo();
-    manifest(clone, commit);
+    readied(clone, commit);
     expect(run(input(clone, listed, overrides)).status).toBe(0);
     expect(remoteTag(origin)).toBe(commit);
   });
@@ -261,5 +295,113 @@ describe("the verification hook", () => {
     expect(remoteTag(origin)).toBe(old);
     expect(out.systemMessage).toMatch(/verification failed/i);
     expect(context(out)).toMatch(/sync\.mjs/);
+  });
+});
+
+// The index, project/design-system.json, holds keys that belong to the
+// artifact's page (`sections`, `blobs`, `docs`). The hook publishes it only
+// merged with the live one, which it knows by the sha256 listed.
+describe("the index's page-owned keys", () => {
+  const owned = {
+    sections: { "brand-cover": "Marks" },
+    blobs: { "drop.png": { name: "drop.png", blob: "0f0f0f0f0f0f0f0f", size: 9, type: "image/png" } },
+    docs: { readme: "project/README.md", sections: ["project/voice.md"] },
+  };
+  /** The live index after someone worked on the page, two repo-owned keys changed there too. */
+  const edited = JSON.stringify({
+    ...JSON.parse(liveIndex),
+    ...owned,
+    title: "Renamed on the page",
+    lastChange: { by: "Someone", at: "2026-12-23T00:00:00Z", via: "page" },
+  });
+  const publishCall = (text: string) => JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  const published = (clone: string) => readFileSync(join(rootOf(clone), index), "utf8");
+
+  it("are published as the live version has them, with the rest from the repo, and then verified", () => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit);
+    run(reading(clone, edited));
+    const { out } = run(input(clone, withIndex(edited)));
+    expect(remoteTag(origin)).toBe(old);
+    expect(publishCall(context(out)).files).toEqual([{ as: index, path: join(rootOf(clone), index) }]);
+    expect(JSON.parse(published(clone))).toEqual({ ...JSON.parse(liveIndex), ...owned });
+    // After the publish the hook knows the index it wrote: no second read.
+    run(input(clone, withIndex(published(clone))));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  it("stop the publish until the live index is read", () => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit);
+    const { status, out } = run(input(clone, withIndex(edited).filter((f) => f.path !== "project/tokens.json")));
+    expect(status).toBe(0);
+    expect(remoteTag(origin)).toBe(old);
+    expect(out.systemMessage).toMatch(/not verified/i);
+    expect(context(out)).toContain(`read_file with slug ${slug} and path ${index}`);
+    expect(context(out)).not.toContain("base_version");
+    expect(existsSync(join(rootOf(clone), index))).toBe(false);
+  });
+
+  it("stop the publish again when the page changed them after the read or after the publish", () => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit);
+    run(reading(clone));
+    const afterRead = run(input(clone, withIndex(edited))).out;
+    expect(context(afterRead)).toContain("read_file");
+    expect(context(afterRead)).not.toContain("base_version");
+    run(reading(clone, edited));
+    run(input(clone, withIndex(edited)));
+    const later = JSON.stringify({ ...JSON.parse(published(clone)), sections: { "brand-cover": "Logos" } });
+    const afterPublish = run(input(clone, withIndex(later))).out;
+    expect(context(afterPublish)).toContain("read_file");
+    expect(remoteTag(origin)).toBe(old);
+    // Only the page's own keys differ from the repo: nothing to publish.
+    run(reading(clone, later));
+    run(input(clone, withIndex(later)));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  it.each([
+    ["only a part of the index", (clone: string) => reading(clone, liveIndex.slice(0, 200), { limit: 10 })],
+    ["another file", (clone: string) => reading(clone, liveIndex, { path: "project/tokens.json" })],
+    ["the index saved to disk with paths", (clone: string) => reading(clone, liveIndex, { path: undefined, paths: [index] })],
+    ["another artifact's index", (clone: string) => reading(clone, liveIndex, { slug: "00000000-0000-0000-0000-000000000000" })],
+  ])("stay unread after a read of %s", (_, read) => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit);
+    expect(run(read(clone)).stdout).toBe("");
+    expect(context(run(input(clone)).out)).toContain("read_file");
+    expect(remoteTag(origin)).toBe(old);
+  });
+
+  it("report a read whose answer has an unknown shape", () => {
+    const { clone, commit } = repo();
+    manifest(clone, commit);
+    const { status, out } = run({ ...reading(clone), tool_response: [notice, summary] });
+    expect(status).toBe(0);
+    expect(out.systemMessage).toMatch(/verification failed.*unknown shape/i);
+  });
+
+  it("report nothing after a read outside a sync", () => {
+    const { clone } = repo();
+    expect(run(reading(clone))).toMatchObject({ status: 0, stdout: "" });
+  });
+
+  it.each([["text that isn't JSON", "{"], ["a list", "[]"]])("stop the publish when the live index is %s", (_, text) => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit);
+    run(reading(clone, text));
+    const { out } = run(input(clone, withIndex(text)));
+    expect(remoteTag(origin)).toBe(old);
+    expect(out.systemMessage).toMatch(/verification failed.*not a JSON object/i);
+    expect(context(out)).not.toContain("base_version");
+  });
+
+  it("are the repo's empty ones when the artifact has no index", () => {
+    const { clone, commit } = repo();
+    manifest(clone, commit);
+    const { out } = run(input(clone, listed.filter((f) => f.path !== index)));
+    expect(publishCall(context(out)).files).toEqual([{ as: index, path: join(rootOf(clone), index) }]);
+    expect(JSON.parse(published(clone))).toMatchObject({ sections: {}, blobs: {}, docs: { sections: [] } });
   });
 });

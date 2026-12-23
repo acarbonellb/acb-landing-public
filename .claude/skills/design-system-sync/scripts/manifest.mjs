@@ -5,12 +5,13 @@
 // full sha, so every worktree of the clone finds the same file:
 //
 //   {
-//     "format": 2,
+//     "format": 3,
 //     "commit": "<full sha>",
 //     "ref": "main@<short sha>",            // tokens.json meta.ref
 //     "artifact": "https://claude.ai/artifact/<id>",
 //     "root": "<dir holding project/>",
-//     "files": [                             // every file of project/, sorted
+//     "index": { "v": 3 },                   // the repo's design-system.json, whole
+//     "files": [                             // every other file of project/, sorted
 //       { "path": "project/tokens.json", "file": "<absolute path>",
 //         "contentType": "application/json", "sha256": "<64 hex>" }
 //     ],
@@ -20,9 +21,12 @@
 //     }
 //   }
 //
-// `publish` lists every file and has no `base_version`: verify.mjs narrows it
-// to the files that differ from a listing and adds the version listed. The
-// connector takes each content type from the extension.
+// `index` is not a file, so it can't be published as it is: verify.mjs merges
+// it with the live one (live.mjs) and writes the merge into the folder.
+// `publish` lists every other file and has no `base_version`: verify.mjs
+// narrows it to the files that differ from a listing, adds the index when it
+// differs too, and the version listed. The connector takes each content type
+// from the extension.
 //
 // DS_SYNC_STORE names another folder for the store, so tests never write to
 // the clone's real one.
@@ -31,7 +35,7 @@ import { extname, join, resolve } from "node:path";
 import { commonDir } from "./git.mjs";
 
 /** The manifest's format. A reader refuses another one, which an older sync command wrote. */
-export const FORMAT = 2;
+export const FORMAT = 3;
 
 /** The folder holding every sync manifest of the clone at `cwd`, from any of its worktrees. */
 export function manifestStore(cwd = process.cwd()) {

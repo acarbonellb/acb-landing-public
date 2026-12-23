@@ -4,13 +4,16 @@
 // the previews, the stylesheet compiled by the site's own Tailwind, the
 // component types (types.mjs) and tokens.json (tokens.mjs).
 //
-// Usage: node build.mjs <project dir> [--update-sources]
+// Usage: node build.mjs <project dir> --index <file> [--update-sources]
 // The sync command (sync.mjs) runs it in a temporary worktree of the commit
 // it syncs, so HEAD is that commit; run it by hand only to try a change.
 // <project dir> is the artifact's whole `project/` folder, written outside
 // the repo: the skill's `project/` folder (READMEs and the cover card),
-// tokens.json, the index (design-system.json, from index.json), the fonts
-// and their licence, and everything under components/.
+// tokens.json, the fonts and their licence, and everything under components/.
+// <file> is the index (design-system.json, from index.json). It is written
+// apart from the folder because it can't be published as it is: the
+// verification hook merges it with the live one (live.mjs). A sync command
+// from before that passes no --index, and the build refuses it.
 // Fails when the bundle or the component types read a repo file that
 // sources.json doesn't list, so the watch list can't drift; --update-sources
 // rewrites the bundle list instead. Ends by listing every file the build
@@ -30,8 +33,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const skill = dirname(here);
 const repo = join(skill, "../../..");
 const args = process.argv.slice(2);
-const out = args.find((a) => !a.startsWith("--"));
-if (!out) throw new Error("usage: node build.mjs <project dir> [--update-sources]");
+const [out, indexFile] = [args[0], args[args.indexOf("--index") + 1]];
+if (!out || out.startsWith("--")) throw new Error("usage: node build.mjs <project dir> --index <file> [--update-sources]");
+if (!args.includes("--index") || !indexFile)
+  throw new Error("no --index <file>: this checkout's sync command is older than the commit it builds. Update the checkout, then sync again");
 if (!relative(repo, out).startsWith("..")) throw new Error("the project dir must be outside the repo");
 if (!existsSync(join(repo, "node_modules"))) throw new Error("run `pnpm install --frozen-lockfile` first");
 
@@ -298,7 +303,7 @@ const index = {
     note: `Synced from main@${short}: ${git("log", "-1", "--format=%s", "HEAD")}`,
   },
 };
-writeFileSync(join(out, "design-system.json"), JSON.stringify(index, null, 2) + "\n");
+writeFileSync(indexFile, JSON.stringify(index, null, 2) + "\n");
 
 // The build's share of the publish: what it added or changed.
 const after = hashes(out);

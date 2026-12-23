@@ -1,19 +1,27 @@
-// PostToolUse hook on the artifact connector's `list_files`: verifies a sync
-// from the connector's real answer, so "synced" never rests on the agent's
-// word. The client names the server, so neither the matcher in
+// PostToolUse hook on the artifact connector's `list_files` and `read_file`:
+// verifies a sync from the connector's real answers, so "synced" never rests
+// on the agent's word. The client names the server, so neither the matcher in
 // .claude/settings.json nor this script looks at that part of the tool name.
-// It acts only on a listing of the Design System (sources.json `slug`), and
-// compares it with one sync manifest only: the one for the commit the local
-// `origin/main` ref points at (manifest.mjs). No network until the marker
-// moves.
+// It acts only on calls about the Design System (sources.json `slug`), and
+// with one sync manifest only: the one for the commit the local `origin/main`
+// ref points at (manifest.mjs). No network until the marker moves.
 //
-// - every manifest entry listed with the same sha256, with no leftover under
-//   `project/`: moves the synced marker (marker.mjs) to that commit and
-//   pushes it;
+// After a `read_file` of the index it keeps the text (live.mjs) and says
+// nothing. After a `list_files` it compares the listing with the manifest,
+// and the index with the merge of the repo's and the live one:
+//
+// - every file listed as it should be, with no leftover under `project/`:
+//   moves the synced marker (marker.mjs) to that commit and pushes it;
+// - the listed index was not read: asks for that read and gives no publish
+//   call, since the merge needs it;
 // - otherwise it leaves the marker and gives the exact `publish_files` call
 //   that closes the gap: the files that differ, the leftovers to remove and
 //   the listed version as `base_version`. So the listing before a publish says
 //   what to send, and the one after it verifies.
+//
+// A skipped step therefore ends in the same request at the next listing, and
+// a page edit made after the listing in a refused publish: `base_version` is
+// no longer the live one.
 //
 // A listing that matches a manifest of another commit (a branch's HEAD, an
 // older main) is a mismatch: only origin/main's sync can move the marker.
@@ -23,26 +31,59 @@
 // turn is blocked.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { MAIN, shortSha, SKILL, skillDir } from "./git.mjs";
+import { INDEX, knownIndex, mergeIndex, saveIndex, writeIndex } from "./live.mjs";
 import { FORMAT, readManifest } from "./manifest.mjs";
 import { moveMarker, TAG } from "./marker.mjs";
 import { say as write } from "./output.mjs";
 import { mainCommit } from "./pending.mjs";
 
-// The connector's file listing, whatever name the client gives its server.
-const LIST_FILES = /^mcp__.+__list_files$/;
+// The connector's tools, whatever name the client gives its server.
+const TOOL = /^mcp__.+__(list_files|read_file)$/;
 
 const trimmed = (s) => String(s ?? "").replace(/\/+$/, "");
 const say = (user, agent = user) => write("PostToolUse", { user, agent });
 
-/** How the listing differs from `manifest`: entries not listed with their sha256, and leftovers. */
+/** How the listing differs from `manifest`, the index apart: entries not listed with their sha256, and leftovers. */
 function compare(manifest, listed) {
   const byPath = new Map(listed.map((f) => [f.path, f.sha256]));
-  const wanted = new Set(manifest.files.map((f) => f.path));
+  const wanted = new Set([INDEX, ...manifest.files.map((f) => f.path)]);
   return {
     changed: manifest.files.filter((f) => byPath.get(f.path) !== f.sha256).map((f) => f.path),
     leftovers: listed.map((f) => f.path).filter((p) => p.startsWith("project/") && !wanted.has(p)),
   };
+}
+
+/** The live index's text in `read_file`'s answer: the one block wrapped in the connector's tag. Undefined when there is none. */
+function indexText(response) {
+  if (!Array.isArray(response)) return undefined;
+  for (const block of response) {
+    const text = /^<(untrusted-document-\w+)>([^]*)<\/\1>$/.exec(block?.text ?? "")?.[2];
+    if (text !== undefined) return text;
+  }
+  return undefined;
+}
+
+/**
+ * What the index must be, given the live one listed with `sha256`:
+ * `{ unread: true }` when its text is not known, `{ index }` to publish when
+ * it differs from the merge, and `{}` when it doesn't.
+ */
+function indexGap(manifest, sha256) {
+  if (!sha256) return { index: mergeIndex(manifest.index, {}) };
+  const text = knownIndex(manifest.root, sha256);
+  if (text === undefined) return { unread: true };
+  let live;
+  try {
+    live = JSON.parse(text);
+  } catch {
+    // Reported below, with every other text that isn't an index.
+  }
+  if (typeof live !== "object" || live === null || Array.isArray(live))
+    throw new Error(`the live ${INDEX} is not a JSON object, so the keys its page owns can't be kept. Repair it in the artifact first`);
+  const index = mergeIndex(manifest.index, live);
+  return isDeepStrictEqual(index, live) ? {} : { index };
 }
 
 /** The listing in the tool's answer: the one text block that is JSON with `files`. Undefined when there is none. */
@@ -86,11 +127,21 @@ try {
   const input = JSON.parse(readFileSync(0, "utf8"));
   const cwd = input.cwd ?? process.cwd();
   const { artifact, slug } = JSON.parse(readFileSync(join(skillDir, "sources.json"), "utf8"));
-  if (!LIST_FILES.test(input.tool_name)) process.exit(0);
-  const answer = parseAnswer(input.tool_response);
-  // The connector takes the slug, the link or the link's id, and answers with the slug.
+  const tool = TOOL.exec(input.tool_name)?.[1];
+  if (!tool) process.exit(0);
+  const answer = tool === "list_files" ? parseAnswer(input.tool_response) : undefined;
+  // The connector takes the slug, the link or the link's id; a listing answers with the slug.
   const names = [slug, artifact, artifact.split("/").pop()];
   if (answer?.slug !== slug && !names.includes(trimmed(input.tool_input?.slug))) process.exit(0);
+  if (tool === "read_file") {
+    if (input.tool_input.path !== INDEX) process.exit(0);
+    const manifest = readManifest(mainCommit(cwd), cwd);
+    if (manifest?.format !== FORMAT) process.exit(0);
+    const text = indexText(input.tool_response);
+    if (text === undefined) throw new Error(unknown(`the read of ${INDEX} has an unknown shape: no text block is wrapped in the connector's tag`));
+    saveIndex(manifest.root, text);
+    process.exit(0);
+  }
   let listed;
   try {
     listed = listing(answer, slug);
@@ -104,6 +155,18 @@ try {
       `no usable sync manifest for ${MAIN} (${shortSha(main)}) in this clone. Run \`node ${SKILL}/scripts/sync.mjs\`, then list the files again`,
     );
   const { changed, leftovers } = compare(manifest, listed);
+  const { unread, index } = indexGap(manifest, listed.find((f) => f.path === INDEX)?.sha256);
+  if (unread) {
+    say(
+      `Design System not verified against ${manifest.ref}: the live index has to be read first.`,
+      [
+        `The Design System can't be compared with ${manifest.ref} yet: the hook has not seen the index as this listing gives it, and its page owns some of its keys. ${TAG} was not moved.`,
+        `Call read_file with slug ${slug} and path ${INDEX} (path, not paths), then list the files again. Publish nothing before that.`,
+      ].join("\n"),
+    );
+    process.exit(0);
+  }
+  if (index) changed.push(INDEX);
   if (!changed.length && !leftovers.length) {
     const short = shortSha(main);
     const moved = moveMarker(main, cwd);
@@ -116,12 +179,15 @@ try {
       );
   } else {
     const differs = new Set(changed);
-    const { slug, mode, files } = manifest.publish;
+    const { mode, files } = manifest.publish;
     const call = {
       slug,
       base_version: answer.version,
       mode,
-      files: files.filter((f) => differs.has(f.as)),
+      files: [
+        ...files.filter((f) => differs.has(f.as)),
+        ...(index ? [{ as: INDEX, path: writeIndex(manifest.root, index) }] : []),
+      ],
       ...(leftovers.length && { remove: leftovers }),
     };
     const parts = [

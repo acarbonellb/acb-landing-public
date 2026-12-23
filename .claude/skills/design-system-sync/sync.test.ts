@@ -24,6 +24,7 @@ type Manifest = {
   ref: string;
   artifact: string;
   root: string;
+  index: { title: string; libraries: object[]; assetGroups: { Brand: { files: object } }; lastChange: { at: string; via: string } };
   files: Entry[];
   publish: { slug: string; mode: string; files: { as: string; path: string }[] };
 };
@@ -76,8 +77,9 @@ const components = [
 const noCard = ["ExternalLink", "Markdown"];
 
 // Every file of the artifact's `project/` folder, as the artifact listed them
-// on 2026-11-27 (59 files). The icon is an asset
-// upload, not a file, so it isn't here.
+// on 2026-11-27 (59 files), but the index, design-system.json: the manifest
+// carries it, for the verification hook to merge with the live one. The icon
+// is an asset upload, not a file, so it isn't here.
 const projectFiles = [
   "project/README.md",
   "project/assets/Brand/README.md",
@@ -89,7 +91,6 @@ const projectFiles = [
   "project/components/index.d.ts",
   "project/components/lib/react-dom.production.min.js",
   "project/components/lib/react.production.min.js",
-  "project/design-system.json",
   "project/fonts/VT323-Regular.ttf",
   "project/tokens.json",
   ...components.map((n) => `project/components/${n}/README.md`),
@@ -97,7 +98,7 @@ const projectFiles = [
 ];
 
 describe("the sync command", () => {
-  it("writes every file the artifact's project/ folder holds, and no other", () => {
+  it("writes every file the artifact's project/ folder holds but the index, and no other", () => {
     expect(first.files.map((e) => e.path).sort()).toEqual([...projectFiles].sort());
     const onDisk = readdirSync(out, { recursive: true, withFileTypes: true })
       .filter((e) => e.isFile())
@@ -118,7 +119,6 @@ describe("the sync command", () => {
       "project/components/bundle.css": "text/css",
       "project/components/bundle.js": "text/javascript",
       "project/components/index.d.ts": "text/plain",
-      "project/design-system.json": "application/json",
       "project/fonts/VT323-Regular.ttf": "font/ttf",
       "project/tokens.json": "application/json",
     });
@@ -137,6 +137,20 @@ describe("the sync command", () => {
     for (const f of first.publish.files) expect(f.path).toBe(join(first.root, f.as));
   });
 
+  it("leaves the index in the manifest, the same for the same commit, with no page-owned value of its own", () => {
+    expect(existsSync(join(out, "design-system.json"))).toBe(false);
+    expect(second.index).toEqual(first.index);
+    expect(first.index).toMatchObject({ sections: {}, blobs: {}, docs: { sections: [] } });
+  });
+
+  it("builds nothing for a sync command from before the index was kept apart", () => {
+    const folder = join(mkdtempSync(join(tmpdir(), "ds-old-")), "project");
+    const r = spawnSync("node", [join(skill, "scripts/build.mjs"), folder], { cwd: repoRoot, encoding: "utf8" });
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toMatch(/Update the checkout/);
+    expect(existsSync(folder)).toBe(false);
+  });
+
   it("copies the font and its licence from the repo", () => {
     expect(sha256(join(out, "fonts/VT323-Regular.ttf"))).toBe(sha256(join(repoRoot, "assets/VT323-Regular.ttf")));
     expect(read("assets/Licenses/OFL-VT323.txt")).toBe(readFileSync(join(repoRoot, "assets/OFL-VT323.txt"), "utf8"));
@@ -149,14 +163,14 @@ describe("the sync command", () => {
     const tokens = JSON.parse(read("tokens.json"));
     expect(tokens.meta.ref).toBe(`main@${short}`);
     expect(tokens.meta.synced).toBe(git("log", "-1", "--format=%cs", "HEAD"));
-    const index = JSON.parse(read("design-system.json"));
+    const { index } = first;
     expect(index.lastChange.via).toBe(`GitHub · acarbonellb/acb-landing-public@${short}`);
     expect(index.lastChange.at).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
     expect(Date.parse(index.lastChange.at)).toBe(Date.parse(git("log", "-1", "--format=%cI", "HEAD")));
   });
 
   it("writes an index the artifact accepts, with the React the bundle was built for", () => {
-    const index = JSON.parse(read("design-system.json"));
+    const { index } = first;
     const react = JSON.parse(readFileSync(join(repoRoot, "node_modules/react/package.json"), "utf8")).version;
     expect(index).toMatchObject({ v: 3, layout: "files", namespace: "Acb", title: "albertocarbonell.dev" });
     expect(index.createdOnFiles).toEqual({ v: 1, at: "2026-11-07T09:18:49Z" });

@@ -8,7 +8,9 @@ description: Publish the Design System artifact on claude.ai. Use when a hook sa
 The Design System artifact (`artifact` in [`sources.json`](sources.json)) is generated from `origin/main` by the sync command. Hooks in `.claude/settings.json` keep it current:
 
 - `scripts/detect.mjs`, after a `gh pr merge`, a `git fetch` or `git pull`, and at session start. When a file of `sources.json` changed between the `ds-synced` tag and `origin/main`, it runs the sync command and gives you the instruction below.
-- `scripts/verify.mjs`, after the artifact connector's `list_files` on the artifact. It compares every sha256 with the sync manifest of the commit the local `origin/main` points at. On a full match it moves `ds-synced` to that commit and pushes it. Otherwise it gives you the `publish_files` call that closes the gap. A manifest of any other commit never moves the tag.
+- `scripts/verify.mjs`, after the artifact connector's `list_files` on the artifact, and its `read_file` of the index. It compares every sha256 with the sync manifest of the commit the local `origin/main` points at. On a full match it moves `ds-synced` to that commit and pushes it. Otherwise it gives you the next call towards one. A manifest of any other commit never moves the tag.
+
+The index, `project/design-system.json`, is a merge: the artifact's page owns its `sections`, `blobs` and `docs`, and the repo owns the rest. Only `verify.mjs` writes it, from the live index you read for it.
 
 The sync is done when `verify.mjs` reports `ds-synced moved to <commit> and pushed`. Only that hook moves the tag.
 
@@ -16,9 +18,11 @@ The sync is done when `verify.mjs` reports `ds-synced moved to <commit> and push
 
 The instruction names the artifact's slug (`slug` in `sources.json`) and the sync manifest. The connector's tools end in `__list_files` and `__publish_files`; the server part of their names depends on the client. Follow these steps in order, with no other artifact call in between:
 
-1. **List**: `list_files` with the slug. `verify.mjs` answers with the `publish_files` call to make: the files that differ, any `remove`, and the listed version as `base_version`. When nothing differs it moves the tag; go to step 4.
-2. **Publish**: read each file the call sends, then make the call unchanged. If you can't read one of them (the font), leave the sync there and tell the user which file.
-3. **List again**, with the same slug. `verify.mjs` moves the tag when every file matches.
+1. **List**: `list_files` with the slug. `verify.mjs` answers with the call to make next. When nothing differs it moves the tag instead; go to step 4.
+2. **Make that call** unchanged:
+   - `read_file` of the index, when the live one has not been read since it last changed. `verify.mjs` keeps the answer and says nothing.
+   - `publish_files`, with the files that differ, any `remove`, and the listed version as `base_version`. Read each file it sends first. If you can't read one of them (the font), leave the sync there and tell the user which file.
+3. **List again**, with the same slug, and repeat steps 2 and 3 until `verify.mjs` reports that the tag moved.
 4. **Check the marker**: `git rev-parse ds-synced` prints the manifest's `commit`. On any other commit, tell the user that the sync is not verified, with the reason `verify.mjs` gave or that it gave none.
 
 Every `list_files` brings a message from `verify.mjs`. When one brings none, the hook did not run: publish nothing more, and tell the user that the verification did not run. The first thing to check is whether the matcher in `.claude/settings.json` still fits the tool's name.
@@ -26,6 +30,8 @@ Every `list_files` brings a message from `verify.mjs`. When one brings none, the
 `verify.mjs` can also report:
 
 - **Files that still differ after the publish**, or a refused publish: list again and make the call it gives, once. If that fails too, run the manual sync below once, then tell the user which paths differ.
+- **The same read asked for again** right after you made it: tell the user that the hook does not see the read, or sees another text than the one listed. The first thing to check is again the matcher.
+- **A live index that is not a JSON object**: tell the user. The page's keys can't be kept, so the index has to be repaired in the artifact first.
 - **Matched, but the tag push failed**: tell the user the reason it gives. The next trigger syncs again.
 - **Unknown shape**: tell the user. The connector's answer changed, and `verify.mjs` and its fixture need an update in a pull request.
 
@@ -47,4 +53,4 @@ The same sync the hook runs, for after a fix or when the user asks. From any wor
 ## Known limits
 
 - **A changed site icon fails the sync** until the icon is uploaded to the artifact as an asset and its new blob, size and sha256 are recorded in `index.json`, in a pull request. The artifact type keeps images as uploads, not files (#156).
-- **The sync writes `project/design-system.json` whole** from `index.json`, so an edit made on the artifact's page is overwritten by the next sync. Make edits in the repo (#157).
+- **An edit made on the artifact's page to anything but the index's `sections`, `blobs` and `docs`** is overwritten by the next sync, an asset added to a group there included. Make those edits in the repo.
