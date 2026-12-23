@@ -1,18 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { repoRoot, workflowCode } from "./repo-files";
 
 // The daily question asks the live agent what the deploy asks the candidate:
 // the same script, so the two can't disagree on what an answer is. It needs
 // no secret and can only read the repo. The script has a test of its own
 // (scripts/agent-question-check.test.ts).
-const root = resolve(__dirname, "..");
-const read = (path: string) => readFileSync(join(root, path), "utf8");
-const workflowPath = ".github/workflows/daily-question.yml";
-const workflow = (existsSync(join(root, workflowPath)) ? read(workflowPath) : "")
-  .split("\n")
-  .filter((line) => !/^\s*#/.test(line))
-  .join("\n");
+const workflow = workflowCode("daily-question.yml");
 
 describe("the daily question to the live agent", () => {
   it("runs once a day, and by hand", () => {
@@ -37,7 +32,8 @@ describe("the daily question to the live agent", () => {
     const commands = [...workflow.matchAll(/^ {6}(?:- | {2})run: (.+)$/gm)].map((m) => m[1]);
     expect(commands).toEqual(['scripts/agent-question-check.sh "$AGENT_URL"']);
     expect(workflow).toMatch(/^ {10}AGENT_URL: \$\{\{ vars\.AGENT_URL \}\}$/m);
-    expect(read("scripts/agent-smoke-check.sh")).toMatch(/^\$candidate && .*\/agent-question-check\.sh" "\$agent"$/m);
+    const smokeCheck = readFileSync(join(repoRoot, "scripts/agent-smoke-check.sh"), "utf8");
+    expect(smokeCheck).toMatch(/^\$candidate && .*\/agent-question-check\.sh" "\$agent"$/m);
   });
 
   it("is skipped where there is no agent to ask, like the deploy jobs", () => {

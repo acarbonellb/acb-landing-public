@@ -1,5 +1,5 @@
-// A check question over `POST /chat`: the chat request of the deploy's check,
-// known by its header. It is limited and charged like a visitor's, and left
+// A check question over `POST /chat`: the chat request that a deploy and the
+// daily question workflow send, known by its header. It is limited and charged like a visitor's, and left
 // out of the usage stats and the error-rate alert.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkQuestionHeader } from "../../src/shared/chat-contract";
@@ -9,17 +9,11 @@ import { createMemoryDocumentStore } from "./document-store";
 import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { createMemoryRateLimiter } from "./rate-limit";
 import { createMemorySpendCap } from "./spend-cap";
-import { testAppDeps } from "./test-deps";
+import { chatLimits, fullAnswer, pricing, testAppDeps } from "./test-deps";
 import { createUsageRecorder, type StatsResponse } from "./usage";
 
 afterEach(() => vi.restoreAllMocks());
 
-// One model call of at most 1,000 output tokens, at $20/MTok output and no
-// input price: each chat request's worst case is $0.02, and a full answer
-// spends exactly that.
-const pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 20 };
-const chatLimits = { maxModelCalls: 1, maxTokens: 1000, maxRequestTokens: 1000 };
-const fullAnswer: ScriptedResponse = { text: "Hi.", usage: { inputTokens: 100, outputTokens: 1000 } };
 const failure: ScriptedResponse = { error: new Error("boom") };
 
 function start(script: ScriptedResponse[], deps: Partial<AppDeps> = {}) {

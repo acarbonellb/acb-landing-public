@@ -1,14 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { repoRoot, workflowCode, workflowsDir } from "./repo-files";
 
 // Nothing reaches Firestore through its client API: the agent uses a service
 // account, which the rules don't apply to. So the rules deny every read and
 // write. The owner publishes them by hand (docs/deploy.md); a workflow that
 // did would need a permission the deploy account doesn't have.
-const root = resolve(__dirname, "..");
-const configDir = join(root, "deploy/firestore");
-const workflowsDir = join(root, ".github/workflows");
+const configDir = join(repoRoot, "deploy/firestore");
 
 /** The `allow` statements in `rules`, comments aside, other than those with the condition `if false`. */
 function openStatements(rules: string): string[] {
@@ -51,7 +50,7 @@ describe("the Firestore client rules", () => {
 
   it("aren't published by a workflow: every firebase deploy ships Hosting only", () => {
     const deploys = readdirSync(workflowsDir).flatMap(
-      (file) => readFileSync(join(workflowsDir, file), "utf8").match(/^(?!\s*#).*\bfirebase deploy\b.*$/gm) ?? [],
+      (file) => workflowCode(file).match(/^.*\bfirebase deploy\b.*$/gm) ?? [],
     );
     expect(deploys).not.toEqual([]);
     expect(deploys.filter((command) => !/ --only hosting /.test(command))).toEqual([]);

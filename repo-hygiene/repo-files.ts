@@ -1,7 +1,7 @@
-// The files the tree-wide checks read: every file git would publish.
-// Test-only, shared by the checks that run over the whole tree.
+// The files the repo checks read: every file git would publish, and a
+// workflow without its comments. Test-only, shared by the checks.
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** The checkout's root directory. */
@@ -20,4 +20,15 @@ export function repoFiles(): string[] {
   })
     .split("\0")
     .filter((path) => path && existsSync(join(repoRoot, path)));
+}
+
+/** Where the GitHub Actions workflows are. */
+export const workflowsDir = join(repoRoot, ".github/workflows");
+
+/** A workflow's text without its comment lines, so a check never reads one as code. */
+export function workflowCode(file: string): string {
+  return readFileSync(join(workflowsDir, file), "utf8")
+    .split("\n")
+    .filter((line) => !/^\s*#/.test(line))
+    .join("\n");
 }

@@ -8,7 +8,7 @@ import type { AppDeps } from "./app";
 import { assembleAppDeps } from "./compose";
 import { loadConfig } from "./config";
 import { createMemoryDocumentStore, type DocumentStore } from "./document-store";
-import { createFakeModel } from "./fake-model";
+import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { createToolset } from "./tools";
 
 /** The fixed key the tests' answers are signed with. */
@@ -59,6 +59,13 @@ export function countingStore() {
   };
   return { store, writes };
 }
+
+// For the tests of the spend limits: one model call of at most 1,000 output
+// tokens, at $20/MTok output and no input price. Each chat request's worst
+// case is $0.02, and a full answer spends exactly that.
+export const pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 20 };
+export const chatLimits = { maxModelCalls: 1, maxTokens: 1000, maxRequestTokens: 1000 };
+export const fullAnswer: ScriptedResponse = { text: "Hi.", usage: { inputTokens: 100, outputTokens: 1000 } };
 
 /** The configuration with no environment: the code defaults. */
 const defaults = loadConfig({});
