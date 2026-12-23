@@ -80,7 +80,7 @@ export class StaleRecordingError extends Error {
     readonly reason: StaleReason,
     /** 1-based model call within the run. */
     readonly call: number,
-    /** 1-based run of the case (pass@k); only named after the first. */
+    /** 1-based run of the case (pass^k); only named after the first. */
     readonly run = 1,
   ) {
     const where = run > 1 ? `call ${call} of run ${run}` : `call ${call}`;

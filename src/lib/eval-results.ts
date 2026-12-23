@@ -69,8 +69,8 @@ function parse(text: string): SetSummary[] {
 /** "0.0004": one significant digit, never in exponent notation. */
 const roughUsd = (usd: number) => String(Number(usd.toPrecision(1)));
 
-/** "pass@3 94%": the share of cases that passed every one of k runs, rounded down. */
-const passAtKText = ({ k, n, of }: NonNullable<SetSummary["passAtK"]>) => `pass@${k} ${Math.floor((100 * n) / of)}%`;
+/** "pass^3 94%": the share of cases that passed every one of k runs, rounded down. */
+const passAtKText = ({ k, n, of }: NonNullable<SetSummary["passAtK"]>) => `pass^${k} ${Math.floor((100 * n) / of)}%`;
 
 /**
  * "2 known leaks kept visible as failing cases until they are fixed",
@@ -91,12 +91,12 @@ function leaksText(leaks: number, knownLeaks: number) {
 
 /**
  * "50 eval cases (and counting) incl. prompt injection and forged history ·
- * pass@3 94% · 1 known leak kept visible as a failing case until it is fixed ·
+ * pass^3 94% · 1 known leak kept visible as a failing case until it is fixed ·
  * ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI", from the deployed
  * model's set in the summary; `undefined` if it has none. A leak is any kind
  * (off-topic, mixed, injection), in any run. "incl. prompt injection" only
  * when the set has injection cases, "and
- * forged history" only when it has forged-history cases; pass@k only when the
+ * forged history" only when it has forged-history cases; pass^k only when the
  * summary has it.
  */
 export function evalResultsLine(summaryText: string): string | undefined {
