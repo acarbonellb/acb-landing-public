@@ -16,7 +16,7 @@ The sync is done when `verify.mjs` reports `ds-synced moved to <commit> and push
 
 ## When a hook gives the instruction
 
-The instruction names the artifact's slug (`slug` in `sources.json`) and the sync manifest. The connector's tools end in `__list_files` and `__publish_files`; the server part of their names depends on the client. Follow these steps in order, with no other artifact call in between:
+The instruction names the artifact's slug (`slug` in `sources.json`) and the sync manifest. The connector's tools end in the names used here, as in `__list_files`; the server part before that depends on the client. Follow these steps in order, with no other artifact call in between:
 
 1. **List**: `list_files` with the slug. `verify.mjs` answers with the calls to make next. When nothing differs it moves the tag instead; go to step 4.
 2. **Make those calls** unchanged. Read each file a call sends first; if you can't read one of them (the font), leave the sync there and tell the user which file.
