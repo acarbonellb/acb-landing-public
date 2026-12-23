@@ -20,7 +20,7 @@ pnpm agent:build   # self-contained bundle in agent/dist/main.js; run with `node
 
 | Path | What |
 | --- | --- |
-| `POST /mcp` | MCP endpoint (Streamable HTTP). It offers no stream and no session, so any other method gets `405` with `Allow: POST`, before the rate limit |
+| `POST /mcp` | MCP endpoint (Streamable HTTP). It offers no stream and no session, so any other method but the `OPTIONS` of a CORS preflight gets `405` with `Allow: POST`, before the rate limit |
 | `POST /chat` | Chat with the agent, streamed as Server-Sent Events ([chat contract](chat-contract.md)) |
 | `GET /health` | Liveness, returns `{"status":"ok"}`; `?deep=1` also reads the store and checks the production config, rate-limited ([health check](chat-contract.md#health-check)) |
 | `GET /stats` | This and last week's usage aggregates, public JSON ([usage stats](usage-stats.md)) |
