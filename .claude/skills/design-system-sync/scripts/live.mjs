@@ -81,6 +81,13 @@ export function mergeIndex(index, live, uploads, assets) {
   return out;
 }
 
+/**
+ * The files of the artifact that the page's keys in `index` name. Only `docs`
+ * names any: the brand book and its further sections, which someone can add on
+ * the page. `sections` holds titles, and `blobs` names uploads.
+ */
+export const pageFiles = (index) => [index.docs?.readme, index.docs?.sections].flat();
+
 /** Writes the merged index where the publish call takes it from; returns that path. */
 export function writeIndex(root, index) {
   write(merged(root), JSON.stringify(index, null, 2) + "\n");

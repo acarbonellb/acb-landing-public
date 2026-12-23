@@ -15,7 +15,8 @@
 // with the manifest, and the index with the merge of the repo's and the live
 // one:
 //
-// - every file listed as it should be, with no leftover under `project/`:
+// - every file listed as it should be, with no leftover under `project/` (a
+//   file that neither the repo nor the page's own keys of the index name):
 //   moves the synced marker (marker.mjs) to that commit and pushes it;
 // - the listed index was not read, or an upload was not listed: asks for that
 //   call and gives no publish call, since the merge needs both;
@@ -38,7 +39,7 @@ import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { MAIN, shortSha, SKILL, skillDir } from "./git.mjs";
-import { INDEX, knownAssets, knownIndex, mergeIndex, missingUploads, saveAssets, saveIndex, writeIndex } from "./live.mjs";
+import { INDEX, knownAssets, knownIndex, mergeIndex, missingUploads, pageFiles, saveAssets, saveIndex, writeIndex } from "./live.mjs";
 import { FORMAT, readManifest } from "./manifest.mjs";
 import { moveMarker, TAG } from "./marker.mjs";
 import { say as write } from "./output.mjs";
@@ -53,10 +54,13 @@ const ALL_ASSETS = 5000;
 const trimmed = (s) => String(s ?? "").replace(/\/+$/, "");
 const say = (user, agent = user) => write("PostToolUse", { user, agent });
 
-/** How the listing differs from `manifest`, the index apart: entries not listed with their sha256, and leftovers. */
-function compare(manifest, listed) {
+/**
+ * How the listing differs from `manifest`, the index apart: entries not listed
+ * with their sha256, and leftovers, which `onPage`, the page's own files, never are.
+ */
+function compare(manifest, listed, onPage) {
   const byPath = new Map(listed.map((f) => [f.path, f.sha256]));
-  const wanted = new Set([INDEX, ...manifest.files.map((f) => f.path)]);
+  const wanted = new Set([INDEX, ...onPage, ...manifest.files.map((f) => f.path)]);
   return {
     changed: manifest.files.filter((f) => byPath.get(f.path) !== f.sha256).map((f) => f.path),
     leftovers: listed.map((f) => f.path).filter((p) => p.startsWith("project/") && !wanted.has(p)),
@@ -76,8 +80,8 @@ function indexText(response) {
 /**
  * What the index must be, given the live one listed with `sha256`:
  * `{ unread, unlisted }` when its text is not known or an upload is not, so
- * there is nothing to compare yet, `{ index }` to publish when it differs from
- * the merge, and `{}` when it doesn't.
+ * there is nothing to compare yet, else `{ index, stale }`: the merge, and
+ * whether the live one differs from it.
  */
 function indexGap(manifest, sha256) {
   const { uploads, root } = manifest;
@@ -86,7 +90,7 @@ function indexGap(manifest, sha256) {
   const unread = Boolean(sha256) && text === undefined;
   const unlisted = missingUploads(uploads, assets).length > 0;
   if (unread || unlisted) return { unread, unlisted };
-  if (!sha256) return { index: mergeIndex(manifest.index, {}, uploads, assets) };
+  if (!sha256) return { index: mergeIndex(manifest.index, {}, uploads, assets), stale: true };
   let live;
   try {
     live = JSON.parse(text);
@@ -96,7 +100,7 @@ function indexGap(manifest, sha256) {
   if (typeof live !== "object" || live === null || Array.isArray(live))
     throw new Error(`the live ${INDEX} is not a JSON object, so the keys its page owns can't be kept. Repair it in the artifact first`);
   const index = mergeIndex(manifest.index, live, uploads, assets);
-  return isDeepStrictEqual(index, live) ? {} : { index };
+  return { index, stale: !isDeepStrictEqual(index, live) };
 }
 
 /** The listing in the tool's answer: the one text that is JSON with `key`. Undefined when there is none. */
@@ -136,7 +140,7 @@ function listing(answer, slug) {
 }
 
 /** The uploads in `list_assets`' answer, as live.mjs keeps them. Anything unexpected throws. */
-function uploads(answer) {
+function assetListing(answer) {
   if (!Array.isArray(answer?.assets)) throw new Error("no text holds a JSON object with a list of assets");
   if (answer.source_digests !== true) throw new Error("it gives no digest of the uploaded files");
   return answer.assets.map((a, i) => {
@@ -151,7 +155,7 @@ function uploads(answer) {
 function afterAssets(manifest, answer, slug) {
   let assets;
   try {
-    assets = uploads(answer);
+    assets = assetListing(answer);
   } catch (e) {
     throw new Error(unknown(`the asset listing has an unknown shape: ${e.message}`));
   }
@@ -216,8 +220,7 @@ try {
     throw new Error(
       `no usable sync manifest for ${MAIN} (${shortSha(main)}) in this clone. Run \`node ${SKILL}/scripts/sync.mjs\`, then list the files again`,
     );
-  const { changed, leftovers } = compare(manifest, listed);
-  const { unread, unlisted, index } = indexGap(manifest, listed.find((f) => f.path === INDEX)?.sha256);
+  const { unread, unlisted, index, stale } = indexGap(manifest, listed.find((f) => f.path === INDEX)?.sha256);
   if (unread || unlisted) {
     const what = [unread && "the live index", unlisted && "the asset store"].filter(Boolean).join(" and ");
     say(
@@ -233,7 +236,8 @@ try {
     );
     process.exit(0);
   }
-  if (index) changed.push(INDEX);
+  const { changed, leftovers } = compare(manifest, listed, pageFiles(index));
+  if (stale) changed.push(INDEX);
   if (!changed.length && !leftovers.length) {
     const short = shortSha(main);
     const moved = moveMarker(main, cwd);
@@ -253,7 +257,7 @@ try {
       mode,
       files: [
         ...files.filter((f) => differs.has(f.as)),
-        ...(index ? [{ as: INDEX, path: writeIndex(manifest.root, index) }] : []),
+        ...(stale ? [{ as: INDEX, path: writeIndex(manifest.root, index) }] : []),
       ],
       ...(leftovers.length && { remove: leftovers }),
     };
