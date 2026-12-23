@@ -68,6 +68,11 @@ export type AppDeps = {
    * in memory, per instance (`rate-limit.ts`).
    */
   chatRateLimiter: RateLimiter;
+  /**
+   * The chat's global ceiling, apart from its per-IP limit: the route counts
+   * a request against it only once the request is known to be valid.
+   */
+  chatGlobalCeiling: RateLimiter;
   mcpRateLimiter: RateLimiter;
   /** Its own limit and ceiling, so polling `/stats` never uses up `/mcp`'s. */
   statsRateLimiter: RateLimiter;
@@ -218,6 +223,7 @@ export function createApp(deps: AppDeps): Hono {
     chatLimits,
     answerSigner,
     chatRateLimiter,
+    chatGlobalCeiling,
     mcpRateLimiter,
     statsRateLimiter,
     spendCap,
@@ -239,6 +245,15 @@ export function createApp(deps: AppDeps): Hono {
         limits: chatLimits,
       })
     : null;
+  /** The chat's `429`, from its per-IP limit and its global ceiling alike, once `Retry-After` is set. */
+  const refuseChatRateLimited = async (c: Context, retryAfterSeconds: number) => {
+    await usage.recordChat({ outcome: "http_429" });
+    return jsonError(c, 429, {
+      code: "rate_limited",
+      message: httpErrorMessages.rateLimited,
+      retryAfterSeconds,
+    });
+  };
   const app = new Hono();
 
   // Every request gets an id, echoed in `X-Request-Id`, that tags each line
@@ -353,15 +368,8 @@ export function createApp(deps: AppDeps): Hono {
   app.post(
     paths.chat,
     markChatStart,
-    // Counted before anything else, so malformed requests count too.
-    rateLimit(chatRateLimiter, rateLimitKey, async (c, retryAfterSeconds) => {
-      await usage.recordChat({ outcome: "http_429" });
-      return jsonError(c, 429, {
-        code: "rate_limited",
-        message: httpErrorMessages.rateLimited,
-        retryAfterSeconds,
-      });
-    }),
+    // Counted before anything else, so invalid requests count too.
+    rateLimit(chatRateLimiter, rateLimitKey, refuseChatRateLimited),
     bodyLimit({
       maxSize: maxChatBodyBytes,
       onError: (c) => {
@@ -374,6 +382,14 @@ export function createApp(deps: AppDeps): Hono {
       if (conversation instanceof Response) {
         logUnrecordedChat(400);
         return conversation;
+      }
+      // Counted after validation, so invalid requests take no room from other
+      // visitors, and before the quota's reservation, so the ceiling bounds
+      // the store operations a flood can cause.
+      const ceiling = await chatGlobalCeiling.hit(globalKey);
+      if (!ceiling.allowed) {
+        c.header("Retry-After", String(ceiling.retryAfterSeconds));
+        return refuseChatRateLimited(c, ceiling.retryAfterSeconds);
       }
       const { messages } = conversation;
       if (!chatAgent) {
