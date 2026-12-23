@@ -231,6 +231,7 @@ describe("spend alert events", () => {
     return start({
       chatLimits,
       chatRateLimiter: unlimited,
+      chatGlobalCeiling: unlimited,
       modelClient: createFakeModel(Array.from({ length: 20 }, () => answer)),
       spendCap: createStoreSpendCap({ store, capUsd: 10, pricing, now: time.now }),
     });
@@ -329,6 +330,7 @@ describe("provider limit events", () => {
     const time = clock("2026-11-05T12:00:00Z");
     return start({
       chatRateLimiter: unlimited,
+      chatGlobalCeiling: unlimited,
       modelClient: createFakeModel(script),
       providerLimit: createProviderLimitWatch({ store, now: time.now }),
     });
@@ -376,6 +378,7 @@ describe("chat error rate events", () => {
   function startCounting(script: ScriptedResponse[], time: ReturnType<typeof clock>, store = createMemoryDocumentStore()) {
     return start({
       chatRateLimiter: unlimited,
+      chatGlobalCeiling: unlimited,
       modelClient: createFakeModel(script),
       usage: createUsageRecorder({
         store,

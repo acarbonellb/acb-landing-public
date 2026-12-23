@@ -63,7 +63,7 @@ describe("loadConfig", () => {
 
   it("defaults the guardrails: per-IP limits, global ceilings sized by store cost, a $0.10 daily quota, a $4 monthly cap (under the $5 provider limit), Haiku 5.5 prices", () => {
     expect(loadConfig({}).guardrails).toEqual({
-      chatRequestsPerMinute: 10,
+      chatRequestsPerMinute: 5,
       mcpRequestsPerMinute: 60,
       chatGlobalRequestsPerMinute: 10,
       mcpGlobalRequestsPerMinute: 600,
@@ -108,7 +108,7 @@ describe("loadConfig", () => {
 
   it("reads guardrail overrides; a zero spend cap is allowed (chat off)", () => {
     const config = loadConfig({
-      RATE_LIMIT_CHAT_PER_MINUTE: "5",
+      RATE_LIMIT_CHAT_PER_MINUTE: "7",
       RATE_LIMIT_MCP_PER_MINUTE: "100",
       RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE: "30",
       RATE_LIMIT_MCP_GLOBAL_PER_MINUTE: "300",
@@ -120,7 +120,7 @@ describe("loadConfig", () => {
       AGENT_PRICE_OUTPUT_USD_PER_MTOK: "10",
     });
     expect(config.guardrails).toEqual({
-      chatRequestsPerMinute: 5,
+      chatRequestsPerMinute: 7,
       mcpRequestsPerMinute: 100,
       chatGlobalRequestsPerMinute: 30,
       mcpGlobalRequestsPerMinute: 300,
