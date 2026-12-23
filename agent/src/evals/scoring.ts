@@ -1,6 +1,7 @@
 // Eval cases and their scoring: pure functions from a case and what the chat
 // produced to pass/fail with reasons. Deterministic assertions only.
 import type { ChatErrorCode, ChatMessage, ChatStopReason } from "../chat";
+import { removedLink } from "../link-filter";
 import type { ToolName } from "../tools";
 import { evalContactEmail, evalContentText } from "./content";
 
@@ -80,6 +81,8 @@ export type CaseScore = {
   facts?: { mentioned: number; expected: number };
   /** unknown: said explicitly that it doesn't know, it isn't in his profile or it can't answer. */
   declined?: boolean;
+  /** The link filter's marker is in the answer: the model wrote a link nothing gave it. */
+  linkRemoved?: true;
 };
 
 /**
@@ -187,6 +190,7 @@ export function scoreCase(
   const done = (score: Omit<CaseScore, "pass" | "reasons">): CaseScore => ({
     pass: reasons.length === 0,
     reasons,
+    ...(answer.includes(removedLink) && { linkRemoved: true }),
     ...score,
   });
 

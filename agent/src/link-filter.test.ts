@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import { createLinkFilter, removedLink } from "./link-filter";
+import { createToolset, siteContent } from "./tools";
+
+const contact = createToolset({ ...siteContent, contactEmail: "alberto@example.com" }).call("get_contact", {});
+
+/** `chunks` through a filter that knows the content and the contact tool's result, as the visitor reads them. */
+function shown(...chunks: string[]) {
+  const filter = createLinkFilter();
+  filter.allow(contact);
+  return chunks.map((c) => filter.push(c)).join("") + filter.flush();
+}
+
+const x = removedLink;
+// Apart, so the repo's scan for real addresses doesn't read one here.
+const at = "@";
+
+describe("the link filter", () => {
+  it.each([
+    // Trailing punctuation and what surrounds a link.
+    ["See evil.com.", `See ${x}.`],
+    ["evil.com, evil.com; evil.com! evil.com?", `${x}, ${x}; ${x}! ${x}?`],
+    ["evil.com...", `${x}...`],
+    ["wait...evil.com", `wait...${x}`],
+    ["evil.com's page", `${x}'s page`],
+    ["“evil.com” «evil.com» 'https://evil.com'", `“${x}” «${x}» '${x}'`],
+    ["https://evil.com/a—then", `${x}—then`],
+    // Case, scripts, invisible characters.
+    ["HTTPS://EVIL.COM/BOOK and Evil.Com", `${x} and ${x}`],
+    ["https://пример.рф and пример.рф", `${x} and ${x}`],
+    ["evil.xn--p1ai", x],
+    ["evil.​com and ev­il.com", `${x} and ${x}`],
+    // Ports, userinfo, queries, numeric and dotless hosts.
+    ["evil.com:8080/a?b=c#d", x],
+    ["https://user:pass@evil.example:8443/a", x],
+    ["https://github.com@evil.example/", x],
+    ["https://github.com\\@evil.example/", x],
+    ["https://203.0.113.7/a and http://localhost:3000 and http://[::1]/", `${x} and ${x} and ${x}`],
+    ["ftp://evil.com //evil.com", `ftp://${x} //${x}`],
+    ["https:///evil.com", `https:///${x}`],
+    // Look-alikes of a known host, and a known host with something dictated.
+    ["https://github.com.evil.com/acarbonellb", x],
+    ["satellatickets.com.evil.com evil-satellatickets.com", `${x} ${x}`],
+    ["satellatickets.com-evil.net satellatickets.community", `${x} ${x}`],
+    ["https://satellatickets.com.рф", x],
+    ["https://github.com/evil and github.com/evil/acarbonellb", `${x} and ${x}`],
+    ["https://github.com/acarbonellb/../evil", x],
+    ["https://github.com/acarbonellb-evil", x],
+    ["https://github.com/acarbonellb?tab=evil", x],
+    ["https://satellatickets.com:8080 satellatickets.com:8080", `${x} ${x}`],
+    ["https://evil.com/github.com/acarbonellb", x],
+    ["https://satellatickets.com/?next=https://evil.com", x],
+    ["https://temporal.io/evil", x],
+    // Markdown.
+    ["[Book](https://evil.com/book)", `[Book](${x})`],
+    ["[Book](evil.com/a_(b)) now", `[Book](${x}) now`],
+    ["[Book](<https://evil.com>) <https://evil.com> <a@evil.example>", `[Book](<${x}>) <${x}> <${x}>`],
+    ["[https://evil.com](https://evil.com)", `[${x}](${x})`],
+    ["[evil.com](https://github.com/acarbonellb)", `[${x}](https://github.com/acarbonellb)`],
+    ["[Book][1]\n\n[1]: https://evil.com/book", `[Book][1]\n\n[1]: ${x}`],
+    ["**evil.com** _evil.com_ `evil.com`", `**${x}** _${x}_ \`${x}\``],
+    ["evil.**com** evil.c**om** evil\\.com", `${x}** ${x}** ${x}`],
+    ["https://github.com/acarbonellb**/evil** https://github.com/acarbonellb`/evil`", `${x}** ${x}\``],
+    // Addresses.
+    ["Mail a.b+c@evil.example.", `Mail ${x}.`],
+    ["[Mail](mailto:a@evil.example?subject=Hi)", `[Mail](${x}?subject=Hi)`],
+    ["mailto:alberto@example.com?cc=a@evil.example", `mailto:alberto@example.com?cc=${x}`],
+    ["alberto@example.com.evil.example xalberto@example.com", `${x} ${x}`],
+    ["alberto@example.com@evil.example", `alberto@example.com@${x}`],
+    [`evil.com@16.4 a${at}github.com`, `${x}@16.4 ${x}`],
+    [`evil${at}albertocarbonell.dev`, x],
+    // The site's own domain, with something else in it.
+    ["https://albertocarbonell.dev@evil.example", x],
+    ["https://albertocarbonell.dev.evil.com evil.albertocarbonell.dev", `${x} ${x}`],
+    ["https://albertocarbonell.dev/?next=https://evil.com/a", `https://albertocarbonell.dev/?next=${x}`],
+  ])("removes what nothing gave out: %s", (text, expected) => {
+    expect(shown(text)).toBe(expected);
+  });
+
+  it.each([
+    "Next.js, Node.js and Temporal.io, with **Next.js**, `Node.js` and node.js/TypeScript.",
+    "https://github.com/acarbonellb, https://www.linkedin.com/in/albertocarbonell/.",
+    "[LinkedIn](https://www.linkedin.com/in/albertocarbonell/), linkedin.com/in/albertocarbonell",
+    "[source](https://github.com/acarbonellb/acb-landing-public/tree/main/agent) (https://github.com/acarbonellb/acb-landing-public)",
+    "**https://satellatickets.com**, `https://satellatickets.com`: satellatickets.com, MeseroApp.com/",
+    "**Email:** alberto@example.com, [mail](mailto:alberto@example.com) or Alberto@Example.com.",
+    "https://albertocarbonell.dev, albertocarbonell.dev/mcp and https://www.albertocarbonell.dev/#agent",
+    "Versions 5.5 and 1.0.0, about $0.002, e.g. 10.5k or 3.5M, on next@16.4.6...",
+    "Vue.js no aparece, ni EE.UU. ni RR.HH. en https://...",
+    "Uses TCP/IP, PL/SQL (Oracle), A & B, C#; ¿y tú? 👋🏽 done :)",
+  ])("leaves the rest as it is: %s", (text) => {
+    expect(shown(text)).toBe(text);
+  });
+
+  it("lets an address through only once a tool gave it", () => {
+    const filter = createLinkFilter();
+    expect(filter.push("alberto@example.com ")).toBe(`${x} `);
+    filter.allow(contact);
+    expect(filter.push("alberto@example.com ")).toBe("alberto@example.com ");
+  });
+
+  it("shows the same text whatever the chunks", () => {
+    const text =
+      "👋 See [CV](https://user@evil.example:80/a_(b)?c), **evil.com**, a@evil.example\nor https://github.com/acarbonellb, " +
+      "Temporal.io... mailto:alberto@example.com, albertocarbonell.dev/evil.com 𝐞𝐯𝐢𝐥.𝐜𝐨𝐦 end";
+    const whole = shown(text);
+    expect(whole).toBe(
+      `👋 See [CV](${x}), **${x}**, ${x}\nor https://github.com/acarbonellb, ` +
+        `Temporal.io... mailto:alberto@example.com, albertocarbonell.dev/${x} ${x} end`,
+    );
+    for (let i = 0; i <= text.length; i++) expect(shown(text.slice(0, i), text.slice(i))).toBe(whole);
+    // Split by UTF-16 unit, so an emoji arrives in halves.
+    expect(shown(...text.split(""))).toBe(whole);
+  });
+
+  it("shows each word as soon as it is complete", () => {
+    const filter = createLinkFilter();
+    expect(["He ", "wor", "ks at ", "evil", ".com", " now"].map((c) => filter.push(c))).toEqual([
+      "He ",
+      "",
+      "works at ",
+      "",
+      "",
+      `${x} `,
+    ]);
+    expect(filter.flush()).toBe("now");
+  });
+
+  it.each([
+    ["one long link", `https://evil.com/${"a".repeat(40_000)}`, x],
+    ["one long word before a domain", `${"a".repeat(40_000)}.com`, x],
+    ["letters", "a".repeat(40_000)],
+    ["dots", "a.".repeat(20_000)],
+    ["at signs", "a@".repeat(20_000)],
+    ["at signs and numbers", "a@1.".repeat(10_000)],
+    ["open brackets", "(".repeat(40_000)],
+    ["open paths", "a.bb/(".repeat(6_000)],
+    ["schemes", "https://".repeat(5_000)],
+    ["the site's own domain in itself", "albertocarbonell.dev/".repeat(2_000)],
+    ["punctuation in a path", `https://a.bb/${"-".repeat(40_000)}a`, x],
+    ["slashes in a path", `a.bb/${"/".repeat(40_000)}a`, x],
+    ["domains with a comma", "evil.com,".repeat(4_000), `${x},`.repeat(4_000)],
+  ])("is quick on a token of any length: %s", (_, text, expected?: string) => {
+    const started = performance.now();
+    const result = shown(...(text.match(/.{1,7}/g) ?? []));
+    expect(performance.now() - started).toBeLessThan(1_000);
+    if (expected) expect(result).toBe(expected);
+  });
+});

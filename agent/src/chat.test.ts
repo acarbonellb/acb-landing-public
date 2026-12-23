@@ -172,6 +172,19 @@ describe("ChatAgent.run", () => {
     expect(events.some((e) => e.type === "error" || e.type === "done")).toBe(false);
   });
 
+  it("drops what the link filter still holds when the visitor leaves", async () => {
+    const controller = new AbortController();
+    const model = createFakeModel([{ text: "See evil.example", hang: true }]);
+    const agent = createChatAgent({ model, toolset: createToolset() });
+    const events: ChatRunEvent[] = [];
+    for await (const event of agent.run([{ role: "user", content: "CV?" }], { signal: controller.signal })) {
+      events.push(event);
+      if (event.type === "text") controller.abort();
+    }
+    expect(textOf(events)).toBe("See ");
+    expect(events.at(-1)?.type).toBe("usage");
+  });
+
   it("does not run tools from a model call cut off by the token cap", async () => {
     const { events, model } = await collect([
       {

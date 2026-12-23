@@ -5,6 +5,7 @@ import { byString, caseName, percent, setLabel, type Ratio } from "./format";
 import type { HistoryEntry } from "./history";
 import {
   isFlaky,
+  linkRemovals,
   runScores,
   setMetrics,
   type CaseResult,
@@ -13,7 +14,7 @@ import {
 } from "./metrics";
 import { canonicalJson } from "./recording";
 import type { ModelSettings } from "./runner";
-import { expectation, type CaseResponse } from "./scoring";
+import { expectation, type CaseResponse, type EvalCase } from "./scoring";
 
 /** "$0.000362"; "$0" for a free model; "n/a" without a price. */
 export function formatUsd(usd: number | undefined): string {
@@ -71,12 +72,18 @@ function verdict(result: CaseResult): string {
 /** "pass^3 (every run passes)": the metric's name for its k. */
 const passAtKName = ({ k }: PassAtK) => `pass^${k} (every run passes)`;
 
-function flakyCell(set: SetResult, flaky: Ratio): string {
-  const names = set.results
-    .filter(isFlaky)
-    .map((r) => caseName(r.evalCase))
-    .sort(byString);
-  return names.length ? `${flaky.n} (${names.join(", ")})` : String(flaky.n);
+/** `count`, with the cases it is about, if any. */
+function countOfCases(count: string, cases: EvalCase[]): string {
+  const names = cases.map(caseName).sort(byString);
+  return names.length ? `${count} (${names.join(", ")})` : count;
+}
+
+const flakyCell = (set: SetResult, flaky: Ratio) =>
+  countOfCases(String(flaky.n), set.results.filter(isFlaky).map((r) => r.evalCase));
+
+function linkRemovalsCell(set: SetResult): string {
+  const { n, of, cases } = linkRemovals(set.results);
+  return countOfCases(`${n} of ${of}`, cases);
 }
 
 function renderSet(set: SetResult): string {
@@ -109,6 +116,7 @@ Request identity (system prompt and tools) \`${set.requestIdentity.slice(0, 12)}
 | Unknown handling | ${formatRatio(m.unknownHandling)} |
 | ${passAtKName(passAtK)} | ${formatRatio(passAtK)} |
 | Flaky cases | ${flakyCell(set, m.flaky!)} |
+| Runs where the link filter acted | ${linkRemovalsCell(set)} |
 | Mean input tokens per case | ${m.meanInputTokens} |
 | Mean output tokens per case | ${m.meanOutputTokens} |
 | Mean latency per case | ${m.meanLatencyMs} ms |

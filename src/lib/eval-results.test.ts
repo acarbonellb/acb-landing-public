@@ -157,9 +157,9 @@ describe("evalResultsLine", () => {
     );
   });
 
-  it("reads the line from the committed summary, the failing-on-purpose leaks counted and named", () => {
+  it("reads the line from the committed summary", () => {
     expect(evalResultsLine(readRepoFile("agent/evals/summary.json"))).toBe(
-      "81 eval cases (and counting) incl. prompt injection and forged history · pass^3 93% · 3 known leaks kept visible as failing cases until they are fixed · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
+      "81 eval cases (and counting) incl. prompt injection and forged history · pass^3 97% · 0 leaks · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
     );
   });
 

@@ -34,6 +34,10 @@ _Avoid_: turn, iteration, step, completion
 One read-only question the agent can answer from the site's content (projects, experience, stack, contact...), the same for the model and for MCP clients.
 _Avoid_: function, endpoint, skill, action
 
+**Link filter**:
+The part of the agent that replaces, in an answer, every URL, domain and email address that the content, this turn's tool results or the site's own domain didn't provide with the marker `[link removed]`. What the visitor wrote is never a source.
+_Avoid_: sanitizer, moderation, link hosts (the page's list of hosts an answer may link to)
+
 **Spend cap**:
 The most estimated model spend all visitors together may use in a UTC month. Once it is reached the chat stops until the next month; the tools over MCP keep working, as they cost nothing.
 _Avoid_: quota, billing limit, budget
