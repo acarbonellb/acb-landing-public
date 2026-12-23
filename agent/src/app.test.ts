@@ -158,6 +158,52 @@ describe("agent service over HTTP", () => {
       expect(JSON.parse(first.text)).toEqual(result.structuredContent);
     });
 
+    // It has no stream to open and no session to end.
+    it("answers GET with 405 and Allow: POST, and closes", async () => {
+      const res = await fetch(new URL("/mcp", server.url), {
+        headers: { Accept: "text/event-stream" },
+        signal: AbortSignal.timeout(2_000),
+      });
+      expect(res.status).toBe(405);
+      expect(res.headers.get("allow")).toBe("POST");
+      // Read to its end: a stream left open would time out here.
+      expect(await res.json()).toEqual({
+        jsonrpc: "2.0",
+        id: null,
+        error: {
+          code: -32000,
+          message: expect.stringMatching(/method not allowed/i),
+          data: { code: "invalid_request" },
+        },
+      });
+    });
+
+    it.each(["HEAD", "PUT", "PATCH", "DELETE", "PROPFIND"])("answers %s like GET", async (method) => {
+      const res = await fetch(new URL("/mcp", server.url), {
+        method,
+        signal: AbortSignal.timeout(2_000),
+      });
+      expect(res.status).toBe(405);
+      expect(res.headers.get("allow")).toBe("POST");
+      await res.text();
+    });
+
+    it("answers the preflight of any origin, naming only what the server uses", async () => {
+      const res = await fetch(new URL("/mcp", server.url), {
+        method: "OPTIONS",
+        headers: {
+          Origin: "https://elsewhere.example",
+          "Access-Control-Request-Method": "POST",
+          "Access-Control-Request-Headers": "content-type,mcp-protocol-version",
+        },
+      });
+      expect(res.status).toBe(204);
+      expect(res.headers.get("access-control-allow-origin")).toBe("*");
+      expect(res.headers.get("access-control-allow-methods")).toBe("POST,OPTIONS");
+      expect(res.headers.get("access-control-allow-headers")).toBe("Content-Type,MCP-Protocol-Version");
+      expect(res.headers.get("access-control-expose-headers")).toBe("Retry-After");
+    });
+
     it("rejects invalid input", async () => {
       const result = await client.callTool({
         name: "get_projects",

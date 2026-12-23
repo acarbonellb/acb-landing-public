@@ -20,7 +20,7 @@ pnpm agent:build   # self-contained bundle in agent/dist/main.js; run with `node
 
 | Path | What |
 | --- | --- |
-| `POST /mcp` | MCP endpoint (Streamable HTTP) |
+| `POST /mcp` | MCP endpoint (Streamable HTTP). It offers no stream and no session, so any other method gets `405` with `Allow: POST`, before the rate limit |
 | `POST /chat` | Chat with the agent, streamed as Server-Sent Events ([chat contract](chat-contract.md)) |
 | `GET /health` | Liveness, returns `{"status":"ok"}`; `?deep=1` also reads the store and checks the production config, rate-limited ([health check](chat-contract.md#health-check)) |
 | `GET /stats` | This and last week's usage aggregates, public JSON ([usage stats](usage-stats.md)) |
@@ -86,4 +86,4 @@ Connect Claude Code to the local server:
 claude mcp add --transport http albertocarbonell http://localhost:8080/mcp
 ```
 
-The deployed server is `https://albertocarbonell.dev/mcp`. Any other MCP client works the same way: point its Streamable HTTP transport at `/mcp`. To poke at it by hand, `npx @modelcontextprotocol/inspector` and connect to the same URL.
+The deployed server is `https://albertocarbonell.dev/mcp`. It speaks Streamable HTTP and negotiates at most revision 2025-11-25 of the [MCP specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports), so a client that only speaks a later revision can't use it. To poke at it by hand, `npx @modelcontextprotocol/inspector` and connect to the same URL.

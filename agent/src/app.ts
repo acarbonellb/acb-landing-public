@@ -43,6 +43,7 @@ export const httpErrorMessages = {
   statsUnavailable: "Usage stats are unavailable.",
   /** The deep health check failed; its reason is in the logs, not the answer. */
   unhealthy: "The agent isn't ready to serve.",
+  mcpMethod: "Method not allowed. This server only answers POST.",
   unsignedAnswer:
     "An earlier answer in this conversation is missing its signature or was changed, so the agent can't continue it. Reload the page to start a new conversation.",
   spendCap:
@@ -107,7 +108,7 @@ const jsonError = (
  */
 const jsonRpcError = (
   c: Context,
-  status: 429 | 503,
+  status: 405 | 429 | 503,
   code: number,
   message: string,
   data: { code: HttpErrorCode; retryAfterSeconds?: number },
@@ -291,16 +292,20 @@ export function createApp(deps: AppDeps): Hono {
     paths.mcp,
     cors({
       origin: "*",
-      allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
-      allowHeaders: [
-        "Content-Type",
-        "mcp-session-id",
-        "mcp-protocol-version",
-        "Last-Event-ID",
-      ],
-      exposeHeaders: ["mcp-session-id", "mcp-protocol-version", "Retry-After"],
+      allowMethods: ["POST", "OPTIONS"],
+      allowHeaders: ["Content-Type", "MCP-Protocol-Version"],
+      exposeHeaders: ["Retry-After"],
     }),
   );
+
+  // The server is stateless and answers in JSON: it has no stream for a `GET`
+  // to open and no session for a `DELETE` to end. Refused before anything is
+  // counted, as MCP clients may try a `GET` each time they connect.
+  app.use(paths.mcp, async (c, next) => {
+    if (c.req.method === "POST") return next();
+    c.header("Allow", "POST");
+    return jsonRpcError(c, 405, -32000, httpErrorMessages.mcpMethod, { code: "invalid_request" });
+  });
 
   // Counted before the limit: if Hosting's peer has left the fetchers ranges,
   // its visitors share one key, so most of them are refused. Only the count.
@@ -323,7 +328,7 @@ export function createApp(deps: AppDeps): Hono {
   // Stateless Streamable HTTP: a fresh server and transport per request, so
   // any Cloud Run instance can answer any request and nothing is kept in
   // memory between them.
-  app.all(paths.mcp, async (c) => {
+  app.post(paths.mcp, async (c) => {
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
