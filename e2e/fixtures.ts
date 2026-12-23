@@ -59,8 +59,8 @@ export type AgentStub = StubbedEndpoints & {
  * grows while the test looks at the page is streamed from inside the page.
  */
 async function openChat(page: Page): Promise<OpenChat> {
-  type Answer = ReadableStreamDefaultController<Uint8Array>;
-  type OpenChatWindow = Window & { __answer?: Answer };
+  type AnswerController = ReadableStreamDefaultController<Uint8Array>;
+  type OpenChatWindow = Window & { __answer?: AnswerController };
   await page.addInitScript(() => {
     const realFetch = window.fetch;
     window.fetch = async (input, init) => {
