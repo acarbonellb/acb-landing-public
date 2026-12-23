@@ -145,7 +145,7 @@ A second live run of a recording set at a commit that already has one. Refused u
 _Avoid_: retry, re-record
 
 **Re-score**:
-Scoring a set's stored recordings again with the current cases and scoring, and adding a history entry marked as such, with a note on the scoring change. No model is called.
+Scoring a set's stored recordings again with the current cases, scoring and link filter, and adding a history entry marked as such, with a note on what changed. No model is called.
 _Avoid_: re-run, re-evaluate
 
 **Decline**:

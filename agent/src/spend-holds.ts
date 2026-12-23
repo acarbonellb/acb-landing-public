@@ -83,7 +83,11 @@ export type SpendAlerts = {
 /** Sums of small floats, without the binary noise. */
 export const roundUsd = (usd: number) => Math.round(usd * 1e6) / 1e6;
 
-/** The two spend limits a reservation is held against, as log lines name them. */
+/**
+ * Whose spend document it is, as log lines name it. A chat request holds one
+ * reservation in each: the spend cap's, which counts for the daily budget too,
+ * and the daily quota's.
+ */
 export type SpendGuard = "spend_cap" | "daily_quota";
 
 const guardNames: Record<SpendGuard, string> = { spend_cap: "Spend cap", daily_quota: "Daily quota" };
@@ -104,7 +108,7 @@ export type ReserveOptions = {
   reservationTtlMs: number;
   /** Written on the document, for a Firestore TTL policy to delete it once its period is over. */
   expireAt?: Date;
-  /** Which limit this is, in log lines. */
+  /** Whose document this is, in log lines. */
   guard: SpendGuard;
   alerts?: SpendAlerts;
 };
