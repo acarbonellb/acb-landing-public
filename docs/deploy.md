@@ -132,6 +132,8 @@ gcloud secrets versions access latest --secret anthropic-api-key --project acb-l
   gh secret set ANTHROPIC_API_KEY --env live-eval --repo "$REPO"
 ```
 
+Only the workflow's last step, `Run the live check`, has the key in its environment. The dependency install and the third-party actions run without it, and `repo-hygiene/live-eval-key.test.ts` fails if the key appears anywhere else in the workflow.
+
 Then dispatch it once from `main` (`gh workflow run live-eval.yml --ref main`) and check it ran green.
 
 #### Rotating the Anthropic key
