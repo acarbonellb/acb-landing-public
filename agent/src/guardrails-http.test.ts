@@ -1,7 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterEach, describe, expect, it } from "vitest";
-import { createApp, httpErrorMessages, paths, type AppDeps } from "./app";
+import { createApp, httpErrorMessages, maxChatBodyBytes, paths, type AppDeps } from "./app";
 import { createGuardrails } from "./compose";
 import { loadConfig } from "./config";
 import { createMemoryDailyQuota } from "./daily-quota";
@@ -26,13 +26,36 @@ async function start(deps: Partial<AppDeps>) {
 
 const origin = "https://albertocarbonell.dev";
 
-function chat(url: string, ip = "203.0.113.7") {
+function postChat(url: string, ip: string, body: string) {
   return fetch(new URL(paths.chat, url), {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Forwarded-For": ip, Origin: origin },
-    body: JSON.stringify({ messages: [{ role: "user", content: "Who is Alberto?" }] }),
+    body,
   });
 }
+
+function chat(url: string, ip = "203.0.113.7") {
+  const messages = [{ role: "user", content: "Who is Alberto?" }];
+  return postChat(url, ip, JSON.stringify({ messages }));
+}
+
+/** Chat bodies the route refuses, with the status each gets. */
+const invalidChats = [
+  { body: "", status: 400 },
+  { body: '{"messages":[]}', status: 400 },
+  {
+    // An earlier answer without its signature.
+    body: JSON.stringify({
+      messages: [
+        { role: "user", content: "Hi" },
+        { role: "assistant", content: "Hello." },
+        { role: "user", content: "Who is Alberto?" },
+      ],
+    }),
+    status: 400,
+  },
+  { body: "x".repeat(maxChatBodyBytes + 1), status: 413 },
+];
 
 async function mcpClient(url: string, ip = "203.0.113.7") {
   const client = new Client({ name: "test-client", version: "1.0.0" });
@@ -119,6 +142,25 @@ describe("chat rate limit", () => {
     // Mapped IPv4 addresses all sit in ::/64, but aren't one client.
     expect((await chat(url, "::ffff:198.51.100.2")).status).toBe(200);
     expect((await chat(url, "198.51.100.3")).status).toBe(200);
+  });
+});
+
+describe("invalid chat requests", () => {
+  it("count against their own rate-limit key, and get a 429 once it is over its limit", async () => {
+    const url = await start({
+      modelClient: createFakeModel([{ text: "Hi." }]),
+      ...guardrails({ RATE_LIMIT_CHAT_PER_MINUTE: String(invalidChats.length) }),
+    });
+
+    for (const { body, status } of invalidChats) {
+      expect((await postChat(url, "198.51.100.1", body)).status).toBe(status);
+    }
+    const res = await postChat(url, "198.51.100.1", invalidChats[0]!.body);
+
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("60");
+    expect(await res.json()).toMatchObject({ error: { code: "rate_limited" } });
+    expect((await chat(url, "198.51.100.1")).status).toBe(429);
   });
 });
 
@@ -317,6 +359,23 @@ describe("global rate-limit ceilings", () => {
     expect((await chat(url, "198.51.100.1")).status).toBe(429);
     expect((await chat(url, "198.51.100.2")).status).toBe(200);
   });
+
+  it("counts toward /chat's ceiling only valid requests: ten invalid ones from one key leave it to another key", async () => {
+    // A per-key limit of 10, so it's the order that keeps the ceiling free.
+    const url = await start({
+      modelClient: createFakeModel([{ text: "Hi." }]),
+      ...guardrails({ RATE_LIMIT_CHAT_PER_MINUTE: "10", RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE: "10" }),
+    });
+
+    for (let i = 0; i < 10; i++) {
+      const { body, status } = invalidChats[i % invalidChats.length]!;
+      expect((await postChat(url, "198.51.100.1", body)).status).toBe(status);
+    }
+
+    const res = await chat(url, "198.51.100.2");
+    expect(res.status).toBe(200);
+    expect(await res.text()).toMatch(/event: done/);
+  });
 });
 
 function getStats(url: string, ip: string) {
@@ -404,6 +463,23 @@ describe("rate limits in memory, over the shared store", () => {
     expect([count(mcp, 200), count(mcp, 429)]).toEqual([5, 35]);
     expect([count(stats, 200), count(stats, 429)]).toEqual([4, 36]);
     expect(written.filter((path) => path.startsWith("rateLimits/"))).toEqual([]);
+  });
+
+  it("refuses /chat past its ceiling with no store operation, and records it as http_429", async () => {
+    const { store, paths: updated } = recordingStore();
+    const url = await start({
+      modelClient: createFakeModel([{ text: "Hi." }]),
+      ...createGuardrails(store, loadConfig({ RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE: "1" })),
+    });
+    expect(await (await chat(url, "198.51.100.1")).text()).toMatch(/event: done/);
+    const before = [...updated];
+    expect(before.some((path) => path.startsWith("dailySpend/"))).toBe(true);
+
+    expect((await chat(url, "198.51.100.2")).status).toBe(429);
+
+    expect(updated).toEqual(before);
+    const { current } = await (await getStats(url, "198.51.100.3")).json();
+    expect(current.chat.outcomes).toEqual({ end_turn: 1, http_429: 1 });
   });
 
   it("holds the per-key windows under many concurrent requests from one key, with no store writes for them", async () => {
