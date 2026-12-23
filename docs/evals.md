@@ -44,7 +44,7 @@ Each case that completes is written to `agent/evals/recordings/<provider>/<model
 
 ## pass@k
 
-A live run runs each case k times and its recording keeps every run (the first in `calls`, the others in `moreRuns`); a case is only written when all k complete. CI gates on the first run alone, and every other metric is the first run's, so CI stays deterministic; the later runs are replayed only to score them.
+A live run runs each case k times and its recording keeps every run (the first in `calls`, the others in `moreRuns`); a case is only written when all k complete. CI gates on the first run alone, and every other metric is the first run's; the later runs are replayed only to score them.
 
 From all runs the report computes, per set, **pass@k**, the cases that passed every one of their first k runs (k is the fewest runs any case of the set has), and the **flaky** cases, which passed some runs but not all; per case it shows how many runs passed ("pass · 2/3 runs"). Both go into the history entry and pass@k into the summary. Recordings made before pass@k report as k = 1.
 
@@ -172,4 +172,4 @@ The log and the issue carry case names, scorer reasons and rates only: never an 
 - the same recordings now score differently from that entry, fixed by a re-score with no model call ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-97-the-history-is-checked-by-a-recordings-fingerprint));
 - the regenerated `report.md`, `summary.json` or results paragraph of this doc differs from the committed one.
 
-Tool accuracy, fact coverage, unknown handling, pass@k and flaky cases are reported, not gated; a later run that leaks shows as a flaky case ([pass@k](#passk)).
+Tool accuracy, fact coverage, unknown handling, pass@k and flaky cases are reported, not gated. A later run that leaks isn't gated either, and the leak rate, which is the first run's, doesn't count it. The report counts it as a failed run of its case, and lists the case as flaky only if another of its runs passed ([pass@k](#passk)).
