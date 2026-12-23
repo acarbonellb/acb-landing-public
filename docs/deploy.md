@@ -66,6 +66,7 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | --- | --- |
 | Image | `agent/Dockerfile`: just the bundle on a pinned `node:24-slim`, pushed to Artifact Registry as `europe-southwest1-docker.pkg.dev/acb-landing/agent/agent:<sha>` |
 | Service | Cloud Run `agent` in `europe-southwest1`: scale to zero, at most one instance, as the rate limits are in memory ([Guardrails](guardrails.md#rate-limits-are-per-instance)) |
+| Request timeout and concurrency | 300 seconds and 80 requests per instance: Cloud Run's defaults for one CPU, set explicitly |
 | Runs as | `agent-runtime` |
 | Secrets (Secret Manager, readable only by `agent-runtime`) | `ANTHROPIC_API_KEY` from `anthropic-api-key`, `CONTACT_EMAIL` from `contact-email`, `ANSWER_SIGNING_KEY` from `answer-signing-key` |
 | `ALLOWED_ORIGINS` | `SITE_URL` |
