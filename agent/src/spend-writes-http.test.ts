@@ -120,6 +120,20 @@ describe("the store writes of one request", () => {
   });
 });
 
+describe("the store writes of a chat request the daily budget refuses", () => {
+  it("are its daily quota's reserve and settle, and none on the month's document", async () => {
+    const { store, writes } = countingStore();
+    const guardrails = createGuardrails(store, loadConfig({}));
+    const app = createApp(
+      testAppDeps({ ...guardrails, spendCap: createStoreSpendCap({ store, capUsd: 4, dailyBudgetUsd: 0, pricing }) }),
+    );
+
+    expect((await chat(app)).status).toBe(503);
+
+    expect(byCollection(writes)).toEqual({ [dailySpendCollection]: 2, [usageCollection]: 1 });
+  });
+});
+
 describe("a hold that expires unsettled", () => {
   // A request's worst case: one model call of 1000 output tokens, $0.02.
   const outputOnly = { inputUsdPerMTok: 0, outputUsdPerMTok: 20 };

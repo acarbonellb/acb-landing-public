@@ -33,7 +33,7 @@ The page holds no email address, and the contact address is in no file of the re
 
 The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. Other links in an answer only render as links when they point to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL, e.g. one a prompt injection planted, renders as text.
 
-If `/chat` answers 503 or 429, or the stream ends in an error, the page calls `POST /mcp` `tools/call get_contact` on the agent's own URL instead (no model, no spend; open to any origin, under the MCP rate limit) and says so in the chat. If that fails too, or without JavaScript, it shows a LinkedIn link.
+If `/chat` answers 503 (closed for today included) or 429, or the stream ends in an error, the page calls `POST /mcp` `tools/call get_contact` on the agent's own URL instead (no model, no spend; open to any origin, under the MCP rate limit) and says so in the chat. If that fails too, or without JavaScript, it shows a LinkedIn link.
 
 ## Configuration
 
@@ -56,13 +56,13 @@ Environment variables (none are required to run the MCP server; nothing secret i
 | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` | `10` | Valid requests per minute to `/chat` from all clients together (the global ceiling, counted after validation and before the daily quota; sized by [store cost](guardrails.md#store-cost)) |
 | `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` | `600` | Requests per minute to `/mcp` from all clients together |
 | `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` | `300` | Requests per minute to `/stats` from all clients together. Its store cost is bounded by its 10 s snapshot, not by this ceiling (see [store cost](guardrails.md#store-cost)) |
-| `MONTHLY_SPEND_CAP_USD` | `4` | Estimated model spend per UTC month before the chat closes (`0` turns it off). Keep it under the provider's spend limit (see [Guardrails](guardrails.md#provider-spend-limit)) |
+| `MONTHLY_SPEND_CAP_USD` | `4` | Estimated model spend per UTC month before the chat closes (`0` turns it off). A tenth of it is the [daily budget](guardrails.md#daily-budget), after which the chat closes until midnight UTC. Keep it under the provider's spend limit (see [Guardrails](guardrails.md#provider-spend-limit)) |
 | `ALERT_CHAT_ERROR_RATE` | `0.2` | The `chat_error_rate` alert event fires when more than this share (0 to 1) of the last hour's streamed chat requests ended in an error (see [Logs and alerts](logs-and-alerts.md#alert-events)) |
 | `ALERT_CHAT_ERROR_MIN_REQUESTS` | `5` | Streamed chat requests the last hour needs before its error rate fires or clears the alert |
 | `DAILY_SPEND_QUOTA_USD` | `0.1` | Estimated model spend per rate-limit key per UTC day before that key's chat requests are refused with `429` until midnight UTC (`0` refuses them all). See [Guardrails](guardrails.md#daily-quota) |
 | `AGENT_PRICE_INPUT_USD_PER_MTOK` | `AGENT_MODEL`'s list price | Input price used to estimate spend. Unset, it comes from `listPrices` in `agent/src/pricing.ts` (Claude Haiku 5.5: `0.1`, prompts up to 100K tokens); required for a model missing there, or the agent won't start. Cache writes are charged at 1.25x the input price and cache reads at the model's cache-hit price |
 | `AGENT_PRICE_OUTPUT_USD_PER_MTOK` | `AGENT_MODEL`'s list price | Output price used to estimate spend (Claude Haiku 5.5: `0.5`); same rules as the input price |
-| `AGENT_STORE` | `memory` | Where the durable state (spend cap, daily quota, usage stats) is kept; the rate limits are always in memory: `memory` (this process only, lost on restart) or `firestore` (shared, durable; see [Shared store](guardrails.md#shared-store)). With `NODE_ENV=production` (set in `agent/Dockerfile`), `memory` refuses to start unless `AGENT_ALLOW_MEMORY_STORE=true` |
+| `AGENT_STORE` | `memory` | Where the durable state (spend cap, daily budget, daily quota, usage stats) is kept; the rate limits are always in memory: `memory` (this process only, lost on restart) or `firestore` (shared, durable; see [Shared store](guardrails.md#shared-store)). With `NODE_ENV=production` (set in `agent/Dockerfile`), `memory` refuses to start unless `AGENT_ALLOW_MEMORY_STORE=true` |
 | `AGENT_ALLOW_MEMORY_STORE` | `false` | `true` lets the agent start in production with the memory store anyway, accepting that the spend cap resets on every cold start |
 | `FIRESTORE_PROJECT_ID` | unset | GCP project of the Firestore database; required with `AGENT_STORE=firestore` |
 | `FIRESTORE_DATABASE` | `(default)` | Firestore database id |

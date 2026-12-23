@@ -225,6 +225,18 @@ describe("usage recording", () => {
     });
   });
 
+  it("counts a request the daily budget refused under its own outcome, not as streamed", async () => {
+    const { url } = await start([], { spendCap: createMemorySpendCap({ capUsd: 1, dailyBudgetUsd: 0, pricing }) });
+    expect((await chat(url)).status).toBe(503);
+
+    expect((await stats(url)).current.chat).toMatchObject({
+      requests: 1,
+      answered: 0,
+      outcomes: { daily_budget_reached: 1 },
+      errorRate: null,
+    });
+  });
+
   it("counts MCP requests, but not a 405 or the stats' own", async () => {
     const { url } = await start([]);
     const sent: string[] = [];

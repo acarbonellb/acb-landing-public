@@ -220,6 +220,25 @@ test("shows the unavailable state", async ({ page, agent }) => {
   await expect(alert).toContainText("It's back on December 1, 2026 (UTC).");
 });
 
+test("shows that the chat is closed for today, with when it reopens", async ({ page, agent }) => {
+  await agent.chat(
+    chatError({
+      code: "daily_budget_reached",
+      message: "The chat is resting until tomorrow.",
+      resetsAt: "2026-11-16T00:00:00.000Z",
+    }),
+  );
+  await page.goto("/#agent");
+
+  await ask(page, "Hi");
+
+  const alert = agentSection(page).getByRole("alert");
+  await expect(alert).toContainText("The chat is closed for today.");
+  await expect(alert).toContainText(
+    "The chat is resting until tomorrow. It's back from 00:00 UTC on November 16, 2026.",
+  );
+});
+
 test("shows an error when the agent can't be reached", async ({ page, agent }) => {
   await agent.chat("unreachable");
   await page.goto("/#agent");

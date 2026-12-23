@@ -14,8 +14,11 @@ import type {
 
 export type { ChatRequestMessage };
 
-/** What the UI shows for a failure: wire error codes folded into three kinds. */
-export type ChatErrorKind = "rate_limited" | "unavailable" | "error";
+/**
+ * What the UI shows for a failure: wire error codes folded into four kinds.
+ * `closed_today` is the daily budget's refusal (`daily_budget_reached`).
+ */
+export type ChatErrorKind = "rate_limited" | "closed_today" | "unavailable" | "error";
 
 export type ChatClientEvent =
   | Extract<ChatEvent, { type: "text" | "tool_call" }>
@@ -30,7 +33,8 @@ export type ChatClientEvent =
       retryAfterSeconds?: number;
       /**
        * ISO time the limit that refused the chat resets: the spend cap (next
-       * UTC month, `unavailable`) or the daily quota (next UTC day, `rate_limited`).
+       * UTC month, `unavailable`), the daily budget (next UTC day,
+       * `closed_today`) or the daily quota (next UTC day, `rate_limited`).
        */
       resetsAt?: string;
     };
@@ -41,6 +45,7 @@ type ErrorPayload = Partial<Record<keyof HttpErrorBody["error"], unknown>>;
 function kindOf(code: unknown, status?: number): ChatErrorKind {
   const known = code as HttpErrorCode | ChatErrorCode | undefined;
   if (known === "rate_limited" || status === 429) return "rate_limited";
+  if (known === "daily_budget_reached") return "closed_today";
   if (known === "unavailable" || status === 503) return "unavailable";
   return "error";
 }

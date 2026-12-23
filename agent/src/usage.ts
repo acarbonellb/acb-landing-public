@@ -215,7 +215,7 @@ type Batch = {
   unknownGoogleHops: number;
 };
 
-const refusedOutcomes: ChatOutcome[] = ["http_429", "http_503"];
+const refusedOutcomes: ChatOutcome[] = ["http_429", "http_503", "daily_budget_reached"];
 
 function readWeek(week: string, doc: StoreDocument | undefined): WeekDoc {
   const chat = (doc?.chat ?? {}) as Partial<WeekDoc["chat"]>;

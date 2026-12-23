@@ -113,6 +113,11 @@ describe("ask my agent", () => {
       /the model is unavailable; here's the answer straight from my tools/i,
     ],
     [
+      "the daily budget (503)",
+      () => chatError({ code: "daily_budget_reached", message: "Resting.", resetsAt: "2026-11-16T00:00:00Z" }),
+      /the chat is closed for today; here's the answer straight from my tools/i,
+    ],
+    [
       "the rate limit (429)",
       () =>
         chatError(
