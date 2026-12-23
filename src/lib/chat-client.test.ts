@@ -191,6 +191,27 @@ describe("streamChat", () => {
     });
   });
 
+  it("maps the daily budget's 503 to closed_today, with when the chat reopens", async () => {
+    const { fetch } = fakeFetch(
+      toResponse(
+        chatError({
+          code: "daily_budget_reached",
+          message: "Closed for today.",
+          resetsAt: "2026-11-16T00:00:00.000Z",
+        }),
+      ),
+    );
+
+    expect(await collect(streamChat("/chat", question, { fetch }))).toEqual([
+      {
+        type: "error",
+        kind: "closed_today",
+        message: "Closed for today.",
+        resetsAt: "2026-11-16T00:00:00.000Z",
+      },
+    ]);
+  });
+
   it("drops a renewal time that isn't a date", async () => {
     const { fetch } = fakeFetch(
       toResponse(chatError({ code: "unavailable", message: "x", resetsAt: "soon" })),

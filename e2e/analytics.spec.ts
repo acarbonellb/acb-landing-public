@@ -147,6 +147,7 @@ test.describe("chat and MCP events, in a build with a PostHog key", () => {
 
   for (const [outcome, reply] of [
     ["rate_limited", chatError({ code: "rate_limited", message: "Slow down." })],
+    ["closed_today", chatError({ code: "daily_budget_reached", message: "Resting." })],
     ["unavailable", chatError({ code: "unavailable", message: "Resting." })],
     ["error", "unreachable"],
   ] as const) {

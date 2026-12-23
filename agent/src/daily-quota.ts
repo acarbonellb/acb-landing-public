@@ -6,7 +6,13 @@
 import { createMemoryDocumentStore, type DocumentStore } from "./document-store";
 import type { Usage } from "./model";
 import { worstCaseCostUsd, type Pricing } from "./pricing";
-import { defaultReservationTtlMs, reserveSpend, type SpendReservation } from "./spend-holds";
+import {
+  dayKey,
+  defaultReservationTtlMs,
+  nextDayStart,
+  reserveSpend,
+  type SpendReservation,
+} from "./spend-holds";
 
 export type DailyQuotaStatus =
   | { exceeded: false; reservation: SpendReservation }
@@ -36,11 +42,6 @@ export type DailyQuotaOptions = {
 /** Collection of the daily spend documents, one per key and day. */
 export const dailySpendCollection = "dailySpend";
 
-const nextDayStart = (t: number) => {
-  const d = new Date(t);
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1));
-};
-
 /** Daily quota over a shared store: every instance counts against the same quota. */
 export function createStoreDailyQuota(
   options: DailyQuotaOptions & { store: DocumentStore },
@@ -50,11 +51,10 @@ export function createStoreDailyQuota(
   return {
     async reserve(key, worstCase) {
       const t = now();
-      const day = new Date(t).toISOString().slice(0, 10);
       const resetsAt = nextDayStart(t);
-      const reservation = await reserveSpend({
+      const reserved = await reserveSpend({
         store,
-        path: `${dailySpendCollection}/${day}:${encodeURIComponent(key)}`,
+        path: `${dailySpendCollection}/${dayKey(t)}:${encodeURIComponent(key)}`,
         limitUsd: quotaUsd,
         costUsd: worstCaseCostUsd(worstCase, pricing),
         pricing,
@@ -63,7 +63,7 @@ export function createStoreDailyQuota(
         expireAt: resetsAt,
         guard: "daily_quota",
       });
-      if (reservation) return { exceeded: false, reservation };
+      if (!reserved.refusedBy) return { exceeded: false, reservation: reserved.reservation };
       return {
         exceeded: true,
         retryAfterSeconds: Math.max(1, Math.ceil((resetsAt.getTime() - t) / 1000)),

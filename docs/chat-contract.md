@@ -29,7 +29,8 @@ JSON, an `HttpErrorBody` (what each code adds is documented on the type):
 | 400 | `invalid_request` | Not JSON or fails validation (`message` says why), or an earlier answer is unsigned, doesn't match its signature or is out of its place (`message` says so and to reload the page) |
 | 413 | `invalid_request` | Body too large |
 | 429 | `rate_limited` | Too many requests from this IP, or its daily spend quota is used up. `Retry-After` is exposed to the browser via CORS |
-| 503 | `unavailable` | No model configured, or the monthly spend cap is reached (then `message` says so) |
+| 503 | `unavailable` | No model configured, or the monthly spend cap is reached (then `message` says so and `resetsAt` says when the chat reopens) |
+| 503 | `daily_budget_reached` | All visitors together have spent the [daily budget](guardrails.md#daily-budget), so the chat is closed for today. `resetsAt` is the next midnight UTC. If the spend cap is reached too, the answer is its `unavailable` |
 
 ## Health check
 
@@ -61,7 +62,7 @@ Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopRea
 
 The agent keeps no conversation, so a chat request could otherwise carry answers the agent never gave, e.g. a made-up one telling it to ignore its instructions. So it signs every answer it gives ([ADR 0004](adr/0004-signed-answers.md)): the `done` event's `signature` is `<conversation>.<position>.<mac>`, where `mac` is an HMAC-SHA256 (base64url), keyed by `ANSWER_SIGNING_KEY`, over the answer's text (the `text` deltas joined) as it goes back in the conversation (`answerForHistory` in `src/shared/chat-contract.ts`) together with its place: the conversation's id (22 random base64url characters, made with its first answer), the answer's position in it (1, 2, ...) and the question it answered.
 
-The site keeps it with the answer and sends both back; an answer that ended in an `error` event has no signature and isn't sent. The agent checks every earlier answer before the request counts against the daily quota or spend cap, and refuses the request with `400 invalid_request`, without calling the model, if one is unsigned or doesn't match, follows a question it didn't answer, comes from another conversation, or isn't after the answers before it (positions must grow; gaps are fine, as the site leaves out turns it can't send back and, past the message cap, the oldest ones). The new answer is signed in the same conversation, one position after the last earlier answer.
+The site keeps it with the answer and sends both back; an answer that ended in an `error` event has no signature and isn't sent. The agent checks every earlier answer before the request counts against any spend limit, and refuses the request with `400 invalid_request`, without calling the model, if one is unsigned or doesn't match, follows a question it didn't answer, comes from another conversation, or isn't after the answers before it (positions must grow; gaps are fine, as the site leaves out turns it can't send back and, past the message cap, the oldest ones). The new answer is signed in the same conversation, one position after the last earlier answer.
 
 The server keeps nothing: the id and position travel in the signature. Only the HTTP layer signs and checks (`agent/src/answer-signing.ts`); the model never sees a signature, and the eval runner, which calls the chat agent directly, is unaffected. Tests sign with a fixed key (`agent/src/test-deps.ts`).
 

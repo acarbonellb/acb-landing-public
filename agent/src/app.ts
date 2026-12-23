@@ -46,6 +46,8 @@ export const httpErrorMessages = {
   mcpMethod: "Method not allowed. This server only answers POST.",
   unsignedAnswer:
     "An earlier answer in this conversation is missing its signature or was changed, so the agent can't continue it. Reload the page to start a new conversation.",
+  dailyBudget:
+    "The agent has used up its budget for today, so it's resting until tomorrow. You can still read everything on this page or contact Alberto directly.",
   spendCap:
     "The agent has used up its budget for this month, so it's resting until next month. You can still read everything on this page or contact Alberto directly.",
 } as const;
@@ -77,7 +79,7 @@ export type AppDeps = {
   mcpRateLimiter: RateLimiter;
   /** Its own limit and ceiling, so polling `/stats` never uses up `/mcp`'s. */
   statsRateLimiter: RateLimiter;
-  /** Monthly spend cap on the model; shared or in memory like the limits (`spend-cap.ts`). */
+  /** Monthly spend cap on the model, with the daily budget; shared or in memory like the limits (`spend-cap.ts`). */
   spendCap: SpendCap;
   /** Per-key daily spend quota on `/chat`; shared or in memory like the limits (`daily-quota.ts`). */
   dailyQuota: DailyQuota;
@@ -409,7 +411,8 @@ export function createApp(deps: AppDeps): Hono {
         return jsonError(c, 503, { code: "unavailable", message: errorMessages.unavailable });
       }
       // Reserve the most this request can cost while it runs, against the
-      // key's daily quota and then the month's spend cap (see spend-holds.ts).
+      // key's daily quota and then the month's spend cap with the daily budget
+      // (see spend-holds.ts).
       // The quota first: its document is the key's own, so a key over it
       // never touches the month's shared one.
       const worstCase = chatAgent.worstCaseUsage(messages);
@@ -424,10 +427,11 @@ export function createApp(deps: AppDeps): Hono {
           resetsAt: quota.resetsAt,
         });
       }
-      // Whether the spend cap refuses or its store throws, the quota's hold is
-      // settled first, with nothing spent: a request that never runs mustn't
-      // keep it until it expires, and then be charged its worst case. The
-      // error then reaches `app.onError`, which answers `503`.
+      // Whether the spend cap or the daily budget refuses, or their store
+      // throws, the quota's hold is settled first, with nothing spent: a
+      // request that never runs mustn't keep it until it expires, and then be
+      // charged its worst case. The error then reaches `app.onError`, which
+      // answers `503`.
       let spend: SpendCapStatus;
       try {
         spend = await spendCap.reserve(worstCase);
@@ -437,10 +441,11 @@ export function createApp(deps: AppDeps): Hono {
       }
       if (spend.exhausted) {
         await quota.reservation.settle(nothingSpent);
-        await usage.recordChat({ outcome: "http_503" });
+        const forToday = spend.limit === "daily_budget";
+        await usage.recordChat({ outcome: forToday ? "daily_budget_reached" : "http_503" });
         return jsonError(c, 503, {
-          code: "unavailable",
-          message: httpErrorMessages.spendCap,
+          code: forToday ? "daily_budget_reached" : "unavailable",
+          message: forToday ? httpErrorMessages.dailyBudget : httpErrorMessages.spendCap,
           resetsAt: spend.resetsAt,
         });
       }
