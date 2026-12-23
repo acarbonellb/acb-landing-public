@@ -29,7 +29,7 @@ CORS on `/chat` only allows `ALLOWED_ORIGINS`; `/mcp` allows any origin, and so 
 
 ## Contact through the agent
 
-The page holds no email address, and neither does the repo: the agent reads it from `CONTACT_EMAIL`. `pnpm test` fails on any address in a repo file outside reserved test domains (`example.com`, `.test`, ...) and listed third parties; run it with `CONTACT_EMAIL` set in your shell to also search for the real address's scrambled forms (CI never has it).
+The page holds no email address, and the contact address is in no file of the repo tree: the agent reads it from `CONTACT_EMAIL`. `pnpm test` fails on any address in a repo file outside reserved test domains (`example.com`, `.test`, ...) and listed third parties; run it with `CONTACT_EMAIL` set in your shell to also search for the real address's scrambled forms (CI runs the tests without it).
 
 The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. Other links in an answer only render as links when they point to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL, e.g. one a prompt injection planted, renders as text.
 

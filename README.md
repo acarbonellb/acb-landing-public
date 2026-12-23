@@ -48,7 +48,7 @@ pnpm test         # unit tests; see docs/development.md for the rest
 
 ## How this was built
 
-The work is planned in [GitHub Issues](https://github.com/acarbonellb/acb-landing-public/issues): each feature starts as a spec, which is split into tickets with acceptance criteria. Coding agents implement the tickets; I direct the work through specs and tickets, review the changes and merge the pull requests. The files the agents read are part of that tooling: [`CLAUDE.md`](CLAUDE.md) holds the project conventions, [`AGENTS.md`](AGENTS.md) is the block that `next dev` generates for this Next.js version, and [`docs/agents/`](docs/agents/) says how to use the [issue tracker](docs/agents/issue-tracker.md), the [triage labels](docs/agents/triage-labels.md) and the [domain docs](docs/agents/domain.md). The gate is the same for every change: [CI](.github/workflows/deploy.yml) runs lint, the unit, agent and browser tests and the [eval replay](docs/evals.md), and only a build that passes is deployed.
+The work is planned in [GitHub Issues](https://github.com/acarbonellb/acb-landing-public/issues): each feature starts as a spec, which is split into tickets with acceptance criteria. Coding agents implement the tickets; I direct the work through specs and tickets, review the changes and merge the pull requests. The files the agents read are part of that tooling: [`CLAUDE.md`](CLAUDE.md) holds the project conventions, [`AGENTS.md`](AGENTS.md) is the block that `next dev` generates for this Next.js version, [`.claude/`](.claude/) holds the coding agent's settings and hooks and the skill that syncs the Design System, and [`docs/agents/`](docs/agents/) comes from the skills plugin's template and says how to use the [issue tracker](docs/agents/issue-tracker.md), the [triage labels](docs/agents/triage-labels.md) and the [domain docs](docs/agents/domain.md). The gate is the same for every change: [CI](.github/workflows/deploy.yml) runs lint, the unit, agent and browser tests and the [eval replay](docs/evals.md), and only a build that passes is deployed.
 
 ## Docs
 
@@ -64,7 +64,3 @@ The work is planned in [GitHub Issues](https://github.com/acarbonellb/acb-landin
 | [Evals](docs/evals.md) | Eval cases, live runs, replay, pass@k, what CI gates |
 | [CI and deployment](docs/deploy.md) | The pipeline, the site and agent deploys, one-time GCP setup, the ranges refresh |
 | [Glossary](GLOSSARY.md) | The project's terms |
-
-## Roadmap
-
-Planned work is tracked in [GitHub Issues](https://github.com/acarbonellb/acb-landing-public/issues).
