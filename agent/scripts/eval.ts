@@ -53,7 +53,7 @@ const { positionals, values } = parseArgs({
     paid: { type: "boolean", default: false },
     rerun: { type: "boolean", default: false },
     only: { type: "string" },
-    // k for pass@k: how many times a live run runs each case.
+    // k for pass^k: how many times a live run runs each case.
     runs: { type: "string", default: "3" },
     provider: { type: "string" },
     note: { type: "string" },

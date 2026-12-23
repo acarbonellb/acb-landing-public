@@ -48,25 +48,30 @@ export function createGuardrails(
   { guardrails, alerts }: Config,
 ): Pick<
   AppDeps,
-  "chatRateLimiter" | "mcpRateLimiter" | "statsRateLimiter" | "spendCap" | "dailyQuota" | "usage" | "providerLimit"
+  | "chatRateLimiter"
+  | "chatGlobalCeiling"
+  | "mcpRateLimiter"
+  | "statsRateLimiter"
+  | "spendCap"
+  | "dailyQuota"
+  | "usage"
+  | "providerLimit"
 > {
   const { pricing } = guardrails;
   const shared = sharedStore && withStoreHealthEvents(sharedStore);
   // Without a shared store every durable guardrail keeps its documents in
   // this process: the same code over a memory store.
   const store = shared ?? createMemoryDocumentStore();
+  // `limit` requests a minute per key, in memory.
+  const perMinute = (limit: number) => createMemoryRateLimiter({ limit, windowMs: minute });
   // A per-key window of `perKey` requests a minute under a global ceiling of
-  // `global`, both in memory.
+  // `global`.
   const rateLimiter = (perKey: number, global: number) =>
-    withGlobalCeiling(
-      createMemoryRateLimiter({ limit: perKey, windowMs: minute }),
-      createMemoryRateLimiter({ limit: global, windowMs: minute }),
-    );
+    withGlobalCeiling(perMinute(perKey), perMinute(global));
   return {
-    chatRateLimiter: rateLimiter(
-      guardrails.chatRequestsPerMinute,
-      guardrails.chatGlobalRequestsPerMinute,
-    ),
+    // Apart, as the chat validates a request between the two (`app.ts`).
+    chatRateLimiter: perMinute(guardrails.chatRequestsPerMinute),
+    chatGlobalCeiling: perMinute(guardrails.chatGlobalRequestsPerMinute),
     mcpRateLimiter: rateLimiter(
       guardrails.mcpRequestsPerMinute,
       guardrails.mcpGlobalRequestsPerMinute,

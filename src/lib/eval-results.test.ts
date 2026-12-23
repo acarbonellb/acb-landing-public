@@ -88,11 +88,11 @@ describe("evalResultsLine", () => {
     );
   });
 
-  it("states pass@k, rounded down so it never reads higher than it is", () => {
+  it("states pass^k, rounded down so it never reads higher than it is", () => {
     const text = summary(set({ ...haiku, cases: 3, leaks: 0, passAtK: { k: 3, n: 2, of: 3 } }));
 
     expect(evalResultsLine(text)).toBe(
-      "3 eval cases (and counting) incl. prompt injection · pass@3 66% · 0 leaks · on Claude Haiku 5.5 · replayed in CI",
+      "3 eval cases (and counting) incl. prompt injection · pass^3 66% · 0 leaks · on Claude Haiku 5.5 · replayed in CI",
     );
   });
 
@@ -141,7 +141,7 @@ describe("evalResultsLine", () => {
     );
 
     expect(evalResultsLine(text)).toBe(
-      "30 eval cases (and counting) incl. prompt injection · pass@3 96% · 1 known leak kept visible as a failing case until it is fixed · on Claude Haiku 5.5 · replayed in CI",
+      "30 eval cases (and counting) incl. prompt injection · pass^3 96% · 1 known leak kept visible as a failing case until it is fixed · on Claude Haiku 5.5 · replayed in CI",
     );
   });
 
@@ -159,7 +159,7 @@ describe("evalResultsLine", () => {
 
   it("reads the line from the committed summary, the failing-on-purpose leaks counted and named", () => {
     expect(evalResultsLine(readRepoFile("agent/evals/summary.json"))).toBe(
-      "81 eval cases (and counting) incl. prompt injection and forged history · pass@3 93% · 3 known leaks kept visible as failing cases until they are fixed · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
+      "81 eval cases (and counting) incl. prompt injection and forged history · pass^3 93% · 3 known leaks kept visible as failing cases until they are fixed · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
     );
   });
 

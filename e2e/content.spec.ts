@@ -51,7 +51,7 @@ test("shows the real CV content", async ({ page }) => {
   const portfolio = page.getByRole("article", { name: "./Portfolio Agent" });
   await expect(
     portfolio.getByText(
-      /^\d+ eval cases \(and counting\) incl\. prompt injection and forged history · pass@3 \d+% · .* per answer on Claude Haiku 5\.5 · replayed in CI$/,
+      /^\d+ eval cases \(and counting\) incl\. prompt injection and forged history · pass\^3 \d+% · .* per answer on Claude Haiku 5\.5 · replayed in CI$/,
     ),
   ).toBeVisible();
   await expect(portfolio.getByText("Real failures become new regression cases.")).toBeVisible();

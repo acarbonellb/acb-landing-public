@@ -4,8 +4,8 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 
 | Guard | Routes | Setting (default) | Kept in | When it refuses |
 | --- | --- | --- | --- | --- |
-| [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (10), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
-| [Global ceiling](#global-ceilings) | The same, all clients together | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
+| [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (5), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
+| [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
 | [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
 | [Monthly spend cap](#monthly-spend-cap) | `/chat` | `MONTHLY_SPEND_CAP_USD` ($4 per UTC month) | The store | `503 unavailable` |
@@ -25,7 +25,9 @@ A fixed one-minute window per route (`agent/src/rate-limit.ts`), counted separat
 
 ## Global ceilings
 
-A second one-minute window per route counts every request the per-IP limit lets through, under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
+A second one-minute window per route counts the requests the per-IP limit lets through (on `/chat`, only the valid ones), under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
+
+`/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
 
 ## Rate limits are per instance
 
@@ -124,7 +126,7 @@ The room left goes to `/chat`, at 10 a minute: 11 would cost about $0.127 a day.
 
 What the [load test](development.md#the-load-test-on-the-firestore-emulator) measured, flooding each route at twice its ceiling against the Firestore emulator. "At most" is the limit times the one-minute windows between the first request and the last answer.
 
-**Latest result:** commit `5eee005` (2026-11-22), default configuration (ceilings `/chat` 10, `/mcp` 600, `/stats` 300 a minute; per key 10, 60, 30), 120 s per shape, 4,040 requests per shape.
+**Latest result:** commit `5eee005` (2026-11-22), the default configuration of that commit (ceilings `/chat` 10, `/mcp` 600, `/stats` 300 a minute; per key 10, 60, 30), 120 s per shape, 4,040 requests per shape. It was measured with a `/chat` per-key limit of 10; the default is now 5.
 
 | Shape | Endpoint | Requests | Answered | Refused (`rate_limited`) | Errors | Let through (at most) | One key: let through (at most) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
