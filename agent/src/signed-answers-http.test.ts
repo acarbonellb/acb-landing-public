@@ -223,6 +223,66 @@ describe("signed answers on POST /chat", () => {
     });
   });
 
+  // The limits of the scheme, which ADR 0004 states: a chain would refuse both.
+  describe("doesn't bind an answer to the turns before it, and accepts, in one conversation,", () => {
+    /** Asks `question` after `history`, and gives the turn as it goes back. */
+    async function ask(url: string, history: ChatRequest["messages"], question: string) {
+      const messages = [...history, { role: "user" as const, content: question }];
+      const { text, signature } = await answerOf(await post(url, { messages }));
+      return [
+        { role: "user", content: question },
+        { role: "assistant", content: text, signature },
+      ] satisfies ChatRequest["messages"];
+    }
+
+    it("answers taken from two branches of it", async () => {
+      const { url, model } = await startWith([
+        { text: "He is a software engineer." },
+        { text: "Rust isn't in his profile." },
+        { text: "Yes, he knows React." },
+        { text: "Yes, for years." },
+        { text: "Sure." },
+      ]);
+      const first = await ask(url, [], "Who is Alberto?");
+      const rust = await ask(url, first, "Does he know Rust?");
+      const react = await ask(url, first, "Does he know React?");
+      const atWork = await ask(url, [...first, ...react], "Did he use it at work?");
+
+      // "Yes, for years." was about React; here it follows the Rust branch.
+      await ask(url, [...first, ...rust, ...atWork], "Tell me more.");
+      expect(model.requests.at(-1)?.messages).toEqual([
+        { role: "user", text: "Who is Alberto?" },
+        { role: "assistant", text: "He is a software engineer." },
+        { role: "user", text: "Does he know Rust?" },
+        { role: "assistant", text: "Rust isn't in his profile." },
+        { role: "user", text: "Did he use it at work?" },
+        { role: "assistant", text: "Yes, for years." },
+        { role: "user", text: "Tell me more." },
+      ]);
+    });
+
+    it("answers with a turn between them left out", async () => {
+      const { url, model } = await startWith([
+        { text: "He is a software engineer." },
+        { text: "Yes, he knows React." },
+        { text: "Yes, for years." },
+        { text: "Sure." },
+      ]);
+      const first = await ask(url, [], "Who is Alberto?");
+      const react = await ask(url, first, "Does he know React?");
+      const atWork = await ask(url, [...first, ...react], "Did he use it at work?");
+
+      await ask(url, [...first, ...atWork], "Tell me more.");
+      expect(model.requests.at(-1)?.messages).toEqual([
+        { role: "user", text: "Who is Alberto?" },
+        { role: "assistant", text: "He is a software engineer." },
+        { role: "user", text: "Did he use it at work?" },
+        { role: "assistant", text: "Yes, for years." },
+        { role: "user", text: "Tell me more." },
+      ]);
+    });
+  });
+
   it("lets a conversation go on without its oldest turns, as the site sends it past the message cap", async () => {
     const { url } = await startWith([
       { text: "He is a software engineer." },

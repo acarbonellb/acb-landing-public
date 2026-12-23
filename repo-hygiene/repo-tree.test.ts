@@ -9,7 +9,7 @@ import {
 } from "./address-scan";
 import { repoFiles, repoRoot } from "./repo-files";
 
-// The repo is public, so the contact address lives only in Secret Manager.
+// The repo is public, so the contact address is in no file of the repo tree.
 // This scans every file git would publish: tracked, plus untracked
 // files that aren't ignored.
 function publishedFiles(): { path: string; text: string }[] {
@@ -34,8 +34,8 @@ describe("the repo tree", () => {
     expect(hits).toEqual([]);
   });
 
-  // Only where the address is known: your shell, never CI (the value must not
-  // reach GitHub). Run `CONTACT_EMAIL=... pnpm test` before pushing.
+  // Only where `CONTACT_EMAIL` is set. CI runs the tests without it, so run
+  // `CONTACT_EMAIL=... pnpm test` in your shell before pushing.
   const contactEmail = process.env.CONTACT_EMAIL;
   it.skipIf(!contactEmail)("holds the CONTACT_EMAIL address in no form, plain or scrambled", () => {
     const forms = addressForms(contactEmail!);
