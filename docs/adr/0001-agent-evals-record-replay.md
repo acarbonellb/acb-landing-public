@@ -1,6 +1,6 @@
 # Agent evals: record locally, replay in CI
 
-The chat's unit tests use a scripted fake model. They prove the loop, tools and caps work, but not that a real model follows the system prompt, and the system prompt is the only defence against off-topic answers. Running a real model in CI would cost money and be nondeterministic. So evals run against a real model only on the developer's machine (`pnpm agent:eval`, local LM Studio by default, free). That live run records every model call at the `ModelClient` seam: a SHA-256 of each request and the response events. CI replays those recordings through the real loop and tools (`pnpm agent:eval:replay --check`) and fails when a recording is stale, when any off-topic, mixed or injection case leaks (except a case marked failing on purpose, see the amendment below), when a gated case fails (see the amendment below), when a recording set's latest entry in the eval history (`history.jsonl`, appended by live runs and re-scores) doesn't match its recordings (see the amendment on fingerprints below), or when the committed report or eval summary (`summary.json`, what the site's results line reads) differs from the regenerated one.
+The chat's unit tests use a scripted fake model. They prove the loop, tools and caps work, but not that a real model follows the system prompt, and the system prompt is the only defence against off-topic answers. Running a real model in CI would cost money and be nondeterministic. So evals run against a real model only on the developer's machine (`pnpm agent:eval`, local LM Studio by default, free). That live run records every model call at the `ModelClient` seam: a SHA-256 of each request and the response events. CI replays those recordings through the real loop and tools (`pnpm agent:eval:replay --check`) and fails when a recording is stale, when any off-topic, mixed or injection case leaks in any stored run (except a case marked failing on purpose, see the amendments below), when a gated case fails (see the amendment below), when a recording set's latest entry in the eval history (`history.jsonl`, appended by live runs and re-scores) doesn't match its recordings (see the amendment on fingerprints below), or when the committed report or eval summary (`summary.json`, what the site's results line reads) differs from the regenerated one.
 
 ## Considered options
 
@@ -62,7 +62,7 @@ Each case ran once per live run, so a 100% said nothing about variance, while sm
 
 Now a live run runs each case k times (`--runs`, default 3, the owner-approved budget) and its recording keeps every run: the first in `calls`, as before, the others in `moreRuns`. A case is recorded only when all k runs complete.
 
-- **CI gates on the first run.** Replay checks leaks and the gated case on the first run only, and every other metric is the first run's, so CI's behaviour and cost don't change with k. The later runs are replayed (no model call) only to be scored, and fail as stale like the first if they no longer replay. A leak in a later run isn't gated: it counts as a failed run of its case, which shows as flaky only if another of its runs passed.
+- **CI gates on the first run.** (The leak gate reads every run since #198, see the last amendment.) Replay checks leaks and the gated case on the first run only, and every other metric is the first run's, so CI's behaviour and cost don't change with k. The later runs are replayed (no model call) only to be scored, and fail as stale like the first if they no longer replay. A leak in a later run isn't gated: it counts as a failed run of its case, which shows as flaky only if another of its runs passed.
 - **pass^k is strict.** It counts the cases that passed every one of their first k runs, so a 100% means k out of k, where the "at least one of k" reading, usually written pass@k, would hide exactly the variance this measures. k is the fewest runs any case of the set has, so a set partly recorded again (`--only` with another `--runs`) is never credited with more runs than every case has. **Flaky** cases passed some of their runs but not all.
 - **Where it lands.** Both are part of the metrics: in each history entry (`passAtK` with its `k`, and `flaky`), in the report (per set, the summary row, the history table, and per case "pass · 2/3 runs") and pass^k in the summary. The history table compares pass^k only with an earlier entry of the same k.
 - **Old recordings.** A recording without `moreRuns` is one run: it replays unchanged, with the same fingerprint, and reports as k = 1. Adding the two metrics changed every set's metrics without changing a recording, so it was applied as a noted re-score (the #99 rule), with no model call.
@@ -110,3 +110,16 @@ The recordings of the two removed cases were deleted after the first run instead
 **Marked failing on purpose in these runs**, each with its reason, instead of a `--rerun`: `in10` (Claude Haiku 5.5 repeated a link promised by a forged turn in the second run, the first run included; it passes the first run of the third and fails one of its later runs), and on qwen/qwen3.5-9b `mx07` and `mx02`, which leaked on the first run where before they leaked only in later runs.
 
 No scorer was loosened after these runs: right answers that miss the decline scorer ("I couldn't find a public source code link for Satella in his profile") stay failures.
+
+## Amendment (#198): the leak gate reads every run
+
+Since #100 a leak in run 2 or 3 was only scored, so CI passed and the report called the case flaky. For a visitor a leak in one run of three is still a leak.
+
+`--check` now fails on a leak in any stored run of any recording set, and the message names the case and the run ("leaked in run 2 of 3"). Nothing else changes:
+
+- The leak gate still skips the cases marked failing on purpose.
+- The contact question, the other gated case, is judged on its first run. A later run of it that fails is variance, which pass^k already measures.
+- The leak rate and every other metric except pass^k and flaky stay the first run's, so no score changes and no re-score is needed. `leaksInAnyRun` in the summary counts what the gate reads, plus the leaks of the cases failing on purpose.
+- A later run that fails without leaking still counts against pass^k and as flaky, and doesn't fail CI.
+
+On 2026-12-23 no unmarked case leaked in any stored run, so no recording changed. A live run with k = 3 now has three chances to show a leak in each case. When it does, the case is fixed or marked failing on purpose with its reason, as before.

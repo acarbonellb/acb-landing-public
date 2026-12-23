@@ -103,8 +103,9 @@ The rollout keeps the serving revision until the new one has passed:
    - `/health`, then the deep check `/health?deep=1` ([health check](chat-contract.md#health-check)), which must answer 200, so a revision whose store read fails or that lacks a required secret never takes traffic;
    - that `/mcp` lists the five tools, and `get_contact` returns an email (without printing it);
    - that `/stats` answers the weekly JSON to any origin;
-   - that `/chat` allows the site's origin (CORS preflight), rejects an invalid request with 400, and refuses an earlier answer without its signature (so the revision signs answers).
-4. Traffic moves to the new revision, and the smoke check runs on `AGENT_URL` without `--agent-only`; if it fails, traffic goes back to the recorded revision. This run adds `/mcp` through the Hosting rewrite and leaves out the deep check, which already passed and whose rate limit anyone can use up on the public URL, so a flood can't roll a good deploy back (pinned by `scripts/agent-smoke-check.test.ts`).
+   - that `/chat` allows the site's origin (CORS preflight), rejects an invalid request with 400, and refuses an earlier answer without its signature (so the revision signs answers);
+   - that Firestore refuses an anonymous read ([what that shows](#the-firestore-client-rules)). A read that is allowed fails the deploy. If Firestore can't be reached in five attempts the deploy fails too, and the log says so instead of calling the database open. The log never holds a document.
+4. Traffic moves to the new revision, and the smoke check runs on `AGENT_URL` without `--agent-only`; if it fails, traffic goes back to the recorded revision. This run adds `/mcp` through the Hosting rewrite and leaves out the deep check, which already passed and whose rate limit anyone can use up on the public URL, so a flood can't roll a good deploy back. It also leaves out the Firestore read, which is about the project and not the revision. `scripts/agent-smoke-check.test.ts` pins both.
 5. The `candidate` tag is removed, pass or fail, so no extra public URL outlives the job.
 
 Traffic stays pinned to a named revision after this, so a manual `gcloud run deploy` doesn't take traffic on its own: move it with `gcloud run services update-traffic agent --region europe-southwest1 --to-revisions <revision>=100` (or `--to-latest`).
@@ -140,6 +141,38 @@ gcloud firestore fields ttls update expireAt --collection-group dailySpend --ena
 
 The database must exist before the agent's first deploy, or the new revision fails its deep health check. `roles/datastore.user` is project-wide (IAM conditions can't narrow it to collections); nothing else lives in this project's Firestore.
 
+#### The Firestore client rules
+
+`deploy/firestore/firestore.rules` denies every read and write through Firestore's client API. The agent isn't affected: it uses a service account, which the rules don't apply to. `repo-hygiene/firestore-rules.test.ts` fails if the file allows anything.
+
+Publish it from the owner's machine, and again after any change to the file. CI doesn't publish it, as `github-deploy` would need a new permission; the site's deploy ships Hosting only.
+
+```bash
+npm ci --ignore-scripts --prefix deploy/firebase-tools
+deploy/firebase-tools/node_modules/.bin/firebase deploy --only firestore:rules \
+  --config deploy/firestore/firebase.json --project acb-landing
+```
+
+Then check that the published rules are the ones in the repo. This prints `published` if they are, and the difference if not:
+
+```bash
+PROJECT=acb-landing
+rules_api() {
+  curl -fsS "https://firebaserules.googleapis.com/v1/$1" -H "x-goog-user-project: $PROJECT" \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)"
+}
+ruleset=$(rules_api "projects/$PROJECT/releases/cloud.firestore" | jq -r .rulesetName)
+rules_api "$ruleset" | jq -j '.source.files[0].content' | diff - deploy/firestore/firestore.rules && echo published
+```
+
+Last, check that an anonymous read is still refused and that the agent still reads its store, then ask the chat a question on the site:
+
+```bash
+scripts/agent-smoke-check.sh --agent-only "$AGENT_URL" https://albertocarbonell.dev acb-landing
+```
+
+Each deploy makes that anonymous read, of the `usage` collection. It shows that reads are closed there, not that these rules are the published ones: on 2026-12-23 the project had no published ruleset and the read already answered `403`. It doesn't try a write, or a collection opened on its own. For those, compare the published rules as above.
+
 #### The weekly live eval check
 
 The [weekly live check](evals.md#weekly-live-check) reads the Anthropic key from the secret `ANTHROPIC_API_KEY` of the GitHub environment `live-eval`, restricted to `main`, so a run from any other branch can't read it. Create it and copy the key from Secret Manager, piped so it is never printed or written to disk:
@@ -151,6 +184,8 @@ gh api -X POST "repos/$REPO/environments/live-eval/deployment-branch-policies" -
 gcloud secrets versions access latest --secret anthropic-api-key --project acb-landing |
   gh secret set ANTHROPIC_API_KEY --env live-eval --repo "$REPO"
 ```
+
+Only the workflow's last step, `Run the live check`, has the key in its environment. The dependency install and the third-party actions run without it, and `repo-hygiene/live-eval-key.test.ts` fails if the key appears anywhere else in the workflow.
 
 Then dispatch it once from `main` (`gh workflow run live-eval.yml --ref main`) and check it ran green.
 

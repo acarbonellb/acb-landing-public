@@ -81,7 +81,7 @@ Every model call one eval case made during a live run, in each of its runs: a ha
 _Avoid_: fixture, snapshot, cassette
 
 **Run** (of an eval case):
-One go at an eval case during a live run. A live run makes k runs of every case, and its recording keeps them all; CI replays and gates on the first.
+One go at an eval case during a live run. A live run makes k runs of every case, and its recording keeps them all. CI replays every run and fails on a leak in any of them; the gated case and every metric but pass^k and flaky read the first.
 _Avoid_: attempt, sample, trial
 
 **pass^k**:

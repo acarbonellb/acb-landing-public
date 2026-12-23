@@ -262,9 +262,11 @@ jobs:
       # store or config is broken never takes traffic), MCP tools, the usage
       # stats, CORS and validation only. The site's /mcp rewrite still reaches the serving
       # revision, so it's checked after the move. The deep check runs here
-      # only: on the live URL a flood could 429 it and roll the deploy back.
+      # only: on the live URL a flood could 429 it and roll the deploy back. So
+      # does one anonymous read of Firestore, with no credentials, that must
+      # be refused.
       - name: Smoke check the candidate
-        run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL"
+        run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL" "$PROJECT"
 
       - name: Move traffic to the candidate
         id: migrate

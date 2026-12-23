@@ -1,0 +1,12 @@
+// What Firestore's client API may do in this project: nothing. The agent
+// isn't affected, as it uses a service account, which these rules don't
+// apply to. The owner publishes this file by hand: docs/deploy.md.
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
