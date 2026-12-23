@@ -6,7 +6,7 @@ How a push reaches production, and why what runs there is what was tested: CI bu
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
-| `test` | Every push and pull request | Lint, unit tests, the agent tests, the agent evals (replayed, see [Evals](evals.md#what-ci-gates)), build and browser tests |
+| `test` | Every push and pull request | The [advisory check](#advisory-check), lint, unit tests, the agent tests, the agent evals (replayed, see [Evals](evals.md#what-ci-gates)), build and browser tests |
 | `rehearse-deploy` | Pull requests, and a manual dispatch on any branch but `main` (how the [ranges refresh](#ranges-refresh)'s PR gets its checks) | The deploy short of touching GCP |
 | `deploy-agent` | `main`, once `GCP_PROJECT_ID` and `AGENT_URL` are set | [Agent deploy](#agent-deploy) |
 | `deploy-site` | `main`, after `deploy-agent` succeeds, so the site never calls an agent that isn't live | [The site](#the-site), then its [smoke check](#smoke-check) |
@@ -22,6 +22,26 @@ The deploy jobs download those artifacts and stop unless their hash matches the 
 ## Pins
 
 Actions are pinned by commit SHA (with the version in a comment), firebase-tools and all its dependencies by version and integrity (`deploy/firebase-tools/package-lock.json`, installed with `npm ci`), and the agent's base image by version and digest (`agent/Dockerfile`); `repo-hygiene/pipeline-pins.test.ts` fails if one of them floats. Bump a pin by changing the SHA and its comment, `npm install firebase-tools@<version> --package-lock-only` in `deploy/firebase-tools/`, or the image's tag and digest together.
+
+## Advisory check
+
+The `test` job runs `pnpm audit --prod --audit-level high`, so no deploy ships a production dependency, direct or transitive, with a known high or critical advisory. Moderate and low ones don't fail it, so a minor one can't hold back an urgent deploy; `pnpm audit --prod` lists them all. It also fails when the npm registry can't answer. Re-run the job then.
+
+It reads `pnpm-lock.yaml`, so it doesn't cover:
+
+- dev dependencies (`pnpm audit --dev` does) and firebase-tools, which has its own npm lockfile;
+- a copy of a library inside another package's built files. Only a new release of that package replaces it. The `posthog-js` build the site uses had a copy of DOMPurify until 1.459.0.
+
+When it fails, upgrade. `pnpm audit --prod --fix=update` moves the flagged packages to patched versions in the lockfile. If there is no fix yet, ignore the advisory by its id in `pnpm-workspace.yaml`, with a comment that says why it is safe to ship and what would fix it:
+
+```yaml
+audit:
+  ignore:
+    # Only affects Windows and the agent runs on Linux. No patched release yet.
+    - GHSA-xxxx-xxxx-xxxx
+```
+
+Write it by hand: `pnpm audit --ignore` adds the id without a reason, and `repo-hygiene/advisory-check.test.ts` fails on an id that has none. Remove the entry in the same change that upgrades to the patched version, or drops the dependency. At each dependency upgrade, delete each entry and run the audit. If it passes, leave the entry out.
 
 ## The site
 
