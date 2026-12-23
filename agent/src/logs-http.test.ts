@@ -1,6 +1,9 @@
 // Structured logs and alert events, observed through the HTTP app: requests
 // go in, the JSON lines the agent writes to stdout/stderr come out.
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { createApp, paths, type AppDeps } from "./app";
 import { createGuardrails } from "./compose";
 import { loadConfig } from "./config";
@@ -13,7 +16,7 @@ import { listen, type RunningServer } from "./server";
 import { createStoreSpendCap } from "./spend-cap";
 import { testAppDeps } from "./test-deps";
 import { createUsageRecorder } from "./usage";
-import { createToolset, siteContent } from "./tools";
+import { createToolset, siteContent, ToolInputError, type Toolset } from "./tools";
 
 let server: RunningServer | undefined;
 
@@ -153,6 +156,66 @@ describe("what the logs never carry", () => {
     expect(logged).not.toContain(ip);
     expect(logged).not.toContain(question);
     expect(logged).not.toContain(answer);
+  });
+});
+
+describe("a tool that fails over MCP", () => {
+  /** What an MCP client gets for a call to a tool that throws `error`. */
+  async function callFailingTool(error: Error) {
+    const toolset: Toolset = {
+      // Any input is valid: the SDK would refuse the rest before the tool runs.
+      list: () => [
+        {
+          name: "get_weather",
+          title: "Weather",
+          description: "A tool that always fails.",
+          inputSchema: z.looseObject({}),
+          outputSchema: z.object({ sky: z.string() }),
+          run: () => ({ sky: "clear" }),
+        },
+      ],
+      call: () => {
+        throw error;
+      },
+    };
+    const url = await start({ toolset });
+    const client = new Client({ name: "test-client", version: "1.0.0" });
+    await client.connect(new StreamableHTTPClientTransport(new URL(paths.mcp, url)));
+    try {
+      return await client.callTool({ name: "get_weather", arguments: { city: "Valencia" } });
+    } finally {
+      await client.close();
+    }
+  }
+
+  it("logs mcp_tool_failed for a bug, and gives the caller a fixed message", async () => {
+    const result = await callFailingTool(new Error("distinctive-barometer-message"));
+
+    expect(result).toEqual({
+      isError: true,
+      content: [{ type: "text", text: "Something went wrong on the server. Please try again later." }],
+    });
+    expect(loggedEvents("mcp_tool_failed")).toEqual([
+      {
+        severity: "ERROR",
+        event: "mcp_tool_failed",
+        message: expect.any(String),
+        requestId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+        tool: "get_weather",
+        error: "Error: distinctive-barometer-message",
+        stack: expect.stringContaining("distinctive-barometer-message\n    at "),
+      },
+    ]);
+  });
+
+  it("gives the caller an input error's own message, and doesn't log it", async () => {
+    const result = await callFailingTool(new ToolInputError("Invalid input: city must be a port"));
+
+    expect(result).toEqual({
+      isError: true,
+      content: [{ type: "text", text: "Invalid input: city must be a port" }],
+    });
+    expect(loggedEvents("mcp_tool_failed")).toEqual([]);
   });
 });
 
