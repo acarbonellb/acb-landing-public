@@ -49,6 +49,9 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      # Every deploy waits for this job, so level high: a moderate or low
+      # advisory never holds one back. Ignored ones: docs/deploy.md.
+      - run: pnpm audit --prod --audit-level high
       - run: pnpm lint
       # Before the unit suite: besides the browser tests, it needs Chromium
       # for the Design System render check (sync.test.ts runs scripts/check.mjs
