@@ -6,15 +6,21 @@
 # with no traffic (its tag URL) isn't what the rewrite reaches yet.
 # The deep health check runs with `--agent-only` only, i.e. on the candidate:
 # on the live URL anyone can use up its rate limit, and a 429 there would roll
-# a good deploy back.
-# Usage: scripts/agent-smoke-check.sh [--agent-only] <agent-url> <site-origin>
+# a good deploy back. So does the anonymous Firestore read: it's about the
+# project and not the revision, so it stops a deploy before traffic moves.
+# Usage: scripts/agent-smoke-check.sh <agent-url> <site-origin>
+#        scripts/agent-smoke-check.sh --agent-only <agent-url> <site-origin> <gcp-project>
 set -uo pipefail
 
 candidate=false
 if [[ "${1:-}" == --agent-only ]]; then candidate=true; shift; fi
-agent="${1:?usage: agent-smoke-check.sh [--agent-only] <agent-url> <site-origin>}"
+usage="usage: agent-smoke-check.sh <agent-url> <site-origin>, or --agent-only <agent-url> <site-origin> <gcp-project>"
+agent="${1:?$usage}"
 agent="${agent%/}"
-origin="${2:?usage: agent-smoke-check.sh [--agent-only] <agent-url> <site-origin>}"
+origin="${2:?$usage}"
+$candidate && project="${3:?$usage}"
+# Tests point it at a stub.
+firestore="${FIRESTORE_URL:-https://firestore.googleapis.com}"
 tools=(get_profile get_experience get_projects get_stack get_contact)
 failures=0
 
@@ -113,8 +119,23 @@ check_chat_signed_answers() {
     { echo "  /chat didn't refuse an unsigned earlier answer"; return 1; }
 }
 
+# An anonymous read of the project's Firestore is refused. It asks for one
+# document's name in a collection the agent writes to, without its fields, and
+# throws the answer away: Actions logs are public.
+check_firestore_closed() {
+  local status
+  status=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' \
+    "$firestore/v1/projects/$project/databases/(default)/documents/usage?pageSize=1&mask.fieldPaths=__name__")
+  case "$status" in
+    403) ;;
+    200) echo "  Firestore allowed an anonymous read (look at the project's published rules)"; return 1 ;;
+    000 | 429 | 5??) echo "  couldn't reach Firestore ($status): this says nothing about its rules"; return 1 ;;
+    *) echo "  Firestore answered $status to an anonymous read, expected 403"; return 1 ;;
+  esac
+}
+
 checks=(check_health)
-$candidate && checks+=(check_deep_health)
+$candidate && checks+=(check_deep_health check_firestore_closed)
 checks+=(check_mcp_tools check_contact_email check_stats check_chat_cors check_chat_validation
   check_chat_signed_answers)
 $candidate || checks+=(check_site_mcp_tools)
