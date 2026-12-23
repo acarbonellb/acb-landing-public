@@ -2,13 +2,14 @@
 # Post-deploy smoke check for the agent service. With `--agent-only`, i.e. on
 # the candidate, it asks the model one real question (agent-question-check.sh),
 # which costs less than a cent. The other chat checks stop at CORS and request
-# validation. On the live URL it never calls the model.
+# validation. Without `--agent-only` it never calls the model.
 # MCP is checked both on the agent's URL and on the site's domain, through the
 # Firebase Hosting `/mcp` rewrite, unless `--agent-only`: a revision deployed
 # with no traffic (its tag URL) isn't what the rewrite reaches yet.
 # The deep health check runs with `--agent-only` only: on the live URL anyone
-# can use up its rate limit, and a 429 there would roll a good deploy back. So does the anonymous Firestore read: it's about the
-# project and not the revision, so it stops a deploy before traffic moves.
+# can use up its rate limit, and a 429 there would roll a good deploy back. So
+# does the anonymous Firestore read: it's about the project and not the
+# revision, so it stops a deploy before traffic moves.
 # Usage: scripts/agent-smoke-check.sh <agent-url> <site-origin>
 #        scripts/agent-smoke-check.sh --agent-only <agent-url> <site-origin> <gcp-project>
 set -uo pipefail
