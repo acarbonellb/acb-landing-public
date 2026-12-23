@@ -4,19 +4,21 @@
 // the previews, the stylesheet compiled by the site's own Tailwind, the
 // component types (types.mjs) and tokens.json (tokens.mjs).
 //
-// Usage: node build.mjs <project dir> [--update-sources]
+// Usage: node build.mjs <project dir> --index <file> [--update-sources]
 // The sync command (sync.mjs) runs it in a temporary worktree of the commit
 // it syncs, so HEAD is that commit; run it by hand only to try a change.
 // <project dir> is the artifact's whole `project/` folder, written outside
 // the repo: the skill's `project/` folder (READMEs and the cover card),
-// tokens.json, the index (design-system.json, from index.json), the fonts
-// and their licence, and everything under components/.
+// tokens.json, the fonts and their licence, and everything under components/.
+// <file> is the index (design-system.json, from index.json). It is written
+// apart from the folder because it can't be published as it is: the
+// verification hook merges it with the live one (live.mjs). A sync command
+// from before that passes no --index, and the build refuses it.
 // Fails when the bundle or the component types read a repo file that
 // sources.json doesn't list, so the watch list can't drift; --update-sources
 // rewrites the bundle list instead. Ends by listing every file the build
 // added or changed against what the folder held before.
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { cpSync, readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
@@ -30,8 +32,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const skill = dirname(here);
 const repo = join(skill, "../../..");
 const args = process.argv.slice(2);
-const out = args.find((a) => !a.startsWith("--"));
-if (!out) throw new Error("usage: node build.mjs <project dir> [--update-sources]");
+const [out, indexFile] = [args[0], args[args.indexOf("--index") + 1]];
+if (!out || out.startsWith("--")) throw new Error("usage: node build.mjs <project dir> --index <file> [--update-sources]");
+if (!args.includes("--index") || !indexFile)
+  throw new Error("no --index <file>: this checkout's sync command is older than the commit it builds. Update the checkout, then sync again");
 if (!relative(repo, out).startsWith("..")) throw new Error("the project dir must be outside the repo");
 if (!existsSync(join(repo, "node_modules"))) throw new Error("run `pnpm install --frozen-lockfile` first");
 
@@ -271,18 +275,9 @@ cpSync(join(repo, "assets/OFL-VT323.txt"), join(out, "assets/Licenses/OFL-VT323.
 
 // 8. The index, design-system.json, from the skill's index.json: the
 // libraries at the React the scripts were built from and `lastChange` from
-// the commit, so it too depends only on the commit. An asset is an upload the
-// index names by its blob id, so a changed asset file fails here: upload it
-// and record its new blob, size and sha256 in index.json.
+// the commit, so it too depends only on the commit. The record of an upload
+// (index.json `uploads`) is not in it: the merge takes it from the artifact.
 const indexSource = JSON.parse(readFileSync(join(skill, "index.json"), "utf8"));
-for (const [path, { source, sha256 }] of Object.entries(indexSource.uploads)) {
-  const actual = createHash("sha256").update(readFileSync(join(repo, source))).digest("hex");
-  if (actual !== sha256) {
-    throw new Error(
-      `${source} changed: upload it to the artifact as ${path} and record its blob, size and sha256 in index.json`,
-    );
-  }
-}
 const short = git("rev-parse", "--short=7", "HEAD");
 const index = {
   ...indexSource.index,
@@ -298,7 +293,7 @@ const index = {
     note: `Synced from main@${short}: ${git("log", "-1", "--format=%s", "HEAD")}`,
   },
 };
-writeFileSync(join(out, "design-system.json"), JSON.stringify(index, null, 2) + "\n");
+writeFileSync(indexFile, JSON.stringify(index, null, 2) + "\n");
 
 // The build's share of the publish: what it added or changed.
 const after = hashes(out);

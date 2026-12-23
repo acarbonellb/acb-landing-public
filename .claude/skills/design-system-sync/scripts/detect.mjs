@@ -115,11 +115,11 @@ function instruction(manifest, check, warning) {
   return [
     ...(warning ? [`${warning} Tell the user.`] : []),
     `The Design System artifact is behind ${MAIN}: ${listed} listed source file(s) changed since ${TAG} (${shortSha(check.marker)}).`,
-    `This hook already ran the sync command for ${manifest.ref}; the sync manifest ${manifest.path} lists every file.`,
+    `This hook already ran the sync command for ${manifest.ref}; the sync manifest ${manifest.path} lists what to publish.`,
     "Publish it now with the artifact connector's tools, in this order and nothing else:",
-    `1. Call list_files with slug ${slug}. A hook compares the listing with the manifest and answers with a Design System message: the publish_files call to make or, when nothing differs, that ${TAG} moved (then go to 4). If no such message comes, the verification did not run: publish nothing and tell the user.`,
-    "2. Read each file that call sends, then make the publish_files call unchanged.",
-    `3. Call list_files with slug ${slug} again. The hook moves ${TAG} when every file matches.`,
+    `1. Call list_files with slug ${slug}. A hook compares the listing with the manifest and answers with a Design System message: the calls to make next or, when nothing differs, that ${TAG} moved (then go to 4). If no such message comes, the verification did not run: publish nothing and tell the user.`,
+    "2. Make the calls it gives, unchanged: a read_file of the live index and a list_assets first, then a publish_files. When an asset changed, the message after list_assets gives an upload_asset to make once. Read each file a call sends before you make it.",
+    `3. Call list_files with slug ${slug} again, and repeat 2 and 3 until the hook says that ${TAG} moved. If it asks again for a read or an upload you made, or for a publish for the third time, stop.`,
     `4. Run \`git rev-parse ${TAG}\`: it prints ${manifest.commit} when the sync is verified. On any other commit, tell the user that the sync is not verified, with the hook's reason if it gave one.`,
   ].join("\n");
 }

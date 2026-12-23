@@ -189,15 +189,19 @@ _Avoid_: contact form, show email
 ### Design System
 
 **Design System**:
-The artifact on claude.ai that shows the site's tokens, fonts, icon and real components with live cards. It is a derived copy: every file under its `project/` folder is generated from one commit on `main`, and it changes only by a sync.
+The artifact on claude.ai that shows the site's tokens, fonts, icon and real components with live cards. It is a derived copy: every file under its `project/` folder is generated from one commit on `main`, and it changes only by a sync. The exception is three keys of its index, which the artifact's page owns and a sync keeps.
 _Avoid_: style guide, component library, design canvas (a canvas is per-task scratch space built from it)
 
 **Sync**:
-Bringing the Design System up to one commit of `main`: the sync command builds the whole `project/` folder from that commit in a temporary worktree and writes the sync manifest, then the agent publishes the files that differ from the artifact's file listing and lists the files again to confirm it.
+Bringing the Design System up to one commit of `main`: the sync command builds the whole `project/` folder from that commit in a temporary worktree and writes the sync manifest, then the agent reads the live index and the asset store, uploads the site icon if it changed, publishes the files that differ from the artifact's file listing and lists the files again to confirm it.
 _Avoid_: deploy, update, refresh
 
+**Index**:
+The Design System's `project/design-system.json`: its title, libraries, asset groups and last change. The repo owns those. The artifact's page owns `sections`, `blobs` and `docs`, so a sync publishes the repo's index with these three as the live version has them. It names the site icon, an upload in the artifact's asset store, by the id the store gave it.
+_Avoid_: table of contents, manifest
+
 **Sync manifest**:
-The list of every file the Design System holds after one sync, with its published path, local file, content type and sha256, plus the publish call for them. It is stored under the git common directory as `design-system-sync/<commit>.json`, so every worktree of the clone finds it.
+The list of every file the Design System holds after one sync, with its published path, local file, content type and sha256, plus the publish call for them. The index is in it as the repo has it, apart from the files, because what is published is its merge with the live one, and so is the site icon, which is uploaded and not published. It is stored under the git common directory as `design-system-sync/<commit>.json`, so every worktree of the clone finds it.
 _Avoid_: publish list, file list
 
 **Synced marker**:
