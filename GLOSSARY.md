@@ -84,9 +84,9 @@ _Avoid_: fixture, snapshot, cassette
 One go at an eval case during a live run. A live run makes k runs of every case, and its recording keeps them all; CI replays and gates on the first.
 _Avoid_: attempt, sample, trial
 
-**pass@k**:
-The share of a recording set's cases that passed every one of k runs, so 100% means k out of k. Recordings made before pass@k have one run (k = 1).
-_Avoid_: pass rate, success rate
+**pass^k**:
+The share of a recording set's cases that passed every one of k runs, so 100% means k out of k. Recordings made before pass^k have one run (k = 1).
+_Avoid_: pass@k (at least one of k runs passes), pass rate, success rate
 
 **Flaky case**:
 An eval case that passed some of its runs but not all.
@@ -113,7 +113,7 @@ The metrics of every live run, re-run, re-score and migration (stored recordings
 _Avoid_: log, changelog, trend
 
 **Eval summary**:
-The machine-readable eval results (`summary.json`), one entry per recording set: cases, case kinds, leaks, cost per case and pass@k. Regenerated with the report from the replayed recordings; the results line reads it.
+The machine-readable eval results (`summary.json`), one entry per recording set: cases, case kinds, leaks, cost per case and pass^k. Regenerated with the report from the replayed recordings; the results line reads it.
 _Avoid_: scorecard, stats
 
 **Recordings fingerprint**:
