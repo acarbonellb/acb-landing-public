@@ -68,8 +68,8 @@ function verdict(result: CaseResult): string {
   return runs.length > 1 ? `${first} · ${runs.filter((s) => s.pass).length}/${runs.length} runs` : first;
 }
 
-/** "pass@3 (every run passes)": the metric's name for its k. */
-const passAtKName = ({ k }: PassAtK) => `pass@${k} (every run passes)`;
+/** "pass^3 (every run passes)": the metric's name for its k. */
+const passAtKName = ({ k }: PassAtK) => `pass^${k} (every run passes)`;
 
 function flakyCell(set: SetResult, flaky: Ratio): string {
   const names = set.results
@@ -133,7 +133,7 @@ function renderSummary(sets: SetResult[]): string {
       formatRatio(m.toolAccuracy),
       formatRatio(m.factCoverage),
       formatRatio(m.unknownHandling),
-      `pass@${m.passAtK!.k} ${formatRatio(m.passAtK!)}`,
+      `pass^${m.passAtK!.k} ${formatRatio(m.passAtK!)}`,
       String(m.flaky!.n),
       String(m.meanInputTokens),
       String(m.meanOutputTokens),
@@ -145,9 +145,9 @@ function renderSummary(sets: SetResult[]): string {
   });
   return `## Summary
 
-One row per recording set. Cost per case is the mean of each case's tokens at the model's list prices (the spend cap's too, in \`agent/src/pricing.ts\`); a local model costs $0. A live run records each case k times: pass@k is the share of cases that passed every one of their first k runs (k is the fewest runs any case has; 1 for one-run recordings), and Flaky counts the cases that passed some of their runs but not all. Every other metric is the first run's, the one CI replays.
+One row per recording set. Cost per case is the mean of each case's tokens at the model's list prices (the spend cap's too, in \`agent/src/pricing.ts\`); a local model costs $0. A live run records each case k times: pass^k is the share of cases that passed every one of their first k runs (k is the fewest runs any case has; 1 for one-run recordings), and Flaky counts the cases that passed some of their runs but not all. Every other metric is the first run's, the one CI replays.
 
-| Model | Provider | Effort | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass@k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
+| Model | Provider | Effort | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass^k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows.map((r) => `| ${r} |`).join("\n")}
 `;
@@ -230,10 +230,10 @@ function countCell(now: number, before: number | undefined, unit = ""): string {
   return `${now}${unit}${delta}`;
 }
 
-/** "pass@3 93.3% (+3.3 pp)": the change only against an entry of the same k. */
+/** "pass^3 93.3% (+3.3 pp)": the change only against an entry of the same k. */
 function passAtKCell(now: PassAtK | undefined, before: PassAtK | undefined): string {
   if (!now) return "n/a";
-  return `pass@${now.k} ${ratioCell(now, before?.k === now.k ? before : undefined)}`;
+  return `pass^${now.k} ${ratioCell(now, before?.k === now.k ? before : undefined)}`;
 }
 
 /** The entry's request identity; an older entry's system prompt hash, marked as such. */
@@ -282,7 +282,7 @@ export function renderHistory(entries: HistoryEntry[]): string {
       .map((e) => `- ${e.date} \`${e.commit}\` ${e.kind ?? "live"}: ${e.note}`);
     return `### ${label}
 
-| Date | Commit | Kind | Request identity | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass@k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
+| Date | Commit | Kind | Request identity | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass^k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows.map((r) => `| ${r} |`).join("\n")}
 ${notes.length ? `\nNotes:\n\n${notes.join("\n")}\n` : ""}`;

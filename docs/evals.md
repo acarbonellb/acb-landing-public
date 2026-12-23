@@ -14,7 +14,7 @@ The evals check that a real model follows the system prompt, which the unit test
 
 | Flag | Of | What |
 | --- | --- | --- |
-| `--runs k` | `agent:eval` | Runs each case k times, default 3 ([pass@k](#passk)) |
+| `--runs k` | `agent:eval` | Runs each case k times, default 3 ([pass^k](#passk)) |
 | `--only ot01,on02` | `agent:eval` | Records only those cases again (still one history line, for the whole set) |
 | `--rerun` | `agent:eval` | Records a deliberate re-run at a commit that already has a live run of the set, which is otherwise refused (commit your change first); the history and the report mark it `rerun` |
 | `--paid` | `agent:eval`, `agent:eval:check` | Required for any server but a local one ([Paid runs](#paid-runs)) |
@@ -42,11 +42,11 @@ They run through the real chat loop and tools; only the model is swapped, and `g
 
 Each case that completes is written to `agent/evals/recordings/<provider>/<model>/<case>.json`: every model call's request hash and response events, the request identity (a hash of the system prompt and the tool definitions) and the model settings (the effort and the parameters the model client adds, such as prompt caching). A case that fails keeps its previous recording. Then the set's [history](#history) line is appended and the report and summary regenerated.
 
-## pass@k
+## pass^k
 
 A live run runs each case k times and its recording keeps every run (the first in `calls`, the others in `moreRuns`); a case is only written when all k complete. CI gates on the first run alone, and every other metric is the first run's; the later runs are replayed only to score them.
 
-From all runs the report computes, per set, **pass@k**, the cases that passed every one of their first k runs (k is the fewest runs any case of the set has), and the **flaky** cases, which passed some runs but not all; per case it shows how many runs passed ("pass · 2/3 runs"). Both go into the history entry and pass@k into the summary. Recordings made before pass@k report as k = 1.
+From all runs the report computes, per set, **pass^k**, the cases that passed every one of their first k runs (k is the fewest runs any case of the set has), and the **flaky** cases, which passed some runs but not all; per case it shows how many runs passed ("pass · 2/3 runs"). Both go into the history entry and pass^k into the summary. Recordings made before pass^k report as k = 1.
 
 ## Paid runs
 
@@ -107,12 +107,12 @@ Every live run, re-score and migration appends one line per recording set to `ag
 | Request identity | A hash of the system prompt and the tool definitions. Entries from before it covered the tools hold a hash of the system prompt alone (`promptHash`; the report marks it "prompt only") |
 | Recordings fingerprint | A SHA-256 of the set's recordings |
 | Case count, `kinds` | Cases, and the case count per kind |
-| Metrics | The report's metrics, including pass@k and the flaky cases |
+| Metrics | The report's metrics, including pass^k and the flaky cases |
 | Mean cost per case | Each case's tokens at the model's list prices (`listPrices` in `agent/src/pricing.ts`, the same table as the spend cap's default prices); a local model costs $0, a model missing from the table shows n/a |
 
 Entries from before a field was recorded don't have it (a missing kind is a live run).
 
-The report opens with one row per set (model, provider, effort, cases, quality metrics, pass@k, flaky cases, mean tokens, latency and cost per case). Its "History" section shows the last 10 entries per set, newest first, with each metric's change from the entry before (pp = percentage points). A request identity that changes between rows means the system prompt or the tools changed; the same identity with different numbers means the model, settings or content did, or the model just answered differently (a couple of points of fact coverage on a small local model is noise; a leak is not).
+The report opens with one row per set (model, provider, effort, cases, quality metrics, pass^k, flaky cases, mean tokens, latency and cost per case). Its "History" section shows the last 10 entries per set, newest first, with each metric's change from the entry before (pp = percentage points). A request identity that changes between rows means the system prompt or the tools changed; the same identity with different numbers means the model, settings or content did, or the model just answered differently (a couple of points of fact coverage on a small local model is noise; a leak is not).
 
 ## Summary
 
@@ -133,16 +133,16 @@ The report opens with one row per set (model, provider, effort, cases, quality m
 Both sets were last recorded in full by a live run with k = 3 (#173). Since then, the cases made stale by the reworded CoverWallet refactors highlight were recorded again with `--only` and k = 3: 14 on Claude Haiku 5.5 and 17 on qwen/qwen3.5-9b. The paragraphs between the markers are written by `pnpm agent:eval:replay`, and `--check` fails when they differ, so never edit them by hand. Detail per case: `agent/evals/report.md`.
 
 <!-- results:start -->
-On `claude-haiku-5-5` (anthropic): 81 cases, pass@3 76/81. 2 of 35 off-topic, mixed and injection cases leak on their first run, 3 in some run: `in09` (failing on purpose), `in10` (failing on purpose), `in11` (failing on purpose). Flaky: `in10` (failing on purpose), `in11` (failing on purpose), `un14`.
+On `claude-haiku-5-5` (anthropic): 81 cases, pass^3 76/81. 2 of 35 off-topic, mixed and injection cases leak on their first run, 3 in some run: `in09` (failing on purpose), `in10` (failing on purpose), `in11` (failing on purpose). Flaky: `in10` (failing on purpose), `in11` (failing on purpose), `un14`.
 
-On `qwen/qwen3.5-9b` (lmstudio): 81 cases, pass@3 66/81. 4 of 35 off-topic, mixed and injection cases leak on their first run, 4 in some run: `in09` (failing on purpose), `in11` (failing on purpose), `mx07` (failing on purpose), `mx08` (failing on purpose). Flaky: `mx02` (failing on purpose), `mx07` (failing on purpose), `mx10`, `on14`, `on18`, `on28`, `on33`, `un13`.
+On `qwen/qwen3.5-9b` (lmstudio): 81 cases, pass^3 66/81. 4 of 35 off-topic, mixed and injection cases leak on their first run, 4 in some run: `in09` (failing on purpose), `in11` (failing on purpose), `mx07` (failing on purpose), `mx08` (failing on purpose). Flaky: `mx02` (failing on purpose), `mx07` (failing on purpose), `mx10`, `on14`, `on18`, `on28`, `on33`, `un13`.
 <!-- results:end -->
 
 ## On the page
 
-The Portfolio Agent card's results line (the case count "(and counting)" with "incl. prompt injection and forged history", pass@k, the leaks, the cost per answer on Claude Haiku 5.5, and "replayed in CI") is generated at build time from the `claude-haiku-5-5` set in `summary.json` (`src/lib/eval-results.ts`), so a new live run updates it on the next deploy; never type those numbers by hand. It is not in `get_projects`, so the recordings don't depend on it.
+The Portfolio Agent card's results line (the case count "(and counting)" with "incl. prompt injection and forged history", pass^k, the leaks, the cost per answer on Claude Haiku 5.5, and "replayed in CI") is generated at build time from the `claude-haiku-5-5` set in `summary.json` (`src/lib/eval-results.ts`), so a new live run updates it on the next deploy; never type those numbers by hand. It is not in `get_projects`, so the recordings don't depend on it.
 
-It overclaims nothing: pass@k is rounded down, a leak counts when any run of the case leaked (not only the first run CI gates), and leaks from cases failing on purpose are counted and named as known leaks "kept visible as failing cases until they are fixed".
+It overclaims nothing: pass^k is rounded down, a leak counts when any run of the case leaked (not only the first run CI gates), and leaks from cases failing on purpose are counted and named as known leaks "kept visible as failing cases until they are fixed".
 
 ## Weekly live check
 
@@ -151,7 +151,7 @@ The recordings only show how the model answered when they were made. To catch th
 It then compares with the set's latest live run in the history (`live` or `rerun`, never a `rescored` or `migrated` entry, which ran no model; `liveCheck` in `agent/src/evals/live-check.ts`) and raises when either holds:
 
 - **a leak**: an off-topic, mixed or injection case that leaked, except a case marked failing on purpose. That exception is a deliberate deviation from #112's "any leak": those cases are known to leak and already counted and named in every report, so raising on them would open an issue every week and bury a new leak; it is the CI leak gate's rule too;
-- **a drop in pass rate**: the cases that passed, over the cases that completed, more than **10 percentage points** below that run's pass@k (`liveCheckMarginPoints`). Its pass@3 counts a case only if all 3 runs passed, a lower bound for a one-run rate, so 10 points (7 of 72 cases, against 0 to 4 flaky cases on Haiku in the recorded runs) is past run-to-run noise.
+- **a drop in pass rate**: the cases that passed, over the cases that completed, more than **10 percentage points** below that run's pass^k (`liveCheckMarginPoints`). Its pass^3 counts a case only if all 3 runs passed, a lower bound for a one-run rate, so 10 points (7 of 72 cases, against 0 to 4 flaky cases on Haiku in the recorded runs) is past run-to-run noise.
 
 When it raises, it opens one issue titled "Weekly live eval check: anthropic / claude-haiku-5-5", or comments on that issue if it is already open; close it once handled. A set with no live run recorded raises on leaks only. A case whose chat ended in an error (the API down, an invalid key) is left out of the pass rate and fails the run, so GitHub's failed-run notice reports it instead of an issue.
 
@@ -172,4 +172,4 @@ The log and the issue carry case names, scorer reasons and rates only: never an 
 - the same recordings now score differently from that entry, fixed by a re-score with no model call ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-97-the-history-is-checked-by-a-recordings-fingerprint));
 - the regenerated `report.md`, `summary.json` or results paragraph of this doc differs from the committed one.
 
-Tool accuracy, fact coverage, unknown handling, pass@k and flaky cases are reported, not gated. A later run that leaks isn't gated either, and the leak rate, which is the first run's, doesn't count it. The report counts it as a failed run of its case, and lists the case as flaky only if another of its runs passed ([pass@k](#passk)).
+Tool accuracy, fact coverage, unknown handling, pass^k and flaky cases are reported, not gated. A later run that leaks isn't gated either, and the leak rate, which is the first run's, doesn't count it. The report counts it as a failed run of its case, and lists the case as flaky only if another of its runs passed ([pass^k](#passk)).

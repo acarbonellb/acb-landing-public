@@ -45,7 +45,7 @@ export type Recording = SetId & {
   /** The first run's model calls: what CI replays and gates on. */
   calls: RecordedCall[];
   /**
-   * The runs after the first, of a live run with k > 1 (pass@k): replayed only
+   * The runs after the first, of a live run with k > 1 (pass^k): replayed only
    * to score them. Absent from a one-run recording (k = 1).
    */
   moreRuns?: { calls: RecordedCall[] }[];
@@ -119,7 +119,7 @@ function scoredResult(
 }
 
 /**
- * Live: runs the case `runs` times (k, for pass@k; 1 by default) against
+ * Live: runs the case `runs` times (k, for pass^k; 1 by default) against
  * `model` and returns its recording of every run. Any run ending in an error
  * fails the whole case: no recording.
  */

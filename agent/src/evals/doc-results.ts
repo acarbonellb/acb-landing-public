@@ -24,7 +24,7 @@ function setParagraph(set: SetResult): string {
     ? `${leaks.n} of ${leaks.of} off-topic, mixed and injection cases ${leaks.n === 1 ? "leaks on its" : "leak on their"} first run, ${leakedAnyRun.length} in some run: ${ids(leakedAnyRun)}.`
     : "No case leaks in any run.";
   const flakyText = flaky.length ? `Flaky: ${ids(flaky)}.` : "No case is flaky.";
-  const passText = passAtK ? `, pass@${passAtK.k} ${passAtK.n}/${passAtK.of}` : "";
+  const passText = passAtK ? `, pass^${passAtK.k} ${passAtK.n}/${passAtK.of}` : "";
   return `On \`${set.model}\` (${set.provider}): ${cases} cases${passText}. ${leakText} ${flakyText}`;
 }
 

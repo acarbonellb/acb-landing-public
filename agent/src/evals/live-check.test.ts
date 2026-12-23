@@ -23,7 +23,7 @@ function results(n: number, failing = 0): CaseResult[] {
   );
 }
 
-/** A history entry of the set with pass@3 `n` of `of`. */
+/** A history entry of the set with pass^3 `n` of `of`. */
 function entry(n: number, of: number, overrides: Partial<HistoryEntry> = {}): HistoryEntry {
   return {
     date: "2026-11-05",
@@ -82,7 +82,12 @@ describe("liveCheck: whether the weekly live check opens or updates its issue", 
 
   it("raises on a pass rate below the latest recorded run by more than the margin (10 points)", () => {
     // Baseline 46/50 = 92%; 40/50 = 80% is 12 points below it.
-    expect(liveCheck({ set, results: withFailures(50, 10), history: [entry(46, 50)], run }).alert).toBe(true);
+    const check = liveCheck({ set, results: withFailures(50, 10), history: [entry(46, 50)], run });
+    expect(check.alert).toBe(true);
+    const issue = liveCheckIssue(check, undefined);
+    const body = issue.action === "open" ? issue.body : "";
+    expect(body).toContain("12 points below the latest recorded run's pass^3 92%");
+    expect(body).toContain("Latest recorded run: pass^3 92%");
     // 42/50 = 84%: 8 points below, within the margin.
     expect(liveCheck({ set, results: withFailures(50, 8), history: [entry(46, 50)], run }).alert).toBe(false);
   });
