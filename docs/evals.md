@@ -166,7 +166,7 @@ The log and the issue carry case names, scorer reasons and rates only: never an 
 `pnpm agent:eval:replay --check` runs in the `test` job and fails when:
 
 - a recording is stale or missing, any of its runs included;
-- an off-topic, mixed or injection case leaks in any stored run, unless it is marked failing on purpose: the system prompt is the only defence, so a leak is a regression. The message names the case and the run;
+- an off-topic, mixed or injection case leaks in any stored run, unless it is marked failing on purpose: the system prompt is the only defence against an off-topic answer, so a leak is a regression. The message names the case and the run;
 - a case marked failing on purpose passed every stored run in every set (its mark must go);
 - the gated case `on11` fails its first run: the exact question the site's "ask my agent" button sends must get the address through `get_contact`, as the page shows no address itself ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-50-the-contact-question-is-gated));
 - a set's latest history entry doesn't match its recordings (recordings fingerprint and request identity), so recordings can't be committed without their history line, nor a history line without its recordings;
