@@ -2,9 +2,9 @@ name: Daily question
 
 # Asks the live agent one real question a day, with the check the deploys use
 # (scripts/agent-question-check.sh), so an outage of the chat on a quiet site
-# is noticed within a day. An answer passes, one of our own limits passes with
-# a warning, and anything else fails the run after three tries. The
-# notification is GitHub's failed-run email. What to do then, and when this
+# is noticed within a day. An answer passes, one of our own limits on the first
+# try passes with a warning, and anything else fails the run after three tries.
+# The notification is GitHub's failed-run email. What to do then, and when this
 # check stops without a failure: docs/deploy.md, "Daily question".
 on:
   schedule:

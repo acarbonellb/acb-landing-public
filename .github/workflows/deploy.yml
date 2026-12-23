@@ -264,8 +264,8 @@ jobs:
       # retired model id stops the deploy here. The site's /mcp rewrite still
       # reaches the serving revision, so it's checked after the move. The deep
       # check runs here only: on the live URL a flood could 429 it and roll the
-      # deploy back. So do the question and one anonymous read of Firestore,
-      # with no credentials, that must be refused.
+      # deploy back. The question and one anonymous read of Firestore, which
+      # must be refused, run here only too.
       - name: Smoke check the candidate
         run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL" "$PROJECT"
 

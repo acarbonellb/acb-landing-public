@@ -1,12 +1,15 @@
-// The deploy's question check (scripts/agent-question-check.sh), run against
-// the real app with the fake model, so the script and the chat contract agree.
+// The question check of the deploys and the daily question workflow
+// (scripts/agent-question-check.sh), run against the real app with the fake
+// model, so the script and the chat contract agree.
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, paths, type AppDeps } from "./app";
+import { createMemoryDailyQuota } from "./daily-quota";
 import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { ModelUnavailableError } from "./model";
+import { createMemoryRateLimiter, type RateLimiter } from "./rate-limit";
 import { listen, type RunningServer } from "./server";
 import { createMemorySpendCap } from "./spend-cap";
 import { testAppDeps } from "./test-deps";
@@ -32,7 +35,7 @@ async function check(responses: ScriptedResponse[], deps: Partial<AppDeps> = {})
   const model = createFakeModel(responses);
   server = await listen(createApp(testAppDeps({ modelClient: model, ...deps })), 0, "127.0.0.1");
   const { code, stdout } = await promisify(execFile)("bash", [script, server.url], {
-    env: { ...process.env, SMOKE_RETRY_DELAY: "0" },
+    env: { ...process.env, CHECK_RETRY_DELAY: "0" },
   }).then(
     (done) => ({ code: 0, ...done }),
     (error: { code: number; stdout: string }) => error,
@@ -40,6 +43,9 @@ async function check(responses: ScriptedResponse[], deps: Partial<AppDeps> = {})
   const stats = (await (await fetch(new URL(paths.stats, server.url))).json()) as StatsResponse;
   return { code, output: stdout, calls: model.requests.length, counted: stats.current.chat.requests };
 }
+
+const pricing = { inputUsdPerMTok: 1, outputUsdPerMTok: 5 };
+const refusing: RateLimiter = { hit: async () => ({ allowed: false, retryAfterSeconds: 30 }) };
 
 describe("the question check on the agent", () => {
   it("passes on an answer that used a tool", async () => {
@@ -60,10 +66,28 @@ describe("the question check on the agent", () => {
   });
 
   it.each([
+    ["the per-IP rate limit", { chatRateLimiter: refusing }],
+    ["the global ceiling", { chatGlobalCeiling: refusing }],
+    ["the daily quota", { dailyQuota: createMemoryDailyQuota({ quotaUsd: 0, pricing }) }],
+  ])("passes with a warning when %s refuses the question", async (_, limit) => {
+    const { code, output, calls } = await check([], limit);
+    expect(output).toContain("rate limited");
+    expect({ code, calls }).toEqual({ code: 0, calls: 0 });
+  });
+
+  it("fails when a rate limit refuses the tries after a failed one", async () => {
+    const oneRequest = createMemoryRateLimiter({ limit: 1, windowMs: 60_000 });
+    const { code, output, calls } = await check([{ error: new Error("401 invalid x-api-key") }], {
+      chatRateLimiter: oneRequest,
+    });
+    expect(output).toMatch(/error event \(internal\)[^]*rate limited[^]*::error::/);
+    expect({ code, calls }).toEqual({ code: 1, calls: 1 });
+  });
+
+  it.each([
     ["the daily budget", { capUsd: 1, dailyBudgetUsd: 0 }, "closed for today"],
     ["the spend cap", { capUsd: 0 }, "spend cap reached"],
   ])("passes with a warning once %s closed the chat", async (_, caps, reason) => {
-    const pricing = { inputUsdPerMTok: 1, outputUsdPerMTok: 5 };
     const spendCap = createMemorySpendCap({ ...caps, pricing });
     const { code, output, calls } = await check([], { spendCap });
     expect(output).toContain(reason);
