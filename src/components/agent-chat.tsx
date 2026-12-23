@@ -2,6 +2,7 @@
 
 import {
   type FormEvent,
+  type RefObject,
   type UIEvent,
   useEffect,
   useEffectEvent,
@@ -37,12 +38,14 @@ export function AgentChat({
   const [draft, setDraft] = useState("");
   const { logRef, onScroll, resume } = useFollowEnd(turns);
   const inputRef = useRef<HTMLInputElement>(null);
+  const holdField = useFieldInView(logRef, inputRef, turns);
   const bridge = useRef<ReturnType<typeof connectChat> | null>(null);
   const inputId = useId();
 
   /** Sends a question; the transcript goes back to its end to show it. */
   function send(...args: Parameters<typeof ask>) {
     resume();
+    holdField();
     void ask(...args);
   }
 
@@ -171,4 +174,59 @@ function positionOf(el: HTMLElement, last: Position): Position {
   // Within a pixel: scrollTop can be fractional, the heights are rounded.
   const atEnd = el.scrollHeight - el.clientHeight - top <= 1;
   return { following: atEnd || (last.following && top >= last.top), top };
+}
+
+/** How close to the bottom edge the text field may be pushed: clear of the cookie notice. */
+const fieldMargin = 40;
+
+/**
+ * Keeps the text field in view as `turns` grow above it: the page scrolls by
+ * what they pushed the field past the bottom edge, and never by more, so a
+ * field the visitor scrolled away stays away. Call the returned function
+ * before a question is sent, to measure from where the field is then.
+ */
+function useFieldInView(
+  logRef: RefObject<HTMLElement | null>,
+  inputRef: RefObject<HTMLElement | null>,
+  turns: Turn[],
+) {
+  /** From the transcript's top to the field, before the turns changed. */
+  const distance = useRef(0);
+
+  useLayoutEffect(() => {
+    if (!logRef.current || !inputRef.current) return;
+    const before = distance.current;
+    distance.current = distanceBetween(logRef.current, inputRef.current);
+    const pushed = distance.current - before;
+
+    const field = inputRef.current.getBoundingClientRect();
+    const visible = visibleArea();
+    // Within a pixel: a browser that reveals the field leaves it on the edge.
+    const wasInView =
+      field.top - pushed >= visible.top - 1 && field.bottom - pushed <= visible.bottom + 1;
+    // Rounded up: Safari scrolls by whole pixels, and over many small pieces
+    // the lost fractions would add up and drop the field.
+    const past = Math.ceil(Math.min(pushed, field.bottom + fieldMargin - visible.bottom));
+    // Instant: the page's smooth scrolling would lag behind the answer.
+    if (wasInView && past > 0) window.scrollBy({ top: past, behavior: "instant" });
+  }, [logRef, inputRef, turns]);
+
+  return () => {
+    if (!logRef.current || !inputRef.current) return;
+    distance.current = distanceBetween(logRef.current, inputRef.current);
+  };
+}
+
+const distanceBetween = (above: HTMLElement, below: HTMLElement) =>
+  below.getBoundingClientRect().top - above.getBoundingClientRect().top;
+
+/**
+ * The part of the window the visitor sees, in the coordinates of
+ * `getBoundingClientRect`. By default a phone's keyboard covers the window
+ * without resizing it, and only the visual viewport shrinks.
+ */
+function visibleArea() {
+  const visual = window.visualViewport;
+  const top = visual?.offsetTop ?? 0;
+  return { top, bottom: top + (visual?.height ?? window.innerHeight) };
 }
