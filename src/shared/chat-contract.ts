@@ -90,15 +90,24 @@ export type ChatEvent =
     }
   | { type: "error"; code: ChatErrorCode; message: string };
 
-/** Codes of the JSON errors answered before any streaming. */
-export type HttpErrorCode = "invalid_request" | "rate_limited" | "unavailable";
+/**
+ * Codes of the JSON errors answered before any streaming.
+ * `daily_budget_reached` (`503`) closes the chat for every visitor until the
+ * next UTC midnight, its `resetsAt`.
+ */
+export type HttpErrorCode =
+  | "invalid_request"
+  | "rate_limited"
+  | "unavailable"
+  | "daily_budget_reached";
 
 /**
  * Body of every non-streamed chat error. `rate_limited` adds
  * `retryAfterSeconds` (also sent as the `Retry-After` header), and `resetsAt`
  * (the next UTC midnight) when the key's daily quota refused it; `unavailable`
  * because of the monthly spend cap adds `resetsAt` (ISO time the spend cap
- * renews). `message` is user-facing and safe to show as-is.
+ * renews), and so does `daily_budget_reached` (the next UTC midnight). An
+ * `unavailable` without it says nothing of when the chat is back. `message` is user-facing and safe to show as-is.
  */
 export type HttpErrorBody = {
   error: {

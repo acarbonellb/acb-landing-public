@@ -285,7 +285,8 @@ function clock(iso: string) {
 
 describe("spend alert events", () => {
   // $1 per output token, nothing for input; each answer spends $2 of a $10
-  // spend cap, and reserves its worst case of $2 while it runs.
+  // spend cap (all of which may go in a day), and reserves its worst case of
+  // $2 while it runs.
   const pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 1_000_000 };
   const chatLimits = { maxModelCalls: 1, maxTokens: 2, maxRequestTokens: 2 };
   const answer: ScriptedResponse = { text: "Hi.", usage: { inputTokens: 10, outputTokens: 2 } };
@@ -296,7 +297,7 @@ describe("spend alert events", () => {
       chatRateLimiter: unlimited,
       chatGlobalCeiling: unlimited,
       modelClient: createFakeModel(Array.from({ length: 20 }, () => answer)),
-      spendCap: createStoreSpendCap({ store, capUsd: 10, pricing, now: time.now }),
+      spendCap: createStoreSpendCap({ store, capUsd: 10, dailyBudgetUsd: 10, pricing, now: time.now }),
     });
   }
 

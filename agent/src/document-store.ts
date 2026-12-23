@@ -1,7 +1,8 @@
 // A minimal document store with atomic read-modify-write, the one thing the
-// durable guardrails need: the spend cap, the daily quota and the usage stats
-// (the rate limits are in memory). Production backs it with Firestore
-// (`firestore.ts`); the in-memory version serves local development and tests.
+// durable guardrails need: the spend cap with the daily budget, the
+// daily quota and the usage stats (the rate limits are in memory). Production
+// backs it with Firestore (`firestore.ts`); the in-memory version serves local
+// development and tests.
 import { describeError, logEvent } from "./log";
 
 export type StoreValue = null | boolean | number | string | Date | StoreDocument;

@@ -4,6 +4,7 @@ import { ExternalLink } from "./ui";
 
 const fallbackReason: Record<ChatErrorKind, string> = {
   rate_limited: "The chat's rate limit was reached",
+  closed_today: "The chat is closed for today",
   unavailable: "The model is unavailable",
   error: "The chat couldn't answer",
 };

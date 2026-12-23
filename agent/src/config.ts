@@ -50,7 +50,8 @@ const envSchema = z.object({
   RATE_LIMIT_MCP_GLOBAL_PER_MINUTE: intFromEnv.default(600),
   RATE_LIMIT_STATS_GLOBAL_PER_MINUTE: intFromEnv.default(300),
   // Under the $5/month hard limit set on the Anthropic workspace, so this
-  // cap (and its "used up for this month" message) is what the visitor meets first.
+  // cap (and its "used up for this month" message) is what the visitor meets
+  // first. The daily budget is a tenth of it, not a setting of its own.
   MONTHLY_SPEND_CAP_USD: usdFromEnv.default(4),
   // The `chat_error_rate` alert event (docs/logs-and-alerts.md):
   // fires when more than this share of the last hour's streamed requests
@@ -60,7 +61,8 @@ const envSchema = z.object({
   // Per rate-limit key and UTC day. /stats measured about $0.0004 per answer
   // (W45), so this is ~250 short answers, or a few dozen long conversations,
   // and still fits a maximal request's worst case (~$0.02 on the default
-  // model). Forty keys a day are needed to spend the month's cap.
+  // model). Four keys that use it up reach the daily budget, a tenth of the
+  // spend cap (spend-cap.ts), and close the chat for the day.
   DAILY_SPEND_QUOTA_USD: usdFromEnv.default(0.1),
   // Unset, AGENT_MODEL's list prices (pricing.ts); required for a model
   // missing from that list.

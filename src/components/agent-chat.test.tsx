@@ -247,6 +247,28 @@ describe("AgentChat", () => {
     expect(alert).toHaveTextContent("It's back on December 1, 2026 (UTC).");
   });
 
+  it("says the chat is closed for today, not for the month, once the daily budget is used up", async () => {
+    const user = userEvent.setup();
+    const { fetch } = fakeFetch(
+      chatError({
+        code: "daily_budget_reached",
+        message: "The agent has used up its budget for today.",
+        resetsAt: "2026-11-16T00:00:00.000Z",
+      }),
+    );
+    renderChat(fetch);
+
+    await ask(user, "Hi");
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("The chat is closed for today.");
+    expect(alert).toHaveTextContent("The agent has used up its budget for today.");
+    expect(alert).toHaveTextContent("It's back from 00:00 UTC on November 16, 2026.");
+    expect(alert).not.toHaveTextContent(/unavailable/i);
+    // The MCP tools don't use the model, so they keep working.
+    expect(alert).toHaveTextContent(/MCP server still works/i);
+  });
+
   it("doesn't repeat the notice title when the agent's message starts with it", async () => {
     const user = userEvent.setup();
     const { fetch } = fakeFetch(

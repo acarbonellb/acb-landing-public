@@ -53,6 +53,7 @@ const statusOf: Record<HttpErrorCode, number> = {
   invalid_request: 400,
   rate_limited: 429,
   unavailable: 503,
+  daily_budget_reached: 503,
 };
 
 /**

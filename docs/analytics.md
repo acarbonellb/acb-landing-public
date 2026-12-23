@@ -28,7 +28,7 @@ Besides what the SDK collects on its own, the page reports three events about th
 | Property | Values |
 | --- | --- |
 | `source` | `input` (typed into the chat) or `contact` (the contact section's "ask my agent" button) |
-| `outcome` | The stream's stop reason (`end_turn`, `max_tokens`, `max_iterations`, `refusal`); the error kind (`rate_limited`, `unavailable`, `error`, also when asking threw, the contact fallback included); `contact_fallback` (the contact fallback answered); or `abandoned` (the visitor left, or the chat went away, while it streamed). Every `chat_question_sent` gets exactly one `chat_question_ended` |
+| `outcome` | The stream's stop reason (`end_turn`, `max_tokens`, `max_iterations`, `refusal`); the error kind (`rate_limited`, `closed_today` for the daily budget, `unavailable`, `error`, also when asking threw, the contact fallback included); `contact_fallback` (the contact fallback answered); or `abandoned` (the visitor left, or the chat went away, while it streamed). Every `chat_question_sent` gets exactly one `chat_question_ended` |
 | `ms` | Milliseconds from sending the question to its end, measured in the browser |
 
 No event carries the text of a question or an answer. The chat's transcript and input have the `ph-no-capture` class, so autocapture ignores clicks inside them: a click on the contact address the chat links sends nothing.
@@ -43,7 +43,7 @@ The [usage stats](usage-stats.md) stay the exact figures for the agent. PostHog'
 | --- | --- |
 | Tracker blockers | Their visitors' questions reach the agent but no event reaches PostHog |
 | MCP clients | They call the agent directly; the page never sees them |
-| Different outcome names | `rate_limited` and `unavailable` here are `http_429`, `http_503` or `error:unavailable` there; `abandoned` is `aborted` |
+| Different outcome names | `rate_limited`, `closed_today` and `unavailable` here are `http_429`, `daily_budget_reached`, and `http_503` or `error:unavailable` there; `abandoned` is `aborted` |
 | Requests that never reached the agent | A network failure is `error` here and absent there |
 | Answers by the contact fallback | `contact_fallback` here; there, the chat request that failed, and an MCP request |
 

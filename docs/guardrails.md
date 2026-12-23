@@ -1,6 +1,6 @@
 # Guardrails
 
-What keeps the public [agent](agent.md) from being abused or running up a bill. Rate limits bound each visitor and all of them together, so floods stay cheap; a token budget, a daily quota and a monthly spend cap bound what the model can cost. The table lists each guard; the sections below say how each behaves.
+What keeps the public [agent](agent.md) from being abused or running up a bill. Rate limits bound each visitor and all of them together, so floods stay cheap; a token budget, a daily quota, a daily budget and a monthly spend cap bound what the model can cost. The table lists each guard; the sections below say how each behaves.
 
 | Guard | Routes | Setting (default) | Kept in | When it refuses |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 | [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
 | [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
+| [Daily budget](#daily-budget) | `/chat`, all clients together | A tenth of `MONTHLY_SPEND_CAP_USD` ($0.40 per UTC day) | The store | `503 daily_budget_reached` until midnight UTC |
 | [Monthly spend cap](#monthly-spend-cap) | `/chat` | `MONTHLY_SPEND_CAP_USD` ($4 per UTC month) | The store | `503 unavailable` |
 | [Provider spend limit](#provider-spend-limit) | The model calls | $5 a month, in the Claude Console | The Anthropic workspace | The stream ends with `unavailable` |
 
@@ -27,7 +28,7 @@ A fixed one-minute window per route (`agent/src/rate-limit.ts`), counted separat
 
 A second one-minute window per route counts the requests the per-IP limit lets through (on `/chat`, only the valid ones), under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
 
-`/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
+`/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap with the daily budget. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
 
 ## Rate limits are per instance
 
@@ -57,24 +58,52 @@ The request's actual `usage` is added up in memory while it runs and charged onc
 
 Whether Cloud Run keeps the CPU allocated for that work after the visitor disconnected isn't documented. Its docs say only that with request-based billing "CPU is allocated when instances are processing requests" ([container contract](https://docs.cloud.google.com/run/docs/container-contract)) and that "background activity is anything that happens after your HTTP response has been delivered" ([general tips](https://docs.cloud.google.com/run/docs/tips/general)), not whether a request whose client has left still counts as processing (read on 2026-11-22). So the drain may be throttled or stopped. The safety net for a settle that never reaches the store is the reservation's expiry: an unsettled hold is charged at its worst case ([below](#when-a-reservation-is-released)), so spend is never under-counted.
 
+## Daily budget
+
+All visitors together may spend a tenth of the spend cap per UTC day: $0.40 with the default $4, or some 1,000 short answers at the cost [below](#daily-quota). So a flood closes the chat for a day, and not for the rest of the month. It has no setting of its own, and it keeps the chat closed if a tenth of the cap is less than one request's worst case (about $0.02), so don't set the cap under $0.20.
+
+It is kept in the month's `spend` document, in `days.<YYYY-MM-DD>`, and is reserved and settled in the same update as the spend cap (`agent/src/spend-cap.ts`), so it adds no store operation. A request is charged to the day it started in, even if it ends after midnight, also when that is the first of the next month.
+
+A chat request that doesn't fit is refused with `503 daily_budget_reached` and `resetsAt`, the next midnight UTC. The page says that the chat is closed for today and when it's back. If the spend cap has no room either, the answer is the spend cap's.
+
+The accepted trade: four keys that use up their daily quota close the chat for everybody until midnight UTC. It logs no [alert event](logs-and-alerts.md#alert-events) of its own: the refusals show as `daily_budget_reached` in the usage stats and the `chat_request` lines.
+
+## Reopening the chat by hand
+
+Both limits reopen on their own, so by hand is only for when that can't wait. Look at the [usage stats](usage-stats.md) and the `chat_request` lines first: a flood that is still going closes the chat again.
+
+**Closed for today** (`daily_budget_reached`):
+
+1. In the Firestore console, open `spend/<YYYY-MM>` and set today's entry under `days` (the UTC date) to `0`. The next chat request reads it, with no deploy.
+2. Leave `spentUsd` as it is. The spend cap and the provider's limit still hold the month, so neither needs a change.
+
+**Closed until next month** (`unavailable` with a `resetsAt`):
+
+1. Raise the [provider's limit](#provider-spend-limit) in the Claude Console first, and keep it above the new cap. It also counts what the eval runs spend, which the agent doesn't see.
+2. Raise `MONTHLY_SPEND_CAP_USD` in `.github/workflows/deploy.yml` and merge it to `main`. A value set with `gcloud` lasts until the next deploy. The daily budget rises with the cap.
+3. If the chat then says it is closed for today, do the step above.
+4. For the month's [spend alerts](logs-and-alerts.md#alert-events) to fire again at the new cap, set `threshold_50`, `threshold_80` and `refused` under `alerted` in the same document to `false`.
+
+Don't lower `spentUsd` in place of raising the cap: the provider has counted that spend, and once its own limit is reached the chat fails with no reopening date. If the `provider_limit` alert is what closed the chat, raising the limit in the Claude Console is enough: the agent calls the model on every request, so it answers again by itself.
+
 ## Daily quota
 
 `agent/src/daily-quota.ts`: each rate-limit key may spend `DAILY_SPEND_QUOTA_USD` of estimated model cost per UTC day on `/chat`, so a few sources can't spend the month's cap in minutes. It counts spend, not requests, with the same reservation as the spend cap, taken first, so a long conversation counts for what it may cost. One that doesn't fit is refused like a rate limit: `429 rate_limited` with `Retry-After`, `retryAfterSeconds` and `resetsAt` (midnight UTC); the chat shows when the visitor can ask again.
 
-The default ($0.10) comes from `/stats`: about $0.0004 per answer measured in week 45, so some 250 short answers or a few dozen long ones, far beyond a real visitor, and still above a maximal request's worst case (about $0.02 on Claude Haiku 5.5; a short question reserves about $0.01). Forty keys a day are needed to spend the $4 cap.
+The default ($0.10) comes from `/stats`: about $0.0004 per answer measured in week 45, so some 250 short answers or a few dozen long ones, far beyond a real visitor, and still above a maximal request's worst case (about $0.02 on Claude Haiku 5.5; a short question reserves about $0.01). Four keys that use it up reach the [daily budget](#daily-budget).
 
 ### When a reservation is released
 
 Settling a reservation replaces its hold with what the request actually spent (nothing, for a request that never ran; `agent/src/app.ts`, `agent/src/spend-holds.ts`):
 
 - **The quota refuses** (`429`): nothing was reserved, so nothing is held.
-- **The spend cap refuses** (`503`, `httpErrorMessages.spendCap`): the quota's reservation is settled before the answer.
+- **The spend cap or the daily budget refuses** (`503`, `httpErrorMessages.spendCap` or `.dailyBudget`): the quota's reservation is settled before the answer.
 - **The spend cap's reservation throws** (a store error): the quota's reservation is settled, then the route answers `503 unavailable` ([When the store fails](#when-the-store-fails)), so a store error doesn't hold the visitor's quota.
 - **The quota's reservation throws**: no reservation was taken; the request answers `503 unavailable`. A hold the store wrote before failing (a commit whose reply timed out) is never settled, so it expires like the next bullet's.
 - **The chat runs**: both reservations are settled once the run ends, however it ends (answered, failed, or the visitor left).
 - **Settling fails, or never happens** (the store failed, logged as `store_error`, or the instance died or was throttled mid-request): the hold stays until it expires, 15 minutes after the request arrived (Cloud Run's request timeout is 5), and is then charged at its worst case, not released: what the request spent was only in its instance's memory, so the worst case is the one figure that never under-counts. A settle that still arrives later charges only what it spent beyond that worst case.
 
-An expired hold is charged by the **next reservation on the same document**. The month's spend document and a key's daily document get none once their period is over, so their last expired holds never reach `spentUsd`, and a threshold alert that charge would have crossed never fires. Enforcement is unaffected: until it is charged, an expired hold still counts against the limit, and a new period starts a new document. What is lost is bookkeeping of a closed period: a few worst cases at most (about $0.02 each), in its recorded total and its alerts.
+An expired hold is charged by the **next reservation on the same document**, to the day its request started in. The month's spend document and a key's daily document get none once their period is over, so their last expired holds never reach `spentUsd`, and a threshold alert that charge would have crossed never fires. Enforcement is unaffected: until it is charged, an expired hold still counts against the limit, and a new period starts a new document. What is lost is bookkeeping of a closed period: a few worst cases at most (about $0.02 each), in its recorded total and its alerts.
 
 ## Provider spend limit
 
@@ -92,8 +121,8 @@ Every store change reads the document, then commits it (`agent/src/firestore.ts`
 
 | Request | Writes | Reads | What they are |
 | --- | --- | --- | --- |
-| `/chat` that runs | 4 | 4 | Daily quota and spend cap, each once to reserve and once to settle, whatever the number of model calls; its usage joins the next batch. Checked: `agent/src/spend-writes-http.test.ts` |
-| `/chat` refused by the spend cap (`503`) | 2 | 3 | The daily quota's reserve and settle; the spend cap's refused reservation is a read only |
+| `/chat` that runs | 4 | 4 | Daily quota and spend cap (with the daily budget, in the same document), each once to reserve and once to settle, whatever the number of model calls; its usage joins the next batch. Checked: `agent/src/spend-writes-http.test.ts` |
+| `/chat` refused by the spend cap or the daily budget (`503`) | 2 | 3 | The daily quota's reserve and settle; the refused reservation on the month's document is a read only |
 | `/chat` refused by the daily quota (`429`) | 0 | 1 | The quota's refused reservation |
 | `/chat` refused by a rate limit or ceiling, invalid (`400`, `413`), or with no model (`503`); `/mcp` | 0 | 0 | Counted in the next usage batch, if at all |
 | Usage batch | 1 | 1 | Every chat and MCP request counted since the last batch, written inside the first request that records usage 10 s after the last batch, so at most 8,640 a day ([Usage stats](usage-stats.md#batching)). Once a week per instance it also reads the previous week's document |
@@ -148,12 +177,12 @@ Concurrent chat requests race on the month's `spend` document, and every conflic
 
 ## Shared store
 
-With `AGENT_STORE=firestore` the durable state (spend cap, daily quota, usage stats) lives in Firestore, so it survives cold starts and is shared by every revision. The agent talks to Firestore's REST API with plain `fetch` and the service account's token from the metadata server ([ADR 0003](adr/0003-agent-firestore-over-rest.md)). Creating the database: [Deploy](deploy.md#the-firestore-database); the emulator: [Agent service](agent.md#running-it-locally).
+With `AGENT_STORE=firestore` the durable state (spend cap, daily budget, daily quota, usage stats) lives in Firestore, so it survives cold starts and is shared by every revision. The agent talks to Firestore's REST API with plain `fetch` and the service account's token from the metadata server ([ADR 0003](adr/0003-agent-firestore-over-rest.md)). Creating the database: [Deploy](deploy.md#the-firestore-database); the emulator: [Agent service](agent.md#running-it-locally).
 
 | Document | Holds |
 | --- | --- |
-| `spend/<YYYY-MM>`, one per UTC month | `spentUsd`, the running requests' `holds` (each reservation's worst case and `expireAt`), and `alerted`, the alert events already fired this month ([Logs and alerts](logs-and-alerts.md#alert-events)) |
-| `dailySpend/<YYYY-MM-DD>:<key>` (URL-encoded), one per key and UTC day | The same, plus `expireAt`, the day's end, for the TTL policy |
+| `spend/<YYYY-MM>`, one per UTC month | `spentUsd`, `days` (what each UTC day spent of it, for the daily budget), the running requests' `holds` (each reservation's worst case, `expireAt` and `day`), and `alerted`, the alert events already fired this month ([Logs and alerts](logs-and-alerts.md#alert-events)) |
+| `dailySpend/<YYYY-MM-DD>:<key>` (URL-encoded), one per key and UTC day | `spentUsd`, `holds` and `alerted` as above, plus `expireAt`, the day's end, for the TTL policy |
 | `usage/<YYYY-Www>`, one per ISO week | The week's aggregates ([Usage stats](usage-stats.md#the-weekly-document)) |
 
 Every change is read, then committed with a precondition on the document's `updateTime` (or that it doesn't exist yet); if another request wrote in between, it is re-read and re-applied, so parallel requests can't both fit under the same remaining room.
