@@ -24,7 +24,8 @@ type Manifest = {
   ref: string;
   artifact: string;
   root: string;
-  index: { title: string; libraries: object[]; assetGroups: { Brand: { files: object } }; lastChange: { at: string; via: string } };
+  index: { title: string; libraries: object[]; assetGroups: { Brand: object }; lastChange: { at: string; via: string } };
+  uploads: { path: string; file: string; sha256: string }[];
   files: Entry[];
   publish: { slug: string; mode: string; files: { as: string; path: string }[] };
 };
@@ -79,7 +80,7 @@ const noCard = ["ExternalLink", "Markdown"];
 // Every file of the artifact's `project/` folder, as the artifact listed them
 // on 2026-11-27 (59 files), but the index, design-system.json: the manifest
 // carries it, for the verification hook to merge with the live one. The icon
-// is an asset upload, not a file, so it isn't here.
+// is an asset upload, not a file, so it isn't here either.
 const projectFiles = [
   "project/README.md",
   "project/assets/Brand/README.md",
@@ -178,7 +179,15 @@ describe("the sync command", () => {
       { name: "react", version: react, global: "React", file: "components/lib/react.production.min.js" },
       { name: "react-dom", version: react, global: "ReactDOM", file: "components/lib/react-dom.production.min.js" },
     ]);
-    expect(Object.keys(index.assetGroups.Brand.files)).toEqual(["icon.svg"]);
+  });
+
+  it("carries the site icon as an upload, with the repo's file and no record of its own in the index", () => {
+    expect(first.uploads.map((u) => u.path)).toEqual(["assets/Brand/icon.svg"]);
+    const [icon] = first.uploads;
+    expect(icon.file).toBe(join(first.root, "uploads/assets/Brand/icon.svg"));
+    expect(sha256(icon.file)).toBe(sha256(join(repoRoot, "src/app/icon.svg")));
+    expect(icon.sha256).toBe(sha256(icon.file));
+    expect(first.index.assetGroups.Brand).toMatchObject({ order: ["icon.svg"], files: {} });
   });
 
   it("writes the manifest and the folder to the store it is given, keyed by commit", () => {

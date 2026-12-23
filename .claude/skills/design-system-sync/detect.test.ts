@@ -63,6 +63,7 @@ function populate(clone: string, { pipeline = true, slugged = true, build = stub
     }),
   );
   write(clone, `${skillDir}/scripts/build.mjs`, build);
+  write(clone, `${skillDir}/index.json`, JSON.stringify({ uploads: { "assets/Brand/icon.svg": "src/app/globals.css" } }));
   if (pipeline) {
     write(clone, `${skillDir}/scripts/sync.mjs`, "// the sync command\n");
     write(clone, `${skillDir}/scripts/manifest.mjs`, "// the manifest\n");

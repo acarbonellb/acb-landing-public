@@ -24,6 +24,17 @@ const projectFiles = listed.filter((f) => f.path.startsWith("project/") && f.pat
 const recordedRead = JSON.parse(readFileSync(resolve(__dirname, "scripts/fixtures/artifact-read-index.json"), "utf8"));
 const [, summary, wrapped, warning] = recordedRead.tool_response as { type: string; text: string }[];
 const [, tag, liveIndex] = /^<([\w-]+)>([^]*)<\/\1>$/.exec(wrapped.text)!;
+// The asset store as list_assets answered it: the site icon, whose
+// `source_sha256` is src/app/icon.svg's. The connector rewrites an SVG it
+// stores, so `sha256` and the size are of another text.
+const recordedAssets = JSON.parse(readFileSync(resolve(__dirname, "scripts/fixtures/artifact-list-assets.json"), "utf8"));
+const store = JSON.parse(recordedAssets.tool_response[0].text);
+const icon = "assets/Brand/icon.svg";
+const iconSha = "e458147db3a033f1c54188b73491e2054b87989fac6a87b1aa6b40c9d8ebd7fe";
+const iconRecord = { name: "icon.svg", blob: "3883de9f48fc5c495a7c1677d39ccd75", size: 407, type: "image/svg+xml" };
+/** The repo's index: the live one without the icon's record, which only the asset store gives. */
+const repoIndex = JSON.parse(liveIndex);
+repoIndex.assetGroups.Brand.files = {};
 
 const dirs: string[] = [];
 afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -58,7 +69,7 @@ function repo() {
 const rootOf = (clone: string) => join(clone, "../out");
 
 /** Writes the sync manifest for `commit` listing `files`, where sync.mjs puts it. */
-function manifest(clone: string, commit: string, files = projectFiles, format = 3) {
+function manifest(clone: string, commit: string, files = projectFiles, format = 4, iconSource = iconSha) {
   const root = rootOf(clone);
   const common = git(clone, "rev-parse", "--path-format=absolute", "--git-common-dir");
   const entries = files.map((f) => ({ path: f.path, file: join(root, f.path), contentType: "text/plain", sha256: f.sha256 }));
@@ -73,7 +84,8 @@ function manifest(clone: string, commit: string, files = projectFiles, format = 
       artifact,
       root,
       files: entries,
-      index: JSON.parse(liveIndex),
+      index: repoIndex,
+      uploads: [{ path: icon, file: join(root, "uploads", icon), sha256: iconSource }],
       publish: { slug, mode: "patch", files: entries.map((e) => ({ as: e.path, path: e.file })) },
     }),
   );
@@ -98,6 +110,13 @@ const reading = (cwd: string, text = liveIndex, args: Record<string, unknown> = 
   tool_response: [notice, summary, { type: "text", text: `<${tag}>${text}</${tag}>` }, warning],
 });
 
+/** The hook's input after list_assets answered `changes` over the recorded store. */
+const listingAssets = (cwd: string, changes: Record<string, unknown> = {}) => ({
+  ...recordedAssets,
+  cwd,
+  tool_response: [{ type: "text", text: JSON.stringify({ ...store, ...changes }) }],
+});
+
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 /** The recorded listing with an index holding `text`. */
 const withIndex = (text: string) => listed.map((f) => (f.path === index ? { ...f, sha256: sha256(text) } : f));
@@ -111,10 +130,11 @@ const remoteTag = (origin: string) => git(origin, "rev-parse", "refs/tags/ds-syn
 const context = (out: { hookSpecificOutput?: { additionalContext?: string } }) => out.hookSpecificOutput?.additionalContext ?? "";
 
 describe("the verification hook", () => {
-  /** Writes the manifest and has the hook see the live index, as listed. */
+  /** Writes the manifest and has the hook see the live index, as listed, and the asset store. */
   const readied = (clone: string, commit: string, files = projectFiles) => {
     manifest(clone, commit, files);
     run(reading(clone));
+    run(listingAssets(clone));
   };
 
   it("moves ds-synced to the manifest's commit and pushes it when the listing matches", () => {
@@ -200,7 +220,7 @@ describe("the verification hook", () => {
 
   it("asks for a new sync when an older sync command wrote the manifest", () => {
     const { origin, clone, old, commit } = repo();
-    manifest(clone, commit, projectFiles, 2);
+    manifest(clone, commit, projectFiles, 3);
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
@@ -219,7 +239,7 @@ describe("the verification hook", () => {
     expect(out).not.toHaveProperty("decision");
   });
 
-  it("runs after a file listing and a file read from any server name, with a timeout, from the project settings", () => {
+  it("runs after a file listing, a file read and an asset listing from any server name, with a timeout, from the project settings", () => {
     const settings = JSON.parse(readFileSync(resolve(__dirname, "../../settings.json"), "utf8"));
     type Entry = { matcher: string; hooks: { command: string; timeout: number }[] };
     const ours = (settings.hooks.PostToolUse as Entry[]).filter((e) =>
@@ -233,11 +253,12 @@ describe("the verification hook", () => {
     for (const name of [
       recorded.tool_name,
       recordedRead.tool_name,
+      recordedAssets.tool_name,
       "mcp__artifacts__list_files",
       "mcp__plugin_some-plugin_artifacts__list_files",
     ])
       expect(matcher.test(name), name).toBe(true);
-    for (const name of ["mcp__claude-artifacts__publish_files", "mcp__drive__read_file_content", "Read", "Bash"])
+    for (const name of ["mcp__claude-artifacts__publish_files", "mcp__claude-artifacts__upload_asset", "mcp__drive__read_file_content", "Read", "Bash"])
       expect(matcher.test(name), name).toBe(false);
     expect(ours[0].hooks[0].timeout).toBeGreaterThan(0);
     expect(ours[0].hooks[0].timeout).toBeLessThanOrEqual(60);
@@ -320,6 +341,7 @@ describe("the index's page-owned keys", () => {
   it("are published as the live version has them, with the rest from the repo, and then verified", () => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     run(reading(clone, edited));
     const { out } = run(input(clone, withIndex(edited)));
     expect(remoteTag(origin)).toBe(old);
@@ -333,6 +355,7 @@ describe("the index's page-owned keys", () => {
   it("stop the publish until the live index is read", () => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     const { status, out } = run(input(clone, withIndex(edited).filter((f) => f.path !== "project/tokens.json")));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
@@ -345,6 +368,7 @@ describe("the index's page-owned keys", () => {
   it("stop the publish again when the page changed them after the read or after the publish", () => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     run(reading(clone));
     const afterRead = run(input(clone, withIndex(edited))).out;
     expect(context(afterRead)).toContain("read_file");
@@ -369,6 +393,7 @@ describe("the index's page-owned keys", () => {
   ])("stay unread after a read of %s", (_, read) => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     expect(run(read(clone)).stdout).toBe("");
     expect(context(run(input(clone)).out)).toContain("read_file");
     expect(remoteTag(origin)).toBe(old);
@@ -377,6 +402,7 @@ describe("the index's page-owned keys", () => {
   it("report a read whose answer has an unknown shape", () => {
     const { clone, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     const { status, out } = run({ ...reading(clone), tool_response: [notice, summary] });
     expect(status).toBe(0);
     expect(out.systemMessage).toMatch(/verification failed.*unknown shape/i);
@@ -390,6 +416,7 @@ describe("the index's page-owned keys", () => {
   it.each([["text that isn't JSON", "{"], ["a list", "[]"]])("stop the publish when the live index is %s", (_, text) => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     run(reading(clone, text));
     const { out } = run(input(clone, withIndex(text)));
     expect(remoteTag(origin)).toBe(old);
@@ -400,8 +427,134 @@ describe("the index's page-owned keys", () => {
   it("are the repo's empty ones when the artifact has no index", () => {
     const { clone, commit } = repo();
     manifest(clone, commit);
+    run(listingAssets(clone));
     const { out } = run(input(clone, listed.filter((f) => f.path !== index)));
     expect(publishCall(context(out)).files).toEqual([{ as: index, path: join(rootOf(clone), index) }]);
     expect(JSON.parse(published(clone))).toMatchObject({ sections: {}, blobs: {}, docs: { sections: [] } });
+  });
+});
+
+// The site icon is an asset the index names by its id in the artifact's asset
+// store. A changed one is uploaded by the agent, and the hook takes its record
+// from the store's own listing.
+describe("an upload the index names", () => {
+  const newSource = "a".repeat(64);
+  const uploaded = {
+    ...store.assets[0],
+    opaque_id: "11111111111111111111111111111111",
+    size_bytes: 512,
+    source_sha256: newSource,
+  };
+  const call = (text: string) => JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  const published = (clone: string) => readFileSync(join(rootOf(clone), index), "utf8");
+  const publishedIcon = (clone: string) => JSON.parse(published(clone)).assetGroups.Brand.files["icon.svg"];
+  /** A sync whose icon changed, with the live index read. */
+  const changedIcon = () => {
+    const r = repo();
+    manifest(r.clone, r.commit, projectFiles, 4, newSource);
+    run(reading(r.clone));
+    return r;
+  };
+
+  it("is uploaded, recorded from the asset listing, published in the index and verified", () => {
+    const { origin, clone, old, commit } = changedIcon();
+    const asked = context(run(input(clone)).out);
+    expect(asked).toContain(`list_assets with slug ${slug}`);
+    expect(asked).not.toContain("base_version");
+
+    const upload = context(run(listingAssets(clone)).out);
+    expect(upload).toContain("upload_asset");
+    expect(call(upload)).toEqual({ slug, files: [{ name: "icon.svg", path: join(rootOf(clone), "uploads", icon) }] });
+
+    expect(run(listingAssets(clone, { assets: [...store.assets, uploaded] })).stdout).toBe("");
+    expect(call(context(run(input(clone)).out)).files).toEqual([{ as: index, path: join(rootOf(clone), index) }]);
+    expect(publishedIcon(clone)).toEqual({ name: "icon.svg", blob: uploaded.opaque_id, size: 512, type: "image/svg+xml" });
+    expect(remoteTag(origin)).toBe(old);
+
+    run(input(clone, withIndex(published(clone))));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  it("stops the sync at every listing while it is skipped", () => {
+    const { origin, clone, old } = changedIcon();
+    run(listingAssets(clone));
+    for (let i = 0; i < 2; i++) {
+      const { out } = run(input(clone));
+      expect(out.systemMessage).toMatch(/not verified/i);
+      expect(context(out)).toContain("list_assets");
+      expect(context(out)).not.toContain("base_version");
+    }
+    expect(remoteTag(origin)).toBe(old);
+  });
+
+  it("is not asked for again when an earlier sync uploaded it and stopped there", () => {
+    const { clone } = changedIcon();
+    expect(run(listingAssets(clone, { assets: [uploaded, ...store.assets] })).stdout).toBe("");
+    run(input(clone));
+    expect(publishedIcon(clone).blob).toBe(uploaded.opaque_id);
+  });
+
+  it("keeps the asset the live index names when it was uploaded twice", () => {
+    const { origin, clone, commit } = repo();
+    manifest(clone, commit);
+    run(reading(clone));
+    run(listingAssets(clone, { assets: [{ ...uploaded, source_sha256: iconSha }, ...store.assets] }));
+    run(input(clone));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  it("is recorded again when the live index names another asset", () => {
+    const { origin, clone, old, commit } = repo();
+    const wrong = liveIndex.replace(iconRecord.blob, "22222222222222222222222222222222");
+    manifest(clone, commit);
+    run(reading(clone, wrong));
+    run(listingAssets(clone));
+    run(input(clone, withIndex(wrong)));
+    expect(remoteTag(origin)).toBe(old);
+    expect(publishedIcon(clone)).toEqual(iconRecord);
+  });
+
+  it("is not asked for from a listing that has more pages", () => {
+    const { clone } = changedIcon();
+    const text = context(run(listingAssets(clone, { next: "cursor" })).out);
+    expect(text).toContain("limit 5000");
+    expect(text).not.toContain("upload_asset");
+  });
+
+  it("asks for the live index and the asset listing together at the first listing", () => {
+    const { clone, commit } = repo();
+    manifest(clone, commit);
+    const text = context(run(input(clone)).out);
+    expect(text).toContain("read_file");
+    expect(text).toContain("list_assets");
+  });
+
+  it("reads the asset listing given as one text", () => {
+    const { origin, clone, commit } = repo();
+    manifest(clone, commit);
+    run(reading(clone));
+    run({ ...listingAssets(clone), tool_response: JSON.stringify(store) });
+    run(input(clone));
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  it.each([
+    ["no list of assets", { assets: undefined }],
+    ["no source digests", { source_digests: false }],
+    ["an asset with no id", { assets: [{ ...store.assets[0], opaque_id: undefined }] }],
+    ["an asset with no size", { assets: [{ ...store.assets[0], size_bytes: undefined }] }],
+  ])("is not asked for, and a failure is reported, after an asset listing with %s", (_, changes) => {
+    const { clone } = changedIcon();
+    const { status, out } = run(listingAssets(clone, changes));
+    expect(status).toBe(0);
+    expect(out.systemMessage).toMatch(/verification failed.*unknown shape/i);
+    expect(context(out)).not.toContain("upload_asset");
+  });
+
+  it("does nothing after another artifact's asset listing or outside a sync", () => {
+    const { clone } = changedIcon();
+    const other = { slug: "00000000-0000-0000-0000-000000000000" };
+    expect(run({ ...listingAssets(clone), tool_input: other }).stdout).toBe("");
+    expect(run(listingAssets(repo().clone)).stdout).toBe("");
   });
 });

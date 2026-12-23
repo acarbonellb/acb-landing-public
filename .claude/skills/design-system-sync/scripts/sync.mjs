@@ -15,10 +15,11 @@
 // (`git rev-parse --git-common-dir`, shared by every worktree):
 //   design-system-sync/<commit>.json      the sync manifest (manifest.mjs)
 //   design-system-sync/<commit>/project/  the folder it lists, unless --out
+//   design-system-sync/<commit>/uploads/  the assets to upload when they change
 // The index, project/design-system.json, goes into the manifest and not into
 // the folder: the verification hook writes it there once merged with the live
 // one, whose copy (live.mjs) a new run drops.
-// --out <dir> writes the folder to <dir>/project instead (a session's
+// --out <dir> writes both folders to <dir> instead (a session's
 // scratchpad, which the connector can publish from); the manifest stays
 // where it is. DS_SYNC_STORE moves the whole store (manifest.mjs), as the
 // tests do. The last line of stdout is `manifest: <path>`.
@@ -27,9 +28,10 @@
 //
 // Every step has a timeout (DS_SYNC_<STEP>_TIMEOUT_MS overrides one, in ms).
 // A failure exits 1 with the reason on stderr.
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { hashes } from "./components.mjs";
 import { MAIN, run, shortSha, SKILL, timedOut } from "./git.mjs";
 import { INDEX, LIVE } from "./live.mjs";
@@ -167,6 +169,15 @@ try {
     cpSync(staging, project, { recursive: true });
   }
 
+  const { uploads: sources } = JSON.parse(readFileSync(join(skill, "index.json"), "utf8"));
+  rmSync(join(root, "uploads"), { recursive: true, force: true });
+  const uploads = Object.entries(sources).map(([path, source]) => {
+    const file = join(root, "uploads", path);
+    mkdirSync(dirname(file), { recursive: true });
+    cpSync(join(worktree, source), file);
+    return { path, file, sha256: createHash("sha256").update(readFileSync(file)).digest("hex") };
+  });
+
   const short = shortSha(commit);
   const files = Object.entries(hashes(project))
     .map(([path, sha256]) => ({
@@ -183,6 +194,7 @@ try {
     artifact,
     root,
     index,
+    uploads,
     files,
     publish: { slug, mode: "patch", files: files.map((f) => ({ as: f.path, path: f.file })) },
   };

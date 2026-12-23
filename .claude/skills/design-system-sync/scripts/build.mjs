@@ -19,7 +19,6 @@
 // rewrites the bundle list instead. Ends by listing every file the build
 // added or changed against what the folder held before.
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { cpSync, readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
@@ -276,18 +275,9 @@ cpSync(join(repo, "assets/OFL-VT323.txt"), join(out, "assets/Licenses/OFL-VT323.
 
 // 8. The index, design-system.json, from the skill's index.json: the
 // libraries at the React the scripts were built from and `lastChange` from
-// the commit, so it too depends only on the commit. An asset is an upload the
-// index names by its blob id, so a changed asset file fails here: upload it
-// and record its new blob, size and sha256 in index.json.
+// the commit, so it too depends only on the commit. The record of an upload
+// (index.json `uploads`) is not in it: the merge takes it from the artifact.
 const indexSource = JSON.parse(readFileSync(join(skill, "index.json"), "utf8"));
-for (const [path, { source, sha256 }] of Object.entries(indexSource.uploads)) {
-  const actual = createHash("sha256").update(readFileSync(join(repo, source))).digest("hex");
-  if (actual !== sha256) {
-    throw new Error(
-      `${source} changed: upload it to the artifact as ${path} and record its blob, size and sha256 in index.json`,
-    );
-  }
-}
 const short = git("rev-parse", "--short=7", "HEAD");
 const index = {
   ...indexSource.index,
