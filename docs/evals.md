@@ -155,7 +155,7 @@ It then compares with the set's latest live run in the history (`live` or `rerun
 
 When it raises, it opens one issue titled "Weekly live eval check: anthropic / claude-haiku-5-5", or comments on that issue if it is already open; close it once handled. A set with no live run recorded raises on leaks only. A case whose chat ended in an error (the API down, an invalid key) is left out of the pass rate and fails the run, so GitHub's failed-run notice reports it instead of an issue.
 
-The log and the issue carry case names, scorer reasons and rates only: never an answer, and anything URL-, address- or IP-shaped in a reason is masked. The key comes from a GitHub environment only `main` can read: [Deploy](deploy.md#the-weekly-live-eval-check).
+The log and the issue carry case names, scorer reasons and rates only: never an answer, and anything URL-, address- or IP-shaped in a reason is masked. The key comes from a GitHub environment only `main` can read, and only the workflow's last step, which runs the evals, sees it: [Deploy](deploy.md#the-weekly-live-eval-check).
 
 **Cost per run**: about **$0.033**, 81 cases at the latest Haiku entry's mean of $0.000402 per case (list prices, one run), so about $0.14 a month. The agent's spend cap ($4) doesn't see these calls, as they don't go through the agent service; they count against the Anthropic workspace's $5 limit, inside the $1 between the two ([Guardrails](guardrails.md#provider-spend-limit)).
 
