@@ -25,7 +25,7 @@ type Manifest = {
   artifact: string;
   root: string;
   files: Entry[];
-  publish: { url: string; root: string; file_path: string; files: Record<string, { from: string; contentType: string }> };
+  publish: { slug: string; mode: string; files: { as: string; path: string }[] };
 };
 
 const store = join(mkdtempSync(join(tmpdir(), "ds-store-")), "design-system-sync");
@@ -75,8 +75,8 @@ const components = [
 ];
 const noCard = ["ExternalLink", "Markdown"];
 
-// Every file of the artifact's `project/` folder, as a `list` with
-// `scope: "files"` showed it on 2026-11-27 (59 files). The icon is an asset
+// Every file of the artifact's `project/` folder, as the artifact listed them
+// on 2026-11-27 (59 files). The icon is an asset
 // upload, not a file, so it isn't here.
 const projectFiles = [
   "project/README.md",
@@ -129,16 +129,12 @@ describe("the sync command", () => {
     expect(firstHashes).toEqual(Object.fromEntries(second.files.map((e) => [e.path, e.sha256])));
   });
 
-  it("carries the publish call: the artifact URL, the index as the page and every file with its type", () => {
+  it("carries the publish call: the artifact's slug and every file with its path on disk", () => {
     const sources = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
     expect(first.artifact).toBe(sources.artifact);
-    expect(first.publish.url).toBe(sources.artifact);
-    expect(first.publish.file_path).toBe(join(first.publish.root, "project/design-system.json"));
-    expect(Object.keys(first.publish.files).sort()).toEqual([...projectFiles].sort());
-    expect(first.publish.files["project/components/index.d.ts"]).toEqual({
-      from: "project/components/index.d.ts",
-      contentType: "text/plain",
-    });
+    expect(first.publish).toMatchObject({ slug: "45ed0f31-3d7e-4dd6-8fc0-3be894dbd09f", mode: "patch" });
+    expect(first.publish.files.map((f) => f.as).sort()).toEqual([...projectFiles].sort());
+    for (const f of first.publish.files) expect(f.path).toBe(join(first.root, f.as));
   });
 
   it("copies the font and its licence from the repo", () => {

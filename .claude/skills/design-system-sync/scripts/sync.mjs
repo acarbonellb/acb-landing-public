@@ -16,7 +16,7 @@
 //   design-system-sync/<commit>.json      the sync manifest (manifest.mjs)
 //   design-system-sync/<commit>/project/  the folder it lists, unless --out
 // --out <dir> writes the folder to <dir>/project instead (a session's
-// scratchpad, which the Artifact tool can publish from); the manifest stays
+// scratchpad, which the connector can publish from); the manifest stays
 // where it is. DS_SYNC_STORE moves the whole store (manifest.mjs), as the
 // tests do. The last line of stdout is `manifest: <path>`.
 //
@@ -29,7 +29,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { hashes } from "./components.mjs";
 import { MAIN, run, shortSha, SKILL, timedOut } from "./git.mjs";
-import { contentType, manifestPath, manifestStore } from "./manifest.mjs";
+import { contentType, FORMAT, manifestPath, manifestStore } from "./manifest.mjs";
 
 const started = Date.now();
 const args = process.argv.slice(2);
@@ -144,7 +144,8 @@ try {
   const skill = join(worktree, SKILL);
   const built = step("build.mjs", timeouts.build, "node", [join(skill, "scripts/build.mjs"), staging], worktree);
   if (built) console.log(built);
-  const { artifact } = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
+  const { artifact, slug } = JSON.parse(readFileSync(join(skill, "sources.json"), "utf8"));
+  if (!slug) throw new Error(`sources.json at ${ref} (${shortSha(commit)}) gives no slug to publish to`);
 
   const project = join(root, "project");
   rmSync(project, { recursive: true, force: true });
@@ -165,19 +166,13 @@ try {
     }))
     .sort((a, b) => (a.path < b.path ? -1 : 1));
   const manifest = {
-    format: 1,
+    format: FORMAT,
     commit,
     ref: `main@${short}`,
     artifact,
     root,
     files,
-    // The Artifact call that publishes it, as is.
-    publish: {
-      url: artifact,
-      root,
-      file_path: join(project, "design-system.json"),
-      files: Object.fromEntries(files.map((f) => [f.path, { from: f.path, contentType: f.contentType }])),
-    },
+    publish: { slug, mode: "patch", files: files.map((f) => ({ as: f.path, path: f.file })) },
   };
   mkdirSync(store, { recursive: true });
   const partial = `${manifestFile}.${process.pid}`;
