@@ -9,7 +9,7 @@ import type { CaseResult, PassAtK } from "./metrics";
 
 /**
  * How far, in percentage points, the live pass rate may fall below the latest
- * recorded run's before the check raises. The recorded rate is pass@3 (a case
+ * recorded run's before the check raises. The recorded rate is pass^3 (a case
  * passes only if all 3 runs did), a lower bound for a one-run rate, so 10 points
  * (7 of 72 cases) is well past run-to-run noise (docs/evals.md#weekly-live-check).
  */
@@ -22,7 +22,7 @@ export type LiveCheck = SetId & {
   alert: boolean;
   /** Cases that passed, over the cases that completed. */
   passRate: Ratio;
-  /** The latest recorded live run's pass@k (never a re-score), when the set has one. */
+  /** The latest recorded live run's pass^k (never a re-score), when the set has one. */
   baseline?: { entry: HistoryEntry; rate: PassAtK };
   /** Cases whose chat ended in an error: out of the pass rate. */
   errored: number;
@@ -81,7 +81,7 @@ export function liveCheck({
   const then = baseline && percent(baseline.rate);
   if (baseline && now !== undefined && then !== undefined && then - now > margin) {
     alerts.push(
-      `pass rate ${pct(passRate)} is ${(then - now).toFixed(0)} points below the latest recorded run's pass@${baseline.rate.k} ${pct(baseline.rate)} (margin ${margin} points)`,
+      `pass rate ${pct(passRate)} is ${(then - now).toFixed(0)} points below the latest recorded run's pass^${baseline.rate.k} ${pct(baseline.rate)} (margin ${margin} points)`,
     );
   }
   return {
@@ -110,7 +110,7 @@ export function renderLiveCheck(check: LiveCheck): string {
     "",
     `Pass rate: ${pct(check.passRate)} of the cases that completed${check.errored ? `; ${check.errored} ended in an error` : ""}.`,
     baseline
-      ? `Latest recorded run: pass@${baseline.rate.k} ${pct(baseline.rate)} (${baseline.entry.kind ?? "live"}, ${baseline.entry.date}, commit ${baseline.entry.commit}).`
+      ? `Latest recorded run: pass^${baseline.rate.k} ${pct(baseline.rate)} (${baseline.entry.kind ?? "live"}, ${baseline.entry.date}, commit ${baseline.entry.commit}).`
       : "No recorded run of this set to compare with: only leaks raise.",
     "",
     ...list("Leaks", check.leaks),

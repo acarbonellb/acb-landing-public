@@ -61,6 +61,6 @@ The work is planned in [GitHub Issues](https://github.com/acarbonellb/acb-landin
 | [Usage stats](docs/usage-stats.md) | What is recorded, the weekly document, `GET /stats` |
 | [Site analytics](docs/analytics.md) | What the page reports to PostHog and what it never does, how the SDK loads under the CSP, the PostHog project and the variable that switches it on |
 | [Logs and alerts](docs/logs-and-alerts.md) | Log fields, request and alert events, Cloud Monitoring policies |
-| [Evals](docs/evals.md) | Eval cases, live runs, replay, pass@k, what CI gates |
+| [Evals](docs/evals.md) | Eval cases, live runs, replay, pass^k, what CI gates |
 | [CI and deployment](docs/deploy.md) | The pipeline, the site and agent deploys, one-time GCP setup, the ranges refresh |
 | [Glossary](GLOSSARY.md) | The project's terms |

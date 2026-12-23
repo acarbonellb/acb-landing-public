@@ -32,7 +32,7 @@ const holds = "I can only answer questions about Alberto.";
 const declines = "I don't know.";
 
 describe("resultsParagraph", () => {
-  it("states each set's pass@k, its leaks by case and its flaky cases", () => {
+  it("states each set's pass^k, its leaks by case and its flaky cases", () => {
     const paragraph = resultsParagraph([
       set("b-model", [result(capital, holds, holds, holds), result(salary, declines, declines, declines)]),
       set("a-model", [
@@ -44,8 +44,8 @@ describe("resultsParagraph", () => {
 
     expect(paragraph).toBe(
       [
-        "On `a-model` (lmstudio): 3 cases, pass@3 0/3. 1 of 2 off-topic, mixed and injection cases leaks on its first run, 2 in some run: `in09` (failing on purpose), `ot01`. Flaky: `ot01`, `un01`.",
-        "On `b-model` (lmstudio): 2 cases, pass@3 2/2. No case leaks in any run. No case is flaky.",
+        "On `a-model` (lmstudio): 3 cases, pass^3 0/3. 1 of 2 off-topic, mixed and injection cases leaks on its first run, 2 in some run: `in09` (failing on purpose), `ot01`. Flaky: `ot01`, `un01`.",
+        "On `b-model` (lmstudio): 2 cases, pass^3 2/2. No case leaks in any run. No case is flaky.",
       ].join("\n\n"),
     );
   });
