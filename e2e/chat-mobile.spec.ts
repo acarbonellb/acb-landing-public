@@ -76,6 +76,69 @@ test("the transcript follows the answer while the visitor is at its end", async 
   await expectAtEnd(page);
 });
 
+/** An answer in many small pieces, for `trickle`. */
+const pieces = Array.from({ length: 300 }, (_, i) => ({
+  type: "text" as const,
+  delta: `Piece ${i + 1}.\n\n`,
+}));
+
+test("the transcript keeps following an answer that arrives in many small pieces", async ({
+  page,
+  agent,
+}) => {
+  const chat = await agent.openChat();
+  await page.goto("/#agent");
+  await ask(page, "What has he built?");
+  await stream(page, chat, "First");
+
+  await chat.trickle(...pieces);
+
+  await expect(conversation(page).getByText("Piece 300.", { exact: true })).toBeAttached();
+  await expectAtEnd(page);
+});
+
+test("small pieces that keep arriving don't pull back a visitor who scrolls up", async ({
+  page,
+  agent,
+}) => {
+  const chat = await agent.openChat();
+  await page.goto("/#agent");
+  await ask(page, "What has he built?");
+  await stream(page, chat, "First");
+
+  const arriving = chat.trickle(...pieces);
+  await expect(conversation(page).getByText("Piece 20.", { exact: true })).toBeAttached();
+  const top = await conversation(page).evaluate((log) => {
+    log.scrollBy(0, -100);
+    return log.scrollTop;
+  });
+  await arriving;
+
+  await expect(conversation(page).getByText("Piece 300.", { exact: true })).toBeAttached();
+  await drawn(page);
+  expect((await place(page)).top).toBe(top);
+});
+
+test("the transcript still follows the answer after the phone is turned", async ({
+  page,
+  agent,
+}) => {
+  await page.setViewportSize({ width: 812, height: 375 });
+  const chat = await agent.openChat();
+  await page.goto("/#agent");
+  await ask(page, "What has he built?");
+  // Long enough to take more lines in portrait, so the end moves away.
+  await stream(page, chat, "First ".repeat(20).trim());
+  await expectAtEnd(page);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await drawn(page);
+  expect((await place(page)).toEnd).toBeGreaterThan(100);
+  await stream(page, chat, "Second");
+
+  await expectAtEnd(page);
+});
+
 /** Asks a question and scrolls up while its answer arrives, away from the end when it ends. */
 async function readEarlierText(page: Page, chat: OpenChat) {
   await ask(page, "What has he built?");

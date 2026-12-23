@@ -36,6 +36,8 @@ export type Stubbed = {
 export type OpenChat = {
   /** Adds events to the answer of the latest question; `done()` ends it. */
   push: (...events: ChatEvent[]) => Promise<void>;
+  /** Adds events one by one from inside the page, a few milliseconds apart, as a network does. */
+  trickle: (...events: ChatEvent[]) => Promise<void>;
 };
 
 type StubbedEndpoints = {
@@ -75,6 +77,18 @@ async function openChat(page: Page): Promise<OpenChat> {
       page.evaluate(
         (frames) => (window as OpenChatWindow).__answer!.enqueue(new TextEncoder().encode(frames)),
         sse(...events),
+      ),
+    trickle: (...events) =>
+      page.evaluate(
+        async (frames) => {
+          const answer = (window as OpenChatWindow).__answer!;
+          for (const [i, frame] of frames.entries()) {
+            answer.enqueue(new TextEncoder().encode(frame));
+            // 0 to 6 ms: several land in one frame, at changing points of it.
+            await new Promise((resolve) => setTimeout(resolve, i % 7));
+          }
+        },
+        events.map((event) => sse(event)),
       ),
   };
 }
