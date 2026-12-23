@@ -1,8 +1,18 @@
 "use client";
 
-import { type FormEvent, useEffect, useEffectEvent, useId, useRef, useState } from "react";
+import {
+  type FormEvent,
+  type UIEvent,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { chatRequestLimits } from "@/shared/chat-contract";
 import { posthogKey } from "@/lib/analytics";
+import type { Turn } from "@/lib/chat-session";
 import { analyticsPrivacyNote, chatPrivacyNote } from "@/shared/site-copy";
 import { type BridgeAsk, connectChat } from "./chat-bridge";
 import { ChatNotice } from "./chat-notice";
@@ -25,22 +35,23 @@ export function AgentChat({
   const analytics = Boolean(posthogKey());
   const { turns, notice, busy, ask } = useAgentChat({ chatUrl, fetch });
   const [draft, setDraft] = useState("");
-  const logRef = useRef<HTMLDivElement>(null);
+  const { logRef, onScroll, resume } = useFollowEnd(turns);
   const inputRef = useRef<HTMLInputElement>(null);
   const bridge = useRef<ReturnType<typeof connectChat> | null>(null);
   const inputId = useId();
 
-  useEffect(() => {
-    const el = logRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [turns]);
+  /** Sends a question; the transcript goes back to its end to show it. */
+  function send(...args: Parameters<typeof ask>) {
+    resume();
+    void ask(...args);
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const question = draft.trim();
     if (!question || busy) return;
     setDraft("");
-    void ask(question);
+    send(question);
   }
 
   // A question from outside the chat ("ask my agent" in the contact section):
@@ -50,7 +61,7 @@ export function AgentChat({
     if (busy) return;
     logRef.current?.closest("section")?.scrollIntoView?.({ block: "start" });
     inputRef.current?.focus({ preventScroll: true });
-    void ask(question, { ...options, source: "contact" });
+    send(question, { ...options, source: "contact" });
   });
 
   useEffect(() => {
@@ -68,7 +79,7 @@ export function AgentChat({
 
   return (
     <div className="space-y-6">
-      <ChatTranscript ref={logRef} turns={turns} busy={busy} />
+      <ChatTranscript ref={logRef} turns={turns} busy={busy} onScroll={onScroll} />
 
       {notice && <ChatNotice notice={notice} mcpUrl={mcpUrl} />}
 
@@ -117,4 +128,47 @@ export function AgentChat({
       <McpConnect mcpUrl={mcpUrl} />
     </div>
   );
+}
+
+/**
+ * Keeps the transcript at its end as `turns` grow, until the visitor scrolls
+ * up; back at the end, or after `resume`, it follows again.
+ */
+function useFollowEnd(turns: Turn[]) {
+  const logRef = useRef<HTMLDivElement>(null);
+  const position = useRef<Position>({ following: true, top: 0 });
+
+  // In the commit that adds the text, so it is never painted out of place.
+  useLayoutEffect(() => {
+    const el = logRef.current;
+    if (!el) return;
+    // The visitor may have scrolled since the last scroll event.
+    const { following } = positionOf(el, position.current);
+    if (following) el.scrollTop = el.scrollHeight;
+    position.current = { following, top: el.scrollTop };
+  }, [turns]);
+
+  return {
+    logRef,
+    onScroll: (e: UIEvent<HTMLDivElement>) => {
+      position.current = positionOf(e.currentTarget, position.current);
+    },
+    resume: () => {
+      position.current = { following: true, top: 0 };
+    },
+  };
+}
+
+/** Where the transcript is scrolled to, and whether it follows its end. */
+type Position = { following: boolean; top: number };
+
+/**
+ * Being away from the end is not enough to stop following: new text, or a
+ * turned phone, moves the end away too. Only a visitor moves the position up.
+ */
+function positionOf(el: HTMLElement, last: Position): Position {
+  const top = el.scrollTop;
+  // Within a pixel: scrollTop can be fractional, the heights are rounded.
+  const atEnd = el.scrollHeight - el.clientHeight - top <= 1;
+  return { following: atEnd || (last.following && top >= last.top), top };
 }
