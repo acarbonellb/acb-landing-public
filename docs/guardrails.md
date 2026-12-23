@@ -25,7 +25,7 @@ A fixed one-minute window per route (`agent/src/rate-limit.ts`), counted separat
 
 ## Global ceilings
 
-A second one-minute window per route counts every request the per-IP limit lets through, under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
+A second one-minute window per route counts the requests the per-IP limit lets through (on `/chat`, only the valid ones), under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
 
 `/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
 
