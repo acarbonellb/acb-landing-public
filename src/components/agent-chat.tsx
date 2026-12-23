@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useEffectEvent, useId, useRef, useState } from "react";
+import { type FormEvent, type UIEvent, useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { chatRequestLimits } from "@/shared/chat-contract";
 import { posthogKey } from "@/lib/analytics";
 import { analyticsPrivacyNote, chatPrivacyNote } from "@/shared/site-copy";
@@ -30,17 +30,33 @@ export function AgentChat({
   const bridge = useRef<ReturnType<typeof connectChat> | null>(null);
   const inputId = useId();
 
+  // Whether the visitor is at the transcript's end. Kept from the last scroll:
+  // once new text has landed, its old end no longer is the end.
+  const atEnd = useRef(true);
+
   useEffect(() => {
     const el = logRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el && atEnd.current) el.scrollTop = el.scrollHeight;
   }, [turns]);
+
+  function onTranscriptScroll(e: UIEvent<HTMLDivElement>) {
+    const { scrollHeight, clientHeight, scrollTop } = e.currentTarget;
+    // Within a pixel: scrollTop can be fractional, the heights are rounded.
+    atEnd.current = scrollHeight - clientHeight - scrollTop <= 1;
+  }
+
+  /** Sends a question; the transcript goes back to its end to show it. */
+  function send(...args: Parameters<typeof ask>) {
+    atEnd.current = true;
+    void ask(...args);
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const question = draft.trim();
     if (!question || busy) return;
     setDraft("");
-    void ask(question);
+    send(question);
   }
 
   // A question from outside the chat ("ask my agent" in the contact section):
@@ -50,7 +66,7 @@ export function AgentChat({
     if (busy) return;
     logRef.current?.closest("section")?.scrollIntoView?.({ block: "start" });
     inputRef.current?.focus({ preventScroll: true });
-    void ask(question, { ...options, source: "contact" });
+    send(question, { ...options, source: "contact" });
   });
 
   useEffect(() => {
@@ -68,7 +84,7 @@ export function AgentChat({
 
   return (
     <div className="space-y-6">
-      <ChatTranscript ref={logRef} turns={turns} busy={busy} />
+      <ChatTranscript ref={logRef} turns={turns} busy={busy} onScroll={onTranscriptScroll} />
 
       {notice && <ChatNotice notice={notice} mcpUrl={mcpUrl} />}
 

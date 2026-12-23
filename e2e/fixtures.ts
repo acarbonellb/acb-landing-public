@@ -4,7 +4,8 @@ import { gunzipSync } from "node:zlib";
 import { expect, type Page, type Route, test as base } from "@playwright/test";
 import { COOKIE_NOTICE_DISMISSED, COOKIE_NOTICE_STORAGE_KEY } from "../src/lib/cookie-notice";
 import { POSTHOG_API_HOST, POSTHOG_ASSETS_HOST } from "../src/lib/posthog-hosts";
-import type { FakeReply } from "../src/testing/agent-fakes";
+import { type FakeReply, sse } from "../src/testing/agent-fakes";
+import type { ChatEvent } from "../src/shared/chat-contract";
 
 // The agent service, stubbed for browser tests: the page calls its chat, MCP
 // and stats endpoints from the browser, and `agent` answers them with route
@@ -31,7 +32,13 @@ export type Stubbed = {
   release: () => void;
 };
 
-export type AgentStub = {
+/** A chat whose answers stay open: the test writes them piece by piece. */
+export type OpenChat = {
+  /** Adds events to the answer of the latest question; `done()` ends it. */
+  push: (...events: ChatEvent[]) => Promise<void>;
+};
+
+type StubbedEndpoints = {
   [E in Endpoint]: (
     /** Served in order; the last one answers every later request. */
     replies: AgentReply | AgentReply[],
@@ -39,6 +46,38 @@ export type AgentStub = {
     options?: { hold?: boolean },
   ) => Promise<Stubbed>;
 };
+
+export type AgentStub = StubbedEndpoints & {
+  /** Answers every question with a stream the test holds open. Call it before `goto`. */
+  openChat: () => Promise<OpenChat>;
+};
+
+/**
+ * Playwright's `route.fulfill` sends a whole body at once, so an answer that
+ * grows while the test looks at the page is streamed from inside the page.
+ */
+async function openChat(page: Page): Promise<OpenChat> {
+  type Answer = ReadableStreamDefaultController<Uint8Array>;
+  type OpenChatWindow = Window & { __answer?: Answer };
+  await page.addInitScript(() => {
+    const realFetch = window.fetch;
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      if (!url.pathname.endsWith("/chat")) return realFetch.call(window, input, init);
+      const body = new ReadableStream<Uint8Array>({
+        start: (answer) => void ((window as OpenChatWindow).__answer = answer),
+      });
+      return new Response(body, { headers: { "Content-Type": "text/event-stream" } });
+    };
+  });
+  return {
+    push: (...events) =>
+      page.evaluate(
+        (frames) => (window as OpenChatWindow).__answer!.enqueue(new TextEncoder().encode(frames)),
+        sse(...events),
+      ),
+  };
+}
 
 async function stub(
   page: Page,
@@ -257,6 +296,7 @@ export const test = base.extend<
       chat: (replies, options) => stub(page, "chat", replies, options),
       mcp: (replies, options) => stub(page, "mcp", replies, options),
       stats: (replies, options) => stub(page, "stats", replies, options),
+      openChat: () => openChat(page),
     });
   },
   // Automatic: in a build with a key every page calls PostHog, so every test
