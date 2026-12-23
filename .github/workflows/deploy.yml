@@ -232,6 +232,9 @@ jobs:
       # `--max-instances 1` is load-bearing: the rate limits and global
       # ceilings are in memory, correct only on one instance (ADR 0003,
       # amendment; repo-hygiene/single-instance.test.ts).
+      # `--timeout 300` (seconds) and `--concurrency 80` are Cloud Run's
+      # defaults for one CPU, set here so neither depends on them. A spend
+      # reservation's 15 minutes must outlast the timeout (docs/guardrails.md).
       - name: Deploy to Cloud Run with no traffic
         id: deploy
         env:
@@ -243,6 +246,7 @@ jobs:
           --set-secrets ANTHROPIC_API_KEY=anthropic-api-key:latest,CONTACT_EMAIL=contact-email:latest,ANSWER_SIGNING_KEY=answer-signing-key:latest
           --set-env-vars "^@^ALLOWED_ORIGINS=$SITE_URL@AGENT_STORE=$AGENT_STORE@FIRESTORE_PROJECT_ID=$PROJECT@MONTHLY_SPEND_CAP_USD=4"
           --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi
+          --timeout 300 --concurrency 80
 
       - name: Find the candidate revision
         run: |
