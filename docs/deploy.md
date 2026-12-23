@@ -99,16 +99,29 @@ The rollout keeps the serving revision until the new one has passed:
 
 1. It records the revision serving 100% of traffic (a split stops the job before anything changes).
 2. It deploys the new revision with `--no-traffic` under the tag `candidate`, which gives it its own URL.
-3. `scripts/agent-smoke-check.sh --agent-only` runs against that tag URL. It never calls the model, so a deploy costs nothing. If it fails, the job stops and the previous revision keeps serving. It checks:
+3. `scripts/agent-smoke-check.sh --agent-only` runs against that tag URL. If it fails, the job stops and the previous revision keeps serving. It checks:
    - `/health`, then the deep check `/health?deep=1` ([health check](chat-contract.md#health-check)), which must answer 200, so a revision whose store read fails or that lacks a required secret never takes traffic;
    - that `/mcp` lists the five tools, and `get_contact` returns an email (without printing it);
    - that `/stats` answers the weekly JSON to any origin;
    - that `/chat` allows the site's origin (CORS preflight), rejects an invalid request with 400, and refuses an earlier answer without its signature (so the revision signs answers);
-   - that Firestore refuses an anonymous read ([what that shows](#the-firestore-client-rules)). A read that is allowed fails the deploy. If Firestore can't be reached in five attempts the deploy fails too, and the log says so instead of calling the database open. The log never holds a document.
-4. Traffic moves to the new revision, and the smoke check runs on `AGENT_URL` without `--agent-only`; if it fails, traffic goes back to the recorded revision. This run adds `/mcp` through the Hosting rewrite and leaves out the deep check, which already passed and whose rate limit anyone can use up on the public URL, so a flood can't roll a good deploy back. It also leaves out the Firestore read, which is about the project and not the revision. `scripts/agent-smoke-check.test.ts` pins both.
+   - that Firestore refuses an anonymous read ([what that shows](#the-firestore-client-rules)). A read that is allowed fails the deploy. If Firestore can't be reached in five attempts the deploy fails too, and the log says so instead of calling the database open. The log never holds a document;
+   - that the model answers [one real question](#the-question-to-the-model).
+4. Traffic moves to the new revision, and the smoke check runs on `AGENT_URL` without `--agent-only`; if it fails, traffic goes back to the recorded revision. This run adds `/mcp` through the Hosting rewrite and leaves out the deep check, which already passed and whose rate limit anyone can use up on the public URL, so a flood can't roll a good deploy back. It also leaves out the Firestore read, which is about the project and not the revision, and the question, so it never calls the model. `scripts/agent-smoke-check.test.ts` pins all three.
 5. The `candidate` tag is removed, pass or fail, so no extra public URL outlives the job.
 
 Traffic stays pinned to a named revision after this, so a manual `gcloud run deploy` doesn't take traffic on its own: move it with `gcloud run services update-traffic agent --region europe-southwest1 --to-revisions <revision>=100` (or `--to-latest`).
+
+### The question to the model
+
+A wrong Anthropic key or a retired model id passes every other check, so the last check on the candidate asks one fixed question about Alberto. `scripts/agent-question-check.sh <agent-url>` makes it, also on its own. Each try costs less than a cent, is charged to the spend limits, and is left out of the usage stats ([check questions](chat-contract.md#check-questions)).
+
+| The agent answers | Result |
+| --- | --- |
+| A stream that ends in `done` with some text | Passes |
+| `429`, or a `503` with `resetsAt` (closed for today, or the spend cap is reached) | Passes with a warning: our own limits refused the question, which says nothing about the model |
+| An `error` event, an empty answer, a `503` without `resetsAt`, any other status, or no end within 60 seconds | Tried again, 10 seconds apart. The third failure fails the deploy, and the previous revision keeps serving |
+
+The log says which of these happened and never prints the answer or any other part of a body, as the Actions logs are public. A wrong key or a retired model id is an `error` event with the code `internal`, and the provider's error is in the candidate revision's `chat_failed` line ([Logs and alerts](logs-and-alerts.md#request-events)). `unavailable` means that Claude was overloaded or unreachable, or that the provider's spend limit is reached.
 
 ### One-time setup
 
@@ -165,7 +178,7 @@ ruleset=$(rules_api "projects/$PROJECT/releases/cloud.firestore" | jq -r .rulese
 rules_api "$ruleset" | jq -j '.source.files[0].content' | diff - deploy/firestore/firestore.rules && echo published
 ```
 
-Last, check that an anonymous read is still refused and that the agent still reads its store, then ask the chat a question on the site:
+Last, check that an anonymous read is still refused, and that the agent still reads its store and answers a question:
 
 ```bash
 scripts/agent-smoke-check.sh --agent-only "$AGENT_URL" https://albertocarbonell.dev acb-landing

@@ -29,6 +29,14 @@ export type SignedAnswer = { role: "assistant"; content: string; signature: stri
 /** One message of the conversation the browser sends. */
 export type ChatRequestMessage = { role: "user"; content: string } | SignedAnswer;
 
+/**
+ * Header of a check question, the chat request a deploy sends to know that the
+ * agent reaches the model. The agent limits and charges it like any other and
+ * leaves it out of the usage stats and the error-rate alert, which is all it
+ * gives whoever sends it. The site never does. Any value counts.
+ */
+export const checkQuestionHeader = "X-Check-Question";
+
 /** The request body: alternating messages, starting and ending with `user`. */
 export type ChatRequest = { messages: ChatRequestMessage[] };
 

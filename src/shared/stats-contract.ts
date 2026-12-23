@@ -33,7 +33,7 @@ export type WeekStats = {
   /** ISO time the week starts. */
   startsAt: string;
   chat: {
-    /** Every chat request counted, refusals before streaming included. */
+    /** Every chat request counted, refusals before streaming included and check questions left out. */
     requests: number;
     /** Requests that got a whole answer: outcome `end_turn`, `max_tokens`, `max_iterations` or `refusal`. */
     answered: number;

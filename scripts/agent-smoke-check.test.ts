@@ -1,31 +1,19 @@
-// The agent smoke check, run against a stub agent and a stub Firestore. Two
+// The agent smoke check, run against a stub agent and a stub Firestore. Three
 // checks run on the candidate only (`--agent-only`), never on the live URL
 // after traffic moves: the deep health check, because flooding the live
-// `/health?deep=1` must not 429 it and roll the deploy back, and the anonymous
-// Firestore read, which says nothing about a revision.
-import { execFile } from "node:child_process";
-import { createServer, type IncomingMessage, type RequestListener, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+// `/health?deep=1` must not 429 it and roll the deploy back, the anonymous
+// Firestore read, which says nothing about a revision, and the question to the
+// model, which has a test of its own (agent-question-check.test.ts).
+import type { IncomingMessage } from "node:http";
 import { resolve } from "node:path";
 import { text } from "node:stream/consumers";
-import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
+import { checkQuestionHeader } from "../src/shared/chat-contract";
+import { closeServers, listen, runScript } from "./script-testing";
 
 const script = resolve(__dirname, "agent-smoke-check.sh");
-const run = promisify(execFile);
 
-const servers: Server[] = [];
-
-afterEach(async () => {
-  await Promise.all(servers.splice(0).map((server) => new Promise((done) => server.close(done))));
-});
-
-async function listen(listener: RequestListener): Promise<string> {
-  const server = createServer(listener);
-  servers.push(server);
-  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-}
+afterEach(closeServers);
 
 const mcpTools = ["get_profile", "get_experience", "get_projects", "get_stack", "get_contact"];
 
@@ -45,17 +33,29 @@ async function healthyAnswer(req: IncomingMessage): Promise<[number, unknown]> {
   return [400, { error: "every earlier answer needs its signature" }];
 }
 
-/** A stub agent that passes every check, and the path and query of each request it got. */
-async function stubAgent() {
+const answer = 'data: {"type":"text","delta":"secret-answer"}\n\ndata: {"type":"done"}\n\n';
+
+/**
+ * A stub agent that passes every check, the path and query of each request it
+ * got, and how many of them were questions. `stream` is what a question gets.
+ */
+async function stubAgent(stream = answer) {
   const requested: string[] = [];
+  const questions: unknown[] = [];
   const url = await listen(async (req, res) => {
     requested.push(req.url ?? "");
+    if (req.headers[checkQuestionHeader.toLowerCase()] !== undefined) {
+      questions.push(await text(req));
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      res.end(stream);
+      return;
+    }
     const [status, body] = await healthyAnswer(req);
     const origin = req.url === "/stats" ? "*" : (req.headers.origin ?? "");
     res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": origin });
     res.end(body === undefined ? undefined : JSON.stringify(body));
   });
-  return { url, requested };
+  return { url, requested, questions };
 }
 
 const refused = { status: 403, body: { error: { code: 403, status: "PERMISSION_DENIED" } } };
@@ -73,15 +73,9 @@ async function stubFirestore(...answers: { status: number; body: unknown }[]) {
   return { url, requests };
 }
 
-/** Runs the smoke check with no wait between tries; its exit code and everything it printed. */
-async function smokeCheck(args: string[], firestoreUrl = "http://127.0.0.1:1") {
-  const env = { ...process.env, SMOKE_RETRY_DELAY: "0", FIRESTORE_URL: firestoreUrl };
-  const { code, stdout, stderr } = await run("bash", [script, ...args], { env }).then(
-    (done) => ({ code: 0, ...done }),
-    (error: { code: number; stdout: string; stderr: string }) => error,
-  );
-  return { code, output: stdout + stderr };
-}
+/** Runs the smoke check; its exit code and everything it printed. */
+const smokeCheck = (args: string[], firestoreUrl = "http://127.0.0.1:1") =>
+  runScript(script, args, { FIRESTORE_URL: firestoreUrl });
 
 describe("agent smoke check", () => {
   it("calls the deep health check on the candidate (--agent-only)", async () => {
@@ -97,6 +91,34 @@ describe("agent smoke check", () => {
     expect(code).toBe(0);
     expect(agent.requested).toContain("/health");
     expect(agent.requested.filter((path) => path.includes("deep"))).toEqual([]);
+  });
+});
+
+describe("the question to the model", () => {
+  it("is asked once on the candidate, and the answer isn't printed", async () => {
+    const agent = await stubAgent();
+    const firestore = await stubFirestore(refused);
+    const { code, output } = await smokeCheck(["--agent-only", agent.url, agent.url, "a-project"], firestore.url);
+    expect(output).toContain("ok    check_question");
+    expect(output).not.toContain("secret");
+    expect(code).toBe(0);
+    expect(agent.questions).toHaveLength(1);
+  });
+
+  it("fails the candidate when it isn't answered in three tries", async () => {
+    const agent = await stubAgent('data: {"type":"error","code":"unavailable"}\n\n');
+    const firestore = await stubFirestore(refused);
+    const { code, output } = await smokeCheck(["--agent-only", agent.url, agent.url, "a-project"], firestore.url);
+    expect(output).toContain("FAIL  check_question");
+    expect(code).toBe(1);
+    expect(agent.questions).toHaveLength(3);
+  });
+
+  it("isn't asked on the live URL", async () => {
+    const agent = await stubAgent();
+    const { code } = await smokeCheck([agent.url, agent.url]);
+    expect(code).toBe(0);
+    expect(agent.questions).toEqual([]);
   });
 });
 

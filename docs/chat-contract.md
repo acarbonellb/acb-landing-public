@@ -20,6 +20,12 @@ The model client is an injected interface (`agent/src/model.ts`): production use
 
 Roles alternate, start and end with `user`; at most `chatRequestLimits.maxMessages` messages of 1 to `chatRequestLimits.maxMessageChars` characters; no other fields (`signature` only on `assistant` messages); body at most 64 KB.
 
+### Check questions
+
+A chat request with the header `X-Check-Question` (any value; `checkQuestionHeader` in the shared module) is a check question: the one a deploy asks to know that the agent reaches the model ([Deploy](deploy.md#the-question-to-the-model)). It is answered, limited and charged like any other, and left out of the [usage stats](usage-stats.md#what-is-recorded) and the error-rate alert.
+
+Anyone can send the header, and not being counted is all it gives them: the rate limits, the daily quota, the daily budget and the spend cap apply as they do without it. The site never sends it.
+
 ## Errors before streaming
 
 JSON, an `HttpErrorBody` (what each code adds is documented on the type):

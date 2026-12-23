@@ -12,7 +12,7 @@
 // swallowed, never failing the request being recorded. Latency is kept as
 // histogram buckets, so percentiles need no samples; the alert's state is
 // noted under `alerted` in the same atomic update that crosses it. Every chat request
-// recorded is also logged, as one `chat_request` line.
+// recorded is also logged, as one `chat_request` line. A check question is only logged.
 import type { TokenUsage } from "../../src/shared/chat-contract";
 import type {
   ChatOutcome,
@@ -37,6 +37,8 @@ export type ChatRecord = {
   firstTextMs?: number;
   /** Model calls the request made (none for a refusal before streaming). */
   modelCalls?: number;
+  /** A check question (`checkQuestionHeader`): logged, but not counted. */
+  checkQuestion?: boolean;
 };
 
 /**
@@ -81,8 +83,9 @@ export function logChatRequest(
 
 export interface UsageRecorder {
   /**
-   * Logs one chat request (`chat_request`) and counts it in the next batch,
-   * and writes the batch if it is due. Never throws.
+   * Logs one chat request (`chat_request`) and, unless it is a check
+   * question, counts it in the next batch, and writes the batch if it is due.
+   * Never throws.
    */
   recordChat(record: ChatRecord): Promise<void>;
   /**
@@ -512,6 +515,7 @@ export function createUsageRecorder(options: UsageOptions): UsageRecorder {
   return {
     async recordChat(record) {
       logChatRequest(record, pricing);
+      if (record.checkQuestion) return;
       if (refusedOutcomes.includes(record.outcome)) add(thisWeeksBatch().refusals, record.outcome);
       else thisWeeksBatch().chats.push({ record, t: now() });
       await flushIfDue();
