@@ -263,3 +263,25 @@ Against a bare local agent phase 3 fails, as no Cloud Run front end appends the 
 `.github/workflows/ranges-refresh.yml` runs every Monday (and on manual dispatch) `pnpm agent:ranges`, which downloads Google's three IP range lists ([Client IP](guardrails.md#client-ip)), validates each (the published shape, at least one prefix, no list down to under half its committed size) and rewrites `agent/src/google-ranges.json` only if a list's prefixes changed. Then it force-pushes a commit to the branch `ranges-refresh` and opens a PR from it to the branch the run started on, or updates the open one. A download that fails validation fails the run and opens no PR.
 
 It uses only the default `GITHUB_TOKEN` (contents and pull-requests write, plus `actions: write`, as pushes and PRs made with that token start no workflows): it dispatches `deploy.yml` on the branch, and that run (`test` and `rehearse-deploy`) is the PR's checks. The repository setting "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General) must be on. The log and the PR carry counts and publication times only, never prefixes.
+
+## Daily question
+
+`.github/workflows/daily-question.yml` asks the live agent at `AGENT_URL` one real question every day at 06:17 UTC, so an outage of the chat on a quiet site is noticed within a day. It runs the script the deploy runs on the candidate, so the outcomes are [the same](#the-question-to-the-model): an answer passes, one of our own limits passes with a warning, and anything else fails the run after three tries. The question is charged to the spend limits and left out of the usage stats.
+
+It reads no secret and can only read the repo. Without the variable `AGENT_URL`, as in a fork, the job is skipped like the deploy jobs, so deleting the variable also stops this check without a failure. To run it by hand: `gh workflow run daily-question.yml --ref main`.
+
+When it fails, GitHub's failed-run email is the notification. The run's log says how each try ended:
+
+| The log says | What to do |
+| --- | --- |
+| An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy |
+| An `error` event with the code `unavailable` | Claude is overloaded or unreachable, or the [provider's spend limit](guardrails.md#provider-spend-limit) is reached. Look for a `provider_limit` alert, then check Claude's status page |
+| `503` with no reopening time | The chat [closes when the store fails](guardrails.md#when-the-store-fails). Read the `store_error` and `unhandled_error` lines |
+| `/chat` can't be reached, or any other status or ending | Check the `agent` service in the Cloud Run console, and that `AGENT_URL` is its URL |
+
+After the fix, run it by hand and check that it is green.
+
+Two limits, which nothing in the repo can check:
+
+- **The email depends on the owner's GitHub settings.** Under Settings, Notifications, Actions, "Email" must be on, and "Only notify for failed workflows" keeps the green runs out. GitHub [sends it](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) to whoever created the workflow, last changed its cron or last re-enabled it.
+- **The check can stop without a failure.** GitHub [disables scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) in a public repository after 60 days with no activity in it. `gh workflow list --all` shows it as disabled, and `gh workflow enable daily-question.yml` turns it on again.

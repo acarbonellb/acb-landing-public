@@ -22,7 +22,7 @@ Roles alternate, start and end with `user`; at most `chatRequestLimits.maxMessag
 
 ### Check questions
 
-A chat request with the header `X-Check-Question` (any value; `checkQuestionHeader` in the shared module) is a check question: the one a deploy asks to know that the agent reaches the model ([Deploy](deploy.md#the-question-to-the-model)). It is answered, limited and charged like any other, and left out of the [usage stats](usage-stats.md#what-is-recorded) and the error-rate alert.
+A chat request with the header `X-Check-Question` (any value; `checkQuestionHeader` in the shared module) is a check question: the one that a deploy ([The question to the model](deploy.md#the-question-to-the-model)) and the [daily question](deploy.md#daily-question) ask to know that the agent reaches the model. It is answered, limited and charged like any other, and left out of the [usage stats](usage-stats.md#what-is-recorded) and the error-rate alert.
 
 Anyone can send the header, and not being counted is all it gives them: the rate limits, the daily quota, the daily budget and the spend cap apply as they do without it. The site never sends it.
 

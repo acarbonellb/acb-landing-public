@@ -19,7 +19,7 @@ What the chat sends the agent to answer one turn: the new question with the conv
 _Avoid_: chat call, query, turn
 
 **Check question**:
-The chat request a deploy sends to know that the agent reaches the model, marked by a request header. It is limited and charged like a visitor's, and left out of the usage stats and the error-rate alert.
+The chat request a deploy and the daily question workflow send to know that the agent reaches the model, marked by a request header. It is limited and charged like a visitor's, and left out of the usage stats and the error-rate alert.
 _Avoid_: smoke question, health check, ping
 
 **Answer signature**:
