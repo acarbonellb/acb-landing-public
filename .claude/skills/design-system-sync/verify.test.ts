@@ -9,7 +9,12 @@ import { afterEach, describe, expect, it } from "vitest";
 // is a bare repo in a temp folder, never to GitHub.
 const hook = resolve(__dirname, "scripts/verify.mjs");
 const recorded = JSON.parse(readFileSync(resolve(__dirname, "scripts/fixtures/artifact-list-files.json"), "utf8"));
-const listed: { path: string; sha256: string }[] = recorded.tool_response.file_list.files;
+// The answer as Claude Code hands it over: a notice, then the listing as text.
+const [notice, body] = recorded.tool_response as { type: string; text: string }[];
+const answer = JSON.parse(body.text);
+const listed: { path: string; sha256: string; of_type?: boolean }[] = answer.files;
+const slug: string = recorded.tool_input.slug;
+const artifact = "https://claude.ai/artifact/9dpLiwikKeXPNuD9Cj4uUz";
 const projectFiles = listed.filter((f) => f.path.startsWith("project/"));
 
 const dirs: string[] = [];
@@ -41,40 +46,37 @@ function repo() {
   return { origin, clone, old, commit };
 }
 
+const root = "/tmp/ds-sync";
+
 /** Writes the sync manifest for `commit` listing `files`, where sync.mjs puts it. */
-function manifest(clone: string, commit: string, files = projectFiles) {
+function manifest(clone: string, commit: string, files = projectFiles, format = 2) {
   const common = git(clone, "rev-parse", "--path-format=absolute", "--git-common-dir");
-  const root = "/tmp/ds-sync";
   const entries = files.map((f) => ({ path: f.path, file: join(root, f.path), contentType: "text/plain", sha256: f.sha256 }));
   const path = join(common, "design-system-sync", `${commit}.json`);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(
     path,
     JSON.stringify({
-      format: 1,
+      format,
       commit,
       ref: `main@${commit.slice(0, 7)}`,
-      artifact: recorded.tool_input.url,
+      artifact,
       root,
       files: entries,
-      publish: {
-        url: recorded.tool_input.url,
-        root,
-        file_path: join(root, "project/design-system.json"),
-        files: Object.fromEntries(entries.map((e) => [e.path, { from: e.path, contentType: e.contentType }])),
-      },
+      publish: { slug, mode: "patch", files: entries.map((e) => ({ as: e.path, path: e.file })) },
     }),
   );
 }
 
+/** The recorded answer with `changes` made to its listing. */
+const answering = (changes: Record<string, unknown>) => [
+  notice,
+  { type: "text", text: JSON.stringify({ ...answer, ...changes }) },
+];
+
 /** The recorded input with its listing's files replaced by `files`, run from `cwd`. */
 function input(cwd: string, files: unknown = listed, overrides: Record<string, unknown> = {}) {
-  return {
-    ...recorded,
-    cwd,
-    tool_response: { file_list: { ...recorded.tool_response.file_list, files } },
-    ...overrides,
-  };
+  return { ...recorded, cwd, tool_response: answering({ files }), ...overrides };
 }
 
 function run(stdin: unknown) {
@@ -125,38 +127,56 @@ describe("the verification hook", () => {
     expect(context(out)).toContain(commit.slice(0, 7));
   });
 
-  it("leaves ds-synced and names the paths when a hash differs", () => {
+  /** The publish_files arguments in the hook's message. */
+  const publishCall = (text: string) => JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+
+  it("leaves ds-synced and gives the publish call for the files that differ, over the version listed", () => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
-    const changed = listed.map((f) =>
-      f.path === "project/components/bundle.js" ? { ...f, sha256: "0".repeat(64) } : f,
-    );
-    const { status, out } = run(input(clone, changed));
+    const stale = listed
+      .filter((f) => f.path !== "project/tokens.json")
+      .map((f) => (f.path === "project/components/bundle.js" ? { ...f, sha256: "0".repeat(64) } : f));
+    const { status, out } = run(input(clone, stale));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
     expect(git(clone, "rev-parse", "refs/tags/ds-synced")).toBe(old);
-    expect(context(out)).toContain("project/components/bundle.js");
-    expect(context(out)).not.toContain("project/tokens.json");
+    expect(publishCall(context(out))).toEqual({
+      slug: "45ed0f31-3d7e-4dd6-8fc0-3be894dbd09f",
+      base_version: "1797956032-ce3f",
+      mode: "patch",
+      files: [
+        { as: "project/components/bundle.js", path: "/tmp/ds-sync/project/components/bundle.js" },
+        { as: "project/tokens.json", path: "/tmp/ds-sync/project/tokens.json" },
+      ],
+    });
     expect(out.systemMessage).toMatch(/not verified/i);
   });
 
-  it("leaves ds-synced and gives the removal publish for a file the manifest doesn't list", () => {
+  it("leaves ds-synced and removes a file the manifest doesn't list in the publish call", () => {
     const { origin, clone, old, commit } = repo();
     const gone = "project/components/Tag/preview.html";
     manifest(clone, commit, projectFiles.filter((f) => f.path !== gone));
     const { status, out } = run(input(clone));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
-    const text = context(out);
-    const publish = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-    expect(publish).toEqual({
-      url: "https://claude.ai/artifact/9dpLiwikKeXPNuD9Cj4uUz",
-      file_path: "/tmp/ds-sync/project/design-system.json",
-      files: { [gone]: null },
-    });
     // The artifact type's own files are never leftovers.
-    expect(text).not.toContain("SKILL.md");
-    expect(text).not.toContain("artifact-type/");
+    expect(publishCall(context(out))).toEqual({
+      slug: "45ed0f31-3d7e-4dd6-8fc0-3be894dbd09f",
+      base_version: "1797956032-ce3f",
+      mode: "patch",
+      files: [],
+      remove: [gone],
+    });
+  });
+
+  it("asks for a new sync when the manifest is from before the connector's publish call", () => {
+    const { origin, clone, old, commit } = repo();
+    manifest(clone, commit, projectFiles, 1);
+    const { status, out } = run(input(clone));
+    expect(status).toBe(0);
+    expect(remoteTag(origin)).toBe(old);
+    expect(out.systemMessage).toMatch(/verification failed/i);
+    expect(context(out)).toMatch(/sync\.mjs/);
   });
 
   it("reports a failed push without blocking and leaves the local tag", () => {
@@ -170,37 +190,61 @@ describe("the verification hook", () => {
     expect(out).not.toHaveProperty("decision");
   });
 
-  it("runs after every Artifact call, with a timeout, from the project settings", () => {
+  it("runs after a file listing from any server name, with a timeout, from the project settings", () => {
     const settings = JSON.parse(readFileSync(resolve(__dirname, "../../settings.json"), "utf8"));
-    const entries = settings.hooks.PostToolUse.filter((e: { matcher: string }) => e.matcher === "Artifact");
-    const hooks = entries.flatMap((e: { hooks: { command: string; timeout?: number }[] }) => e.hooks);
-    const ours = hooks.filter((h: { command: string }) => h.command.includes("scripts/verify.mjs"));
+    type Entry = { matcher: string; hooks: { command: string; timeout: number }[] };
+    const ours = (settings.hooks.PostToolUse as Entry[]).filter((e) =>
+      e.hooks.some((h) => h.command.includes("scripts/verify.mjs")),
+    );
     expect(ours).toHaveLength(1);
-    expect(ours[0].timeout).toBeGreaterThan(0);
-    expect(ours[0].timeout).toBeLessThanOrEqual(60);
+    // A matcher with a character outside letters, digits, _ - , | and spaces is
+    // a regular expression to Claude Code; any other is compared as a whole name.
+    expect(ours[0].matcher).toMatch(/[^\w\-,| ]/);
+    const matcher = new RegExp(ours[0].matcher);
+    for (const name of [recorded.tool_name, "mcp__artifacts__list_files", "mcp__plugin_some-plugin_artifacts__list_files"])
+      expect(matcher.test(name), name).toBe(true);
+    for (const name of ["mcp__claude-artifacts__publish_files", "mcp__claude-artifacts__read_file", "Bash"])
+      expect(matcher.test(name), name).toBe(false);
+    expect(ours[0].hooks[0].timeout).toBeGreaterThan(0);
+    expect(ours[0].hooks[0].timeout).toBeLessThanOrEqual(60);
   });
 
   it.each([
-    ["a text response", { tool_response: "82 files" }],
-    ["no file_list", { tool_response: { files: listed } }],
-    ["files that aren't a list", { tool_response: { file_list: { url: recorded.tool_input.url, files: {} } } }],
-    ["an entry with a short hash", { tool_response: { file_list: { url: recorded.tool_input.url, files: listed.map((f) => ({ ...f, sha256: f.sha256.slice(0, 32) })) } } }],
-    ["an entry with no path", { tool_response: { file_list: { url: recorded.tool_input.url, files: [...listed, { sha256: "a".repeat(64) }] } } }],
-  ])("leaves ds-synced and reports a failure for %s", (_, overrides) => {
+    ["another server name", { tool_name: "mcp__artifacts__list_files" }],
+    ["the artifact's link as the slug", { tool_input: { slug: artifact } }],
+    ["the link's id as the slug", { tool_input: { slug: "9dpLiwikKeXPNuD9Cj4uUz" } }],
+  ])("moves ds-synced after a listing called with %s", (_, overrides) => {
+    const { origin, clone, commit } = repo();
+    manifest(clone, commit);
+    expect(run(input(clone, listed, overrides)).status).toBe(0);
+    expect(remoteTag(origin)).toBe(commit);
+  });
+
+  const shortHashes = listed.map((f) => ({ ...f, sha256: f.sha256.slice(0, 32) }));
+  it.each([
+    ["a text answer", "82 files"],
+    ["the listing as an object", answer],
+    ["no JSON in the answer", [notice]],
+    ["no files", answering({ files: undefined })],
+    ["files that aren't a list", answering({ files: {} })],
+    ["no version", answering({ version: undefined })],
+    ["another artifact's slug", answering({ slug: "00000000-0000-0000-0000-000000000000" })],
+    ["an entry with a short hash", answering({ files: shortHashes })],
+    ["an entry with no path", answering({ files: [...listed, { sha256: "a".repeat(64) }] })],
+  ])("leaves ds-synced and reports a failure for %s", (_, tool_response) => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
-    const { status, out } = run(input(clone, listed, overrides));
+    const { status, out } = run(input(clone, listed, { tool_response }));
     expect(status).toBe(0);
     expect(remoteTag(origin)).toBe(old);
-    expect(out.systemMessage).toMatch(/verification failed/i);
+    expect(out.systemMessage).toMatch(/verification failed.*unknown shape/i);
   });
 
+  const other = "00000000-0000-0000-0000-000000000000";
   it.each([
-    ["a read", { tool_input: { action: "read", url: recorded.tool_input.url } }],
-    ["a publish", { tool_input: { url: recorded.tool_input.url, file_path: "/tmp/ds-sync/project/design-system.json" } }],
-    ["a list of the gallery", { tool_input: { action: "list", scope: "mine" } }],
-    ["a list of another artifact's files", { tool_input: { action: "list", scope: "files", url: "https://claude.ai/artifact/other" } }],
-    ["another tool", { tool_name: "Bash" }],
+    ["a publish", { tool_name: "mcp__claude-artifacts__publish_files", tool_input: { slug, files: [] } }],
+    ["a listing of another artifact", { tool_input: { slug: other }, tool_response: answering({ slug: other }) }],
+    ["another server's list_files", { tool_name: "mcp__drive__list_files", tool_input: {}, tool_response: [{ type: "text", text: "a.txt" }] }],
   ])("does nothing on %s", (_, overrides) => {
     const { origin, clone, old, commit } = repo();
     manifest(clone, commit);
