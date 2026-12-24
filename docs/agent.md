@@ -41,9 +41,21 @@ A visitor can ask the model to end its answer with a line that holds a link, and
 | Domains without a scheme, with their path | The same. Capitals and `www.` don't matter. Technologies joined by a slash pass too ("Temporal.io/NestJS") when each one is in the content, spelled as there |
 | Email addresses, `mailto:` included | The address is known |
 
-A word is held back until it is complete, because any word can be the start of a domain, and the text before it goes out. What is held when a model call's text ends is checked and sent then, also when a limit or an error cut it. The answer is signed after the filter, so the signature covers what the visitor saw.
+A word is held back until it is complete, because any word can be the start of a domain, and the text before it goes out. A Markdown link is held back from its `[` until its target is complete, as its brackets only show if nothing in it is removed. A `[` that opens no link holds back its line at most. What is held when a model call's text ends is checked and sent then, also when a limit or an error cut it. The answer is signed after the filter, so the signature covers what the visitor saw.
 
 A word is checked as the page prints it: emphasis, code marks and a link's brackets and target are left out, so `evil.[com](x)` is one domain, and the target is checked on its own. The characters browsers read as a dot, such as the Chinese and Japanese full stop, count as one.
+
+A removal leaves no Markdown syntax of its own behind:
+
+| The model writes | The visitor gets |
+| --- | --- |
+| `[Book a call](https://evil.com)` | `Book a call [link removed]` |
+| `[evil.com](https://evil.com)` | `[link removed]` |
+| `[See evil.com](https://github.com/acarbonellb)` | `See [link removed]`, as the page can't show a link whose label holds the marker |
+| `**evil.com**` | `[link removed]` |
+| `**evil.com is his**` | `**[link removed] is his**`, as the emphasis also holds text that stays |
+
+If a removed part holds one marker of an emphasis pair, as in `evil.**com is his**`, the text after it waits for the other marker or for the end of the line. The filtered text holds nothing the filter would remove if it ran again: where dropped syntax would join two pieces into a new link, a space goes between them.
 
 The name and the input of a tool call go through the filter too, because the page prints them. The tool runs with the input the model wrote.
 

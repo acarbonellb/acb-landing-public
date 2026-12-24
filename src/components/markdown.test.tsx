@@ -243,6 +243,20 @@ describe("Markdown", () => {
     expect(root.textContent).toBe("a b c d e f");
   });
 
+  // What the agent's link filter makes of "[Book a call](https://evil.example)",
+  // "[evil.example](https://evil.example)" and "**evil.example**".
+  it.each([
+    ["a link's label and marker", "Book a call [link removed], or write [link removed]."],
+    ["one marker for a whole link", "His CV: [link removed]."],
+    ["a marker that was in bold", "See [link removed] now."],
+    ["a marker before a parenthesis", "See [link removed] (his CV)."],
+  ])("shows what the link filter leaves as plain text: %s", (_, text) => {
+    const root = renderMarkdown(text);
+
+    expect(root.innerHTML).toBe(`<p>${text}</p>`);
+    expect(root.textContent!.replaceAll("[link removed]", "")).not.toMatch(/[[\]*]|\]\(/);
+  });
+
   it("shows raw HTML from the model as text, never as elements", () => {
     const root = renderMarkdown(
       'Hi <img src=x onerror="alert(1)"> <script>alert(1)</script> <a href="https://x.dev">x</a>',
