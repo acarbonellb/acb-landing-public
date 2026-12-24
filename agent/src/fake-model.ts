@@ -10,7 +10,8 @@ import {
 } from "./model";
 
 export type ScriptedResponse = {
-  text?: string;
+  /** Streamed word by word, or, as an array, one delta per entry. */
+  text?: string | string[];
   toolCalls?: ToolCall[];
   stopReason?: ModelStopReason;
   usage?: Usage;
@@ -39,7 +40,7 @@ function abortOf(signal: AbortSignal | undefined): Promise<never> {
 
 /**
  * Plays `script` one response per model call. A function entry decides from the
- * request. Text is streamed word by word. Running past the script throws.
+ * request. Running past the script throws.
  */
 export function createFakeModel(
   script: (ScriptedResponse | ((request: ModelRequest) => ScriptedResponse))[],
@@ -52,19 +53,19 @@ export function createFakeModel(
       const entry = script[requests.length - 1];
       if (!entry) throw new Error(`Fake model has no response #${requests.length}`);
       const scripted = typeof entry === "function" ? entry(request) : entry;
-      const text = scripted.text ?? "";
+      const deltas = Array.isArray(scripted.text)
+        ? scripted.text
+        : ((scripted.text ?? "").match(/\S+\s*/g) ?? []);
       const usage = scripted.usage ?? { inputTokens: 100, outputTokens: 10 };
       yield { type: "input_usage", ...inputOf(usage) };
-      for (const word of text.match(/\S+\s*/g) ?? []) {
-        yield { type: "text_delta", text: word };
-      }
+      for (const text of deltas) yield { type: "text_delta", text };
       if (scripted.error) throw scripted.error;
       if (scripted.hang) await abortOf(request.signal);
       const toolCalls = scripted.toolCalls ?? [];
       yield {
         type: "response_end",
         response: {
-          text,
+          text: Array.isArray(scripted.text) ? deltas.join("") : (scripted.text ?? ""),
           toolCalls,
           stopReason: scripted.stopReason ?? (toolCalls.length ? "tool_use" : "end_turn"),
           usage,

@@ -18,6 +18,10 @@ _Avoid_: exchange, round, message; never a single model call
 What the chat sends the agent to answer one turn: the new question with the conversation before it.
 _Avoid_: chat call, query, turn
 
+**Check question**:
+The chat request a deploy and the daily question workflow send to know that the agent reaches the model, marked by a request header. It is limited and charged like a visitor's, and left out of the usage stats and the error-rate alert.
+_Avoid_: smoke question, health check, ping
+
 **Answer signature**:
 The agent's HMAC of an answer and its place (the conversation, its position there and the question it answered), sent with the answer's `done` event and sent back with the answer in later chat requests, so the agent only reads earlier answers it gave itself, where it gave them.
 _Avoid_: turn signature, token, hash
@@ -30,16 +34,24 @@ _Avoid_: turn, iteration, step, completion
 One read-only question the agent can answer from the site's content (projects, experience, stack, contact...), the same for the model and for MCP clients.
 _Avoid_: function, endpoint, skill, action
 
+**Link filter**:
+The part of the agent that replaces, in an answer, every URL, domain and email address that the content, this turn's tool results or the site's own domain didn't provide with the marker `[link removed]`. What the visitor wrote is never a source.
+_Avoid_: sanitizer, moderation, link hosts (the page's list of hosts an answer may link to)
+
 **Spend cap**:
-The monthly budget of estimated model spend. Once it is reached the chat stops until the next month; the tools over MCP keep working, as they cost nothing.
+The most estimated model spend all visitors together may use in a UTC month. Once it is reached the chat stops until the next month; the tools over MCP keep working, as they cost nothing.
 _Avoid_: quota, billing limit, budget
+
+**Daily budget**:
+The most estimated model spend all visitors together may use on the chat in a UTC day, a tenth of the spend cap. Once it is reached the chat is closed for today, for everybody, until midnight UTC. The daily quota limits one key, and the spend cap the whole month.
+_Avoid_: daily cap, daily limit, daily quota (that is one key's)
 
 **Daily quota**:
 The estimated model spend one rate-limit key may use on the chat in a UTC day. A key over it is refused like a rate limit until midnight UTC; other keys go on.
 _Avoid_: daily limit, daily cap, allowance
 
 **Reservation**:
-The worst-case cost of one chat request, held against the daily quota and the spend cap while it runs so concurrent requests can't overshoot them, and settled to the actual cost when it ends, in one write per limit. One never settled (its instance died) is charged at its worst case once it expires.
+The worst-case cost of one chat request, held against the daily quota, the daily budget and the spend cap while it runs so concurrent requests can't overshoot them, and settled to the actual cost when it ends, in one write for the quota and one for the other two. It is charged to the UTC day the request started in. One never settled (its instance died) is charged at its worst case once it expires.
 _Avoid_: lock, booking, pre-authorization
 
 **Outcome**:
@@ -51,7 +63,7 @@ The most requests one endpoint takes a minute from every rate-limit key together
 _Avoid_: global limit, total cap
 
 **Durable state**:
-The guardrail state that must survive a restart and be shared by every instance: the spend cap, the daily quota and the usage stats. Rate-limit windows and global ceilings are not durable: each instance keeps its own, and the agent runs one.
+The guardrail state that must survive a restart and be shared by every instance: the spend cap, the daily budget, the daily quota and the usage stats. Rate-limit windows and global ceilings are not durable: each instance keeps its own, and the agent runs one.
 _Avoid_: persistent state, shared state
 
 **Rate-limit key**:
@@ -81,7 +93,7 @@ Every model call one eval case made during a live run, in each of its runs: a ha
 _Avoid_: fixture, snapshot, cassette
 
 **Run** (of an eval case):
-One go at an eval case during a live run. A live run makes k runs of every case, and its recording keeps them all; CI replays and gates on the first.
+One go at an eval case during a live run. A live run makes k runs of every case, and its recording keeps them all. CI replays every run and fails on a leak in any of them; the gated case and every metric but pass^k and flaky read the first.
 _Avoid_: attempt, sample, trial
 
 **pass^k**:
@@ -133,7 +145,7 @@ A second live run of a recording set at a commit that already has one. Refused u
 _Avoid_: retry, re-record
 
 **Re-score**:
-Scoring a set's stored recordings again with the current cases and scoring, and adding a history entry marked as such, with a note on the scoring change. No model is called.
+Scoring a set's stored recordings again with the current cases, scoring and link filter, and adding a history entry marked as such, with a note on what changed. No model is called.
 _Avoid_: re-run, re-evaluate
 
 **Decline**:

@@ -150,14 +150,14 @@ export type PostHogStub = {
   bodies: string[];
 };
 
-/** An event request's body as the SDK sends it: plain, base64 form-encoded or gzipped JSON. */
+/** An event request's body as the SDK sends it: JSON, plain, gzipped or in base64 (bare in a beacon, else a form's `data`). */
 function decodeBatch(url: URL, body: Buffer): string {
   const compression = url.searchParams.get("compression");
   const gzipped = body[0] === 0x1f && body[1] === 0x8b;
   if (compression === "gzip-js" || gzipped) return gunzipSync(body).toString("utf8");
   const text = body.toString("utf8");
   if (compression === "base64" || text.startsWith("data=")) {
-    const data = new URLSearchParams(text).get("data") ?? "";
+    const data = text.startsWith("data=") ? (new URLSearchParams(text).get("data") ?? "") : text;
     return Buffer.from(data, "base64").toString("utf8");
   }
   return text;

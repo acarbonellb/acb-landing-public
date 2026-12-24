@@ -49,6 +49,9 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      # Every deploy waits for this job, so level high: a moderate or low
+      # advisory never holds one back. Ignored ones: docs/deploy.md.
+      - run: pnpm audit --prod --audit-level high
       - run: pnpm lint
       # Before the unit suite: besides the browser tests, it needs Chromium
       # for the Design System render check (sync.test.ts runs scripts/check.mjs
@@ -255,13 +258,16 @@ jobs:
           echo "CANDIDATE_REVISION=$(jq -er .revisionName <<<"$candidate")" >> "$GITHUB_ENV"
           echo "CANDIDATE_URL=$(jq -er .url <<<"$candidate")" >> "$GITHUB_ENV"
 
-      # Never calls the model: health (the deep check too, so a revision whose
-      # store or config is broken never takes traffic), MCP tools, the usage
-      # stats, CORS and validation only. The site's /mcp rewrite still reaches the serving
-      # revision, so it's checked after the move. The deep check runs here
-      # only: on the live URL a flood could 429 it and roll the deploy back.
+      # Health (the deep check too, so a revision whose store or config is
+      # broken never takes traffic), MCP tools, the usage stats, CORS,
+      # validation, and one real question to the model, so a wrong key or a
+      # retired model id stops the deploy here. The site's /mcp rewrite still
+      # reaches the serving revision, so it's checked after the move. The deep
+      # check runs here only: on the live URL a flood could 429 it and roll the
+      # deploy back. The question and one anonymous read of Firestore, which
+      # must be refused, run here only too.
       - name: Smoke check the candidate
-        run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL"
+        run: scripts/agent-smoke-check.sh --agent-only "$CANDIDATE_URL" "$SITE_URL" "$PROJECT"
 
       - name: Move traffic to the candidate
         id: migrate

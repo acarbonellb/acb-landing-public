@@ -22,6 +22,7 @@ import {
   type ToolResult,
   type Usage,
 } from "./model";
+import { createLinkFilter } from "./link-filter";
 import { describeError, logEvent } from "./log";
 import { addUsage } from "./pricing";
 import { systemPrompt } from "./system-prompt";
@@ -192,6 +193,10 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
     | { callNumber: number; maxTokens: number; input?: InputUsage }
     | undefined;
   let lastInputTokens = 0;
+  // Every text of the model's goes through it, and so do the tool calls the
+  // page prints. The tools and the model itself get the model's own words
+  // unfiltered, so the filter changes no request.
+  const links = createLinkFilter();
 
   try {
     for (let callNumber = 1; ; callNumber++) {
@@ -213,12 +218,13 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
           inFlight.input = inputOf(event);
         } else if (event.type === "text_delta") {
           streamed = true;
-          yield { type: "text", delta: event.text };
+          yield* textEvents(links.push(event.text));
         } else {
           response = event.response;
         }
       }
       inFlight = undefined;
+      yield* textEvents(links.flush());
       if (!response) throw new Error("Model stream ended without a response");
 
       lastInputTokens = response.usage.inputTokens;
@@ -233,8 +239,15 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
       const results: ToolResult[] = [];
       if (canRunTools) {
         for (const call of response.toolCalls) {
-          yield { type: "tool_call", ...call };
+          yield {
+            type: "tool_call",
+            id: call.id,
+            name: links.filter(call.name),
+            input: links.filter(call.input),
+          };
           const { result, event } = runTool(toolset, call);
+          // An error quotes the input the model wrote, which a visitor can dictate.
+          if (!result.isError) links.allow(event.output);
           results.push(result);
           yield event;
         }
@@ -267,6 +280,8 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
       );
     }
   } catch (error) {
+    // Nobody reads an aborted answer, so what is held is dropped with it.
+    if (!signal?.aborted) yield* textEvents(links.flush());
     // A call cut off (the visitor left) or failed after the provider accepted
     // it is still billed, but its usage never arrives: charge it
     // conservatively as its whole output cap plus the input it reported (or,
@@ -294,10 +309,13 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
   }
 }
 
+/** `delta` as a text event; none when the link filter is holding it all back. */
+const textEvents = (delta: string): ChatRunEvent[] => (delta ? [{ type: "text", delta }] : []);
+
 function runTool(
   toolset: Toolset,
   call: { id: string; name: string; input: unknown },
-): { result: ToolResult; event: ChatRunEvent } {
+): { result: ToolResult; event: Extract<ChatRunEvent, { type: "tool_result" }> } {
   let output: unknown;
   let isError = false;
   try {

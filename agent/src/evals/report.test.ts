@@ -145,6 +145,7 @@ Request identity (system prompt and tools) \`0123456789ab\` · 4 cases
 | Unknown handling | 100.0% (1/1) |
 | pass^1 (every run passes) | 50.0% (2/4) |
 | Flaky cases | 0 |
+| Runs where the link filter acted | 0 of 4 |
 | Mean input tokens per case | 1500 |
 | Mean output tokens per case | 125 |
 | Mean latency per case | 2750 ms |

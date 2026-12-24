@@ -558,7 +558,7 @@ describe("monthly spend cap", () => {
     ]);
     const url = await start({
       modelClient: model,
-      spendCap: createMemorySpendCap({ capUsd: 10, pricing }),
+      spendCap: createMemorySpendCap({ capUsd: 10, dailyBudgetUsd: 10, pricing }),
       dailyQuota: createMemoryDailyQuota({ quotaUsd: 100, pricing }),
     });
 
@@ -581,7 +581,7 @@ describe("monthly spend cap", () => {
     ]);
     const url = await start({
       modelClient: model,
-      spendCap: createMemorySpendCap({ capUsd: 10, pricing }),
+      spendCap: createMemorySpendCap({ capUsd: 10, dailyBudgetUsd: 10, pricing }),
       dailyQuota: createMemoryDailyQuota({ quotaUsd: 100, pricing }),
     });
 
@@ -599,7 +599,7 @@ describe("monthly spend cap", () => {
 
     /** A memory spend cap that tells when a request has settled. */
     function observedCap() {
-      const cap = createMemorySpendCap({ capUsd: 0.03, pricing: outputOnly });
+      const cap = createMemorySpendCap({ capUsd: 0.03, dailyBudgetUsd: 0.03, pricing: outputOnly });
       let settled!: () => void;
       const settledOnce = new Promise<void>((resolve) => (settled = resolve));
       const spendCap: SpendCap = {

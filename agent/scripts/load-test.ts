@@ -175,6 +175,7 @@ async function send(endpoint: Endpoint, key: string): Promise<Outcome> {
   });
   const text = await res.text();
   if (res.status === 429) return { kind: "refused", reason: refusalReason(text) };
+  if (res.status === 503 && codeOf(text) === "daily_budget_reached") return { kind: "refused", reason: "daily_budget" };
   if (res.status === 503 && (JSON.parse(text) as ErrorBody).error?.message === httpErrorMessages.spendCap) {
     return { kind: "refused", reason: "spend_cap" };
   }

@@ -6,7 +6,11 @@ import { cors } from "hono/cors";
 import { createMiddleware } from "hono/factory";
 import { streamSSE } from "hono/streaming";
 import * as z from "zod";
-import type { HttpErrorBody, HttpErrorCode } from "../../src/shared/chat-contract";
+import {
+  checkQuestionHeader,
+  type HttpErrorBody,
+  type HttpErrorCode,
+} from "../../src/shared/chat-contract";
 import type { AnswerSigner, VerifiedConversation } from "./answer-signing";
 import { chatRequestSchema, createChatAgent, errorMessages, type ChatLimits } from "./chat";
 import { describeError, logEvent, logStoreError, withRequestId } from "./log";
@@ -20,7 +24,7 @@ import { globalKey, type RateLimiter } from "./rate-limit";
 import type { SpendCap, SpendCapStatus } from "./spend-cap";
 import { combineReservations } from "./spend-holds";
 import type { Toolset } from "./tools";
-import { logChatRequest, type UsageRecorder } from "./usage";
+import { logChatRequest, type ChatOutcome, type UsageRecorder } from "./usage";
 
 export type { HttpErrorBody, HttpErrorCode };
 
@@ -46,8 +50,20 @@ export const httpErrorMessages = {
   mcpMethod: "Method not allowed. This server only answers POST.",
   unsignedAnswer:
     "An earlier answer in this conversation is missing its signature or was changed, so the agent can't continue it. Reload the page to start a new conversation.",
+  dailyBudget:
+    "The agent has used up its budget for today, so it's resting until tomorrow. You can still read everything on this page or contact Alberto directly.",
   spendCap:
     "The agent has used up its budget for this month, so it's resting until next month. You can still read everything on this page or contact Alberto directly.",
+} as const;
+
+/** How the chat refuses a request that one of these limits has no room for, and the outcome it counts as. */
+const spendRefusals = {
+  spend_cap: { outcome: "http_503", code: "unavailable", message: httpErrorMessages.spendCap },
+  daily_budget: {
+    outcome: "daily_budget_reached",
+    code: "daily_budget_reached",
+    message: httpErrorMessages.dailyBudget,
+  },
 } as const;
 
 /**
@@ -77,7 +93,7 @@ export type AppDeps = {
   mcpRateLimiter: RateLimiter;
   /** Its own limit and ceiling, so polling `/stats` never uses up `/mcp`'s. */
   statsRateLimiter: RateLimiter;
-  /** Monthly spend cap on the model; shared or in memory like the limits (`spend-cap.ts`). */
+  /** Monthly spend cap on the model, with the daily budget; shared or in memory like the limits (`spend-cap.ts`). */
   spendCap: SpendCap;
   /** Per-key daily spend quota on `/chat`; shared or in memory like the limits (`daily-quota.ts`). */
   dailyQuota: DailyQuota;
@@ -170,6 +186,9 @@ function rateLimit(
 /** The usage of a chat request refused before any model call. */
 const nothingSpent = { inputTokens: 0, outputTokens: 0 };
 
+/** Whether a chat request says it's a check question, so the usage stats leave it out. */
+const isCheckQuestion = (c: Context) => c.req.header(checkQuestionHeader) !== undefined;
+
 /** Notes when a chat request arrived, in its context, for its latency (`usage.ts`). */
 const markChatStart = createMiddleware<{ Variables: { chatStartedAt: number } }>(async (c, next) => {
   c.set("chatStartedAt", performance.now());
@@ -256,9 +275,12 @@ export function createApp(deps: AppDeps): Hono {
         limits: chatLimits,
       })
     : null;
+  /** Records a chat request refused before streaming. */
+  const recordRefusal = (c: Context, outcome: ChatOutcome) =>
+    usage.recordChat({ outcome, checkQuestion: isCheckQuestion(c) });
   /** The chat's `429`, from its per-IP limit and its global ceiling alike, once `Retry-After` is set. */
   const refuseChatRateLimited = async (c: Context, retryAfterSeconds: number) => {
-    await usage.recordChat({ outcome: "http_429" });
+    await recordRefusal(c, "http_429");
     return jsonError(c, 429, {
       code: "rate_limited",
       message: httpErrorMessages.rateLimited,
@@ -405,17 +427,18 @@ export function createApp(deps: AppDeps): Hono {
       if (refused) return refused;
       const { messages } = conversation;
       if (!chatAgent) {
-        await usage.recordChat({ outcome: "http_503" });
+        await recordRefusal(c, "http_503");
         return jsonError(c, 503, { code: "unavailable", message: errorMessages.unavailable });
       }
       // Reserve the most this request can cost while it runs, against the
-      // key's daily quota and then the month's spend cap (see spend-holds.ts).
+      // key's daily quota and then the month's spend cap with the daily budget
+      // (see spend-holds.ts).
       // The quota first: its document is the key's own, so a key over it
       // never touches the month's shared one.
       const worstCase = chatAgent.worstCaseUsage(messages);
       const quota = await dailyQuota.reserve(rateLimitKey(c), worstCase);
       if (quota.exceeded) {
-        await usage.recordChat({ outcome: "http_429" });
+        await recordRefusal(c, "http_429");
         c.header("Retry-After", String(quota.retryAfterSeconds));
         return jsonError(c, 429, {
           code: "rate_limited",
@@ -424,10 +447,11 @@ export function createApp(deps: AppDeps): Hono {
           resetsAt: quota.resetsAt,
         });
       }
-      // Whether the spend cap refuses or its store throws, the quota's hold is
-      // settled first, with nothing spent: a request that never runs mustn't
-      // keep it until it expires, and then be charged its worst case. The
-      // error then reaches `app.onError`, which answers `503`.
+      // Whether the spend cap or the daily budget refuses, or their store
+      // throws, the quota's hold is settled first, with nothing spent: a
+      // request that never runs mustn't keep it until it expires, and then be
+      // charged its worst case. The error then reaches `app.onError`, which
+      // answers `503`.
       let spend: SpendCapStatus;
       try {
         spend = await spendCap.reserve(worstCase);
@@ -437,12 +461,9 @@ export function createApp(deps: AppDeps): Hono {
       }
       if (spend.exhausted) {
         await quota.reservation.settle(nothingSpent);
-        await usage.recordChat({ outcome: "http_503" });
-        return jsonError(c, 503, {
-          code: "unavailable",
-          message: httpErrorMessages.spendCap,
-          resetsAt: spend.resetsAt,
-        });
+        const { outcome, ...error } = spendRefusals[spend.limit];
+        await recordRefusal(c, outcome);
+        return jsonError(c, 503, { ...error, resetsAt: spend.resetsAt });
       }
 
       // A closed connection aborts the model call, so nobody pays for an
@@ -457,6 +478,7 @@ export function createApp(deps: AppDeps): Hono {
         reservation: combineReservations(quota.reservation, spend.reservation),
         usage,
         startedAt: c.get("chatStartedAt"),
+        checkQuestion: isCheckQuestion(c),
         signal: abort.signal,
       }));
       // The request's handler resolves only once the run is drained, so an

@@ -23,7 +23,7 @@ export type Notice = {
   kind: ChatErrorKind;
   message?: string;
   retryAfterSeconds?: number;
-  /** ISO time the spend cap resets (next UTC month), when it closed the chat. */
+  /** ISO time the limit that refused the question resets, when it has one (`ChatClientEvent`). */
   resetsAt?: string;
 };
 

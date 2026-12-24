@@ -1,0 +1,37 @@
+name: Daily question
+
+# Asks the live agent one real question a day, with the check the deploys use
+# (scripts/agent-question-check.sh), so an outage of the chat on a quiet site
+# is noticed within a day. An answer passes, one of our own limits on the first
+# try passes with a warning, and anything else fails the run after three tries.
+# The notification is GitHub's failed-run email. What to do then, and when this
+# check stops without a failure: docs/deploy.md, "Daily question".
+on:
+  schedule:
+    - cron: "17 6 * * *" # every day, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-question
+  cancel-in-progress: false
+
+jobs:
+  ask:
+    # Without the variable (a fork) there is no agent to ask, so the job is
+    # skipped, as the deploy jobs are.
+    if: vars.AGENT_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The script needs only curl and jq, which the runner has. It never
+      # prints the answer, as this log is public.
+      - name: Ask the live agent
+        run: scripts/agent-question-check.sh "$AGENT_URL"
+        env:
+          AGENT_URL: ${{ vars.AGENT_URL }}

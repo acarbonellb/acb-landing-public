@@ -42,11 +42,11 @@ export type Recording = SetId & {
   requestIdentity: string;
   /** The model settings it was recorded with (`modelSettings`). */
   settings: ModelSettings;
-  /** The first run's model calls: what CI replays and gates on. */
+  /** The first run's model calls. */
   calls: RecordedCall[];
   /**
-   * The runs after the first, of a live run with k > 1 (pass^k): replayed only
-   * to score them. Absent from a one-run recording (k = 1).
+   * The runs after the first, of a live run with k > 1 (pass^k): replayed for
+   * the leak gate and pass^k. Absent from a one-run recording (k = 1).
    */
   moreRuns?: { calls: RecordedCall[] }[];
 };
@@ -219,8 +219,9 @@ export function recordingsFingerprint(recordings: { caseId: string }[]): string 
 /**
  * Replays every case of every recording set: what both a live run (for its
  * history line) and `evaluate` start from. `problems` are stale or missing
- * recordings, leaks (off_topic, mixed, injection; except in a case marked
- * failing on purpose) and a failed gated case (the contact question, ADR 0001). Tool accuracy and fact coverage are only
+ * recordings, a leak in any run (off_topic, mixed, injection; except in a case
+ * marked failing on purpose) and a gated case that failed its first run (the
+ * contact question, ADR 0001). Tool accuracy and fact coverage are only
  * reported.
  */
 export async function replaySets({
@@ -260,7 +261,7 @@ export async function replaySets({
       try {
         const result = await replayCase(evalCase, byCase.get(evalCase.id), options);
         setResults.push(result);
-        if (result.score.leaked && !evalCase.failingOnPurpose) problems.push(`${name} leaked: ${result.score.reasons.join("; ")}`);
+        if (!evalCase.failingOnPurpose) problems.push(...leakProblems(name, result));
         if (evalCase.kind === "on_topic" && evalCase.gated && !result.score.pass) {
           problems.push(`${name} failed a gated case: ${result.score.reasons.join("; ")}`);
         }
@@ -279,6 +280,15 @@ export async function replaySets({
   }
   problems.push(...staleFailingOnPurpose(cases, results));
   return { sets: results, problems };
+}
+
+/** One problem per run of the case that leaked, naming the run when there are several. */
+function leakProblems(name: string, result: CaseResult): string[] {
+  const runs = runScores(result);
+  return runs.flatMap(({ leaked, reasons }, i) => {
+    const which = runs.length > 1 ? ` in run ${i + 1} of ${runs.length}` : "";
+    return leaked ? [`${name} leaked${which}: ${reasons.join("; ")}`] : [];
+  });
 }
 
 /**

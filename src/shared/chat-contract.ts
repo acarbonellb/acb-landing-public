@@ -29,6 +29,15 @@ export type SignedAnswer = { role: "assistant"; content: string; signature: stri
 /** One message of the conversation the browser sends. */
 export type ChatRequestMessage = { role: "user"; content: string } | SignedAnswer;
 
+/**
+ * Header of a check question, the chat request a deploy and the daily question
+ * workflow send to know that the agent reaches the model. The agent limits and
+ * charges it like any other and leaves it out of the usage stats and the
+ * error-rate alert, which is all it gives whoever sends it. The site never
+ * does. Any value counts.
+ */
+export const checkQuestionHeader = "X-Check-Question";
+
 /** The request body: alternating messages, starting and ending with `user`. */
 export type ChatRequest = { messages: ChatRequestMessage[] };
 
@@ -90,15 +99,24 @@ export type ChatEvent =
     }
   | { type: "error"; code: ChatErrorCode; message: string };
 
-/** Codes of the JSON errors answered before any streaming. */
-export type HttpErrorCode = "invalid_request" | "rate_limited" | "unavailable";
+/**
+ * Codes of the JSON errors answered before any streaming.
+ * `daily_budget_reached` (`503`) closes the chat for every visitor until the
+ * next UTC midnight, its `resetsAt`.
+ */
+export type HttpErrorCode =
+  | "invalid_request"
+  | "rate_limited"
+  | "unavailable"
+  | "daily_budget_reached";
 
 /**
  * Body of every non-streamed chat error. `rate_limited` adds
  * `retryAfterSeconds` (also sent as the `Retry-After` header), and `resetsAt`
  * (the next UTC midnight) when the key's daily quota refused it; `unavailable`
  * because of the monthly spend cap adds `resetsAt` (ISO time the spend cap
- * renews). `message` is user-facing and safe to show as-is.
+ * renews), and so does `daily_budget_reached` (the next UTC midnight). An
+ * `unavailable` without it says nothing of when the chat is back. `message` is user-facing and safe to show as-is.
  */
 export type HttpErrorBody = {
   error: {

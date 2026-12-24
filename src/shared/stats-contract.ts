@@ -7,15 +7,17 @@ import type { ChatErrorCode, ChatStopReason } from "./chat-contract";
 /**
  * How a chat request ended: a stream that finished (`ChatStopReason`), ended
  * with an `error` event (`error:<code>`), or was cut off because the visitor
- * left (`aborted`); or a refusal before streaming, `http_429` (rate limited)
- * or `http_503` (no model, or the monthly spend cap reached).
+ * left (`aborted`); or a refusal before streaming, `http_429` (rate limited),
+ * `http_503` (no model, or the monthly spend cap reached) or
+ * `daily_budget_reached` (closed until the next UTC midnight).
  */
 export type ChatOutcome =
   | ChatStopReason
   | `error:${ChatErrorCode}`
   | "aborted"
   | "http_429"
-  | "http_503";
+  | "http_503"
+  | "daily_budget_reached";
 
 /**
  * Latency percentiles in ms, read from fixed histogram buckets: each is the
@@ -31,7 +33,7 @@ export type WeekStats = {
   /** ISO time the week starts. */
   startsAt: string;
   chat: {
-    /** Every chat request counted, refusals before streaming included. */
+    /** Every chat request counted, refusals before streaming included and check questions left out. */
     requests: number;
     /** Requests that got a whole answer: outcome `end_turn`, `max_tokens`, `max_iterations` or `refusal`. */
     answered: number;
