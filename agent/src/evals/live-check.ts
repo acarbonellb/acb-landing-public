@@ -9,9 +9,9 @@ import type { CaseResult, PassAtK } from "./metrics";
 
 /**
  * How far, in percentage points, the live pass rate may fall below the latest
- * recorded run's before the check raises. The recorded rate is pass^3 (a case
- * passes only if all 3 runs did), a lower bound for a one-run rate, so 10 points
- * (7 of 72 cases) is well past run-to-run noise (docs/evals.md#weekly-live-check).
+ * recorded run's before the check raises. The recorded rate is pass^k (a case
+ * passes only if every run did), a lower bound for a one-run rate, so 10 points
+ * is past run-to-run noise (docs/evals.md#weekly-live-check).
  */
 export const liveCheckMarginPoints = 10;
 

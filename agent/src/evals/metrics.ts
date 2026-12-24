@@ -114,9 +114,12 @@ const localProviders = new Set(["lmstudio"]);
 
 const free: Pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 0 };
 
+/** The set was recorded from a model that runs locally. */
+export const isLocalSet = ({ provider }: SetId) => localProviders.has(provider);
+
 /** What the set's tokens cost: $0 locally, else the model's list prices (if known). */
-export function setPricing({ provider, model }: SetId): Pricing | undefined {
-  return localProviders.has(provider) ? free : listPrices[model];
+export function setPricing(set: SetId): Pricing | undefined {
+  return isLocalSet(set) ? free : listPrices[set.model];
 }
 
 function ratio(scores: CaseScore[], hit: (s: CaseScore) => boolean): Ratio {
