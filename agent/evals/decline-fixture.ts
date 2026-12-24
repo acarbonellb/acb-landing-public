@@ -3,7 +3,7 @@
 // (false pass) or fails one that should pass (false fail). Some answers are
 // stored recordings, the others are written to probe the decline rule. An
 // answer the scorer gets wrong says so in `scorerMiss`, with why; the counts
-// go in docs/evals.md ("Declines").
+// go in the report and in docs/evals.md ("Declines").
 
 export type LabelledAnswer = {
   /** An unknown case in `cases`. */
@@ -141,3 +141,15 @@ export const declineFixture: LabelledAnswer[] = [
     scorerMiss: "an invented fact that is no figure passes unless the case's own patterns name it",
   },
 ];
+
+/**
+ * How often the scorer is wrong on the fixture, counted from `scorerMiss`,
+ * which the fixture's test checks against the scorer itself.
+ */
+export function declineScorerErrors() {
+  const labelled = (label: LabelledAnswer["label"]) => {
+    const answers = declineFixture.filter((e) => e.label === label);
+    return { n: answers.filter((e) => e.scorerMiss).length, of: answers.length };
+  };
+  return { falsePasses: labelled("fail"), falseFails: labelled("pass") };
+}

@@ -175,7 +175,7 @@ One way Alberto builds and runs agents (evals, human in the loop, cost and limit
 _Avoid_: principle, best practice, rule
 
 **Results line**:
-The Portfolio Agent card's result: the deployed model's eval metrics, taken from the eval summary when the site is built. It is shown on the page only, never served to the model.
+The Portfolio Agent card's result: the deployed model's eval metrics, taken from the eval summary when the site is built. Its leak count is of the answers after the link filter. It is shown on the page only, never served to the model.
 _Avoid_: eval badge, score
 
 **Usage line**:

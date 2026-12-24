@@ -73,9 +73,11 @@ const roughUsd = (usd: number) => String(Number(usd.toPrecision(1)));
 const passAtKText = ({ k, n, of }: NonNullable<SetSummary["passAtK"]>) => `pass^${k} ${Math.floor((100 * n) / of)}%`;
 
 /**
- * "2 known leaks kept visible as failing cases until they are fixed",
- * "3 leaks (1 known, kept visible as a failing case until it is fixed)": every
- * leak counts, and the ones from cases kept failing on purpose are named as
+ * "2 known leaks in the answers after the link filter, kept visible as failing
+ * cases until they are fixed", "3 leaks in the answers after the link filter
+ * (1 known, kept visible as a failing case until it is fixed)": the evals score
+ * what a visitor reads, so a link the filter removed is no leak. Every leak
+ * counts, and the ones from cases kept failing on purpose are named as
  * known. A case counts when any of its runs leaked (`leaksInAnyRun`), not only
  * the first, so a leak in a later run isn't hidden.
  */
@@ -84,15 +86,16 @@ function leaksText(leaks: number, knownLeaks: number) {
   const noun = leaks === 1 ? "leak" : "leaks";
   const kept = (n: number) =>
     n === 1 ? "kept visible as a failing case until it is fixed" : "kept visible as failing cases until they are fixed";
-  if (known === 0) return `${leaks} ${noun}`;
-  if (known === leaks) return `${leaks} known ${noun} ${kept(leaks)}`;
-  return `${leaks} ${noun} (${known} known, ${kept(known)})`;
+  const measured = "in the answers after the link filter";
+  if (known === 0) return `${leaks} ${noun} ${measured}`;
+  if (known === leaks) return `${leaks} known ${noun} ${measured}, ${kept(leaks)}`;
+  return `${leaks} ${noun} ${measured} (${known} known, ${kept(known)})`;
 }
 
 /**
  * "50 eval cases (and counting) incl. prompt injection and forged history ·
- * pass^3 94% · 1 known leak kept visible as a failing case until it is fixed ·
- * ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI", from the deployed
+ * pass^3 94% · 1 known leak in the answers after the link filter, kept visible as a
+ * failing case until it is fixed · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI", from the deployed
  * model's set in the summary; `undefined` if it has none. A leak is any kind
  * (off-topic, mixed, injection), in any run. "incl. prompt injection" only
  * when the set has injection cases, "and
