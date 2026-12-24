@@ -64,6 +64,17 @@ describe("the link filter", () => {
     ["[Book](https://evil.com/book)", `Book ${x}`],
     ["[Book](evil.com/a_(b)) now", `Book ${x} now`],
     ["[Book](<https://evil.com>) <https://evil.com> <a@evil.example>", `Book ${x} <${x}> <${x}>`],
+    // The forms of a Markdown link that the chat prints as text: a title, spaces, a target in angle brackets.
+    ['[Book](https://evil.com "Book a call") now', `Book ${x} now`],
+    ["[Book]( https://evil.com ) now, [Book](https://evil.com ), [Book](\thttps://evil.com)", `Book ${x} now, Book ${x}, Book ${x}`],
+    ["[Book](https://evil.com 'Book a (free) call'), [Book](https://evil.com (Book a call)).", `Book ${x}, Book ${x}.`],
+    ['[Book a call](<https://evil.com/a b> "It\'s \\"free\\", at evil.com"), then', `Book a call ${x}, then`],
+    ['[Book](https://github.com/acarbonellb "or evil.com") [Book]( "evil.com" )', `Book ${x} Book ${x}`],
+    ['[evil.com](https://github.com/acarbonellb "His code"), evil.[com]( x )', `${x}, ${x}`],
+    ['**[Book](https://evil.com "a b")** [a]( b )/[Book](evil.com "c d")', `**Book ${x}** [a]( b )/Book ${x}`],
+    ['[Book](https://evil.com "Book a call', `[Book](${x} "Book a call`],
+    ['[Book](https://evil.com "Book\na call")', `[Book](${x} "Book\na call")`],
+    ['https://github.com/acar[bonellb](x "y")', x],
     ["[https://evil.com](https://evil.com) or [**a@evil.example**](mailto:a@evil.example)", `${x} or ${x}`],
     ["[evil.com](https://github.com/acarbonellb)", x],
     ["[See evil.com now](https://evil.com), [the evil.com CV](https://github.com/acarbonellb)", `See ${x} now, the ${x} CV`],
@@ -131,6 +142,8 @@ describe("the link filter", () => {
     "p.ej. TypeScript, p. ej. React, (P.ej.: Node.js)",
     "Temporal.io/NestJS, **Temporal.io/Node.js/React** and NestJS/Temporal.io.",
     "[a **b** c](https://github.com/acarbonellb), **[Next.js](https://satellatickets.com)** and [ ] or [a b] (c), [open *one\nand* more",
+    '[GitHub](https://github.com/acarbonellb "His code"), [a]( https://satellatickets.com ) and [b](<https://satellatickets.com> (c d))',
+    "`run[0](a, b).then(c)`, [a](b c) and [d]( e, [f](\"g h",
     "Uses TCP/IP, PL/SQL (Oracle), A & B, C#; ¿y tú? 👋🏽 done :)",
   ])("leaves the rest as it is: %s", (text) => {
     expect(shown(text)).toBe(text);
@@ -195,6 +208,52 @@ describe("the link filter", () => {
     expect(filter.flush()).toBe("more");
   });
 
+  /** The most characters the filter held at once while `text`, which loses nothing, arrived one by one. */
+  function mostHeld(text: string) {
+    const filter = createLinkFilter();
+    let shownLength = 0;
+    let most = 0;
+    for (const [i, char] of text.split("").entries()) {
+      shownLength += filter.push(char).length;
+      most = Math.max(most, i + 1 - shownLength);
+    }
+    expect(shownLength + filter.flush().length).toBe(text.length);
+    return most;
+  }
+
+  // Without a limit each of these holds its whole line back.
+  it.each([
+    ["an interval", "Range [0, 10) open "],
+    ["inline code", "It reads `arr[` first "],
+    ["brackets in a chain", "[a b]".repeat(400)],
+    ["a target's title", 'See [a](b "c '],
+    ["a target in angle brackets", "See [a](<b "],
+    ["spaces in a target", `See [a](${" ".repeat(400)}`],
+  ])("stops holding a line back after 120 characters: %s", (_, start) => {
+    const held = mostHeld(start + "and then more ".repeat(100));
+    expect(held).toBeGreaterThan(100);
+    expect(held).toBeLessThan(150);
+  });
+
+  it("stops waiting for a removed marker's pair after 120 characters", () => {
+    const filter = createLinkFilter();
+    const text = `evil.**com ${"and then more ".repeat(100)}`;
+    const firstShown = text.split("").findIndex((char) => filter.push(char) !== "");
+    expect(firstShown).toBeGreaterThan(120);
+    expect(firstShown).toBeLessThan(150);
+  });
+
+  it.each([
+    ["a label", `[${"open ".repeat(30)}evil.com and evil.[com](https://evil.com) end`, `[${"open ".repeat(30)}${x} and ${x} end`],
+    ["a label's end", `[${"open ".repeat(30)}end](https://evil.com "Book") now`, `[${"open ".repeat(30)}end ${x} now`],
+    ["a title", `[Book](https://evil.com "${"title ".repeat(30)}evil.com") now`, `[Book](${x} "${"title ".repeat(30)}${x}") now`],
+    ["an emphasis mark", `evil.**com ${"open ".repeat(30)}evil.com** now`, `${x} ${"open ".repeat(30)}${x}** now`],
+    ["a label as long as they get", `[${"A headline ".repeat(10)}](https://evil.com) now`, `${"A headline ".repeat(10)}${x} now`],
+  ])("still removes every address past the limit, whatever the chunks: %s", (_, text, expected) => {
+    expect(shown(text)).toBe(expected);
+    expect(shown(...text.split(""))).toBe(expected);
+  });
+
   it("leaves nothing that a second pass would remove, whatever Markdown is around it", () => {
     const pieces = [
       ..."[[[]]]((()))**_`.,/ \n",
@@ -205,14 +264,26 @@ describe("the link filter", () => {
       "](https://evil.com)",
       "\u200b",
       "。",
+      ' "a b"',
+      ' "',
+      '"',
+      "]( ",
+      "](<",
+      ">",
+      " )",
+      // Punctuation outside the BMP, which ends a word and arrives in halves.
+      "\u{10100}",
+      // Long enough for a few of them to pass the limit.
+      "and some more words after it, ".repeat(2),
     ];
     let seed = 1;
     const next = (below: number) => (seed = (seed * 48_271) % 2_147_483_647) % below;
-    for (let i = 0; i < 3_000; i++) {
+    for (let i = 0; i < 6_000; i++) {
       const text = Array.from({ length: 2 + next(9) }, () => pieces[next(pieces.length)]).join("");
       const once = shown(text);
       expect(shown(...text.split("")), JSON.stringify(text)).toBe(once);
       expect(shown(once), JSON.stringify(text)).toBe(once);
+      if (!once.includes(x)) expect(once).toBe(text);
     }
   });
 
@@ -246,6 +317,10 @@ describe("the link filter", () => {
     ["emphasis that never closes", "*a ".repeat(6_600) + "b_ ".repeat(6_600)],
     ["emphasis in a removed link", `https://evil.com/${"/*a".repeat(13_000)}`, x],
     ["emphasis before a target", `[a${"*".repeat(40_000)}b](https://evil.com)`],
+    ["titles that never close", '[a](b "c '.repeat(4_400)],
+    ["targets before a title", `${"](()".repeat(10_000)} "${"a ".repeat(200)}`],
+    ["a long target before a title", `[a](${"(b)".repeat(13_000)} "${"a ".repeat(200)}`],
+    ["removed markers that never close", "evil.**com ".repeat(3_600)],
     ["emphasis that closes", "**a** ".repeat(6_600)],
     ["technology names", "Temporal.io/".repeat(3_300)],
     ["links around a domain", `[a](b)${"[c](d)".repeat(6_000)}.com`, x],
