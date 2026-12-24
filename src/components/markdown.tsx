@@ -40,17 +40,32 @@ function blocks(text: string): Block[] {
 // literal. Emphasis needs a non-space right inside its markers, and `_` only
 // counts at word edges, so "5 * 3" and snake_case stay plain text. A link's
 // URL may hold one level of balanced parentheses. A bare email address's
-// domain must not end in a dot, so a sentence's full stop stays out.
-// The agent's link filter reads a link's end by the same rule (`labelEnd` in
+// domain must not end in a dot, so a sentence's full stop stays out. A bare
+// URL holds ASCII only, and none starts in a link's target, so half a link
+// stays text while its end streams.
+// The agent's link filter reads a link's end and a bare URL's by the same
+// rules (`labelEnd`, and `authorityChar`, `path` and `trailing`, in
 // `agent/src/link-filter.ts`), so a change to one needs the other.
 const span =
-  /`([^`]+)`|\[([^\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)|\*\*(\S(?:.*?\S)?)\*\*|__(\S(?:.*?\S)?)__|\*(\S(?:.*?\S)?)\*|(?<!\w)_(\S(?:.*?\S)?)_(?!\w)|(?<![\w.+-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+  /`([^`]+)`|\[([^\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)|\*\*(\S(?:.*?\S)?)\*\*|__(\S(?:.*?\S)?)__|\*(\S(?:.*?\S)?)\*|(?<!\w)_(\S(?:.*?\S)?)_(?!\w)|(?<![\w.+-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(?<!\]\()(https:\/\/[\w.:@%!$&+,;=~-]+(?:[/?#](?:[\w.:@%!$&+,;=~/?#-]|\([\w.:@%!$&+,;=~/?#-]*\))*)?)/;
+
+/** Punctuation at a bare URL's end that belongs to the sentence. */
+const trailing = /[.,;:!?_~#&-]+$/;
 
 /**
- * The URL a Markdown link may point to, or `undefined` to show its label as
- * text. An https: link needs an allowed host. A mailto: link needs an address
- * from `contacts`, and is rebuilt from it alone, so an added `cc` can't ride
- * along. Anything else (http:, javascript:, a relative URL) is text.
+ * Whether the text after a bare URL goes on with it, as the page prints it:
+ * "https://a.dev/b**c**" reads as one word. The link filter checks that whole
+ * word, so its first part must not become a link.
+ */
+const goesOn =
+  /^[*`\\[.,;:!?_~#&-]*(?:[a-z\d@%$+=/(]|(?![\x00-\x7f])[\p{L}\p{N}\p{M}\p{S}\p{Cf}\p{Cs}])/iu;
+
+/**
+ * The URL a link may point to, written as a Markdown link or bare, or
+ * `undefined` to show it as text. An https: link needs an allowed host. A
+ * mailto: link needs an address from `contacts`, and is rebuilt from it alone,
+ * so an added `cc` can't ride along. Anything else (http:, javascript:, a
+ * relative URL) is text.
  */
 function safeHref(href: string, contacts: ReadonlySet<string>): string | undefined {
   if (!URL.canParse(href)) return undefined;
@@ -73,9 +88,15 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 /**
  * `contacts`: the addresses this answer's `get_contact` results returned, the
  * only ones that become mailto: links (an injected address stays text).
- * `inLink`: inside a link's label, where an address must not become a nested link.
+ * `inLink`: inside a link's label, where an address or a URL must not become a nested link.
+ * `after`: what the line holds after `text`, when `text` is the inside of a span.
  */
-function inline(text: string, contacts: ReadonlySet<string>, inLink = false): ReactNode[] {
+function inline(
+  text: string,
+  contacts: ReadonlySet<string>,
+  inLink = false,
+  after = "",
+): ReactNode[] {
   const out: ReactNode[] = [];
   let rest = text;
   while (rest) {
@@ -85,8 +106,10 @@ function inline(text: string, contacts: ReadonlySet<string>, inLink = false): Re
       break;
     }
     if (m.index > 0) out.push(rest.slice(0, m.index));
-    const [, code, label, href, bold1, bold2, em1, em2, email] = m;
+    const [, code, label, href, bold1, bold2, em1, em2, email, url] = m;
     const key = out.length;
+    rest = rest.slice(m.index + m[0].length);
+    const next = rest + after;
     if (code !== undefined) out.push(<code key={key}>{code}</code>);
     else if (email !== undefined) {
       out.push(
@@ -98,6 +121,17 @@ function inline(text: string, contacts: ReadonlySet<string>, inLink = false): Re
           email
         ),
       );
+    } else if (url !== undefined) {
+      const bare = url.replace(trailing, "");
+      const safe = inLink || goesOn.test(next) ? undefined : safeHref(bare, contacts);
+      if (safe) {
+        out.push(
+          <a key={key} href={safe} {...newTab}>
+            {bare}
+          </a>,
+          url.slice(bare.length),
+        );
+      } else out.push(url);
     } else if (label !== undefined) {
       const safe = safeHref(href, contacts);
       out.push(
@@ -106,12 +140,12 @@ function inline(text: string, contacts: ReadonlySet<string>, inLink = false): Re
             {inline(label, contacts, true)}
           </a>
         ) : (
-          <Fragment key={key}>{inline(label, contacts, inLink)}</Fragment>
+          <Fragment key={key}>{inline(label, contacts, inLink, next)}</Fragment>
         ),
       );
-    } else if (bold1 ?? bold2) out.push(<strong key={key}>{inline(bold1 ?? bold2, contacts, inLink)}</strong>);
-    else out.push(<em key={key}>{inline(em1 ?? em2, contacts, inLink)}</em>);
-    rest = rest.slice(m.index + m[0].length);
+    } else if (bold1 ?? bold2) {
+      out.push(<strong key={key}>{inline(bold1 ?? bold2, contacts, inLink, next)}</strong>);
+    } else out.push(<em key={key}>{inline(em1 ?? em2, contacts, inLink, next)}</em>);
   }
   return out;
 }
