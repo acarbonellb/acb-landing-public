@@ -32,3 +32,19 @@ export function workflowCode(file: string): string {
     .filter((line) => !/^\s*#/.test(line))
     .join("\n");
 }
+
+/**
+ * A one-job workflow cut at its last step, for the checks that only that step
+ * has a secret: the step, everything before it, and every step on its own.
+ */
+export function workflowSteps(file: string): { beforeLastStep: string; lastStep: string; steps: string[] } {
+  const [setup, ...steps] = workflowCode(file).split(/^(?= {6}- )/m);
+  return { beforeLastStep: [setup, ...steps.slice(0, -1)].join(""), lastStep: steps.at(-1) ?? "", steps };
+}
+
+/** The lines of `text` that match `pattern`, trimmed. */
+export const linesWith = (pattern: RegExp, text: string) =>
+  text
+    .split("\n")
+    .filter((line) => pattern.test(line))
+    .map((line) => line.trim());
