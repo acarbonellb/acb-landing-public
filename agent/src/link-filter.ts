@@ -44,7 +44,7 @@ const fullStops = "\u3002\uFF0E\uFF61";
  * space, so that one only counts before two lower-case letters, as in "evil\u3002com".
  */
 const dot = new RegExp(
-  String.raw`[${dots}]|[${fullStops}](?=[${marks}_\p{Cf}]*\p{Ll}[${marks}\p{M}\p{Cf}]*\p{Ll})`,
+  String.raw`[${dots}]|[${fullStops}](?=[${marks}_\p{M}\p{Cf}]*\p{Ll}[${marks}\p{M}\p{Cf}]*\p{Ll})`,
   "gv",
 );
 
@@ -56,7 +56,7 @@ const wordEnd = new RegExp(
 
 const candidate = new RegExp(
   [
-    String.raw`(?<!${localPart})(?<mailto>mailto:)?(?<local>${localPart}+)@(?=${label}+(?:\.${label}+)*\.[${marks}_\p{Cf}]*\p{L})(?<mailDomain>${dotted})`,
+    String.raw`(?<!${localPart})(?<mailto>mailto:)?(?<local>${localPart}+)@(?=${label}+(?:\.${label}+)*\.[${marks}_\p{M}\p{Cf}]*\p{L})(?<mailDomain>${dotted})`,
     String.raw`(?<scheme>https?://)(?<authority>(?:\[[${letters}:.%]*\]|${authorityChar})+)(?<path>${path})?`,
     String.raw`(?<!${label})(?<domain>${dotted})`,
   ].join("|"),
@@ -70,7 +70,7 @@ const trailing = ".,;:!?*_~`\\#&-";
 
 /** A label that could be a top-level domain: it starts with two letters, or is an encoded one. */
 const ending = new RegExp(
-  String.raw`^[${marks}_\p{Cf}]*(?:xn--[\p{L}\p{N}\-]+|\p{L}[${marks}\p{L}\p{M}\p{Cf}]*[\p{L}\p{M}])`,
+  String.raw`^[${marks}_\p{M}\p{Cf}]*(?:xn--[\p{L}\p{N}\-]+|\p{L}[${marks}\p{L}\p{M}\p{Cf}]*[\p{L}\p{M}])`,
   "iv",
 );
 /** What makes a label one, beside its dashes and Markdown. */
