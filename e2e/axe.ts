@@ -3,18 +3,18 @@ import type { Page } from "@playwright/test";
 import { THEME_STORAGE_KEY, type Theme } from "../src/lib/theme";
 import { expect } from "./fixtures";
 
-// The axe helpers a11y.spec.ts and cookie-notice.spec.ts share.
+// The axe helpers a11y.spec.ts, cookie-notice.spec.ts and page.spec.ts share.
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-/** Open the page in `theme`, with reduced motion. */
-export async function openIn(page: Page, theme: Theme) {
+/** Open the page (the home page, or the one at `path`) in `theme`, with reduced motion. */
+export async function openIn(page: Page, theme: Theme, path = "/") {
   await page.addInitScript(
     ([key, value]) => localStorage.setItem(key, value),
     [THEME_STORAGE_KEY, theme] as const,
   );
   // Reduced motion skips the hero typewriter, so axe sees the final text.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto(path);
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 }
 
