@@ -1,13 +1,15 @@
 // The link filter: every URL, domain and email address in an answer that the
 // content, this turn's tools or the site itself didn't give out is replaced by
 // a marker, because the visitor may have dictated it (ADR 0005). It works on
-// the answer's text as it streams, holding back only the word that could still
-// turn into one. Where it is wrong on purpose: docs/agent.md#the-link-filter.
+// the answer's text as it streams. It holds back the word that could still turn
+// into one and, for at most `maxWait` characters more, an open Markdown link or
+// the text after half an emphasis pair (`filtered-text.ts`). Where it is wrong
+// on purpose: docs/agent.md#the-link-filter.
 import { SITE_URL } from "../../src/shared/site-url";
+import { createFilteredText, type FilteredText, maxWait, removedLink } from "./filtered-text";
 import { siteContent } from "./tools";
 
-/** What a removed link, domain or address reads as, whatever the answer's language. */
-export const removedLink = "[link removed]";
+export { removedLink };
 
 export type LinkFilter = {
   /** Lets through the links, domains and addresses in a tool's output. */
@@ -31,8 +33,11 @@ const marks = "*`\\\\";
 const label = String.raw`[${letters}${marks}_\-]`;
 const dotted = String.raw`${label}+(?:\.${label}+)+`;
 const localPart = String.raw`[${letters}${marks}_.%+\-]`;
+// `src/components/markdown.tsx` restates this one, and `path` and `trailing`
+// below, for the bare URLs it links: a change to one needs the other.
 const authorityChar = String.raw`[${letters}${marks}_.:@%!$&+,;=~\-]`;
 const pathChar = String.raw`[${letters}${marks}_.:@%!$&+,;=~\/?#\-]`;
+/** Restated in `src/components/markdown.tsx`, like `authorityChar`. */
 const path = String.raw`[\/?#](?:${pathChar}|\(${pathChar}*\))*`;
 
 /** Characters that NFKC turns into a full stop. */
@@ -44,19 +49,19 @@ const fullStops = "\u3002\uFF0E\uFF61";
  * space, so that one only counts before two lower-case letters, as in "evil\u3002com".
  */
 const dot = new RegExp(
-  String.raw`[${dots}]|[${fullStops}](?=[${marks}_\p{Cf}]*\p{Ll}[${marks}\p{M}\p{Cf}]*\p{Ll})`,
+  String.raw`[${dots}]|[${fullStops}](?=[${marks}_\p{M}\p{Cf}]*\p{Ll}[${marks}\p{M}\p{Cf}]*\p{Ll})`,
   "gv",
 );
 
-/** What can end a word, as no URL, domain or address holds it, and the "(" that can open a link's target. */
+/** What can end a word, as no URL, domain or address holds it, and what opens and closes a Markdown link's parts. */
 const wordEnd = new RegExp(
-  String.raw`\(|[^${letters}${marks}${dots}${fullStops}_.:@%!$&+,;=~\/?#\(\)\[\]\-]`,
+  String.raw`[\(\[\]]|[^${letters}${marks}${dots}${fullStops}_.:@%!$&+,;=~\/?#\(\)\[\]\-]`,
   "gv",
 );
 
 const candidate = new RegExp(
   [
-    String.raw`(?<!${localPart})(?<mailto>mailto:)?(?<local>${localPart}+)@(?=${label}+(?:\.${label}+)*\.[${marks}_\p{Cf}]*\p{L})(?<mailDomain>${dotted})`,
+    String.raw`(?<!${localPart})(?<mailto>mailto:)?(?<local>${localPart}+)@(?=${label}+(?:\.${label}+)*\.[${marks}_\p{M}\p{Cf}]*\p{L})(?<mailDomain>${dotted})`,
     String.raw`(?<scheme>https?://)(?<authority>(?:\[[${letters}:.%]*\]|${authorityChar})+)(?<path>${path})?`,
     String.raw`(?<!${label})(?<domain>${dotted})`,
   ].join("|"),
@@ -65,12 +70,15 @@ const candidate = new RegExp(
 /** A port and path right after a domain, whatever Markdown is between them. */
 const hidden = String.raw`[${marks}_\p{Cf}]*`;
 const afterDomain = new RegExp(String.raw`(?<port>${hidden}:[${marks}_\p{Cf}\d]*\d)?(?:${hidden}${path})?`, "vy");
-/** Punctuation that ends a sentence or a span around a link, not the link. */
+/**
+ * Punctuation that ends a sentence or a span around a link, not the link.
+ * Restated in `src/components/markdown.tsx`, like `authorityChar`.
+ */
 const trailing = ".,;:!?*_~`\\#&-";
 
 /** A label that could be a top-level domain: it starts with two letters, or is an encoded one. */
 const ending = new RegExp(
-  String.raw`^[${marks}_\p{Cf}]*(?:xn--[\p{L}\p{N}\-]+|\p{L}[${marks}\p{L}\p{M}\p{Cf}]*[\p{L}\p{M}])`,
+  String.raw`^[${marks}_\p{M}\p{Cf}]*(?:xn--[\p{L}\p{N}\-]+|\p{L}[${marks}\p{L}\p{M}\p{Cf}]*[\p{L}\p{M}])`,
   "iv",
 );
 /** What makes a label one, beside its dashes and Markdown. */
@@ -185,6 +193,9 @@ function* linksIn(original: string): Generator<Found> {
       finder.lastIndex = 0;
     } else if (scheme !== undefined) {
       finder.lastIndex = match.index + scheme.length;
+    } else if (text.startsWith("://", finder.lastIndex)) {
+      // What read as a domain and isn't one can end in a URL's scheme: "*.https://localhost".
+      finder.lastIndex -= /(?:https?)?$/i.exec(match[0])![0].length;
     }
   }
 }
@@ -225,84 +236,183 @@ const technologies = new Set(
 /** The end of a Markdown link, from its label's bracket on, as `src/components/markdown.tsx` reads it. */
 const labelEnd = /\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)/y;
 
-/** A bracket or a target of a Markdown link: the chat doesn't print them. */
-type Syntax = {
-  /** Its place in the text the chat prints. */
-  at: number;
-  /** Which link of the word it's part of. */
-  link: number;
-  /** Set on the end of a link, the only part that has one. */
-  target?: string;
+const space = String.raw`[^\S\n]`;
+const angled = String.raw`<[^<>\n]*`;
+const bareTarget = String.raw`[^\(\)\s]*(?:\([^\(\)\s]*\)[^\(\)\s]*)*`;
+/** A link's title up to its closing sign, in each of Markdown's three forms. */
+const titles = [
+  [String.raw`"(?:\\.|[^"\\\n])*`, '"'],
+  [String.raw`'(?:\\.|[^'\\\n])*`, "'"],
+  [String.raw`\((?:\\.|[^\(\)\\\n])*`, String.raw`\)`],
+];
+const title = titles.map(([open, close]) => open + close).join("|");
+/**
+ * The end of a link with what Markdown also allows and the chat prints as text:
+ * spaces around the target, a title after it, a target in angle brackets.
+ */
+const spacedLabelEnd = new RegExp(
+  String.raw`\]\((${space}*(?:${angled}>|${bareTarget})(?:${space}+(?:${title}))?${space}*)\)`,
+  "y",
+);
+/** The start of one, up to the end of the text. */
+const openLabelEnd = new RegExp(
+  String.raw`\]\(${space}*(?:${angled}|(?:${angled}>|${bareTarget})(?:${space}+(?:${title}|${titles.map(([open]) => open).join("|")})?${space}*)?)$`,
+  "y",
+);
+
+/** The link's end that starts at `at`, a "]", or nothing if none does. */
+function linkEndAt(text: string, at: number): { source: string; target: string; asText: boolean } | undefined {
+  for (const pattern of [labelEnd, spacedLabelEnd]) {
+    pattern.lastIndex = at;
+    const match = pattern.exec(text);
+    if (match) return { source: match[0], target: match[1], asText: pattern === spacedLabelEnd };
+  }
+  return undefined;
+}
+
+/** Where the link's end that `text` stops in the middle of starts, looking from the "](" at `from` on. */
+function openLinkEnd(text: string, from: number): number | undefined {
+  for (let at = from; at >= 0; ) {
+    const end = linkEndAt(text, at);
+    openLabelEnd.lastIndex = at;
+    if (!end && openLabelEnd.test(text)) return at;
+    at = text.indexOf("](", at + (end?.source.length ?? 1));
+  }
+  return undefined;
+}
+
+/** A Markdown link of a text, by its places in what the chat prints of that text. */
+type MarkdownLink = {
+  /** Its label's "[", and any other one the label holds. */
+  opens: number[];
+  /** Its label's end and its target. Without it, the text ends before the link does, or it isn't one. */
+  end?: {
+    at: number;
+    target: string;
+    /** The end as it was written. */
+    source: string;
+    /** Whether the chat prints the link as text, brackets included. */
+    asText: boolean;
+  };
 };
 
 /**
- * A word as the chat prints it ("evil.com" for "evil.[com](x)"), apart from
- * its links' syntax. A "[" counts as a link's until the word shows it isn't,
- * as the rest of the link can come later.
+ * A text as the chat prints it ("evil.com" for "evil.[com](x)"), apart from
+ * its links' syntax. A "[" counts as a link's until the text shows it isn't.
  */
-function printed(word: string): { text: string; syntax: Syntax[] } {
+function printed(original: string): { text: string; links: MarkdownLink[] } {
   let text = "";
   let from = 0;
-  let link = 0;
   let opens: number[] = [];
-  const syntax: Syntax[] = [];
-  const cut = (start: number, end: number, target?: string) => {
-    text += word.slice(from, start);
-    syntax.push({ at: text.length, link, target });
+  const links: MarkdownLink[] = [];
+  const cut = (start: number, end: number) => {
+    text += original.slice(from, start);
     from = end;
+    return text.length;
   };
   const bracket = /[[\]]/g;
-  for (let match = bracket.exec(word); match; match = bracket.exec(word)) {
+  for (let match = bracket.exec(original); match; match = bracket.exec(original)) {
     if (match[0] === "[") {
       opens.push(match.index);
       continue;
     }
-    labelEnd.lastIndex = match.index;
-    const end = labelEnd.exec(word);
+    const end = linkEndAt(original, match.index);
     if (end) {
-      for (const open of opens) cut(open, open + 1);
-      bracket.lastIndex = match.index + end[0].length;
-      cut(match.index, bracket.lastIndex, end[1]);
-      link++;
+      bracket.lastIndex = match.index + end.source.length;
+      links.push({
+        opens: opens.map((open) => cut(open, open + 1)),
+        end: { at: cut(match.index, bracket.lastIndex), ...end },
+      });
     }
     opens = [];
   }
-  for (const open of opens) cut(open, open + 1);
-  return { text: text + word.slice(from), syntax };
+  if (opens.length) links.push({ opens: opens.map((open) => cut(open, open + 1)) });
+  return { text: text + original.slice(from), links };
 }
 
-/** `word` with the links that `known` lacks replaced. A link's syntax stays unless a removed part spans it. */
-function filterWord(word: string, known: ReadonlySet<string>): string {
-  const { text, syntax } = printed(word);
-  const removed = [...linksIn(text)].filter((found) => !isKnown(found, known));
-  const broken = new Set<number>();
-  for (let i = 0, r = 0; i < syntax.length && r < removed.length; ) {
-    if (removed[r].end <= syntax[i].at) {
-      r++;
-      continue;
-    }
-    if (removed[r].start < syntax[i].at) broken.add(syntax[i].link);
-    i++;
-  }
+/** Whether a link's target holds a link that `known` lacks. */
+function isRemoved(target: string, known: ReadonlySet<string>): boolean {
+  const { text, links } = printed(target);
+  return (
+    [...linksIn(text)].some((found) => !isKnown(found, known)) ||
+    links.some(({ end }) => end !== undefined && isRemoved(end.target, known))
+  );
+}
 
-  let out = "";
+/** A part of a text to remove, from `start` to `end`. */
+type Range = { start: number; end: number };
+
+/** The parts of `text` to remove, in order and apart. `cuts`: where the filtered text breaks, so no link may go on over one. */
+function rangesToRemove(text: string, cuts: number[], known: ReadonlySet<string>): Range[] {
+  const ranges: Range[] = [];
+  let c = 0;
+  for (const found of linksIn(text)) {
+    while (cuts[c] <= found.start) c++;
+    if (isKnown(found, known) && !(cuts[c] < found.end)) continue;
+    const last = ranges.at(-1);
+    // A link written into the path of one to the site is inside it.
+    if (last && found.start < last.end) last.end = Math.max(last.end, found.end);
+    else ranges.push({ start: found.start, end: found.end });
+  }
+  return ranges;
+}
+
+/** Filters `original`, which holds whole words and whole Markdown links, into `out`. */
+function filterInto(out: FilteredText, original: string, known: ReadonlySet<string>) {
+  const { text, links } = printed(original);
+  const badTargets = new Set(links.filter(({ end }) => end && isRemoved(end.target, known)));
+  // A removed target leaves a marker, and brackets that the chat prints stay.
+  const cuts = links.flatMap((link) => {
+    const { opens, end } = link;
+    if (!end) return opens;
+    if (badTargets.has(link)) return [end.at];
+    return end.asText ? [...opens, end.at] : [];
+  });
+  const removed = rangesToRemove(text, cuts, known);
+
+  let next = 0;
+  /** Whether a removed part starts before `end` and ends after `start`. Each call asks further on. */
+  const touches = (start: number, end: number) => {
+    while (next < removed.length && removed[next].end <= start) next++;
+    return next < removed.length && removed[next].start < end;
+  };
+
   let from = 0;
   let r = 0;
   const showUntil = (end: number) => {
     for (; r < removed.length && removed[r].end <= end; r++) {
-      out += text.slice(from, removed[r].start) + removedLink;
+      out.show(text, from, removed[r].start);
+      out.remove(text, removed[r].start, removed[r].end);
       from = removed[r].end;
     }
-    out += text.slice(from, end);
+    if (r < removed.length) end = Math.min(end, Math.max(from, removed[r].start));
+    out.show(text, from, end);
     from = end;
   };
-  for (const { at, link, target } of syntax) {
-    if (broken.has(link)) continue;
-    showUntil(at);
-    out += target === undefined ? "[" : `](${filterWord(target, known)})`;
+  let labelStart = 0;
+  for (const link of links) {
+    const { opens, end } = link;
+    if (!end) {
+      const spanned = opens.some((open) => touches(open, open));
+      for (const open of opens) {
+        showUntil(open);
+        if (!spanned) out.syntax("[");
+      }
+      continue;
+    }
+    labelStart = opens[0] ?? labelStart;
+    const labelRemoved = touches(labelStart, end.at);
+    const kept = !labelRemoved && !badTargets.has(link);
+    for (const open of opens) {
+      showUntil(open);
+      if (kept) out.syntax("[");
+    }
+    showUntil(end.at);
+    if (kept) out.syntax(end.source);
+    else if (!labelRemoved) out.removeTarget(text.slice(labelStart, end.at));
+    labelStart = end.at;
   }
   showUntil(text.length);
-  return out;
 }
 
 function isKnown(found: Found, known: ReadonlySet<string>): boolean {
@@ -315,33 +425,63 @@ function isKnown(found: Found, known: ReadonlySet<string>): boolean {
   );
 }
 
-/** Cuts a text into words as it arrives, and gives each one, filtered, once it is complete. */
+/**
+ * Cuts a text into words as it arrives, and gives each one, filtered, once it
+ * is complete. A Markdown link counts as part of its word, spaces included, as
+ * whether its brackets show depends on all of it. It does until its line ends
+ * or `maxWait` characters come after its first space: from there on its
+ * brackets are ordinary text, and what they hold is read word by word.
+ */
 function wordFilter(known: ReadonlySet<string>) {
+  const out = createFilteredText();
   let held = "";
-  // In a link's target only a space ends the word: the chat drops the rest.
-  let inTarget = false;
+  let inLabel = false;
+  /** Where in the held text a link's end starts. In one only a space ends the word: the chat drops the rest. */
+  let endStart: number | undefined;
+  /** Where in the held text it first waited for the rest of a link. */
+  let waitStart: number | undefined;
+  /** Half a character, which comes before its other half. */
+  let half = "";
+
+  const release = (word: string, endsLine: boolean): string => {
+    filterInto(out, word, known);
+    if (endsLine) out.endLine();
+    held = "";
+    inLabel = false;
+    endStart = waitStart = undefined;
+    return out.ready(word.length);
+  };
   return {
     push(delta: string): string {
-      let out = "";
+      const text = half + delta;
+      half = /[\uD800-\uDBFF]$/.exec(text)?.[0] ?? "";
+      const whole = text.slice(0, text.length - half.length);
+      let ready = "";
       let from = 0;
-      for (const { 0: char, index } of delta.matchAll(wordEnd)) {
-        if (char === "(") {
-          inTarget ||= (index > 0 ? delta[index - 1] : held.at(-1)) === "]";
-        } else if (!inTarget || /\s/.test(char)) {
-          out += filterWord(held + delta.slice(from, index), known) + char;
+      for (const { 0: char, index } of whole.matchAll(wordEnd)) {
+        const at = held.length + index - from;
+        if (char === "[" || char === "]") {
+          inLabel = char === "[";
+        } else if (char === "(") {
+          if ((index > from ? whole[index - 1] : held.at(-1)) === "]") endStart ??= at - 1;
+        } else if (endStart === undefined || /\s/.test(char)) {
+          const word = held + whole.slice(from, index + char.length);
+          if (endStart !== undefined) endStart = openLinkEnd(word, endStart);
+          if ((inLabel || endStart !== undefined) && char !== "\n") {
+            waitStart ??= at;
+            if (at - waitStart <= maxWait) continue;
+          }
+          ready += release(word, char === "\n");
           from = index + char.length;
-          held = "";
-          inTarget = false;
         }
       }
-      held += delta.slice(from);
-      return out;
+      held += whole.slice(from);
+      return ready;
     },
     flush(): string {
-      const word = held;
-      held = "";
-      inTarget = false;
-      return filterWord(word, known);
+      const word = held + half;
+      half = "";
+      return release(word, true);
     },
   };
 }

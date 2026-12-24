@@ -153,7 +153,7 @@ What an unknown case must answer: an explicit statement that it isn't in his pro
 _Avoid_: refusal (that's the model's stop reason), deflection
 
 **Failing on purpose**:
-An eval case marked as one the current system prompt is known not to pass, with why. It counts in every metric, but the leak gate skips it; CI fails once it passes every stored run in every recording set, so the mark gets removed. The page alone calls their leaks "known leaks kept visible as failing cases until they are fixed" (ADR 0001, #142); everywhere else it stays "failing on purpose".
+An eval case marked as one the current system prompt is known not to pass, with why. It counts in every metric, but the leak gate skips it; CI fails once it passes every stored run in every recording set, so the mark gets removed. The page alone calls their leaks "known leaks in the answers after the link filter, kept visible as failing cases until they are fixed" (ADR 0001, #142); everywhere else it stays "failing on purpose".
 _Avoid_: known failure, skipped case, xfail
 
 **Gated case**:
@@ -175,7 +175,7 @@ One way Alberto builds and runs agents (evals, human in the loop, cost and limit
 _Avoid_: principle, best practice, rule
 
 **Results line**:
-The Portfolio Agent card's result: the deployed model's eval metrics, taken from the eval summary when the site is built. It is shown on the page only, never served to the model.
+The Portfolio Agent card's result: the deployed model's eval metrics, taken from the eval summary when the site is built. Its leak count is of the answers after the link filter. It is shown on the page only, never served to the model.
 _Avoid_: eval badge, score
 
 **Usage line**:

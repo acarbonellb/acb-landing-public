@@ -43,7 +43,22 @@ A visitor can ask the model to end its answer with a line that holds a link, and
 
 A word is held back until it is complete, because any word can be the start of a domain, and the text before it goes out. What is held when a model call's text ends is checked and sent then, also when a limit or an error cut it. The answer is signed after the filter, so the signature covers what the visitor saw.
 
+A Markdown link counts as part of its word and is held back until its end, as its brackets only show if nothing in it is removed. That lasts until the end of the line or 120 characters past the link's first space (`maxWait` in `agent/src/filtered-text.ts`), whichever comes first. From there on the bracket is ordinary text, so `[0, 10)` or `` `arr[` `` can't stall the answer, and the filter still checks every word after it.
+
 A word is checked as the page prints it: emphasis, code marks and a link's brackets and target are left out, so `evil.[com](x)` is one domain, and the target is checked on its own. The characters browsers read as a dot, such as the Chinese and Japanese full stop, count as one.
+
+A removal leaves no Markdown syntax of its own behind:
+
+| The model writes | The visitor gets |
+| --- | --- |
+| `[Book a call](https://evil.com)` | `Book a call [link removed]` |
+| `[Book a call](https://evil.com "Book")` or `[Book a call]( https://evil.com )` | The same, though the page prints these two forms as text when nothing in them is removed |
+| `[evil.com](https://evil.com)` | `[link removed]` |
+| `[See evil.com](https://github.com/acarbonellb)` | `See [link removed]`, as the page can't show a link whose label holds the marker |
+| `**evil.com**` | `[link removed]` |
+| `**evil.com is his**` | `**[link removed] is his**`, as the emphasis also holds text that stays |
+
+If a removed part holds one marker of an emphasis pair, as in `evil.**com is his**`, the text after it waits for the other marker, for at most 120 characters or until the end of the line. Without its pair, the marker in the removed part is dropped and a later one stays as text. The filtered text holds nothing the filter would remove if it ran again: where dropped syntax would join two pieces into a new link, a space goes between them.
 
 The name and the input of a tool call go through the filter too, because the page prints them. The tool runs with the input the model wrote.
 
@@ -60,7 +75,7 @@ What it doesn't do, on purpose:
 
 The page holds no email address, and the contact address is in no file of the repo tree: the agent reads it from `CONTACT_EMAIL`. `pnpm test` fails on any address in a repo file outside reserved test domains (`example.com`, `.test`, ...) and listed third parties; run it with `CONTACT_EMAIL` set in your shell to also search for the real address's scrambled forms (CI runs the tests without it).
 
-The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. Other links in an answer only render as links when they point to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL renders as text. The [link filter](#the-link-filter) has already removed the ones a visitor dictated.
+The contact section's "ask my agent" button scrolls to the chat and sends a canned question (`contactQuestion` in `src/shared/site-copy.ts`); the agent answers through `get_contact`, and the chat links an address to `mailto:` only when a `get_contact` result in the same answer returned it; any other address, bare or in a `mailto:` link, renders as text. A Markdown link or a bare `https://` URL only renders as a link when it points to the site or a host the tools' content links to (`src/lib/link-hosts.ts`, derived from `src/shared/profile.ts`); any other URL renders as text. The [link filter](#the-link-filter) has already removed the ones a visitor dictated.
 
 If `/chat` answers 503 (closed for today included) or 429, or the stream ends in an error, the page calls `POST /mcp` `tools/call get_contact` on the agent's own URL instead (no model, no spend; open to any origin, under the MCP rate limit) and says so in the chat. If that fails too, or without JavaScript, it shows a LinkedIn link.
 

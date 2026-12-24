@@ -37,7 +37,7 @@ describe("HomePage", () => {
     render(<HomePage evalSummary={summary} />);
 
     expect(
-      screen.getByText("3 eval cases (and counting) · 0 leaks · on Claude Haiku 5.5 · replayed in CI"),
+      screen.getByText("3 eval cases (and counting) · 0 leaks in the answers after the link filter · on Claude Haiku 5.5 · replayed in CI"),
     ).toBeInTheDocument();
   });
 });

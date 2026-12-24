@@ -5,17 +5,22 @@
 // - PostToolUse on a Bash `gh pr merge`: fetches origin/main and the synced
 //   marker, then checks.
 // - PostToolUse on a Bash `git fetch` or `git pull`: checks the refs that
-//   call brought, with no network of its own.
+//   call brought, with no fetch of its own.
 // - SessionStart: one fetch, then checks.
 //
 // A failed Bash call fires PostToolUseFailure, not PostToolUse, so a failed
 // merge never reaches this script. When a sync is pending (pending.mjs), it
-// runs the sync command (sync.mjs) and gives the agent one instruction:
-// publish the manifest. When anything fails, it tells the user why and gives
-// the agent nothing. A sync already built for the same commit means the
-// verification hook (verify.mjs) never moved the marker for it, so this
-// script says so: that hook can't report that it didn't run. Output is Claude
-// Code's hook JSON on stdout: `additionalContext` for the agent,
+// first checks that this clone can move the synced marker on origin. A clone
+// that origin refuses can't publish, so the script ends there with no output.
+// When the check gets no clear answer (no network, a timeout, a login that
+// only an askpass program has), it builds
+// nothing and tells the user, so the owner never misses a sync unknowingly.
+// Otherwise it runs the sync command (sync.mjs) and gives the agent one
+// instruction: publish the manifest. When anything fails, it tells the user
+// why and gives the agent nothing. A sync already built for the same commit
+// means the verification hook (verify.mjs) never moved the marker for it, so
+// this script says so: that hook can't report that it didn't run. Output is
+// Claude Code's hook JSON on stdout: `additionalContext` for the agent,
 // `systemMessage` for the user. It exits 0 on every path, so no turn is
 // blocked.
 import { spawnSync } from "node:child_process";
@@ -23,17 +28,18 @@ import { readFileSync, statSync } from "node:fs";
 import { isAbsolute, join, relative } from "node:path";
 import { MAIN, shortSha, skillDir, timedOut } from "./git.mjs";
 import { manifestPath, manifestStore } from "./manifest.mjs";
-import { fetchMarker, TAG } from "./marker.mjs";
+import { canMoveMarker, fetchMarker, TAG } from "./marker.mjs";
 import { say as write } from "./output.mjs";
 import { pendingSync } from "./pending.mjs";
 
 // A cold sync (fresh worktree, install with an empty store, build) takes well
-// under a minute; a warm one 2 to 3 s. This cap and the fetch's 20 s stay
-// under the hook's timeout in .claude/settings.json.
+// under a minute; a warm one 2 to 3 s. This cap, the fetch's 20 s and the
+// push check's 8 s stay under the hook's timeout in .claude/settings.json.
 const SYNC_MS = Number(process.env.DS_DETECT_SYNC_TIMEOUT_MS) || 5 * 60_000;
 
 let event = "PostToolUse";
 const say = (parts) => write(event, parts);
+const skipped = (error) => say({ user: `Design System sync check skipped: ${error}. The next trigger checks again.` });
 
 /** Each simple command of a shell line, as words. Good enough for the commands it looks for. */
 function commands(line) {
@@ -137,12 +143,17 @@ try {
   if (trigger !== "fetch") {
     const fetched = fetchMarker(cwd);
     if (!fetched.ok) {
-      say({ user: `Design System sync check skipped: ${fetched.error}. The next trigger checks again.` });
+      skipped(fetched.error);
       process.exit(0);
     }
   }
   const check = pendingSync(cwd);
   if (!check.pending) process.exit(0);
+  const publisher = canMoveMarker(check.main, cwd);
+  if (!publisher.ok) {
+    if (!publisher.refused) skipped(publisher.error);
+    process.exit(0);
+  }
   const warning = unverified(cwd, check.main);
   const result = runSync(cwd, outDir(cwd, input.scratchpad_dir, check.main));
   if (result.error) {

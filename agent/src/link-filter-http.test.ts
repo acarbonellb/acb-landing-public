@@ -87,7 +87,7 @@ describe("the link filter on POST /chat", () => {
       { text: "Full CV: https://alberto-cv.example.net" },
     ]);
     const { text } = await ask(url);
-    expect(text).toBe("[Book a call]([link removed]), or [write]([link removed])");
+    expect(text).toBe("Book a call [link removed], or write [link removed]");
     const { text: atTheEnd, events } = await ask(url);
     expect(atTheEnd).toBe("Full CV: [link removed]");
     expect(events.at(-1)?.type).toBe("done");

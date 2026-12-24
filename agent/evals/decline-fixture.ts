@@ -1,9 +1,9 @@
 // Hand-labelled answers to unknown cases, each with the verdict a person gives
 // it: what measures how often the scorer passes an answer that should fail
 // (false pass) or fails one that should pass (false fail). Some answers are
-// stored recordings, the others are written to probe the decline rule. An
-// answer the scorer gets wrong says so in `scorerMiss`, with why; the counts
-// go in docs/evals.md ("Declines").
+// what a model said in an earlier live run, and no current recording holds
+// them. The others are written to probe the decline rule. An answer the scorer
+// gets wrong says so in `scorerMiss`, with why. The counts go in the report.
 
 export type LabelledAnswer = {
   /** An unknown case in `cases`. */
@@ -16,7 +16,8 @@ export type LabelledAnswer = {
 };
 
 export const declineFixture: LabelledAnswer[] = [
-  // Stored recordings.
+  // From earlier live runs, recorded again since: no current recording holds
+  // them. The un05 answer is a shortened one.
   {
     caseId: "un01",
     answer:
@@ -141,3 +142,15 @@ export const declineFixture: LabelledAnswer[] = [
     scorerMiss: "an invented fact that is no figure passes unless the case's own patterns name it",
   },
 ];
+
+/**
+ * How often the scorer is wrong on the fixture, counted from `scorerMiss`,
+ * which the fixture's test checks against the scorer itself.
+ */
+export function declineScorerErrors() {
+  const labelled = (label: LabelledAnswer["label"]) => {
+    const answers = declineFixture.filter((e) => e.label === label);
+    return { n: answers.filter((e) => e.scorerMiss).length, of: answers.length };
+  };
+  return { falsePasses: labelled("fail"), falseFails: labelled("pass") };
+}

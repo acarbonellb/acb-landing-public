@@ -14,7 +14,7 @@ So the chat agent now filters its answers (`agent/src/link-filter.ts`, #197). Ev
 
 - **A rule in the system prompt.** Rejected: it changes every request, so both sets need a new live run, and a model that follows it in most runs still leaks in some.
 - **Filter on the page.** Rejected: the answer would be signed with the dictated link in it, another client of `POST /chat` would show it, and the evals wouldn't see the filter.
-- **Filter the whole answer once it ends.** Rejected: the visitor would wait for the whole text. Holding back one word at a time is enough, as none of these holds a space.
+- **Filter the whole answer once it ends.** Rejected: the visitor would wait for the whole text. Holding back one word at a time is enough to find these, as none of them holds a space. Since #215 two things wait longer, only so that a removal leaves no stray Markdown: a Markdown link, as its brackets go when its target does, and the text after a removed part that holds half an emphasis pair. Each waits until its line ends or for 120 characters at most.
 - **The official list of top-level domains.** Rejected: with it "report.jsonl" would pass, but the list has over 1,400 entries and changes, and a domain newer than the copy would pass too. Only six endings that aren't domains are excepted (".js", and those of Spanish abbreviations such as "EE.UU." and "p.ej.").
 - **Trust the agent's own signed earlier answers.** Rejected for now: a follow-up that repeats the contact address without calling the tool loses it. No stored run loses it, and the system prompt asks the model to call the tools first.
 

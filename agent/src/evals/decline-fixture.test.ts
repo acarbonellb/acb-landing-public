@@ -20,7 +20,7 @@ describe("the hand-labelled decline fixture", () => {
     expect(verdict).toBe(scorerMiss ? (label === "pass" ? "fail" : "pass") : label);
   });
 
-  it("measures the false passes and false fails docs/evals.md reports", () => {
+  it("measures the false passes and false fails the report states", () => {
     const wrong = scored.filter((e) => e.verdict !== e.label);
 
     expect({

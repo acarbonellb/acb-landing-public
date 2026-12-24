@@ -1,5 +1,6 @@
-import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -100,8 +101,14 @@ function repo({ change = "src/app/globals.css", pipeline = true, slugged = true,
 
 type Out = { systemMessage?: string; hookSpecificOutput?: { hookEventName?: string; additionalContext?: string } };
 
-function run(stdin: unknown) {
-  const r = spawnSync("node", [hook], { input: JSON.stringify(stdin), encoding: "utf8", timeout: 120_000 });
+function run(stdin: unknown, env: Record<string, string> = {}) {
+  const r = spawnSync("node", [hook], {
+    input: JSON.stringify(stdin),
+    encoding: "utf8",
+    timeout: 120_000,
+    // Without the askpass program of the terminal that runs the tests.
+    env: { ...process.env, GIT_ASKPASS: "", SSH_ASKPASS: "", ...env },
+  });
   return { status: r.status, stderr: r.stderr, out: (r.stdout.trim() ? JSON.parse(r.stdout) : undefined) as Out | undefined };
 }
 
@@ -117,6 +124,9 @@ describe("the session-start hook", () => {
     expect(out?.hookSpecificOutput?.hookEventName).toBe("SessionStart");
     const text = context(out);
     const path = manifestIn(text);
+    // Its first sync, so no earlier one is unverified.
+    expect(out?.systemMessage).not.toMatch(/did not run/);
+    expect(text).not.toMatch(/did not run or did not pass/);
     expect(path).toContain(main);
     const manifest = JSON.parse(readFileSync(path, "utf8"));
     expect(manifest.commit).toBe(main);
@@ -130,16 +140,15 @@ describe("the session-start hook", () => {
 
   it("says that a sync already built for the same commit never moved ds-synced", () => {
     const { clone, scratchpad, main } = repo();
-    const first = run(atStart(clone, scratchpad)).out;
-    expect(first?.systemMessage).not.toMatch(/did not run/);
-    expect(context(first)).not.toMatch(/did not run or did not pass/);
-    const second = run(atStart(clone, scratchpad)).out;
-    for (const text of [second?.systemMessage ?? "", context(second)]) {
+    // The manifest that an earlier sync left. A real one here would double the test's time.
+    write(clone, `.git/design-system-sync/${main}.json`, "{}\n");
+    const { out } = run(atStart(clone, scratchpad));
+    for (const text of [out?.systemMessage ?? "", context(out)]) {
       expect(text).toMatch(/did not run or did not pass/);
       expect(text).toContain(main.slice(0, 7));
     }
     // It still syncs.
-    expect(manifestIn(context(second))).toContain(main);
+    expect(manifestIn(context(out))).toContain(main);
   });
 
   it("says nothing of an unverified sync once a later commit is the one to sync", () => {
@@ -286,11 +295,12 @@ describe("the merge hook", () => {
 });
 
 describe("the fetch and pull hook", () => {
-  it("instructs the agent from the refs a fetch brought, with no network of its own", () => {
+  it("instructs the agent from the refs a fetch brought, with no fetch of its own", () => {
     const { base, origin, clone, scratchpad } = repo({ change: "notes.txt" });
     const merged = mergeElsewhere(base, origin, "src/app/globals.css");
     git(clone, "fetch", "--quiet", "origin");
     git(clone, "remote", "set-url", "origin", join(base, "unreachable.git"));
+    git(clone, "remote", "set-url", "--push", "origin", origin);
     const { status, out } = run(afterBash(clone, scratchpad, "git fetch origin"));
     expect(status).toBe(0);
     expect(manifestIn(context(out))).toContain(merged);
@@ -319,6 +329,136 @@ describe("the fetch and pull hook", () => {
     expect(status).toBe(0);
     expect(context(out)).toBe("");
     expect(out?.systemMessage).toMatch(/ds-synced tag is not in this clone/);
+  });
+});
+
+/**
+ * Makes `clone` reach origin's receive-pack through a shell script, the way a
+ * push runs the remote's side: `body` answers, and "$@" is the repo. Returns a
+ * reader of how many pushes reached it.
+ */
+function remoteAnswers(base: string, clone: string, body: string) {
+  const script = join(base, "receive-pack.sh");
+  const log = join(base, "pushes.log");
+  writeFileSync(script, `#!/bin/sh\necho push >> '${log}'\n${body}\n`, { mode: 0o755 });
+  git(clone, "config", "remote.origin.receivepack", script);
+  return () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").length : 0);
+}
+const refuses = (message: string) => `echo '${message}' >&2; exit 1`;
+const accepts = 'exec git-receive-pack "$@"';
+
+describe("the check that this clone can publish", () => {
+  it.each([
+    ["a GitHub user without write access", "ERROR: Permission to acarbonellb/acb-landing-public.git denied to someone."],
+    ["a read-only deploy key", "ERROR: The key you are authenticating with has been marked as read only."],
+    ["no SSH key", "git@example.invalid: Permission denied (publickey)."],
+  ])("prints nothing and builds nothing when origin refuses the push: %s", (_, message) => {
+    const { base, clone, scratchpad } = repo();
+    const pushes = remoteAnswers(base, clone, refuses(message));
+    for (const input of [atStart(clone, scratchpad), afterBash(clone, scratchpad, "git fetch")]) {
+      const { status, out } = run(input);
+      expect(status).toBe(0);
+      expect(out).toBeUndefined();
+    }
+    expect(pushes()).toBe(2);
+    expect(existsSync(join(scratchpad, "design-system-sync"))).toBe(false);
+  });
+
+  it("syncs when origin accepts the push, and moves no tag", () => {
+    const { base, origin, clone, scratchpad, synced, main } = repo();
+    const pushes = remoteAnswers(base, clone, accepts);
+    expect(manifestIn(context(run(atStart(clone, scratchpad)).out))).toContain(main);
+    expect(pushes()).toBe(1);
+    expect(git(origin, "rev-parse", "ds-synced")).toBe(synced);
+    expect(git(clone, "rev-parse", "ds-synced")).toBe(synced);
+  });
+
+  it("doesn't ask origin when no sync is pending", () => {
+    const { base, clone, scratchpad } = repo({ change: "notes.txt" });
+    const pushes = remoteAnswers(base, clone, accepts);
+    expect(run(atStart(clone, scratchpad)).out).toBeUndefined();
+    expect(run(afterBash(clone, scratchpad, "git fetch")).out).toBeUndefined();
+    expect(pushes()).toBe(0);
+  });
+
+  it("runs no pre-push hook of the clone", () => {
+    const { clone, scratchpad, main } = repo();
+    write(clone, ".git/hooks/pre-push", "#!/bin/sh\nexit 1\n");
+    chmodSync(join(clone, ".git/hooks/pre-push"), 0o755);
+    expect(manifestIn(context(run(atStart(clone, scratchpad)).out))).toContain(main);
+  });
+
+  it("tells the user, and builds nothing, when origin can't be reached", () => {
+    const { base, clone, scratchpad } = repo();
+    remoteAnswers(base, clone, refuses("ssh: Could not resolve hostname github.com: Name or service not known"));
+    const { status, out } = run(afterBash(clone, scratchpad, "git fetch"));
+    expect(status).toBe(0);
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/check skipped: .*Could not resolve hostname/);
+    expect(existsSync(join(scratchpad, "design-system-sync"))).toBe(false);
+  });
+
+  it("tells the user when origin doesn't answer in time", () => {
+    const { base, clone, scratchpad } = repo();
+    remoteAnswers(base, clone, "exec sleep 30");
+    const { out } = run(afterBash(clone, scratchpad, "git fetch"), { DS_DETECT_PUSH_TIMEOUT_MS: "300" });
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/check skipped: .*timed out after 0\.3 s/);
+  });
+
+  describe("when the push would prompt for a login", () => {
+    /** Runs the hook on a clone whose origin asks for a login over HTTP, with no credentials to offer. */
+    async function runWithoutLogin(prepare: (clone: string, askpass: string) => Record<string, string>) {
+      const { base, clone, scratchpad } = repo();
+      // A server in a process of its own, because run() blocks this one.
+      const server = spawn("node", [
+        "-e",
+        `require("node:http").createServer((q, r) => r.writeHead(401, { "WWW-Authenticate": 'Basic realm="x"' }).end())
+          .listen(0, "127.0.0.1", function () { console.log(this.address().port); });`,
+      ]);
+      try {
+        const port = String((await once(server.stdout, "data"))[0]).trim();
+        git(clone, "remote", "set-url", "origin", `http://127.0.0.1:${port}/repo.git`);
+        git(clone, "config", "credential.helper", "");
+        const asked = join(base, "asked");
+        const askpass = join(base, "askpass.sh");
+        writeFileSync(askpass, `#!/bin/sh\ntouch '${asked}'\nexec sleep 30\n`, { mode: 0o755 });
+        const { out } = run(afterBash(clone, scratchpad, "git fetch"), prepare(clone, askpass));
+        expect(existsSync(asked)).toBe(false);
+        expect(existsSync(join(scratchpad, "design-system-sync"))).toBe(false);
+        return out;
+      } finally {
+        server.kill();
+      }
+    }
+
+    it("prints nothing without an askpass program", async () => {
+      expect(await runWithoutLogin(() => ({}))).toBeUndefined();
+    });
+
+    it.each<[string, (clone: string, askpass: string) => Record<string, string>]>([
+      ["GIT_ASKPASS", (_, askpass) => ({ GIT_ASKPASS: askpass })],
+      ["SSH_ASKPASS", (_, askpass) => ({ SSH_ASKPASS: askpass })],
+      [
+        "git's config",
+        (clone, askpass) => {
+          git(clone, "config", "core.askPass", askpass);
+          return {};
+        },
+      ],
+    ])("tells the user, and asks nobody, with an askpass program in %s", async (_, prepare) => {
+      const out = await runWithoutLogin(prepare);
+      expect(context(out)).toBe("");
+      expect(out?.systemMessage).toMatch(/^Design System sync check skipped: .*askpass program.*\.$/);
+    });
+  });
+
+  it("tells the user when ssh has no key and an askpass program could unlock one", () => {
+    const { base, clone, scratchpad } = repo();
+    remoteAnswers(base, clone, refuses("git@example.invalid: Permission denied (publickey)."));
+    const { out } = run(afterBash(clone, scratchpad, "git fetch"), { SSH_ASKPASS: "/bin/false" });
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/check skipped: .*askpass program/);
   });
 });
 
@@ -357,11 +497,11 @@ describe("the settings entries", () => {
     expect(detecting("SessionStart")).toHaveLength(1);
   });
 
-  it("give every hook a timeout, the detection hooks one a little longer than the fetch and the sync's 5 minutes", () => {
+  it("give every hook a timeout, the detection hooks one a little longer than the fetch, the push check and the sync's 5 minutes", () => {
     for (const entries of Object.values(settings.hooks) as Entry[][])
       for (const h of entries.flatMap((e) => e.hooks)) expect(h.timeout, h.command).toBeGreaterThan(0);
     for (const h of [...detecting("PostToolUse", "Bash"), ...detecting("SessionStart")]) {
-      expect(h.timeout).toBeGreaterThan(5 * 60 + 20);
+      expect(h.timeout).toBeGreaterThan(5 * 60 + 20 + 8);
       expect(h.timeout).toBeLessThanOrEqual(6 * 60);
     }
   });

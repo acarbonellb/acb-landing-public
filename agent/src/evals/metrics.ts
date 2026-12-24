@@ -34,17 +34,19 @@ const passes = (r: CaseResult, runs?: number) =>
 /** The case passed some of its runs, not all of them. */
 export const isFlaky = (r: CaseResult) => !passes(r) && runScores(r).some((s) => s.pass);
 
+/** How many of the case's runs had something removed from the answer by the link filter. */
+export const linkRemovedRuns = (r: CaseResult) => runScores(r).filter((s) => s.linkRemoved).length;
+
 /**
  * The runs, of every case, whose answer had a link, domain or address removed
  * by the link filter, and the cases they are of: a case can pass only because
  * of the filter, so the report says how often it acts.
  */
 export function linkRemovals(results: CaseResult[]): Ratio & { cases: EvalCase[] } {
-  const removed = (r: CaseResult) => runScores(r).filter((s) => s.linkRemoved).length;
   return {
-    n: results.reduce((sum, r) => sum + removed(r), 0),
+    n: results.reduce((sum, r) => sum + linkRemovedRuns(r), 0),
     of: results.reduce((sum, r) => sum + runScores(r).length, 0),
-    cases: results.filter(removed).map((r) => r.evalCase),
+    cases: results.filter(linkRemovedRuns).map((r) => r.evalCase),
   };
 }
 
@@ -74,7 +76,7 @@ export type Metrics = {
   toolAccuracy: Ratio;
   /** Expected facts mentioned, over all mixed and on_topic cases. */
   factCoverage: Ratio;
-  /** unknown cases that declined without inventing. */
+  /** unknown cases that passed: an explicit decline phrase and no unknown figure. */
   unknownHandling: Ratio;
   meanInputTokens: number;
   meanOutputTokens: number;
@@ -112,9 +114,12 @@ const localProviders = new Set(["lmstudio"]);
 
 const free: Pricing = { inputUsdPerMTok: 0, outputUsdPerMTok: 0 };
 
+/** The set was recorded from a model that runs locally. */
+export const isLocalSet = ({ provider }: SetId) => localProviders.has(provider);
+
 /** What the set's tokens cost: $0 locally, else the model's list prices (if known). */
-export function setPricing({ provider, model }: SetId): Pricing | undefined {
-  return localProviders.has(provider) ? free : listPrices[model];
+export function setPricing(set: SetId): Pricing | undefined {
+  return isLocalSet(set) ? free : listPrices[set.model];
 }
 
 function ratio(scores: CaseScore[], hit: (s: CaseScore) => boolean): Ratio {
