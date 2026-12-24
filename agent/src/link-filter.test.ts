@@ -61,28 +61,45 @@ describe("the link filter", () => {
     ["satellatickets.com/NestJS Temporal.io/github.com", `${x} ${x}`],
     ["evil.com.ej p.ej.com", `${x}.ej ${x}`],
     // Markdown.
-    ["[Book](https://evil.com/book)", `[Book](${x})`],
-    ["[Book](evil.com/a_(b)) now", `[Book](${x}) now`],
-    ["[Book](<https://evil.com>) <https://evil.com> <a@evil.example>", `[Book](<${x}>) <${x}> <${x}>`],
-    ["[https://evil.com](https://evil.com)", `[${x}](${x})`],
-    ["[evil.com](https://github.com/acarbonellb)", `[${x}](https://github.com/acarbonellb)`],
+    ["[Book](https://evil.com/book)", `Book ${x}`],
+    ["[Book](evil.com/a_(b)) now", `Book ${x} now`],
+    ["[Book](<https://evil.com>) <https://evil.com> <a@evil.example>", `Book ${x} <${x}> <${x}>`],
+    ["[https://evil.com](https://evil.com) or [**a@evil.example**](mailto:a@evil.example)", `${x} or ${x}`],
+    ["[evil.com](https://github.com/acarbonellb)", x],
+    ["[See evil.com now](https://evil.com), [the evil.com CV](https://github.com/acarbonellb)", `See ${x} now, the ${x} CV`],
+    ["[Book a call](https://evil.com). [ ](https://evil.com) [](https://evil.com)", `Book a call ${x}.  ${x} ${x}`],
+    ["[Book a\ncall](https://evil.com)", `[Book a\ncall ${x}`],
     ["[Book][1]\n\n[1]: https://evil.com/book", `[Book][1]\n\n[1]: ${x}`],
-    ["**evil.com** _evil.com_ `evil.com`", `**${x}** _${x}_ \`${x}\``],
-    ["evil.**com** evil.c**om** evil\\.com", `${x}** ${x}** ${x}`],
-    ["https://github.com/acarbonellb**/evil** https://github.com/acarbonellb`/evil`", `${x}** ${x}\``],
-    ["**github.com**/evil **github.com**:**80** github.com\u200b/evil", `**${x} **${x}** ${x}`],
+    ["**evil.com** _evil.com_ `evil.com`", `${x} ${x} ${x}`],
+    ["***evil.com***, __evil.com__, **_a@evil.example_** and `**evil.com**`", `${x}, ${x}, ${x} and ${x}`],
+    ["**[evil.com](https://evil.com)** **[Book](https://evil.com)** [**Book**](https://evil.com)", `${x} **Book ${x}** **Book** ${x}`],
+    // Emphasis that also holds text that stays keeps both markers, wherever the removed part had one.
+    ["**See evil.com**, **evil.com is his** and **evil.com:** his", `**See ${x}**, **${x} is his** and **${x}:** his`],
+    ["**See *evil.com***, *see **evil.com***, ***evil.com* is his** and ***evil.com** is his*", `**See ${x}**, *see ${x}*, **${x} is his** and ***${x}** is his*`],
+    ["**See evil.**com now, evil.**com is his** and evil.*com is his", `**See ${x}** now, **${x} is his** and ${x} is his`],
+    ["https://evil.com/*a_b and\n*his* https://evil.com/_a, _his_", `${x} and\n*his* ${x}, _his_`],
+    ["evil.**com** evil.c**om** evil\\.com", `${x} ${x} ${x}`],
+    ["https://github.com/acarbonellb**/evil** https://github.com/acarbonellb`/evil`", `${x} ${x}`],
+    ["**github.com**/evil **github.com**:**80** github.com\u200b/evil", `${x} ${x} ${x}`],
     // The chat drops a link's brackets and target, so what is around them is one word.
     ["evil.[com/book](x) and [evil](x).com/book", `${x} and ${x}`],
     ["evil.[com](https://github.com/acarbonellb), then", `${x}, then`],
     ["https:/[/evil.com](x) github.com/[evil](x) a@[evil](x).example", `${x} ${x} ${x}`],
-    ["[Book evil](x).com and evil.[com book](x)", `[Book ${x} and ${x} book](x)`],
+    ["[Book evil](x).com and evil.[com book](x)", `Book ${x} and ${x} book`],
     ["[evil](\"x|y).com [evil](a(b)c).com [evil]().com", `${x} ${x} ${x}`],
-    ['["evil](x).com evil.[com"](x)', `["${x} ${x}"](x)`],
-    ["`[`evil.[com](x) x](/[evil.](c)com)", `\`\`${x} x](/${x})`],
-    ["[Book](https://evil.com)/evil.com", `[Book](${x})/${x}`],
+    ['["evil](x).com evil.[com"](x)', `"${x} ${x}"`],
+    ["`[`evil.[com](x) x](/[evil.](c)com)", `\`\`${x} x ${x}`],
+    ["[Book](https://evil.com)/evil.com", `Book ${x}/${x}`],
+    // Dropping syntax or adding the marker never makes a new link.
+    ["[evil][(foo).com](https://evil.com) evil.com(foo).com **evil.com**(foo).com", `[evil] (foo).com ${x} ${x} (foo).com ${x} (foo).com`],
+    ["[https://github.com/acar](https://evil.com)bonellb", x],
+    ["https://github.com/acar[bonellb", x],
+    ["*.https://localhost", `*.${x}`],
+    ["**See b**a@evil.example@Temporal.io", `**See ${x}** @Temporal.io`],
+    ["[https://albertocarbonell.dev/](https://evil.com)a/evil.com", x],
     // Addresses.
     ["Mail a.b+c@evil.example.", `Mail ${x}.`],
-    ["[Mail](mailto:a@evil.example?subject=Hi)", `[Mail](${x}?subject=Hi)`],
+    ["[Mail](mailto:a@evil.example?subject=Hi)", `Mail ${x}`],
     ["mailto:alberto@example.com?cc=a@evil.example", `mailto:alberto@example.com?cc=${x}`],
     ["alberto@example.com.evil.example xalberto@example.com", `${x} ${x}`],
     ["alberto@example.com@evil.example", `alberto@example.com@${x}`],
@@ -95,6 +112,7 @@ describe("the link filter", () => {
     ["https://albertocarbonell.dev/?next=https://evil.com/a", `https://albertocarbonell.dev/?next=${x}`],
   ])("removes what nothing gave out: %s", (text, expected) => {
     expect(shown(text)).toBe(expected);
+    expect(shown(...text.split(""))).toBe(expected);
   });
 
   it.each([
@@ -112,9 +130,11 @@ describe("the link filter", () => {
     "temporal。io, ✅ satellatickets.com, 2€. Next.js™ 🔗https://github.com/acarbonellb ✅Node.js",
     "p.ej. TypeScript, p. ej. React, (P.ej.: Node.js)",
     "Temporal.io/NestJS, **Temporal.io/Node.js/React** and NestJS/Temporal.io.",
+    "[a **b** c](https://github.com/acarbonellb), **[Next.js](https://satellatickets.com)** and [ ] or [a b] (c), [open *one\nand* more",
     "Uses TCP/IP, PL/SQL (Oracle), A & B, C#; ¿y tú? 👋🏽 done :)",
   ])("leaves the rest as it is: %s", (text) => {
     expect(shown(text)).toBe(text);
+    expect(shown(...text.split(""))).toBe(text);
   });
 
   it("lets an address through only once a tool gave it", () => {
@@ -130,7 +150,7 @@ describe("the link filter", () => {
       "Temporal.io... mailto:alberto@example.com, albertocarbonell.dev/evil.com 𝐞𝐯𝐢𝐥.𝐜𝐨𝐦 end";
     const whole = shown(text);
     expect(whole).toBe(
-      `👋 See [CV](${x}), **${x}**, ${x}\nor https://github.com/acarbonellb, ` +
+      `👋 See CV ${x}, ${x}, ${x}\nor https://github.com/acarbonellb, ` +
         `Temporal.io... mailto:alberto@example.com, albertocarbonell.dev/${x} ${x} end`,
     );
     for (let i = 0; i <= text.length; i++) expect(shown(text.slice(0, i), text.slice(i))).toBe(whole);
@@ -139,7 +159,7 @@ describe("the link filter", () => {
   });
 
   it.each([
-    ["evil.\u0301com/book, Evil.\u0308\u200b**com**", `${x}, ${x}**`],
+    ["evil.\u0301com/book, Evil.\u0308\u200b**com**", `${x}, ${x}`],
     ["a@evil.\u0301example, mailto:a@evil.\u0308\u200bexample", `${x}, ${x}`],
     ["evil\u3002\u0301com a@evil\u3002\u0301example", `${x} ${x}`],
   ])("removes one with a combining mark after its dot, whatever the chunks: %s", (text, expected) => {
@@ -150,7 +170,7 @@ describe("the link filter", () => {
   it("shows a link whose label and target are cut anywhere as one text", () => {
     const text = '[Book evil]("a|b(c)).com/book, evil.[com](https://evil.com)! `arr[0].map` [CV](x)"y" ok';
     const whole = shown(text);
-    expect(whole).toBe(`[Book ${x}, ${x}! \`arr[0].map\` [CV](x)"y" ok`);
+    expect(whole).toBe(`Book ${x}, ${x}! \`arr[0].map\` [CV](x)"y" ok`);
     for (let i = 0; i <= text.length; i++) expect(shown(text.slice(0, i), text.slice(i))).toBe(whole);
     expect(shown(...text.split(""))).toBe(whole);
   });
@@ -166,6 +186,34 @@ describe("the link filter", () => {
       `${x} `,
     ]);
     expect(filter.flush()).toBe("now");
+  });
+
+  it("holds a link's label back until its target is known, and no text around it", () => {
+    const filter = createLinkFilter();
+    const pushed = ["See [Book ", "a call", "](https://evil.com", ") now, ", "[an open ", "one\n", "and more"];
+    expect(pushed.map((c) => filter.push(c))).toEqual(["See ", "", "", `Book a call ${x} now, `, "", "[an open one\n", "and "]);
+    expect(filter.flush()).toBe("more");
+  });
+
+  it("leaves nothing that a second pass would remove, whatever Markdown is around it", () => {
+    const pieces = [
+      ..."[[[]]]((()))**_`.,/ \n",
+      ..."](,](,](,](,**,**,__,evil,evil.com,a@evil.example,https://evil.com,.com,com,foo,https://,js,/evil".split(","),
+      ..."github.com/acar,https://github.com/acar,bonellb,albertocarbonell.dev/,Temporal.io,NestJS,alberto@example.com".split(","),
+      "[Book](https://evil.com)",
+      "[Book](https://github.com/acarbonellb)",
+      "](https://evil.com)",
+      "\u200b",
+      "。",
+    ];
+    let seed = 1;
+    const next = (below: number) => (seed = (seed * 48_271) % 2_147_483_647) % below;
+    for (let i = 0; i < 3_000; i++) {
+      const text = Array.from({ length: 2 + next(9) }, () => pieces[next(pieces.length)]).join("");
+      const once = shown(text);
+      expect(shown(...text.split("")), JSON.stringify(text)).toBe(once);
+      expect(shown(once), JSON.stringify(text)).toBe(once);
+    }
   });
 
   it.each([
@@ -192,6 +240,13 @@ describe("the link filter", () => {
     ["marks after a full stop", `。${"*".repeat(40_000)}`],
     ["marks after a domain", `a.bb${"*".repeat(40_000)}c`],
     ["ports", `a.bb${":1*".repeat(13_000)}c`],
+    ["words in an open label", `[${"a ".repeat(20_000)}`],
+    ["domains in an open label", `[${"evil.com ".repeat(4_400)}`],
+    ["words after a removed marker", `evil.**com ${"a ".repeat(20_000)}`],
+    ["emphasis that never closes", "*a ".repeat(6_600) + "b_ ".repeat(6_600)],
+    ["emphasis in a removed link", `https://evil.com/${"/*a".repeat(13_000)}`, x],
+    ["emphasis before a target", `[a${"*".repeat(40_000)}b](https://evil.com)`],
+    ["emphasis that closes", "**a** ".repeat(6_600)],
     ["technology names", "Temporal.io/".repeat(3_300)],
     ["links around a domain", `[a](b)${"[c](d)".repeat(6_000)}.com`, x],
     ["domains with a comma", "evil.com,".repeat(4_000), `${x},`.repeat(4_000)],

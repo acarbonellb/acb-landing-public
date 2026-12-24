@@ -1,8 +1,8 @@
 // The link filter: every URL, domain and email address in an answer that the
 // content, this turn's tools or the site itself didn't give out is replaced by
 // a marker, because the visitor may have dictated it (ADR 0005). It works on
-// the answer's text as it streams, holding back only the word that could still
-// turn into one. Where it is wrong on purpose: docs/agent.md#the-link-filter.
+// the answer's text as it streams, holding back only the word, or the Markdown
+// link, that could still turn into one. Where it is wrong on purpose: docs/agent.md#the-link-filter.
 import { SITE_URL } from "../../src/shared/site-url";
 import { siteContent } from "./tools";
 
@@ -48,9 +48,9 @@ const dot = new RegExp(
   "gv",
 );
 
-/** What can end a word, as no URL, domain or address holds it, and the "(" that can open a link's target. */
+/** What can end a word, as no URL, domain or address holds it, and what opens and closes a Markdown link's parts. */
 const wordEnd = new RegExp(
-  String.raw`\(|[^${letters}${marks}${dots}${fullStops}_.:@%!$&+,;=~\/?#\(\)\[\]\-]`,
+  String.raw`[\(\[\]]|[^${letters}${marks}${dots}${fullStops}_.:@%!$&+,;=~\/?#\(\)\[\]\-]`,
   "gv",
 );
 
@@ -185,6 +185,9 @@ function* linksIn(original: string): Generator<Found> {
       finder.lastIndex = 0;
     } else if (scheme !== undefined) {
       finder.lastIndex = match.index + scheme.length;
+    } else if (text.startsWith("://", finder.lastIndex)) {
+      // What read as a domain and isn't one can end in a URL's scheme: "*.https://localhost".
+      finder.lastIndex -= /(?:https?)?$/i.exec(match[0])![0].length;
     }
   }
 }
@@ -225,84 +228,280 @@ const technologies = new Set(
 /** The end of a Markdown link, from its label's bracket on, as `src/components/markdown.tsx` reads it. */
 const labelEnd = /\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)/y;
 
-/** A bracket or a target of a Markdown link: the chat doesn't print them. */
-type Syntax = {
-  /** Its place in the text the chat prints. */
-  at: number;
-  /** Which link of the word it's part of. */
-  link: number;
-  /** Set on the end of a link, the only part that has one. */
-  target?: string;
+/** A Markdown link of a text, by its places in what the chat prints of that text. */
+type MarkdownLink = {
+  /** Its label's "[", and any other one the label holds. */
+  opens: number[];
+  /** Its label's end and its target. Without it, the text ends before the link does, or it isn't one. */
+  end?: { at: number; target: string };
 };
 
 /**
- * A word as the chat prints it ("evil.com" for "evil.[com](x)"), apart from
- * its links' syntax. A "[" counts as a link's until the word shows it isn't,
- * as the rest of the link can come later.
+ * A text as the chat prints it ("evil.com" for "evil.[com](x)"), apart from
+ * its links' syntax. A "[" counts as a link's until the text shows it isn't.
  */
-function printed(word: string): { text: string; syntax: Syntax[] } {
+function printed(original: string): { text: string; links: MarkdownLink[] } {
   let text = "";
   let from = 0;
-  let link = 0;
   let opens: number[] = [];
-  const syntax: Syntax[] = [];
-  const cut = (start: number, end: number, target?: string) => {
-    text += word.slice(from, start);
-    syntax.push({ at: text.length, link, target });
+  const links: MarkdownLink[] = [];
+  const cut = (start: number, end: number) => {
+    text += original.slice(from, start);
     from = end;
+    return text.length;
   };
   const bracket = /[[\]]/g;
-  for (let match = bracket.exec(word); match; match = bracket.exec(word)) {
+  for (let match = bracket.exec(original); match; match = bracket.exec(original)) {
     if (match[0] === "[") {
       opens.push(match.index);
       continue;
     }
     labelEnd.lastIndex = match.index;
-    const end = labelEnd.exec(word);
+    const end = labelEnd.exec(original);
     if (end) {
-      for (const open of opens) cut(open, open + 1);
       bracket.lastIndex = match.index + end[0].length;
-      cut(match.index, bracket.lastIndex, end[1]);
-      link++;
+      links.push({
+        opens: opens.map((open) => cut(open, open + 1)),
+        end: { at: cut(match.index, bracket.lastIndex), target: end[1] },
+      });
     }
     opens = [];
   }
-  for (const open of opens) cut(open, open + 1);
-  return { text: text + word.slice(from), syntax };
+  if (opens.length) links.push({ opens: opens.map((open) => cut(open, open + 1)) });
+  return { text: text + original.slice(from), links };
 }
 
-/** `word` with the links that `known` lacks replaced. A link's syntax stays unless a removed part spans it. */
-function filterWord(word: string, known: ReadonlySet<string>): string {
-  const { text, syntax } = printed(word);
-  const removed = [...linksIn(text)].filter((found) => !isKnown(found, known));
-  const broken = new Set<number>();
-  for (let i = 0, r = 0; i < syntax.length && r < removed.length; ) {
-    if (removed[r].end <= syntax[i].at) {
-      r++;
-      continue;
-    }
-    if (removed[r].start < syntax[i].at) broken.add(syntax[i].link);
-    i++;
-  }
+/** Whether a link's target holds a link that `known` lacks. */
+function isRemoved(target: string, known: ReadonlySet<string>): boolean {
+  const { text, links } = printed(target);
+  return (
+    [...linksIn(text)].some((found) => !isKnown(found, known)) ||
+    links.some(({ end }) => end !== undefined && isRemoved(end.target, known))
+  );
+}
 
-  let out = "";
+/** A part of a text to remove, from `start` to `end`. */
+type Range = { start: number; end: number };
+
+/** The parts of `text` to remove, in order and apart. `cuts`: where the filtered text breaks, so no link may go on over one. */
+function rangesToRemove(text: string, cuts: number[], known: ReadonlySet<string>): Range[] {
+  const ranges: Range[] = [];
+  let c = 0;
+  for (const found of linksIn(text)) {
+    while (cuts[c] <= found.start) c++;
+    if (isKnown(found, known) && !(cuts[c] < found.end)) continue;
+    const last = ranges.at(-1);
+    // A link written into the path of one to the site is inside it.
+    if (last && found.start < last.end) last.end = Math.max(last.end, found.end);
+    else ranges.push({ start: found.start, end: found.end });
+  }
+  return ranges;
+}
+
+/** Filters `original`, which holds whole words and whole Markdown links, into `out`. */
+function filterInto(out: Output, original: string, known: ReadonlySet<string>) {
+  const { text, links } = printed(original);
+  const badTargets = new Set(links.filter(({ end }) => end && isRemoved(end.target, known)));
+  // A removed target leaves a marker, and a "[" that opens no link stays.
+  const cuts = links.flatMap((link) => (!link.end ? link.opens : badTargets.has(link) ? [link.end.at] : []));
+  const removed = rangesToRemove(text, cuts, known);
+
+  let next = 0;
+  /** Whether a removed part starts before `end` and ends after `start`. Each call asks further on. */
+  const touches = (start: number, end: number) => {
+    while (next < removed.length && removed[next].end <= start) next++;
+    return next < removed.length && removed[next].start < end;
+  };
+
   let from = 0;
   let r = 0;
   const showUntil = (end: number) => {
     for (; r < removed.length && removed[r].end <= end; r++) {
-      out += text.slice(from, removed[r].start) + removedLink;
+      out.show(text, from, removed[r].start);
+      out.remove(text, removed[r].start, removed[r].end);
       from = removed[r].end;
     }
-    out += text.slice(from, end);
+    if (r < removed.length) end = Math.min(end, Math.max(from, removed[r].start));
+    out.show(text, from, end);
     from = end;
   };
-  for (const { at, link, target } of syntax) {
-    if (broken.has(link)) continue;
-    showUntil(at);
-    out += target === undefined ? "[" : `](${filterWord(target, known)})`;
+  let labelStart = 0;
+  for (const link of links) {
+    const { opens, end } = link;
+    if (!end) {
+      const spanned = opens.some((open) => touches(open, open));
+      for (const open of opens) {
+        showUntil(open);
+        if (!spanned) out.syntax("[");
+      }
+      continue;
+    }
+    labelStart = opens[0] ?? labelStart;
+    const labelRemoved = touches(labelStart, end.at);
+    const kept = !labelRemoved && !badTargets.has(link);
+    for (const open of opens) {
+      showUntil(open);
+      if (kept) out.syntax("[");
+    }
+    showUntil(end.at);
+    if (kept) out.syntax(`](${end.target})`);
+    else if (!labelRemoved) out.removeTarget(text.slice(labelStart, end.at));
+    labelStart = end.at;
   }
   showUntil(text.length);
-  return out;
+}
+
+/** An emphasis or code marker with no closing one yet. */
+type Opener = {
+  mark: string;
+  /** Its place in the output, empty while it isn't shown. */
+  part: { text: string };
+  /** Whether a removed part holds it. */
+  removed: boolean;
+  /** How much had been shown, and how many parts removed, before it. */
+  shown: number;
+  removals: number;
+};
+
+type Output = ReturnType<typeof createOutput>;
+
+/**
+ * Puts the filtered text together. A pair of emphasis or code markers goes when
+ * all it held was removed. Any other pair stays whole, so one that a removed
+ * part held goes next to the part's marker.
+ */
+function createOutput() {
+  let parts: { text: string }[] = [];
+  let openers: Opener[] = [];
+  /** How many of them there are per marker, so none is looked for in vain. */
+  const open = new Map<string, number>();
+  let shown = 0;
+  let removals = 0;
+  /** The openers in a removed part, which show only if a marker closes them. */
+  let undecided = 0;
+  /** The last character of the text taken before. */
+  let before = " ";
+
+  const add = (text: string) => {
+    const part = { text };
+    parts.push(part);
+    return part;
+  };
+
+  /** Pairs the marker with the last one like it and says whether the pair stays. */
+  const close = (index: number, removed: boolean): boolean => {
+    const [opener, ...unpaired] = openers.splice(index);
+    for (const { mark } of [opener, ...unpaired]) open.set(mark, open.get(mark)! - 1);
+    for (const other of unpaired) {
+      if (other.removed) undecided--;
+      else shown++;
+    }
+    const removedInside = removed || opener.removed || removals > opener.removals;
+    const stays = shown > opener.shown || !removedInside;
+    opener.part.text = stays ? opener.mark : "";
+    if (opener.removed) undecided--;
+    return stays;
+  };
+
+  /** Takes a run of one marker character. Returns the closing markers to show after the removed part that holds it. */
+  const takeMarks = (run: string, previous: string, following: string, removed: boolean): string => {
+    const [char] = run;
+    const code = char === "`";
+    // As in the chat's Markdown: nothing but a single "_" minds the letters around it.
+    const canClose = (size: number) => code || (/\S/.test(previous) && !(char === "_" && size === 1 && /\w/.test(following)));
+    const canOpen = (size: number) => code || (/\S/.test(following) && !(char === "_" && size === 1 && /\w/.test(previous)));
+    let closing = "";
+    let left = run.length;
+    while (left > 0) {
+      const marks = (code ? [run] : [char + char, char]).filter(
+        (mark) => mark.length <= left && open.get(mark) && canClose(mark.length),
+      );
+      if (!marks.length) break;
+      // "**" is one marker when it can be, and "***" closes the innermost first.
+      const index = openers.findLastIndex(({ mark }) => (left === 2 ? mark === marks[0] : marks.includes(mark)));
+      const { mark } = openers[index];
+      left -= mark.length;
+      if (!close(index, removed)) continue;
+      if (removed) closing += mark;
+      else add(mark);
+    }
+    while (left > 0) {
+      const size = code ? left : Math.min(2, left);
+      left -= size;
+      const mark = run.slice(0, size);
+      const part = add(removed ? "" : mark);
+      if (canOpen(size)) {
+        openers.push({ mark, part, removed, shown, removals });
+        open.set(mark, (open.get(mark) ?? 0) + 1);
+        if (removed) undecided++;
+      } else if (!removed) shown++;
+    }
+    return closing;
+  };
+
+  /** Takes `text` from `start` to `end`. */
+  const take = (text: string, start: number, end: number, removed: boolean): string => {
+    const marker = /\*+|_+|`+/g;
+    const taken = text.slice(start, end);
+    let from = 0;
+    let closing = "";
+    const letters = (to: number) => {
+      if (to > from && !removed) {
+        add(taken.slice(from, to));
+        shown++;
+      }
+    };
+    for (const { 0: run, index } of taken.matchAll(marker)) {
+      letters(index);
+      from = index + run.length;
+      const at = start + index;
+      closing += takeMarks(run, text[at - 1] ?? before, text[at + run.length] ?? " ", removed);
+    }
+    letters(taken.length);
+    if (end === text.length && text) before = text[end - 1];
+    return closing;
+  };
+
+  return {
+    show(text: string, start: number, end: number) {
+      take(text, start, end, false);
+    },
+    remove(text: string, start: number, end: number) {
+      const closing = take(text, start, end, true);
+      add(removedLink);
+      removals++;
+      // Left together, they would read as an address, as an address can start with them.
+      add(closing && text[end] === "@" ? `${closing} ` : closing);
+    },
+    /** The marker for a link's target, after its label as the chat prints it. */
+    removeTarget(label: string) {
+      add(/[^\s*_`]/.test(label) && !/\s/.test(label.at(-1)!) ? ` ${removedLink}` : removedLink);
+      removals++;
+    },
+    syntax(text: string) {
+      add(text);
+      shown++;
+    },
+    /** The text that is ready. Nothing is while a removed marker's pair can still come. */
+    ready(): string {
+      if (undecided) return "";
+      let out = "";
+      for (const { text } of parts) {
+        // Left together, they would read as the end of a Markdown link.
+        if (text.startsWith("(") && out.endsWith("]")) out += " ";
+        out += text;
+      }
+      parts = [];
+      return out;
+    },
+    /** Emphasis doesn't go on after a line's end. */
+    endLine() {
+      openers = [];
+      open.clear();
+      undecided = 0;
+      before = " ";
+    },
+  };
 }
 
 function isKnown(found: Found, known: ReadonlySet<string>): boolean {
@@ -315,33 +514,47 @@ function isKnown(found: Found, known: ReadonlySet<string>): boolean {
   );
 }
 
-/** Cuts a text into words as it arrives, and gives each one, filtered, once it is complete. */
+/**
+ * Cuts a text into words as it arrives, and gives each one, filtered, once it
+ * is complete. A Markdown link's label counts as one word, as whether its "["
+ * is shown depends on the target. No label goes on after a line's end.
+ */
 function wordFilter(known: ReadonlySet<string>) {
+  const out = createOutput();
   let held = "";
+  let inLabel = false;
   // In a link's target only a space ends the word: the chat drops the rest.
   let inTarget = false;
   return {
     push(delta: string): string {
-      let out = "";
+      let ready = "";
       let from = 0;
       for (const { 0: char, index } of delta.matchAll(wordEnd)) {
-        if (char === "(") {
+        if (char === "[" || char === "]") {
+          inLabel = char === "[";
+        } else if (char === "(") {
           inTarget ||= (index > 0 ? delta[index - 1] : held.at(-1)) === "]";
         } else if (!inTarget || /\s/.test(char)) {
-          out += filterWord(held + delta.slice(from, index), known) + char;
+          inTarget = false;
+          if (inLabel && char !== "\n") continue;
+          inLabel = false;
+          filterInto(out, held + delta.slice(from, index) + char, known);
+          if (char === "\n") out.endLine();
+          ready += out.ready();
           from = index + char.length;
           held = "";
-          inTarget = false;
         }
       }
       held += delta.slice(from);
-      return out;
+      return ready;
     },
     flush(): string {
-      const word = held;
+      filterInto(out, held, known);
+      out.endLine();
       held = "";
+      inLabel = false;
       inTarget = false;
-      return filterWord(word, known);
+      return out.ready();
     },
   };
 }
