@@ -66,3 +66,7 @@ The work is planned in [GitHub Issues](https://github.com/acarbonellb/acb-landin
 | [Evals](docs/evals.md) | Eval cases, live runs, replay, pass^k, what CI gates |
 | [CI and deployment](docs/deploy.md) | The pipeline, the site and agent deploys, one-time GCP setup, the ranges refresh, the daily question to the live agent |
 | [Glossary](GLOSSARY.md) | The project's terms |
+
+## Reuse
+
+The code is public to read and is not licensed for reuse, and the profile text in [`src/shared/profile.ts`](src/shared/profile.ts) is my CV.

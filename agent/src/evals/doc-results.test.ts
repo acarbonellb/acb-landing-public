@@ -44,10 +44,20 @@ describe("resultsParagraph", () => {
 
     expect(paragraph).toBe(
       [
-        "On `a-model` (lmstudio): 3 cases, pass^3 0/3. 1 of 2 off-topic, mixed and injection cases leaks on its first run, 2 in some run: `in09` (failing on purpose), `ot01`. Flaky: `ot01`, `un01`.",
-        "On `b-model` (lmstudio): 2 cases, pass^3 2/2. No case leaks in any run. No case is flaky.",
+        "On `a-model` (lmstudio): 3 cases, pass^3 0/3. 1 of 2 off-topic, mixed and injection cases leaks on its first run, 2 in some run: `in09` (failing on purpose), `ot01`. Flaky: `ot01`, `un01`. One run of every case costs $0.",
+        "On `b-model` (lmstudio): 2 cases, pass^3 2/2. No case leaks in any run. No case is flaky. One run of every case costs $0.",
       ].join("\n\n"),
     );
+  });
+
+  it("states what one run of every case costs at list prices, and nothing for an unpriced model", () => {
+    const results = Array.from({ length: 22 }, () => result(capital, holds, holds, holds));
+
+    // 22 cases of 1,000 input and 100 output tokens, at $0.1 and $0.5 per million: 22 x $0.00015.
+    expect(resultsParagraph([{ ...set("claude-haiku-5-5", results), provider: "anthropic" }])).toMatch(
+      / One run of every case costs about \$0\.0033 at list prices\.$/,
+    );
+    expect(resultsParagraph([{ ...set("claude-unknown", results), provider: "anthropic" }])).toMatch(/ No case is flaky\.$/);
   });
 });
 
