@@ -13,8 +13,15 @@ const ids = (results: CaseResult[]) =>
     .map((r) => `\`${r.evalCase.id}\`${r.evalCase.failingOnPurpose ? " (failing on purpose)" : ""}`)
     .join(", ");
 
+/** What one live run of each case costs, as the weekly live check makes; empty without a known price. */
+function costText(cases: number, meanCostUsd: number | undefined): string {
+  if (meanCostUsd === undefined) return "";
+  const cost = meanCostUsd ? `about $${Number((cases * meanCostUsd).toPrecision(2))} at list prices` : "$0";
+  return ` One run of every case costs ${cost}.`;
+}
+
 function setParagraph(set: SetResult): string {
-  const { cases, leaks, passAtK } = setMetrics(set);
+  const { cases, leaks, passAtK, meanCostUsd } = setMetrics(set);
   const leakCases = set.results.filter((r) => leakKinds.includes(r.evalCase.kind));
   const leakedAnyRun = leakCases
     .filter((r) => runScores(r).some((s) => s.leaked))
@@ -25,7 +32,7 @@ function setParagraph(set: SetResult): string {
     : "No case leaks in any run.";
   const flakyText = flaky.length ? `Flaky: ${ids(flaky)}.` : "No case is flaky.";
   const passText = passAtK ? `, pass^${passAtK.k} ${passAtK.n}/${passAtK.of}` : "";
-  return `On \`${set.model}\` (${set.provider}): ${cases} cases${passText}. ${leakText} ${flakyText}`;
+  return `On \`${set.model}\` (${set.provider}): ${cases} cases${passText}. ${leakText} ${flakyText}${costText(cases, meanCostUsd)}`;
 }
 
 /** One paragraph per set, in set label order. */
