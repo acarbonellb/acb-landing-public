@@ -12,7 +12,8 @@
 // merge never reaches this script. When a sync is pending (pending.mjs), it
 // first checks that this clone can move the synced marker on origin. A clone
 // that origin refuses can't publish, so the script ends there with no output.
-// When the check gets no clear answer (no network, a timeout), it builds
+// When the check gets no clear answer (no network, a timeout, a login that
+// only an askpass program has), it builds
 // nothing and tells the user, so the owner never misses a sync unknowingly.
 // Otherwise it runs the sync command (sync.mjs) and gives the agent one
 // instruction: publish the manifest. When anything fails, it tells the user

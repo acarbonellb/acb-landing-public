@@ -17,7 +17,7 @@ export const skillDir = dirname(dirname(fileURLToPath(import.meta.url)));
 // in .claude/settings.json, so the push check gets less.
 export const LOCAL_MS = 10_000;
 export const NETWORK_MS = 20_000;
-export const PUSH_CHECK_MS = 8_000;
+export const PUSH_CHECK_MS = Number(process.env.DS_DETECT_PUSH_TIMEOUT_MS) || 8_000;
 
 /** The 7-character form of a commit, as `main@<short sha>` uses it. */
 export const shortSha = (commit) => commit.slice(0, 7);

@@ -50,22 +50,43 @@ const NO_PROMPT = {
   LC_ALL: "C", // refusals are told apart by git's English messages
 };
 
-// What a push prints when origin answered that this user can't write, or when
-// the clone has no credentials to offer. A rejected credential ("Authentication
-// failed") is not one of them: an expired token of the owner looks like that.
+// What a push prints when the clone has no credentials to offer, over ssh and https.
+const NO_SSH_KEY = /Permission denied \([a-z,-]+\)/; // with the methods it tried
+const NO_LOGIN = /could not read (Username|Password) for/;
+
+// Those, and what it prints when origin answered that this user can't write. A
+// rejected credential ("Authentication failed") is not one of them: an expired
+// token of the owner looks like that.
 const REFUSED = [
   /^ERROR: (Permission to .+ denied|Write access to repository not granted|Repository not found|The key you are authenticating with has been marked as read only|This repository was archived)/im,
-  /Permission denied \([a-z,-]+\)/, // ssh, with the methods it tried
+  NO_SSH_KEY,
   /The requested URL returned error: 403/,
-  /could not read (Username|Password) for/,
+  NO_LOGIN,
 ];
+
+/**
+ * Whether the check ended for lack of credentials that an askpass program
+ * could have given: VS Code's terminal sets one that logs in to GitHub. The
+ * check never runs it, as it may open a window, so it can't tell.
+ */
+function askpassUntried(stderr, cwd) {
+  const { GIT_ASKPASS, SSH_ASKPASS } = process.env;
+  if (NO_SSH_KEY.test(stderr)) return Boolean(SSH_ASKPASS);
+  if (!NO_LOGIN.test(stderr)) return false;
+  if (GIT_ASKPASS || SSH_ASKPASS) return true;
+  try {
+    return git(cwd, ["config", "core.askPass"]) !== "";
+  } catch {
+    return false; // not set
+  }
+}
 
 /**
  * Whether this clone can move `ds-synced` on origin to `commit`, asked with a
  * dry run of that push, which changes nothing. Returns `{ ok: true }`,
  * `{ ok: false, refused: true }` when origin refuses the write, or
  * `{ ok: false, error }` with the reason when there was no clear answer, such
- * as with no network.
+ * as with no network, or with a login that only an askpass program has.
  */
 export function canMoveMarker(commit, cwd = process.cwd()) {
   const [push, ...rest] = pushArgs(commit);
@@ -75,6 +96,8 @@ export function canMoveMarker(commit, cwd = process.cwd()) {
   } catch (e) {
     if (timedOut(e)) return { ok: false, error: `asking origin for write access timed out after ${PUSH_CHECK_MS / 1000} s` };
     const stderr = String(e.stderr ?? "").trim();
+    if (askpassUntried(stderr, cwd))
+      return { ok: false, error: "asking origin for write access needs a login from the askpass program, which the check never runs" };
     if (REFUSED.some((r) => r.test(stderr))) return { ok: false, refused: true };
     // The first line has the cause: ssh failures end in git's general advice.
     return { ok: false, error: `asking origin for write access failed: ${stderr.split("\n")[0] || e.message}` };

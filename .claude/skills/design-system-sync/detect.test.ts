@@ -106,7 +106,8 @@ function run(stdin: unknown, env: Record<string, string> = {}) {
     input: JSON.stringify(stdin),
     encoding: "utf8",
     timeout: 120_000,
-    env: { ...process.env, ...env },
+    // Without the askpass program of the terminal that runs the tests.
+    env: { ...process.env, GIT_ASKPASS: "", SSH_ASKPASS: "", ...env },
   });
   return { status: r.status, stderr: r.stderr, out: (r.stdout.trim() ? JSON.parse(r.stdout) : undefined) as Out | undefined };
 }
@@ -123,6 +124,9 @@ describe("the session-start hook", () => {
     expect(out?.hookSpecificOutput?.hookEventName).toBe("SessionStart");
     const text = context(out);
     const path = manifestIn(text);
+    // Its first sync, so no earlier one is unverified.
+    expect(out?.systemMessage).not.toMatch(/did not run/);
+    expect(text).not.toMatch(/did not run or did not pass/);
     expect(path).toContain(main);
     const manifest = JSON.parse(readFileSync(path, "utf8"));
     expect(manifest.commit).toBe(main);
@@ -136,16 +140,15 @@ describe("the session-start hook", () => {
 
   it("says that a sync already built for the same commit never moved ds-synced", () => {
     const { clone, scratchpad, main } = repo();
-    const first = run(atStart(clone, scratchpad)).out;
-    expect(first?.systemMessage).not.toMatch(/did not run/);
-    expect(context(first)).not.toMatch(/did not run or did not pass/);
-    const second = run(atStart(clone, scratchpad)).out;
-    for (const text of [second?.systemMessage ?? "", context(second)]) {
+    // The manifest that an earlier sync left. A real one here would double the test's time.
+    write(clone, `.git/design-system-sync/${main}.json`, "{}\n");
+    const { out } = run(atStart(clone, scratchpad));
+    for (const text of [out?.systemMessage ?? "", context(out)]) {
       expect(text).toMatch(/did not run or did not pass/);
       expect(text).toContain(main.slice(0, 7));
     }
     // It still syncs.
-    expect(manifestIn(context(second))).toContain(main);
+    expect(manifestIn(context(out))).toContain(main);
   });
 
   it("says nothing of an unverified sync once a later commit is the one to sync", () => {
@@ -398,32 +401,64 @@ describe("the check that this clone can publish", () => {
   it("tells the user when origin doesn't answer in time", () => {
     const { base, clone, scratchpad } = repo();
     remoteAnswers(base, clone, "exec sleep 30");
-    const { out } = run(afterBash(clone, scratchpad, "git fetch"));
+    const { out } = run(afterBash(clone, scratchpad, "git fetch"), { DS_DETECT_PUSH_TIMEOUT_MS: "300" });
     expect(context(out)).toBe("");
-    expect(out?.systemMessage).toMatch(/check skipped: .*timed out after 8 s/);
-  }, 20_000);
+    expect(out?.systemMessage).toMatch(/check skipped: .*timed out after 0\.3 s/);
+  });
 
-  it("prints nothing, and asks nobody, when the push would prompt for a login", async () => {
-    const { base, clone, scratchpad } = repo();
-    // A server that asks for a login, in a process of its own because run() blocks this one.
-    const server = spawn("node", [
-      "-e",
-      `require("node:http").createServer((q, r) => r.writeHead(401, { "WWW-Authenticate": 'Basic realm="x"' }).end())
-        .listen(0, "127.0.0.1", function () { console.log(this.address().port); });`,
-    ]);
-    try {
-      const port = String((await once(server.stdout, "data"))[0]).trim();
-      git(clone, "remote", "set-url", "origin", `http://127.0.0.1:${port}/repo.git`);
-      git(clone, "config", "credential.helper", "");
-      const asked = join(base, "asked");
-      const askpass = join(base, "askpass.sh");
-      writeFileSync(askpass, `#!/bin/sh\ntouch '${asked}'\nexec sleep 30\n`, { mode: 0o755 });
-      const { out } = run(afterBash(clone, scratchpad, "git fetch"), { GIT_ASKPASS: askpass, SSH_ASKPASS: askpass });
-      expect(out).toBeUndefined();
-      expect(existsSync(asked)).toBe(false);
-    } finally {
-      server.kill();
+  describe("when the push would prompt for a login", () => {
+    /** Runs the hook on a clone whose origin asks for a login over HTTP, with no credentials to offer. */
+    async function runWithoutLogin(prepare: (clone: string, askpass: string) => Record<string, string>) {
+      const { base, clone, scratchpad } = repo();
+      // A server in a process of its own, because run() blocks this one.
+      const server = spawn("node", [
+        "-e",
+        `require("node:http").createServer((q, r) => r.writeHead(401, { "WWW-Authenticate": 'Basic realm="x"' }).end())
+          .listen(0, "127.0.0.1", function () { console.log(this.address().port); });`,
+      ]);
+      try {
+        const port = String((await once(server.stdout, "data"))[0]).trim();
+        git(clone, "remote", "set-url", "origin", `http://127.0.0.1:${port}/repo.git`);
+        git(clone, "config", "credential.helper", "");
+        const asked = join(base, "asked");
+        const askpass = join(base, "askpass.sh");
+        writeFileSync(askpass, `#!/bin/sh\ntouch '${asked}'\nexec sleep 30\n`, { mode: 0o755 });
+        const { out } = run(afterBash(clone, scratchpad, "git fetch"), prepare(clone, askpass));
+        expect(existsSync(asked)).toBe(false);
+        expect(existsSync(join(scratchpad, "design-system-sync"))).toBe(false);
+        return out;
+      } finally {
+        server.kill();
+      }
     }
+
+    it("prints nothing without an askpass program", async () => {
+      expect(await runWithoutLogin(() => ({}))).toBeUndefined();
+    });
+
+    it.each<[string, (clone: string, askpass: string) => Record<string, string>]>([
+      ["GIT_ASKPASS", (_, askpass) => ({ GIT_ASKPASS: askpass })],
+      ["SSH_ASKPASS", (_, askpass) => ({ SSH_ASKPASS: askpass })],
+      [
+        "git's config",
+        (clone, askpass) => {
+          git(clone, "config", "core.askPass", askpass);
+          return {};
+        },
+      ],
+    ])("tells the user, and asks nobody, with an askpass program in %s", async (_, prepare) => {
+      const out = await runWithoutLogin(prepare);
+      expect(context(out)).toBe("");
+      expect(out?.systemMessage).toMatch(/^Design System sync check skipped: .*askpass program.*\.$/);
+    });
+  });
+
+  it("tells the user when ssh has no key and an askpass program could unlock one", () => {
+    const { base, clone, scratchpad } = repo();
+    remoteAnswers(base, clone, refuses("git@example.invalid: Permission denied (publickey)."));
+    const { out } = run(afterBash(clone, scratchpad, "git fetch"), { SSH_ASKPASS: "/bin/false" });
+    expect(context(out)).toBe("");
+    expect(out?.systemMessage).toMatch(/check skipped: .*askpass program/);
   });
 });
 
