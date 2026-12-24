@@ -129,6 +129,102 @@ describe("Markdown", () => {
     expect(screen.getByRole("link")).toHaveAttribute("href", "mailto:a@b.example");
   });
 
+  it("links a bare URL to a host the tools return, in a new tab", () => {
+    const root = renderMarkdown(
+      "The code is at https://github.com/acarbonellb/acb-landing-public/tree/main/agent today",
+    );
+
+    const link = screen.getByRole("link", {
+      name: "https://github.com/acarbonellb/acb-landing-public/tree/main/agent",
+    });
+    expect(link).toHaveAttribute("href", "https://github.com/acarbonellb/acb-landing-public/tree/main/agent");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(root.textContent).toBe(
+      "The code is at https://github.com/acarbonellb/acb-landing-public/tree/main/agent today",
+    );
+  });
+
+  it("shows a bare URL to any other host as plain text", () => {
+    const text =
+      "Not https://evil.example/login, https://github.com.evil.example/x, https://github.com@evil.example/, https://github.com:8443/x, https://gist.github.com/x, http://github.com/acarbonellb or https://...";
+    const root = renderMarkdown(text);
+
+    expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(root.textContent).toBe(text);
+  });
+
+  it.each([
+    ["a full stop", "See https://github.com/acarbonellb."],
+    ["a comma", "On https://github.com/acarbonellb, for one."],
+    ["a closing bracket", "On GitHub (https://github.com/acarbonellb) and LinkedIn."],
+    ["a closing bracket and a full stop", "He is on GitHub (https://github.com/acarbonellb)."],
+    ["an ellipsis", "See https://github.com/acarbonellb..."],
+    ["a question mark", "Did you see https://github.com/acarbonellb?"],
+    ["a quote", 'It is "https://github.com/acarbonellb".'],
+    ["angle brackets", "It is <https://github.com/acarbonellb>."],
+    ["a square bracket", "It is [https://github.com/acarbonellb]."],
+  ])("leaves %s right after a bare URL outside the link", (_, text) => {
+    const root = renderMarkdown(text);
+
+    const link = screen.getByRole("link", { name: "https://github.com/acarbonellb" });
+    expect(link).toHaveAttribute("href", "https://github.com/acarbonellb");
+    expect(root.textContent).toBe(text);
+  });
+
+  it("keeps punctuation inside a bare URL, balanced parentheses included", () => {
+    const url = "https://github.com/acarbonellb/a_b_c/x_(y).md?tab=a&l=1#top";
+    renderMarkdown(`(see ${url})`);
+
+    expect(screen.getByRole("link", { name: url })).toHaveAttribute("href", url);
+  });
+
+  it.each([
+    ["bold", "He is at **https://github.com/acarbonellb**.", "strong"],
+    ["italics", "He is at _https://github.com/acarbonellb_.", "emphasis"],
+    ["a longer bold span", "**GitHub: https://github.com/acarbonellb** and more.", "strong"],
+  ])("links a bare URL inside %s", (_, text, role) => {
+    renderMarkdown(text);
+
+    const link = within(screen.getByRole(role)).getByRole("link");
+    expect(link).toHaveTextContent(/^https:\/\/github\.com\/acarbonellb$/);
+    expect(link).toHaveAttribute("href", "https://github.com/acarbonellb");
+  });
+
+  it("leaves a URL inside inline code as code", () => {
+    renderMarkdown("Clone `https://github.com/acarbonellb/acb-landing-public`.");
+
+    expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(screen.getByRole("code")).toHaveTextContent("https://github.com/acarbonellb/acb-landing-public");
+  });
+
+  it("does not link a URL twice when it is a Markdown link's label", () => {
+    const root = renderMarkdown(
+      "See [https://github.com/acarbonellb](https://github.com/acarbonellb/acb-landing-public).",
+    );
+
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "https://github.com/acarbonellb" })).toHaveAttribute(
+      "href",
+      "https://github.com/acarbonellb/acb-landing-public",
+    );
+    expect(root.textContent).toBe("See https://github.com/acarbonellb.");
+  });
+
+  // The link filter checks the whole word the page prints, so it would remove
+  // each of these; a link to its first part is one the filter never let through.
+  it.each([
+    ["emphasis", "https://github.com/acar**bonell**", "https://github.com/acarbonell"],
+    ["emphasis around its start", "**https://github.com/acar**bonell", "https://github.com/acarbonell"],
+    ["a Markdown link", "https://github.com/acar[bonell](x)", "https://github.com/acarbonell"],
+    ["a letter outside ASCII", "https://github.com/acarbonellñ", "https://github.com/acarbonellñ"],
+  ])("does not link the first part of a URL that goes on after %s", (_, text, printed) => {
+    const root = renderMarkdown(text);
+
+    expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(root.textContent).toBe(printed);
+  });
+
   it("does not turn javascript:, data: or relative URLs into links", () => {
     const root = renderMarkdown(
       "[click](javascript:alert(1)) [x](JavaScript:alert(1)) [d](data:text/html,hi) [r](/admin)",
@@ -161,6 +257,8 @@ describe("Markdown", () => {
   it.each([
     ["an unclosed bold", "He is **remo", "He is **remo"],
     ["half a link", "See [GitHub](https://git", "See [GitHub](https://git"],
+    ["half a link to a known host", "See [GitHub](https://github.com/acar", "See [GitHub](https://github.com/acar"],
+    ["half a bare URL", "See https://git", "See https://git"],
     ["a bare list marker", "Agents:\n- Fraud\n-", "Agents:Fraud"],
     ["an unclosed code span", "Calls `get_pro", "Calls `get_pro"],
   ])("renders %s mid-stream as plain text", (_, text, expected) => {
