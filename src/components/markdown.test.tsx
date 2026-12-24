@@ -253,8 +253,11 @@ describe("Markdown", () => {
   ])("shows what the link filter leaves as plain text: %s", (_, text) => {
     const root = renderMarkdown(text);
 
-    expect(root.innerHTML).toBe(`<p>${text}</p>`);
-    expect(root.textContent!.replaceAll("[link removed]", "")).not.toMatch(/[[\]*]|\]\(/);
+    expect(root.textContent).toBe(text);
+    expect(screen.getAllByRole("paragraph")).toHaveLength(1);
+    for (const role of ["link", "strong", "emphasis", "code"]) {
+      expect(screen.queryByRole(role)).toBeNull();
+    }
   });
 
   it("shows raw HTML from the model as text, never as elements", () => {

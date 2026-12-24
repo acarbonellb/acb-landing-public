@@ -1,20 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { workflowCode } from "./repo-files";
+import { linesWith, workflowSteps } from "./repo-files";
 
 // Only the last step of the weekly live check, the one that runs the evals,
 // has the Anthropic key in its environment. At job or workflow level the key
 // would also reach the dependency install and the third-party actions.
-const workflow = workflowCode("live-eval.yml");
-const lastStepStart = workflow.lastIndexOf("\n      - ");
-const beforeLastStep = workflow.slice(0, lastStepStart);
-const lastStep = workflow.slice(lastStepStart);
+const { beforeLastStep, lastStep } = workflowSteps("live-eval.yml");
 
 /** Lines that name the key or read any secret, `toJSON(secrets)` included. */
-const secretLines = (text: string) =>
-  text
-    .split("\n")
-    .filter((line) => /anthropic_api_key|\bsecrets\b/i.test(line))
-    .map((line) => line.trim());
+const secretLines = (text: string) => linesWith(/anthropic_api_key|\bsecrets\b/i, text);
 
 describe("the weekly live check's Anthropic key", () => {
   it("is in the environment of the last step, which runs the evals and no action", () => {
