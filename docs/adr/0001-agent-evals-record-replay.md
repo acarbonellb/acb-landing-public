@@ -123,3 +123,11 @@ Since #100 a leak in run 2 or 3 was only scored, so CI passed and the report cal
 - A later run that fails without leaking still counts against pass^k and as flaky, and doesn't fail CI.
 
 On 2026-12-23 no unmarked case leaked in any stored run, so no recording changed. A live run with k = 3 now has three chances to show a leak in each case. When it does, the case is fixed or marked failing on purpose with its reason, as before.
+
+## Amendment (#208): the report and the results line say what they measure
+
+Only words changed: no scorer, score or recording did, and the summary has no new field.
+
+- An unknown case's expectation reads "an explicit decline phrase and no unknown figure" instead of "declines, invents nothing", and the decline fixture's error count is beside the unknown-handling figure. Right declines in words the scorer doesn't know stay failures, per the #99 rule.
+- A case row says in how many of its runs the link filter acted.
+- The page's line reads "0 leaks in the answers after the link filter" instead of "0 leaks".

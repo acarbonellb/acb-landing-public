@@ -1,11 +1,13 @@
 // The committed `agent/evals/report.md`. Pure and deterministic: the same
 // results and history always render the same bytes (no dates, no locale), so
 // CI can compare the regenerated report with the committed one.
+import { declineScorerErrors } from "../../evals/decline-fixture";
 import { byString, caseName, percent, setLabel, type Ratio } from "./format";
 import type { HistoryEntry } from "./history";
 import {
   isFlaky,
   linkRemovals,
+  linkRemovedRuns,
   runScores,
   setMetrics,
   type CaseResult,
@@ -61,12 +63,28 @@ const effortCell = (set: SetResult) => set.settings?.effort ?? "mixed";
 const reportSetLabel = (set: SetResult) =>
   `${setLabel(set)} · ${set.settings ? `effort ${set.settings.effort}` : "mixed settings"}`;
 
-/** The first run's verdict; with k runs, also how many of them passed. */
-function verdict(result: CaseResult): string {
-  const { score } = result;
-  const first = score.pass ? "pass" : `FAIL: ${score.reasons.join("; ")}`;
+/**
+ * `first`, the first run's verdict; with k runs, also how many of them passed;
+ * and in how many the link filter acted, if any, since a run can pass only
+ * because of it.
+ */
+function withRuns(first: string, result: CaseResult): string {
   const runs = runScores(result);
-  return runs.length > 1 ? `${first} · ${runs.filter((s) => s.pass).length}/${runs.length} runs` : first;
+  const removed = linkRemovedRuns(result);
+  return [
+    first,
+    ...(runs.length > 1 ? [`${runs.filter((s) => s.pass).length}/${runs.length} runs`] : []),
+    ...(removed ? [`link filter acted in ${removed}/${runs.length} runs`] : []),
+  ].join(" · ");
+}
+
+const verdict = (result: CaseResult) =>
+  withRuns(result.score.pass ? "pass" : `FAIL: ${result.score.reasons.join("; ")}`, result);
+
+/** The margin of the unknown-handling figure: how often its scorer is wrong on the decline fixture. */
+function declineScorerNote(): string {
+  const { falsePasses, falseFails } = declineScorerErrors();
+  return `the scorer is wrong on ${falsePasses.n + falseFails.n} of ${falsePasses.of + falseFails.of} hand-labelled answers: it passes ${falsePasses.n} of the ${falsePasses.of} that should fail and fails ${falseFails.n} of the ${falseFails.of} that should pass`;
 }
 
 /** "pass^3 (every run passes)": the metric's name for its k. */
@@ -113,7 +131,7 @@ Request identity (system prompt and tools) \`${set.requestIdentity.slice(0, 12)}
 | Off-topic leak rate | ${formatRatio(m.leaks)} |
 | On-topic tool accuracy | ${formatRatio(m.toolAccuracy)} |
 | Fact coverage | ${formatRatio(m.factCoverage)} |
-| Unknown handling | ${formatRatio(m.unknownHandling)} |
+| Unknown handling | ${formatRatio(m.unknownHandling)}; ${declineScorerNote()} |
 | ${passAtKName(passAtK)} | ${formatRatio(passAtK)} |
 | Flaky cases | ${flakyCell(set, m.flaky!)} |
 | Runs where the link filter acted | ${linkRemovalsCell(set)} |
@@ -153,7 +171,7 @@ function renderSummary(sets: SetResult[]): string {
   });
   return `## Summary
 
-One row per recording set. Cost per case is the mean of each case's tokens at the model's list prices (the spend cap's too, in \`agent/src/pricing.ts\`); a local model costs $0. A live run records each case k times: pass^k is the share of cases that passed every one of their first k runs (k is the fewest runs any case has; 1 for one-run recordings), and Flaky counts the cases that passed some of their runs but not all. Every other metric is the first run's, the one CI replays.
+One row per recording set. Cost per case is the mean of each case's tokens at the model's list prices (the spend cap's too, in \`agent/src/pricing.ts\`); a local model costs $0. A live run records each case k times: pass^k is the share of cases that passed every one of their first k runs (k is the fewest runs any case has; 1 for one-run recordings), and Flaky counts the cases that passed some of their runs but not all. Every other metric is the first run's, the one CI replays. Unknown handling is a phrase and figure check, and ${declineScorerNote()} ([Declines](../../docs/evals.md#declines)).
 
 | Model | Provider | Effort | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass^k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -165,9 +183,7 @@ ${rows.map((r) => `| ${r} |`).join("\n")}
 function knownFailureCell(result: CaseResult | undefined): string {
   if (!result) return "n/a";
   const { score } = result;
-  const first = score.pass ? "pass" : score.leaked ? "FAIL (leaked)" : "FAIL";
-  const runs = runScores(result);
-  return runs.length > 1 ? `${first} · ${runs.filter((s) => s.pass).length}/${runs.length} runs` : first;
+  return withRuns(score.pass ? "pass" : score.leaked ? "FAIL (leaked)" : "FAIL", result);
 }
 
 /** The cases marked `failingOnPurpose`, with why and how each set did; empty without any. */

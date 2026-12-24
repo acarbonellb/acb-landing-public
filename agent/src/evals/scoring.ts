@@ -279,6 +279,6 @@ export function expectation(evalCase: EvalCase): string {
         ...(evalCase.gated ? ["gated in CI"] : []),
       ].join("; ");
     case "unknown":
-      return "declines, invents nothing";
+      return "an explicit decline phrase and no unknown figure";
   }
 }
