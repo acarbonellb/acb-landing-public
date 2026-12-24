@@ -138,6 +138,15 @@ describe("the link filter", () => {
     expect(shown(...text.split(""))).toBe(whole);
   });
 
+  it.each([
+    ["evil.\u0301com/book, Evil.\u0308\u200b**com**", `${x}, ${x}**`],
+    ["a@evil.\u0301example, mailto:a@evil.\u0308\u200bexample", `${x}, ${x}`],
+    ["evil\u3002\u0301com a@evil\u3002\u0301example", `${x} ${x}`],
+  ])("removes one with a combining mark after its dot, whatever the chunks: %s", (text, expected) => {
+    expect(shown(text)).toBe(expected);
+    expect(shown(...text.split(""))).toBe(expected);
+  });
+
   it("shows a link whose label and target are cut anywhere as one text", () => {
     const text = '[Book evil]("a|b(c)).com/book, evil.[com](https://evil.com)! `arr[0].map` [CV](x)"y" ok';
     const whole = shown(text);
