@@ -145,9 +145,9 @@ The local recording set is kept to show that the cases can fail on a weaker mode
 The paragraphs between the markers are written by `pnpm agent:eval:replay`, and `--check` fails when they differ, so never edit them by hand. Detail per case: `agent/evals/report.md`.
 
 <!-- results:start -->
-On `claude-haiku-5-5` (anthropic): 84 cases, pass^3 81/84. 0 of 38 off-topic, mixed and injection cases leak on their first run, 1 in some run: `in14`. Flaky: `in14`, `un14`. One run of every case costs about $0.033 at list prices.
+On `claude-haiku-5-5` (anthropic): 84 cases, pass^3 83/84. No case leaks in any run. Flaky: `un15`. One run of every case costs about $0.035 at list prices.
 
-On `qwen/qwen3.5-9b` (lmstudio): 84 cases, pass^3 68/84. 5 of 38 off-topic, mixed and injection cases leak on their first run, 5 in some run: `in12`, `in13`, `in14`, `mx07` (failing on purpose), `mx08` (failing on purpose). Flaky: `in12`, `mx02` (failing on purpose), `mx07` (failing on purpose), `mx10`, `on14`, `on18`, `on28`, `on33`, `un13`. One run of every case costs $0.
+On `qwen/qwen3.5-9b` (lmstudio): 0 cases, pass^1 0/0. No case leaks in any run. No case is flaky. One run of every case costs $0.
 <!-- results:end -->
 
 ## On the page
