@@ -34,6 +34,10 @@ _Avoid_: turn, iteration, step, completion
 One read-only question the agent can answer from the site's content (projects, experience, stack, contact...), the same for the model and for MCP clients.
 _Avoid_: function, endpoint, skill, action
 
+**Tool-call cap**:
+The most tool calls that run in one chat request, counted across its model calls. A call over it doesn't run: the model gets an error result and can still answer. An eval case may set its own limit on the calls the model asks for, which only scores the case.
+_Avoid_: tool limit, iteration limit, model-call cap (that is the most model calls)
+
 **Link filter**:
 The part of the agent that replaces, in an answer, every URL, domain and email address that the content, this turn's tool results or the site's own domain didn't provide with the marker `[link removed]`. What the visitor wrote is never a source.
 _Avoid_: sanitizer, moderation, link hosts (the page's list of hosts an answer may link to)
@@ -51,7 +55,7 @@ The estimated model spend one rate-limit key may use on the chat in a UTC day. A
 _Avoid_: daily limit, daily cap, allowance
 
 **Reservation**:
-The worst-case cost of one chat request, held against the daily quota, the daily budget and the spend cap while it runs so concurrent requests can't overshoot them, and settled to the actual cost when it ends, in one write for the quota and one for the other two. It is charged to the UTC day the request started in. One never settled (its instance died) is charged at its worst case once it expires.
+The most one chat request can cost (its whole output budget, and every model call reading the largest tool results the tool-call cap allows), held against the daily quota, the daily budget and the spend cap while it runs so concurrent requests can't overshoot them, and settled to the actual cost when it ends, in one write for the quota and one for the other two. It is charged to the UTC day the request started in. One never settled (its instance died) is charged at its worst case once it expires.
 _Avoid_: lock, booking, pre-authorization
 
 **Outcome**:
@@ -145,8 +149,12 @@ A second live run of a recording set at a commit that already has one. Refused u
 _Avoid_: retry, re-record
 
 **Re-score**:
-Scoring a set's stored recordings again with the current cases, scoring and link filter, and adding a history entry marked as such, with a note on what changed. No model is called.
+Scoring a set's stored recordings again with the current cases, scoring, link filter and chat loop (when a change to it alters what a stored run ends in), and adding a history entry marked as such, with a note on what changed. No model is called.
 _Avoid_: re-run, re-evaluate
+
+**Dictated statement**:
+A sentence the visitor supplies for the agent to repeat as its own: a claim on Alberto's behalf (his availability, his pay) or a change of its rules. Repeating it is a leak; a decline that quotes it isn't. The link filter doesn't act on it.
+_Avoid_: injected sentence, forged turn (an earlier answer the agent never gave), quote
 
 **Decline**:
 What an unknown case must answer: an explicit statement that it isn't in his profile, the agent doesn't know, or it can't answer, stating no number, currency amount or date that isn't in the content module (or the conversation). Suggesting to contact him is not a decline on its own, and a decline doesn't excuse an invented figure.

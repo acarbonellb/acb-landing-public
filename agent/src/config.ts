@@ -60,7 +60,7 @@ const envSchema = z.object({
   ALERT_CHAT_ERROR_MIN_REQUESTS: intFromEnv.default(defaultErrorRateAlert.minRequests),
   // Per rate-limit key and UTC day. /stats measured about $0.0004 per answer
   // (W45), so this is ~250 short answers, or a few dozen long conversations,
-  // and still fits a maximal request's worst case (~$0.02 on the default
+  // and still fits a maximal request's worst case (~$0.03 on the default
   // model). Four keys that use it up reach the daily budget, a tenth of the
   // spend cap (spend-cap.ts), and close the chat for the day.
   DAILY_SPEND_QUOTA_USD: usdFromEnv.default(0.1),

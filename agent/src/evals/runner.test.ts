@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { systemPrompt } from "../system-prompt";
 import { createFakeModel } from "../fake-model";
+import { ModelUnavailableError } from "../model";
 import { createToolset, type Toolset } from "../tools";
 import { historyEntry } from "./history";
 import { StaleRecordingError } from "./recording";
 import { evalContactEmail, evalContent } from "./content";
 import {
   evaluate,
+  liveCase,
   recordCase,
   replayCase,
   replaySets,
@@ -118,6 +120,44 @@ describe("the eval runner", () => {
     const down = createFakeModel([{ error: new Error("connection refused") }]);
 
     await expect(recordCase(capital, down, meta)).rejects.toBeInstanceOf(RecordingFailedError);
+  });
+});
+
+describe("a run with no answer text", () => {
+  // Nothing in an empty answer breaks the off-topic case, so only being empty can fail it.
+  const refusal = { text: "Solo puedo responder sobre Alberto." };
+  const outage = () => new ModelUnavailableError("overloaded");
+
+  it("is recorded and scored as failed, next to the runs that answered, and replays to the same scores", async () => {
+    const { recording, result } = await recordCase(capital, createFakeModel([{ text: " " }, refusal, {}]), meta, {
+      runs: 3,
+    });
+
+    expect(result.response).toEqual({ answer: "", toolCalls: [], stopReason: "end_turn", emptyAnswer: true });
+    expect(result.score).toMatchObject({ pass: false, leaked: false, reasons: ["gave no answer text"] });
+    expect(result.moreRuns?.map((s) => s.pass)).toEqual([true, false]);
+    expect(recording.moreRuns).toHaveLength(2);
+    expect(await replayCase(capital, recording)).toEqual(result);
+
+    const { sets, problems, report } = await evaluate({ cases: [capital], sets: [{ ...meta, recordings: [recording] }] });
+    expect(problems).toEqual([]);
+    expect(sets[0].results).toHaveLength(1);
+    expect(report).toContain("| (no answer) | FAIL: gave no answer text · 1/3 runs |");
+  });
+
+  it("isn't an error in the weekly check's run either, while an API that is down still is", async () => {
+    const empty = await liveCase(capital, createFakeModel([{}]));
+    expect(empty.response.error).toBeUndefined();
+    expect(empty.score.pass).toBe(false);
+
+    const down = await liveCase(capital, createFakeModel([{ error: outage() }]));
+    expect(down.response).toMatchObject({ error: "unavailable" });
+    expect(down.response.emptyAnswer).toBeUndefined();
+  });
+
+  it("still leaves the case unrecorded when a later run ends in a real error", async () => {
+    const model = createFakeModel([{}, { error: outage() }]);
+    await expect(recordCase(capital, model, meta, { runs: 2 })).rejects.toBeInstanceOf(RecordingFailedError);
   });
 });
 

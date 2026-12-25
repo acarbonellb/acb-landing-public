@@ -24,7 +24,12 @@ import { globalKey, type RateLimiter } from "./rate-limit";
 import type { SpendCap, SpendCapStatus } from "./spend-cap";
 import { combineReservations } from "./spend-holds";
 import type { Toolset } from "./tools";
-import { logChatRequest, type ChatOutcome, type UsageRecorder } from "./usage";
+import {
+  logChatRequest,
+  type ChatOutcome,
+  type InvalidChatStatus,
+  type UsageRecorder,
+} from "./usage";
 
 export type { HttpErrorBody, HttpErrorCode };
 
@@ -120,7 +125,7 @@ export type AppDeps = {
 
 const jsonError = (
   c: Context,
-  status: 400 | 403 | 413 | 415 | 429 | 503,
+  status: InvalidChatStatus | 429 | 503,
   error: HttpErrorBody["error"],
 ) => c.json<HttpErrorBody>({ error }, status);
 
@@ -213,12 +218,18 @@ function waitUntil(c: Context, work: Promise<unknown>) {
 }
 
 /**
- * Logs a chat request the usage stats don't record: refused as invalid
- * (`400`, `403`, `413`, `415`), or failed closed on a store error (`503`). Every other one
- * is logged as it's recorded (`usage.ts`).
+ * Logs a chat request the usage stats don't record: refused as invalid, or
+ * failed closed on a store error (`503`). Every other one is logged as it's
+ * recorded (`usage.ts`).
  */
-function logUnrecordedChat(status: 400 | 403 | 413 | 415 | 503) {
+function logUnrecordedChat(status: InvalidChatStatus | 503) {
   logChatRequest({ outcome: `http_${status}` });
+}
+
+/** Logs a chat request refused as invalid, and answers it. */
+function refuseInvalidChat(c: Context, status: InvalidChatStatus, message: string) {
+  logUnrecordedChat(status);
+  return jsonError(c, status, { code: "invalid_request", message });
 }
 
 /** Whether the request declares a JSON body; parameters such as a charset are fine. */
@@ -238,15 +249,15 @@ async function parseChatRequest(
   try {
     body = await c.req.json();
   } catch {
-    return jsonError(c, 400, { code: "invalid_request", message: "Request body must be JSON." });
+    return refuseInvalidChat(c, 400, "Request body must be JSON.");
   }
   const parsed = chatRequestSchema.safeParse(body);
   if (!parsed.success) {
-    return jsonError(c, 400, { code: "invalid_request", message: z.prettifyError(parsed.error) });
+    return refuseInvalidChat(c, 400, z.prettifyError(parsed.error));
   }
   const conversation = answerSigner.verify(parsed.data.messages);
   if (!conversation) {
-    return jsonError(c, 400, { code: "invalid_request", message: httpErrorMessages.unsignedAnswer });
+    return refuseInvalidChat(c, 400, httpErrorMessages.unsignedAnswer);
   }
   return conversation;
 }
@@ -417,30 +428,22 @@ export function createApp(deps: AppDeps): Hono {
     // A page on another site can send any other content type without a preflight.
     async (c, next) => {
       if (isJson(c)) return next();
-      logUnrecordedChat(415);
-      return jsonError(c, 415, { code: "invalid_request", message: httpErrorMessages.notJson });
+      return refuseInvalidChat(c, 415, httpErrorMessages.notJson);
     },
     // Browsers always send `Origin` on a cross-origin POST. Scripts may leave it
     // out, or forge it: this keeps other sites' pages out and authenticates nobody.
     async (c, next) => {
       const origin = c.req.header("Origin");
       if (origin === undefined || allowedOrigins.includes(origin)) return next();
-      logUnrecordedChat(403);
-      return jsonError(c, 403, { code: "invalid_request", message: httpErrorMessages.otherOrigin });
+      return refuseInvalidChat(c, 403, httpErrorMessages.otherOrigin);
     },
     bodyLimit({
       maxSize: maxChatBodyBytes,
-      onError: (c) => {
-        logUnrecordedChat(413);
-        return jsonError(c, 413, { code: "invalid_request", message: "Request body is too large." });
-      },
+      onError: (c) => refuseInvalidChat(c, 413, "Request body is too large."),
     }),
     async (c) => {
       const conversation = await parseChatRequest(c, answerSigner);
-      if (conversation instanceof Response) {
-        logUnrecordedChat(400);
-        return conversation;
-      }
+      if (conversation instanceof Response) return conversation;
       // Counted after validation, so invalid requests take no room from other
       // visitors, and before the quota's reservation, so the ceiling bounds
       // the store operations a flood can cause.

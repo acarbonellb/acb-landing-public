@@ -1,8 +1,8 @@
 // The reservation mechanics shared by the monthly spend cap (`spend-cap.ts`)
 // and the daily quota (`daily-quota.ts`): one spend document per limit and
 // period, with `spentUsd` and the running requests' `holds`. A request
-// reserves its worst case, then settles to what it actually spent, charged in
-// full even past the reservation (the worst-case input is an estimate). An
+// reserves its worst case, the most it can spend (`worstCaseUsage` in
+// `chat.ts`), then settles to what it actually spent, whatever that is. An
 // expired hold is charged at its worst case by the next reservation on the
 // document. Why, and when a hold is released: docs/guardrails.md.
 //
