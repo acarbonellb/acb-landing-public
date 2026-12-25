@@ -14,7 +14,8 @@ const dirs: string[] = [];
 afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
 function run(...args: string[]) {
-  const r = spawnSync("node", [script, ...args], { encoding: "utf8" });
+  const r = spawnSync("node", [script, ...args], { encoding: "utf8", timeout: 30_000 });
+  if (r.error) throw r.error;
   return { code: r.status, out: r.stdout, err: r.stderr };
 }
 

@@ -123,6 +123,8 @@ const withIndex = (text: string) => listed.map((f) => (f.path === index ? { ...f
 
 function run(stdin: unknown) {
   const r = spawnSync("node", [hook], { input: JSON.stringify(stdin), encoding: "utf8", timeout: 30_000 });
+  // A hook killed by the time limit printed nothing, which a test may expect.
+  if (r.error) throw r.error;
   return { status: r.status, stdout: r.stdout, out: r.stdout.trim() ? JSON.parse(r.stdout) : undefined };
 }
 

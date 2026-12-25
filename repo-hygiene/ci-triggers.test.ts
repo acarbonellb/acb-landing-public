@@ -3,9 +3,10 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Which CI jobs run for which trigger (`.github/workflows/deploy.yml`): every
-// change gets the PR checks, the ranges refresh's dispatched run included
+// pull request gets the PR checks, the ranges refresh's dispatched run included
 // (GITHUB_TOKEN's pushes start no workflows, so that PR only
-// gets checks from the run it dispatches), and only `main` deploys.
+// gets checks from the run it dispatches), a commit on its branch starts one
+// run and not a second for the push, and only `main` deploys.
 const root = resolve(__dirname, "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 
@@ -21,6 +22,31 @@ function jobConditions(workflow: string): Record<string, string | undefined> {
     if (job && condition) conditions[job] = condition;
   }
   return conditions;
+}
+
+/**
+ * Each event of a workflow's `on:` with the branches it is limited to, if any.
+ * Handles what the workflow uses, and fails on any other filter.
+ */
+function events(workflow: string): Record<string, string[] | undefined> {
+  const on = workflow.match(/^on:\n((?: {2}.*\n)+)/m)?.[1] ?? "";
+  const found: Record<string, string[] | undefined> = {};
+  let event = "";
+  for (const line of on.trimEnd().split("\n").filter((l) => !/^\s*#/.test(l))) {
+    const name = line.match(/^ {2}([a-z_]+):$/)?.[1];
+    const branches = line.match(/^ {4}branches: \[([\w-]+(?:, [\w-]+)*)\]$/)?.[1];
+    expect(name ?? branches, `an \`on:\` line this test can't read: ${line}`).toBeDefined();
+    if (name) found[(event = name)] = undefined;
+    else found[event] = branches!.split(", ");
+  }
+  return found;
+}
+
+/** Whether `trigger` starts the workflow. A push event with only a `branches` filter ignores tags. */
+function starts(on: Record<string, string[] | undefined>, { event, ref }: Trigger): boolean {
+  if (!(event in on)) return false;
+  const branches = on[event];
+  return branches === undefined || branches.some((b) => ref === `refs/heads/${b}`);
 }
 
 type Trigger = { event: string; ref: string };
@@ -43,10 +69,12 @@ function runs(condition: string | undefined, { event, ref }: Trigger): boolean {
   return Boolean(new Function(`return (${js});`)());
 }
 
-const deploy = jobConditions(read(".github/workflows/deploy.yml"));
+const workflow = read(".github/workflows/deploy.yml");
+const on = events(workflow);
+const deploy = jobConditions(workflow);
 const jobsFor = (trigger: Trigger) =>
   Object.entries(deploy)
-    .filter(([, condition]) => runs(condition, trigger))
+    .filter(([, condition]) => starts(on, trigger) && runs(condition, trigger))
     .map(([job]) => job);
 
 describe("CI jobs per trigger", () => {
@@ -70,7 +98,14 @@ describe("CI jobs per trigger", () => {
       "deploy-agent",
       "deploy-site",
     ]);
-    expect(jobsFor({ event: "push", ref: "refs/heads/feature" })).toEqual(["test"]);
+  });
+
+  it("starts nothing on a push to another branch, whose pull request has its own run", () => {
+    expect(jobsFor({ event: "push", ref: "refs/heads/feature" })).toEqual([]);
+  });
+
+  it("starts nothing on the push of the ds-synced tag, whose commit main already ran", () => {
+    expect(jobsFor({ event: "push", ref: "refs/tags/ds-synced" })).toEqual([]);
   });
 
   it("is dispatched on the ranges-refresh branch by the refresh, which may do so", () => {

@@ -1,7 +1,10 @@
 name: CI
 
+# A pull request's commit runs once, by `pull_request`: a push starts a run on
+# `main` only, and no tag push (`ds-synced`) does.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
