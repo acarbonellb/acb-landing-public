@@ -207,6 +207,23 @@ describe("usage recording", () => {
     expect(week.firstText.p50Ms).not.toBeNull();
   });
 
+  it("counts a chat request that ended with no answer text as failed, not answered", async () => {
+    const { url } = await start([{}]);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await chat(url)).status).toBe(200);
+    error.mockRestore();
+
+    expect((await stats(url)).current.chat).toMatchObject({
+      requests: 1,
+      answered: 0,
+      outcomes: { "error:internal": 1 },
+      errorRate: 1,
+      // Charged as used: the call did report its usage.
+      inputTokens: 100,
+      outputTokens: 10,
+    });
+  });
+
   it("counts refusals before streaming: 429 and 503", async () => {
     const { url } = await start([], {
       chatRateLimiter: createMemoryRateLimiter({ limit: 1, windowMs: 60_000 }),

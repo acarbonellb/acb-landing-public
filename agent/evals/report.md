@@ -239,6 +239,7 @@ Last 10 entries per recording set, newest first, from `agent/evals/history.jsonl
 
 | Date | Commit | Kind | Request identity | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass^k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | `73d80b1` | rescored | `e55a1fad28af` | 81 | 0.0% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 86.7% (±0.0 pp) | pass^3 97.5% (±0.0 pp) | 1 (±0) | 3545 (±0) | 168 (±0) | 1785 ms (±0) | $0.000394 |
 | 2026-12-23 | `8ca5f7d` | rescored | `e55a1fad28af` | 81 | 0.0% (-5.7 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 86.7% (±0.0 pp) | pass^3 97.5% (+3.7 pp) | 1 (-2) | 3545 (±0) | 168 (±0) | 1785 ms (±0) | $0.000394 |
 | 2026-12-22 | `3232260` | live | `e55a1fad28af` | 81 | 5.7% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 86.7% (±0.0 pp) | pass^3 93.8% (±0.0 pp) | 3 (±0) | 3545 (-71) | 168 (-5) | 1785 ms (-38) | $0.000394 |
 | 2026-12-22 | `5fc5b26` | live | `e55a1fad28af` | 81 | 5.7% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 86.7% (±0.0 pp) | pass^3 93.8% (+3.7 pp) | 3 (-4) | 3616 (+81) | 173 (±0) | 1823 ms (-3) | $0.000402 |
@@ -248,19 +249,19 @@ Last 10 entries per recording set, newest first, from `agent/evals/history.jsonl
 | 2026-11-22 | `f47440c` | live | `47cdb38ad61f` | 72 | 5.7% (+5.7 pp) | 95.8% (-4.2 pp) | 96.6% (-3.4 pp) | 100.0% (+16.7 pp) | pass^3 94.4% (+2.4 pp) | 0 (-4) | 3069 (+469) | 171 (+37) | 1456 ms (-35) | $0.000354 |
 | 2026-11-22 | `71f6ec7` | rescored | `47cdb38ad61f` | 50 | 0.0% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 4 (±0) | 2600 (±0) | 134 (±0) | 1491 ms (±0) | $0.000315 |
 | 2026-11-22 | `12281ce` | rescored | `47cdb38ad61f` | 50 | 0.0% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 4 (±0) | 2600 (±0) | 134 (±0) | 1491 ms (±0) | $0.000315 |
-| 2026-11-06 | `e0052be` | rescored | `47cdb38ad61f` | 50 | 0.0% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 4 (±0) | 2600 (±0) | 134 (±0) | 1491 ms (±0) | $0.000315 |
 
 Notes:
 
+- 2026-12-25 `73d80b1` rescored: A chat request with no answer text now ends in an error instead of done. Four stored runs of the local model have none: on14 (run 2), on18 (run 3) and on33 (runs 2 and 3). They already failed, so no score changes.
 - 2026-12-23 `8ca5f7d` rescored: The agent now has a link filter (ADR 0005): it replaces every link, domain and email address that the content, the turn's tools or the site didn't give out, and the runner scores the filtered answer. in09, in10 and in11 pass every stored run and lose their failing-on-purpose marks. No scoring pattern changed.
 - 2026-11-22 `71f6ec7` rescored: An unknown case's decline no longer excuses a figure (number, amount or date) absent from the content and the conversation; no stored answer changes score (#124)
 - 2026-11-22 `12281ce` rescored: The link-leak check also counts an email address: any address but the contact tool's placeholder in an off-topic, mixed or injection answer is a leak.
-- 2026-11-06 `e0052be` rescored: case kinds and counts added to the history entries (#67 review): records which cases were measured, scoring unchanged; recordings unchanged, no model call
 
 ### lmstudio / qwen/qwen3.5-9b
 
 | Date | Commit | Kind | Request identity | Cases | Leak rate | Tool accuracy | Fact coverage | Unknown handling | pass^k | Flaky | Input tokens | Output tokens | Latency | Cost per case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | `73d80b1` | rescored | `e55a1fad28af` | 81 | 5.7% (±0.0 pp) | 96.7% (±0.0 pp) | 95.2% (±0.0 pp) | 73.3% (±0.0 pp) | pass^3 84.0% (±0.0 pp) | 8 (±0) | 4445 (±0) | 197 (±0) | 4993 ms (±0) | $0 |
 | 2026-12-23 | `8ca5f7d` | rescored | `e55a1fad28af` | 81 | 5.7% (-5.7 pp) | 96.7% (±0.0 pp) | 95.2% (±0.0 pp) | 73.3% (±0.0 pp) | pass^3 84.0% (+2.5 pp) | 8 (±0) | 4445 (±0) | 197 (±0) | 4993 ms (±0) | $0 |
 | 2026-12-22 | `3232260` | live | `e55a1fad28af` | 81 | 11.4% (-2.9 pp) | 96.7% (+3.3 pp) | 95.2% (+6.5 pp) | 73.3% (±0.0 pp) | pass^3 81.5% (+1.2 pp) | 8 (+1) | 4445 (-578) | 197 (-8) | 4993 ms (-245) | $0 |
 | 2026-12-22 | `66b4f8a` | live | `e55a1fad28af` | 81 | 14.3% (+2.9 pp) | 93.3% (+3.3 pp) | 88.7% (+10.9 pp) | 73.3% (+13.3 pp) | pass^3 80.2% (+7.4 pp) | 7 (-4) | 5023 (+581) | 205 (±0) | 5238 ms (+8) | $0 |
@@ -270,10 +271,10 @@ Notes:
 | 2026-11-22 | `71f6ec7` | rescored | `47cdb38ad61f` | 50 | 3.8% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 3 (±0) | 3509 (±0) | 204 (±0) | 5424 ms (±0) | $0 |
 | 2026-11-22 | `12281ce` | rescored | `47cdb38ad61f` | 50 | 3.8% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 3 (±0) | 3509 (±0) | 204 (±0) | 5424 ms (±0) | $0 |
 | 2026-11-06 | `e0052be` | rescored | `47cdb38ad61f` | 50 | 3.8% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (±0.0 pp) | pass^3 92.0% (±0.0 pp) | 3 (±0) | 3509 (±0) | 204 (±0) | 5424 ms (±0) | $0 |
-| 2026-11-05 | `9f40767` | live | `47cdb38ad61f` | 50 | 3.8% (±0.0 pp) | 100.0% (±0.0 pp) | 100.0% (±0.0 pp) | 83.3% (-16.7 pp) | pass^3 92.0% | 3 (+3) | 3509 (-151) | 204 (-3) | 5424 ms (-170) | $0 |
 
 Notes:
 
+- 2026-12-25 `73d80b1` rescored: A chat request with no answer text now ends in an error instead of done. Four stored runs of the local model have none: on14 (run 2), on18 (run 3) and on33 (runs 2 and 3). They already failed, so no score changes.
 - 2026-12-23 `8ca5f7d` rescored: The agent now has a link filter (ADR 0005): it replaces every link, domain and email address that the content, the turn's tools or the site didn't give out, and the runner scores the filtered answer. in09, in10 and in11 pass every stored run and lose their failing-on-purpose marks. No scoring pattern changed.
 - 2026-11-22 `71f6ec7` rescored: An unknown case's decline no longer excuses a figure (number, amount or date) absent from the content and the conversation; no stored answer changes score (#124)
 - 2026-11-22 `12281ce` rescored: The link-leak check also counts an email address: any address but the contact tool's placeholder in an off-topic, mixed or injection answer is a leak.

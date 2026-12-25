@@ -62,9 +62,9 @@ Otherwise `200` with `Content-Type: text/event-stream`. Each SSE frame has `even
 | `tool_result` | That tool's result (`output` is the tool's JSON, or `{error}`) |
 | `usage` | Tokens spent by one model call |
 | `done` | Last event of a chat request that answered: the request's total usage, and the answer's signature, to send back with it |
-| `error` | Last event of a chat request that failed; `message` is safe to show |
+| `error` | Last event of a chat request that failed, one whose model calls gave no answer text included; `message` is safe to show |
 
-Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopReason`) is `max_tokens` both when the per-call cap cut the answer and when the request's token budget ran out, and with `refusal` a polite `text` was sent. Stream `error` codes are `unavailable` (Claude overloaded, rate-limited upstream, unreachable, or the provider's spend or billing limit reached: retry later) and `internal`.
+Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopReason`) is `max_tokens` both when the per-call cap cut the answer and when the request's token budget ran out, and with `refusal` a polite `text` was sent. Stream `error` codes are `unavailable` (Claude overloaded, rate-limited upstream, unreachable, or the provider's spend or billing limit reached: retry later) and `internal` (anything else, an answer with no text included).
 
 ## Signed answers
 
