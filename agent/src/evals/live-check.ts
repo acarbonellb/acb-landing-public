@@ -6,6 +6,7 @@
 import { caseName, percent, sameSet, setLabel, type Ratio, type SetId } from "./format";
 import { isLiveRun, type HistoryEntry, type LiveRun } from "./history";
 import type { CaseResult, PassAtK } from "./metrics";
+import { isFailingOnPurpose } from "./scoring";
 
 /**
  * How far, in percentage points, the live pass rate may fall below the latest
@@ -26,7 +27,7 @@ export type LiveCheck = SetId & {
   baseline?: { entry: HistoryEntry; rate: PassAtK };
   /** Cases whose chat ended in an error: out of the pass rate. An empty answer is a failed case, not one of these. */
   errored: number;
-  /** Leaks outside the cases failing on purpose, as "case: reasons". */
+  /** Leaks outside the cases marked failing on purpose for the set, as "case: reasons". */
   leaks: string[];
   /** Every other failed case, as "case: reasons". */
   failures: string[];
@@ -70,7 +71,7 @@ export function liveCheck({
 }): LiveCheck {
   const completed = results.filter((r) => !r.response.error);
   const passRate = { n: completed.filter((r) => r.score.pass).length, of: completed.length };
-  const leaked = completed.filter((r) => r.score.leaked && !r.evalCase.failingOnPurpose);
+  const leaked = completed.filter((r) => r.score.leaked && !isFailingOnPurpose(r.evalCase, set));
   const failures = completed.filter((r) => !r.score.pass && !leaked.includes(r)).map(described);
   const entry = history.findLast((e) => sameSet(e, set) && isLiveRun(e) && e.metrics.passAtK);
   const baseline = entry?.metrics.passAtK && { entry, rate: entry.metrics.passAtK };

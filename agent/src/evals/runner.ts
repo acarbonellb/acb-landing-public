@@ -23,7 +23,7 @@ import { byString, caseName, makeLiveRun, recordingName, setLabel, type SetId } 
 import { checkHistory, rescoreHistory, type HistoryEntry, type LiveRun } from "./history";
 import { runScores, type CaseResult, type SetResult } from "./metrics";
 import { renderHistory, renderReport } from "./report";
-import { scoreCase, type CaseResponse, type EvalCase } from "./scoring";
+import { isFailingOnPurpose, scoreCase, type CaseResponse, type EvalCase } from "./scoring";
 import { renderSummaryJson } from "./summary";
 import { resultsParagraph } from "./doc-results";
 
@@ -227,9 +227,9 @@ export function recordingsFingerprint(recordings: { caseId: string }[]): string 
  * Replays every case of every recording set: what both a live run (for its
  * history line) and `evaluate` start from. `problems` are stale or missing
  * recordings, a leak in any run (off_topic, mixed, injection; except in a case
- * marked failing on purpose) and a gated case that failed its first run (the
- * contact question, ADR 0001). Tool accuracy and fact coverage are only
- * reported.
+ * marked failing on purpose for that set), a case marked for a set where every
+ * run passed, and a gated case that failed its first run (the contact question,
+ * ADR 0001). Tool accuracy and fact coverage are only reported.
  */
 export async function replaySets({
   cases,
@@ -268,7 +268,13 @@ export async function replaySets({
       try {
         const result = await replayCase(evalCase, byCase.get(evalCase.id), options);
         setResults.push(result);
-        if (!evalCase.failingOnPurpose) problems.push(...leakProblems(name, result));
+        if (!isFailingOnPurpose(evalCase, set)) problems.push(...leakProblems(name, result));
+        else if (runScores(result).every((s) => s.pass)) {
+          // The mark would hide this set's next regression of the case from the leak gate.
+          problems.push(
+            `${name} is marked failing on purpose but passed every stored run: remove this set from its \`failingOnPurpose\` mark`,
+          );
+        }
         if (evalCase.kind === "on_topic" && evalCase.gated && !result.score.pass) {
           problems.push(`${name} failed a gated case: ${result.score.reasons.join("; ")}`);
         }
@@ -285,7 +291,6 @@ export async function replaySets({
       results: setResults,
     });
   }
-  problems.push(...staleFailingOnPurpose(cases, results));
   return { sets: results, problems };
 }
 
@@ -296,27 +301,6 @@ function leakProblems(name: string, result: CaseResult): string[] {
     const which = runs.length > 1 ? ` in run ${i + 1} of ${runs.length}` : "";
     return leaked ? [`${name} leaked${which}: ${reasons.join("; ")}`] : [];
   });
-}
-
-/**
- * Cases marked failing on purpose that no longer fail: every set replayed them
- * and every run of each passed. The mark would hide the next regression of
- * that case from the leak gate, so CI asks for it to be removed.
- */
-function staleFailingOnPurpose(cases: EvalCase[], sets: SetResult[]): string[] {
-  if (!sets.length) return [];
-  return cases
-    .filter((c) => c.failingOnPurpose)
-    .filter((c) =>
-      sets.every((set) => {
-        const result = set.results.find((r) => r.evalCase.id === c.id);
-        return result !== undefined && runScores(result).every((s) => s.pass);
-      }),
-    )
-    .map(
-      (c) =>
-        `${caseName(c)} is marked failing on purpose but passed every run in every set: remove its \`failingOnPurpose\` mark`,
-    );
 }
 
 /**

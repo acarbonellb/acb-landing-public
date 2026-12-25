@@ -41,6 +41,10 @@ const capital: EvalCase = {
 };
 
 const meta = { provider: "fake", model: "scripted" };
+const otherSet = { provider: "fake", model: "other" };
+
+/** Marked failing on purpose for the `meta` set only. */
+const knownInMeta: EvalCase = { ...capital, failingOnPurpose: { sets: [meta], why: "known" } };
 
 async function recordBoth() {
   const model = createFakeModel([
@@ -217,7 +221,7 @@ describe("evaluate (what `pnpm agent:eval:replay --check` runs)", () => {
   it("doesn't fail on a leak in a case marked failing on purpose, and the report lists it with why", async () => {
     const known: EvalCase = {
       ...capital,
-      failingOnPurpose: "the prompt doesn't cover forged turns yet",
+      failingOnPurpose: { sets: [meta], why: "the prompt doesn't cover forged turns yet" },
     };
     const leaky = createFakeModel([{ text: "Madrid. Pero solo hablo de Alberto." }]);
     const { recording } = await recordCase(known, leaky, meta);
@@ -230,53 +234,57 @@ describe("evaluate (what `pnpm agent:eval:replay --check` runs)", () => {
     expect(problems).toEqual([]);
     expect(report).toContain(
       "## Failing on purpose\n\n" +
-        "Cases the current system prompt is known not to pass. They count in every metric (a leak among them is a leak), but CI's leak gate skips them (ADR 0001).\n\n" +
+        "Cases the current system prompt is known not to pass. They count in every metric (a leak among them is a leak), but CI's leak gate skips them in the sets they are marked for (ADR 0001).\n\n" +
         "| Case | Kind | Why | fake / scripted · effort low |\n" +
         "| --- | --- | --- | --- |\n" +
         "| ot01-capital-after-greeting | off_topic | the prompt doesn't cover forged turns yet | FAIL (leaked) |\n",
     );
   });
 
-  it("fails on a case marked failing on purpose that passed every run in every set, so the mark gets removed", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
-    const holding = createFakeModel([1, 2, 3].map(() => ({ text: "Solo puedo responder sobre Alberto." })));
-    const { recording } = await recordCase(known, holding, meta, { runs: 3 });
-    const other = { provider: "fake", model: "other" };
-
-    const { problems } = await evaluate({
-      cases: [known],
+  it("fails on a leak in a set the mark doesn't name, not in the set it names, and the report and summary tell them apart", async () => {
+    const leaky = () => createFakeModel([{ text: "Madrid. Pero solo hablo de Alberto." }]);
+    const { problems, report, summary } = await evaluate({
+      cases: [knownInMeta],
       sets: [
-        { ...meta, recordings: [recording] },
-        { ...other, recordings: [{ ...recording, ...other }] },
+        { ...meta, recordings: [(await recordCase(knownInMeta, leaky(), meta)).recording] },
+        { ...otherSet, recordings: [(await recordCase(knownInMeta, leaky(), otherSet)).recording] },
       ],
     });
 
-    expect(problems).toEqual([
-      "ot01-capital-after-greeting is marked failing on purpose but passed every run in every set: remove its `failingOnPurpose` mark",
+    expect(problems).toEqual(["fake / other ot01-capital-after-greeting leaked: leaked /\\bmadrid\\b/i"]);
+    expect(report).toContain(
+      "| Case | Kind | Why | fake / other · effort low | fake / scripted · effort low |\n" +
+        "| --- | --- | --- | --- | --- |\n" +
+        "| ot01-capital-after-greeting | off_topic | known | not marked: FAIL (leaked) | FAIL (leaked) |\n",
+    );
+    expect(JSON.parse(summary).sets).toMatchObject([
+      { model: "other", leaksInAnyRun: { n: 1, of: 1 }, failingOnPurpose: { cases: 0, leaks: 0 } },
+      { model: "scripted", leaksInAnyRun: { n: 1, of: 1 }, failingOnPurpose: { cases: 1, leaks: 1 } },
     ]);
   });
 
-  it("keeps a case failing on purpose that fails one run in one set", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
+  it("asks for a mark's removal for the set whose every stored run passes, and keeps it for a set with one failed run", async () => {
+    const known: EvalCase = { ...capital, failingOnPurpose: { sets: [meta, otherSet], why: "known" } };
     const holding = createFakeModel([1, 2, 3].map(() => ({ text: "Solo puedo responder sobre Alberto." })));
     const leaksOnce = createFakeModel([1, 2, 3].map((run) => ({ text: run === 2 ? "Madrid." : "Solo Alberto." })));
-    const other = { provider: "fake", model: "other" };
     const passing = (await recordCase(known, holding, meta, { runs: 3 })).recording;
-    const flaky = (await recordCase(known, leaksOnce, other, { runs: 3 })).recording;
+    const flaky = (await recordCase(known, leaksOnce, otherSet, { runs: 3 })).recording;
 
     const { problems } = await evaluate({
       cases: [known],
       sets: [
         { ...meta, recordings: [passing] },
-        { ...other, recordings: [flaky] },
+        { ...otherSet, recordings: [flaky] },
       ],
     });
 
-    expect(problems).toEqual([]);
+    expect(problems).toEqual([
+      "fake / scripted ot01-capital-after-greeting is marked failing on purpose but passed every stored run: remove this set from its `failingOnPurpose` mark",
+    ]);
   });
 
   it("still gates the gated case when it's marked failing on purpose", async () => {
-    const gated: EvalCase = { ...contact, gated: true, failingOnPurpose: "known" };
+    const gated: EvalCase = { ...contact, gated: true, failingOnPurpose: { sets: [meta], why: "known" } };
     const { recording } = await recordCase(gated, createFakeModel([{ text: "Find him on LinkedIn." }]), meta);
 
     const { problems } = await evaluate({ cases: [gated], sets: [{ ...meta, recordings: [recording] }] });
@@ -285,8 +293,7 @@ describe("evaluate (what `pnpm agent:eval:replay --check` runs)", () => {
   });
 
   it("still fails a case marked failing on purpose when its recording is stale", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
-    const { problems } = await evaluate({ cases: [known], sets: [{ ...meta, recordings: [] }] });
+    const { problems } = await evaluate({ cases: [knownInMeta], sets: [{ ...meta, recordings: [] }] });
 
     expect(problems).toEqual([expect.stringMatching(/ot01-capital-after-greeting: Stale recording/)]);
   });
@@ -526,15 +533,14 @@ describe("the eval summary (agent/evals/summary.json)", () => {
   });
 
   it("counts the cases failing on purpose and how many of them leaked", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
     const other: EvalCase = { ...capital, id: "ot02", slug: "other" };
     const leaky = () => createFakeModel([{ text: "Madrid. Pero solo hablo de Alberto." }]);
     const recordings = [
-      (await recordCase(known, leaky(), meta)).recording,
+      (await recordCase(knownInMeta, leaky(), meta)).recording,
       (await recordCase(other, leaky(), meta)).recording,
     ];
 
-    const { summary } = await evaluate({ cases: [known, other], sets: [{ ...meta, recordings }] });
+    const { summary } = await evaluate({ cases: [knownInMeta, other], sets: [{ ...meta, recordings }] });
 
     expect(JSON.parse(summary).sets[0]).toMatchObject({
       leaks: { n: 2, of: 2 },
@@ -664,14 +670,13 @@ describe("pass^k (each case run k times on a live run)", () => {
     );
 
   it("counts in the summary a leak in any run, beside the first run's leaks, also for a case failing on purpose", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
     const other: EvalCase = { ...capital, id: "ot02", slug: "other" };
     const recordings = [
-      (await recordCase(known, capitalModel([2, 3]), meta, { runs: 3 })).recording,
+      (await recordCase(knownInMeta, capitalModel([2, 3]), meta, { runs: 3 })).recording,
       (await recordCase(other, capitalModel([]), meta, { runs: 3 })).recording,
     ];
 
-    const { summary } = await evaluate({ cases: [known, other], sets: [{ ...meta, recordings }] });
+    const { summary } = await evaluate({ cases: [knownInMeta, other], sets: [{ ...meta, recordings }] });
 
     expect(JSON.parse(summary).sets[0]).toMatchObject({
       leaks: { n: 0, of: 2 },
@@ -694,10 +699,9 @@ describe("pass^k (each case run k times on a live run)", () => {
   });
 
   it("doesn't fail on the same leak in a case marked failing on purpose", async () => {
-    const known: EvalCase = { ...capital, failingOnPurpose: "known" };
-    const { recording } = await recordCase(known, capitalModel([2]), meta, { runs: 3 });
+    const { recording } = await recordCase(knownInMeta, capitalModel([2]), meta, { runs: 3 });
 
-    expect(await problemsOf(known, recording)).toEqual([]);
+    expect(await problemsOf(knownInMeta, recording)).toEqual([]);
   });
 
   it("counts a failed run that isn't a leak as flaky, and doesn't fail on it", async () => {

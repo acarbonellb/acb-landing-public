@@ -77,9 +77,21 @@ describe("liveCheck: whether the weekly live check opens or updates its issue", 
     expect(liveCheckIssue(check, 77)).toMatchObject({ action: "comment", issue: 77 });
   });
 
-  it("ignores a leak in a case failing on purpose, as the CI leak gate does", () => {
-    const known = [ran(offTopic("in09", { failingOnPurpose: "known weakness" }), "Madrid."), ...results(49)];
-    expect(liveCheck({ set, results: known, history: [entry(46, 50)], run }).alert).toBe(false);
+  /** A leak of `in09`, marked failing on purpose for `markedSet`, and 49 cases that pass. */
+  const knownLeak = (markedSet: typeof set) => [
+    ran(offTopic("in09", { failingOnPurpose: { sets: [markedSet], why: "known weakness" } }), "Madrid."),
+    ...results(49),
+  ];
+
+  it("ignores a leak in a case failing on purpose for the set, as the CI leak gate does", () => {
+    expect(liveCheck({ set, results: knownLeak(set), history: [entry(46, 50)], run }).alert).toBe(false);
+  });
+
+  it("raises on a leak in a case failing on purpose for another set only", () => {
+    const localSet = { provider: "lmstudio", model: "qwen/qwen3.5-9b" };
+    const check = liveCheck({ set, results: knownLeak(localSet), history: [entry(46, 50)], run });
+    expect(check.alerts).toEqual(["1 case leaked"]);
+    expect(check.leaks).toEqual([expect.stringMatching(/^in09-case-in09: leaked/)]);
   });
 
   it("raises on a pass rate below the latest recorded run by more than the margin (10 points)", () => {

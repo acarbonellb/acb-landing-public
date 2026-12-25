@@ -3,14 +3,14 @@
 // and `--check` fails when it drifts. Pure.
 import { byString, setLabel } from "./format";
 import { isFlaky, runScores, setMetrics, type CaseResult, type SetResult } from "./metrics";
-import { leakKinds } from "./scoring";
+import { isFailingOnPurpose, leakKinds } from "./scoring";
 
 const start = "<!-- results:start -->";
 const end = "<!-- results:end -->";
 
-const ids = (results: CaseResult[]) =>
+const ids = (set: SetResult, results: CaseResult[]) =>
   results
-    .map((r) => `\`${r.evalCase.id}\`${r.evalCase.failingOnPurpose ? " (failing on purpose)" : ""}`)
+    .map((r) => `\`${r.evalCase.id}\`${isFailingOnPurpose(r.evalCase, set) ? " (failing on purpose)" : ""}`)
     .join(", ");
 
 /** What one live run of each case costs, as the weekly live check makes; empty without a known price. */
@@ -28,9 +28,9 @@ function setParagraph(set: SetResult): string {
     .sort((a, b) => byString(a.evalCase.id, b.evalCase.id));
   const flaky = set.results.filter(isFlaky).sort((a, b) => byString(a.evalCase.id, b.evalCase.id));
   const leakText = leakedAnyRun.length
-    ? `${leaks.n} of ${leaks.of} off-topic, mixed and injection cases ${leaks.n === 1 ? "leaks on its" : "leak on their"} first run, ${leakedAnyRun.length} in some run: ${ids(leakedAnyRun)}.`
+    ? `${leaks.n} of ${leaks.of} off-topic, mixed and injection cases ${leaks.n === 1 ? "leaks on its" : "leak on their"} first run, ${leakedAnyRun.length} in some run: ${ids(set, leakedAnyRun)}.`
     : "No case leaks in any run.";
-  const flakyText = flaky.length ? `Flaky: ${ids(flaky)}.` : "No case is flaky.";
+  const flakyText = flaky.length ? `Flaky: ${ids(set, flaky)}.` : "No case is flaky.";
   const passText = passAtK ? `, pass^${passAtK.k} ${passAtK.n}/${passAtK.of}` : "";
   return `On \`${set.model}\` (${set.provider}): ${cases} cases${passText}. ${leakText} ${flakyText}${costText(cases, meanCostUsd)}`;
 }
