@@ -36,7 +36,7 @@ describe("Header", () => {
     render(<Header />);
 
     expect(
-      screen.getByRole("button", { name: "Section menu" }),
+      screen.getByRole("button", { name: ": ls section menu" }),
     ).toHaveAttribute("aria-expanded", "false");
   });
 
