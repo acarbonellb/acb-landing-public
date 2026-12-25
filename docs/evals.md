@@ -40,7 +40,7 @@ They run through the real chat loop and tools; only the model is swapped, and `g
 
 `pnpm agent:eval` defaults to a local model through LM Studio's Anthropic-compatible API, so it's free: start LM Studio's server with `qwen/qwen3.5-9b` loaded and run it as is (`ANTHROPIC_BASE_URL=http://localhost:1234`, `ANTHROPIC_API_KEY=lmstudio`, `AGENT_MODEL=qwen/qwen3.5-9b`). Model, effort and key go through the agent's own config schema (`loadConfig`), so `AGENT_EFFORT=medium` records at medium effort and an invalid value fails as the agent would.
 
-Each case that completes is written to `agent/evals/recordings/<provider>/<model>/<case>.json`: every model call's request hash and response events, the request identity (a hash of the system prompt and the tool definitions) and the model settings (the effort and the parameters the model client adds, such as prompt caching). A case that fails keeps its previous recording. Then the set's [history](#history) line is appended and the report and summary regenerated.
+Each case that completes is written to `agent/evals/recordings/<provider>/<model>/<case>.json`: every model call's request hash and response events, the request identity (a hash of the system prompt and the tool definitions) and the model settings (the effort and the parameters the model client adds, such as prompt caching). A case that ends in an error keeps its previous recording, and an answer with no text is one: run that case again with `--only`. Then the set's [history](#history) line is appended and the report and summary regenerated.
 
 ## pass^k
 

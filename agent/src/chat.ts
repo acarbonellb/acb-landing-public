@@ -193,6 +193,13 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
     | { callNumber: number; maxTokens: number; input?: InputUsage }
     | undefined;
   let lastInputTokens = 0;
+  // Whether any model call so far wrote text the visitor can see.
+  let hasText = false;
+  const done = (stopReason: ChatStopReason): ChatRunEvent => {
+    // An empty answer is a failed request, so the page shows its error notice.
+    if (!hasText) throw new Error(`The model gave no answer text (stop reason: ${stopReason})`);
+    return { type: "done", stopReason, usage: total };
+  };
   // Every text of the model's goes through it, and so do the tool calls the
   // page prints. The tools and the model itself get the model's own words
   // unfiltered, so the filter changes no request.
@@ -217,7 +224,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
         if (event.type === "input_usage") {
           inFlight.input = inputOf(event);
         } else if (event.type === "text_delta") {
-          streamed = true;
+          if (event.text.trim()) streamed = hasText = true;
           yield* textEvents(links.push(event.text));
         } else {
           response = event.response;
@@ -256,16 +263,16 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
 
       if (!wantsTools) {
         if (response.stopReason === "refusal" && !streamed) {
+          hasText = true;
           yield { type: "text", delta: refusalText };
         }
         const stopReason: ChatStopReason =
           response.stopReason === "tool_use" ? "end_turn" : response.stopReason;
-        yield { type: "done", stopReason, usage: total };
+        yield done(stopReason);
         return;
       }
       if (!canRunTools) {
-        const stopReason = budgetLeft ? "max_iterations" : "max_tokens";
-        yield { type: "done", stopReason, usage: total };
+        yield done(budgetLeft ? "max_iterations" : "max_tokens");
         return;
       }
 
