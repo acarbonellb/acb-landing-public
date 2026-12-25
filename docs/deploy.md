@@ -1,15 +1,17 @@
 # CI and deployment
 
-How a push reaches production, and why what runs there is what was tested: CI builds the site and the agent once, tests that build, and the deploy ships exactly it, the agent first, then the site, keeping the old agent revision until the new one passes a smoke check. The steps done once by hand are in [One-time setup](#one-time-setup).
+How a push to `main` reaches production, and why what runs there is what was tested: CI builds the site and the agent once, tests that build, and the deploy ships exactly it, the agent first, then the site, keeping the old agent revision until the new one passes a smoke check. The steps done once by hand are in [One-time setup](#one-time-setup).
 
 `.github/workflows/deploy.yml` runs these jobs; a failing check blocks the deploy:
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
-| `test` | Every push and pull request | The [advisory check](#advisory-check), lint, unit tests, the agent tests, the agent evals (replayed, see [Evals](evals.md#what-ci-gates)), build and browser tests |
+| `test` | Pull requests, pushes to `main` and manual dispatches | The [advisory check](#advisory-check), lint, unit tests, the agent tests, the agent evals (replayed, see [Evals](evals.md#what-ci-gates)), build and browser tests |
 | `rehearse-deploy` | Pull requests, and a manual dispatch on any branch but `main` (how the [ranges refresh](#ranges-refresh)'s PR gets its checks) | The deploy short of touching GCP |
 | `deploy-agent` | `main`, once `GCP_PROJECT_ID` and `AGENT_URL` are set | [Agent deploy](#agent-deploy) |
 | `deploy-site` | `main`, after `deploy-agent` succeeds, so the site never calls an agent that isn't live | [The site](#the-site), then its [smoke check](#smoke-check) |
+
+A commit on a pull request's branch starts one run, for the pull request. A push to a branch with no pull request starts none, and neither does the push of a tag such as `ds-synced`.
 
 Deploy jobs never cancel each other halfway (`cancel-in-progress: false`: a newer run waits).
 

@@ -146,7 +146,12 @@ describe("the sync command", () => {
 
   it("builds nothing for a sync command from before the index was kept apart", () => {
     const folder = join(mkdtempSync(join(tmpdir(), "ds-old-")), "project");
-    const r = spawnSync("node", [join(skill, "scripts/build.mjs"), folder], { cwd: repoRoot, encoding: "utf8" });
+    const r = spawnSync("node", [join(skill, "scripts/build.mjs"), folder], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      timeout: 30_000,
+    });
+    if (r.error) throw r.error;
     expect(r.status).not.toBe(0);
     expect(r.stderr).toMatch(/Update the checkout/);
     expect(existsSync(folder)).toBe(false);
@@ -222,7 +227,7 @@ describe("the sync command", () => {
     expect(r.status).not.toBe(0);
     expect(r.stderr).toMatch(/pnpm install.*timed out/);
     expect(tempWorktrees()).toEqual([]);
-  }, 120_000);
+  });
 
   it("fails with the reason on a ref that doesn't exist", () => {
     const r = run(["--ref", "no-such-ref-for-the-sync"]);

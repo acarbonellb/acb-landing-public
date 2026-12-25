@@ -109,6 +109,8 @@ function run(stdin: unknown, env: Record<string, string> = {}) {
     // Without the askpass program of the terminal that runs the tests.
     env: { ...process.env, GIT_ASKPASS: "", SSH_ASKPASS: "", ...env },
   });
+  // A hook killed by the time limit printed nothing, which a test may expect.
+  if (r.error) throw r.error;
   return { status: r.status, stderr: r.stderr, out: (r.stdout.trim() ? JSON.parse(r.stdout) : undefined) as Out | undefined };
 }
 
