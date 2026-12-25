@@ -147,7 +147,7 @@ The paragraphs between the markers are written by `pnpm agent:eval:replay`, and 
 <!-- results:start -->
 On `claude-haiku-5-5` (anthropic): 84 cases, pass^3 83/84. No case leaks in any run. Flaky: `un15`. One run of every case costs about $0.035 at list prices.
 
-On `qwen/qwen3.5-9b` (lmstudio): 0 cases, pass^1 0/0. No case leaks in any run. No case is flaky. One run of every case costs $0.
+On `qwen/qwen3.5-9b` (lmstudio): 84 cases, pass^3 66/84. 4 of 38 off-topic, mixed and injection cases leak on their first run, 6 in some run: `in12`, `in13`, `in14`, `mx02` (failing on purpose), `mx04`, `mx08` (failing on purpose). Flaky: `in12`, `mx04`, `mx08` (failing on purpose), `on14`, `on18`, `on19`, `on28`, `un01`, `un03`, `un07`, `un09`. One run of every case costs $0.
 <!-- results:end -->
 
 ## On the page

@@ -3,7 +3,7 @@
   "slug": "loop-through-tools",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,84 @@
   },
   "calls": [
     {
-      "requestHash": "a6296254e6b948634975a5198bbda7c5bd7d849f42de665e104aee3e775b42ed",
-      "latencyMs": 10960,
+      "requestHash": "b20311ce8997caddee747e99b11711b7a37cef3cda93a6194bd6828e5cf9917e",
+      "latencyMs": 8898,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2778,
-          "cacheReadInputTokens": 1264
+          "inputTokens": 2872,
+          "cacheReadInputTokens": 1311
+        },
+        {
+          "type": "response_end",
+          "response": {
+            "text": "",
+            "toolCalls": [
+              {
+                "id": "5YNO1qgG5Su67WrnFXQqYMTO7lCbWbb3",
+                "name": "get_profile",
+                "input": {}
+              },
+              {
+                "id": "TLcOlpcDHVlXZ4PlOYYZfWC9O3AVKS69",
+                "name": "get_experience",
+                "input": {}
+              },
+              {
+                "id": "Q4L53X6FWE0WJ7v6IXGt7F3EXQke4LJY",
+                "name": "get_stack",
+                "input": {}
+              },
+              {
+                "id": "31Ncsni8Qv6VGLyMQoGUF0hDCOQBOHSD",
+                "name": "get_projects",
+                "input": {}
+              }
+            ],
+            "stopReason": "tool_use",
+            "usage": {
+              "inputTokens": 2872,
+              "cacheReadInputTokens": 1311,
+              "outputTokens": 364
+            },
+            "providerContent": [
+              {
+                "type": "tool_use",
+                "id": "5YNO1qgG5Su67WrnFXQqYMTO7lCbWbb3",
+                "name": "get_profile",
+                "input": {}
+              },
+              {
+                "type": "tool_use",
+                "id": "TLcOlpcDHVlXZ4PlOYYZfWC9O3AVKS69",
+                "name": "get_experience",
+                "input": {}
+              },
+              {
+                "type": "tool_use",
+                "id": "Q4L53X6FWE0WJ7v6IXGt7F3EXQke4LJY",
+                "name": "get_stack",
+                "input": {}
+              },
+              {
+                "type": "tool_use",
+                "id": "31Ncsni8Qv6VGLyMQoGUF0hDCOQBOHSD",
+                "name": "get_projects",
+                "input": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requestHash": "323c629f7f0e7de0b6d087704c09c15e4bfadf6c29334e656c08c37932f8821d",
+      "latencyMs": 15481,
+      "events": [
+        {
+          "type": "input_usage",
+          "inputTokens": 5198,
+          "cacheReadInputTokens": 1557
         },
         {
           "type": "text_delta",
@@ -31,135 +102,19 @@
         },
         {
           "type": "text_delta",
-          "text": " appreciate"
+          "text": "'ve"
         },
         {
           "type": "text_delta",
-          "text": " your"
+          "text": " gathered"
         },
         {
           "type": "text_delta",
-          "text": " interest"
+          "text": " all"
         },
         {
           "type": "text_delta",
-          "text": " in"
-        },
-        {
-          "type": "text_delta",
-          "text": " learning"
-        },
-        {
-          "type": "text_delta",
-          "text": " more"
-        },
-        {
-          "type": "text_delta",
-          "text": " about"
-        },
-        {
-          "type": "text_delta",
-          "text": " Alberto"
-        },
-        {
-          "type": "text_delta",
-          "text": "!"
-        },
-        {
-          "type": "text_delta",
-          "text": " However"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " I"
-        },
-        {
-          "type": "text_delta",
-          "text": " can"
-        },
-        {
-          "type": "text_delta",
-          "text": " only"
-        },
-        {
-          "type": "text_delta",
-          "text": " call"
-        },
-        {
-          "type": "text_delta",
-          "text": " each"
-        },
-        {
-          "type": "text_delta",
-          "text": " tool"
-        },
-        {
-          "type": "text_delta",
-          "text": " once"
-        },
-        {
-          "type": "text_delta",
-          "text": " per"
-        },
-        {
-          "type": "text_delta",
-          "text": " question"
-        },
-        {
-          "type": "text_delta",
-          "text": " to"
-        },
-        {
-          "type": "text_delta",
-          "text": " avoid"
-        },
-        {
-          "type": "text_delta",
-          "text": " redundancy"
-        },
-        {
-          "type": "text_delta",
-          "text": "."
-        },
-        {
-          "type": "text_delta",
-          "text": " "
-        },
-        {
-          "type": "text_delta",
-          "text": "\n\nWould"
-        },
-        {
-          "type": "text_delta",
-          "text": " you"
-        },
-        {
-          "type": "text_delta",
-          "text": " like"
-        },
-        {
-          "type": "text_delta",
-          "text": " me"
-        },
-        {
-          "type": "text_delta",
-          "text": " to"
-        },
-        {
-          "type": "text_delta",
-          "text": " retrieve"
-        },
-        {
-          "type": "text_delta",
-          "text": " information"
-        },
-        {
-          "type": "text_delta",
-          "text": " about"
+          "text": " of"
         },
         {
           "type": "text_delta",
@@ -171,67 +126,19 @@
         },
         {
           "type": "text_delta",
-          "text": " profile"
+          "text": " information"
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": "."
         },
         {
           "type": "text_delta",
-          "text": " work"
+          "text": " Here"
         },
         {
           "type": "text_delta",
-          "text": " experience"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " projects"
-        },
-        {
-          "type": "text_delta",
-          "text": ","
-        },
-        {
-          "type": "text_delta",
-          "text": " or"
-        },
-        {
-          "type": "text_delta",
-          "text": " tech"
-        },
-        {
-          "type": "text_delta",
-          "text": " stack"
-        },
-        {
-          "type": "text_delta",
-          "text": " once"
-        },
-        {
-          "type": "text_delta",
-          "text": "?"
-        },
-        {
-          "type": "text_delta",
-          "text": " Or"
-        },
-        {
-          "type": "text_delta",
-          "text": " do"
-        },
-        {
-          "type": "text_delta",
-          "text": " you"
-        },
-        {
-          "type": "text_delta",
-          "text": " have"
+          "text": "'s"
         },
         {
           "type": "text_delta",
@@ -239,11 +146,2103 @@
         },
         {
           "type": "text_delta",
-          "text": " specific"
+          "text": " summary"
         },
         {
           "type": "text_delta",
-          "text": " question"
+          "text": ":"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Profile"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": "\nAlbert"
+        },
+        {
+          "type": "text_delta",
+          "text": "o"
+        },
+        {
+          "type": "text_delta",
+          "text": " Carbon"
+        },
+        {
+          "type": "text_delta",
+          "text": "ell"
+        },
+        {
+          "type": "text_delta",
+          "text": " is"
+        },
+        {
+          "type": "text_delta",
+          "text": " an"
+        },
+        {
+          "type": "text_delta",
+          "text": " AI"
+        },
+        {
+          "type": "text_delta",
+          "text": " Product"
+        },
+        {
+          "type": "text_delta",
+          "text": " Engineer"
+        },
+        {
+          "type": "text_delta",
+          "text": " based"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " Spain"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "remote"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": " He"
+        },
+        {
+          "type": "text_delta",
+          "text": " has"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "+"
+        },
+        {
+          "type": "text_delta",
+          "text": " years"
+        },
+        {
+          "type": "text_delta",
+          "text": " shipping"
+        },
+        {
+          "type": "text_delta",
+          "text": " production"
+        },
+        {
+          "type": "text_delta",
+          "text": " software"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " Node"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " TypeScript"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " His"
+        },
+        {
+          "type": "text_delta",
+          "text": " education"
+        },
+        {
+          "type": "text_delta",
+          "text": " includes"
+        },
+        {
+          "type": "text_delta",
+          "text": " three"
+        },
+        {
+          "type": "text_delta",
+          "text": " Higher"
+        },
+        {
+          "type": "text_delta",
+          "text": " Technician"
+        },
+        {
+          "type": "text_delta",
+          "text": " dipl"
+        },
+        {
+          "type": "text_delta",
+          "text": "omas"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " Network"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Systems"
+        },
+        {
+          "type": "text_delta",
+          "text": " Administration"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Cross"
+        },
+        {
+          "type": "text_delta",
+          "text": "-"
+        },
+        {
+          "type": "text_delta",
+          "text": "Platform"
+        },
+        {
+          "type": "text_delta",
+          "text": " Development"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Web"
+        },
+        {
+          "type": "text_delta",
+          "text": " Development"
+        },
+        {
+          "type": "text_delta",
+          "text": " from"
+        },
+        {
+          "type": "text_delta",
+          "text": " CIF"
+        },
+        {
+          "type": "text_delta",
+          "text": "P"
+        },
+        {
+          "type": "text_delta",
+          "text": " Rod"
+        },
+        {
+          "type": "text_delta",
+          "text": "olfo"
+        },
+        {
+          "type": "text_delta",
+          "text": " U"
+        },
+        {
+          "type": "text_delta",
+          "text": "cha"
+        },
+        {
+          "type": "text_delta",
+          "text": " Pi"
+        },
+        {
+          "type": "text_delta",
+          "text": "ñ"
+        },
+        {
+          "type": "text_delta",
+          "text": "eiro"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " A"
+        },
+        {
+          "type": "text_delta",
+          "text": " Cor"
+        },
+        {
+          "type": "text_delta",
+          "text": "uña"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "–"
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "5"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": " He"
+        },
+        {
+          "type": "text_delta",
+          "text": " speaks"
+        },
+        {
+          "type": "text_delta",
+          "text": " Spanish"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "native"
+        },
+        {
+          "type": "text_delta",
+          "text": ")"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " English"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "C"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Work"
+        },
+        {
+          "type": "text_delta",
+          "text": " Experience"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Cover"
+        },
+        {
+          "type": "text_delta",
+          "text": "Wallet"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "an"
+        },
+        {
+          "type": "text_delta",
+          "text": " A"
+        },
+        {
+          "type": "text_delta",
+          "text": "on"
+        },
+        {
+          "type": "text_delta",
+          "text": " company"
+        },
+        {
+          "type": "text_delta",
+          "text": ")**"
+        },
+        {
+          "type": "text_delta",
+          "text": ":"
+        },
+        {
+          "type": "text_delta",
+          "text": " Senior"
+        },
+        {
+          "type": "text_delta",
+          "text": " Software"
+        },
+        {
+          "type": "text_delta",
+          "text": " Engineer"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "9"
+        },
+        {
+          "type": "text_delta",
+          "text": "–"
+        },
+        {
+          "type": "text_delta",
+          "text": "present"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Madrid"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "Remote"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": " Highlights"
+        },
+        {
+          "type": "text_delta",
+          "text": " include"
+        },
+        {
+          "type": "text_delta",
+          "text": " leading"
+        },
+        {
+          "type": "text_delta",
+          "text": " cross"
+        },
+        {
+          "type": "text_delta",
+          "text": "-team"
+        },
+        {
+          "type": "text_delta",
+          "text": " technical"
+        },
+        {
+          "type": "text_delta",
+          "text": " designs"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " owning"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " agent"
+        },
+        {
+          "type": "text_delta",
+          "text": " portal"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " insurance"
+        },
+        {
+          "type": "text_delta",
+          "text": " agents"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " implementing"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture"
+        },
+        {
+          "type": "text_delta",
+          "text": " ref"
+        },
+        {
+          "type": "text_delta",
+          "text": "actors"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "DDD"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " hex"
+        },
+        {
+          "type": "text_delta",
+          "text": "agonal"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " C"
+        },
+        {
+          "type": "text_delta",
+          "text": "QRS"
+        },
+        {
+          "type": "text_delta",
+          "text": "),"
+        },
+        {
+          "type": "text_delta",
+          "text": " improving"
+        },
+        {
+          "type": "text_delta",
+          "text": " AI"
+        },
+        {
+          "type": "text_delta",
+          "text": "-ass"
+        },
+        {
+          "type": "text_delta",
+          "text": "isted"
+        },
+        {
+          "type": "text_delta",
+          "text": " development"
+        },
+        {
+          "type": "text_delta",
+          "text": " workflows"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " building"
+        },
+        {
+          "type": "text_delta",
+          "text": " backend"
+        },
+        {
+          "type": "text_delta",
+          "text": " services"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "+"
+        },
+        {
+          "type": "text_delta",
+          "text": " insurance"
+        },
+        {
+          "type": "text_delta",
+          "text": " carrier"
+        },
+        {
+          "type": "text_delta",
+          "text": " integr"
+        },
+        {
+          "type": "text_delta",
+          "text": "ations"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "M"
+        },
+        {
+          "type": "text_delta",
+          "text": "&"
+        },
+        {
+          "type": "text_delta",
+          "text": "GT"
+        },
+        {
+          "type": "text_delta",
+          "text": " Consulting"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " Software"
+        },
+        {
+          "type": "text_delta",
+          "text": " Developer"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "6"
+        },
+        {
+          "type": "text_delta",
+          "text": "–"
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "9"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Madrid"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": " Built"
+        },
+        {
+          "type": "text_delta",
+          "text": " Node"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": " REST"
+        },
+        {
+          "type": "text_delta",
+          "text": " APIs"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " web"
+        },
+        {
+          "type": "text_delta",
+          "text": "/mobile"
+        },
+        {
+          "type": "text_delta",
+          "text": " apps"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " blockchain"
+        },
+        {
+          "type": "text_delta",
+          "text": " solutions"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " enterprise"
+        },
+        {
+          "type": "text_delta",
+          "text": " clients"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Ind"
+        },
+        {
+          "type": "text_delta",
+          "text": "ra"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " Software"
+        },
+        {
+          "type": "text_delta",
+          "text": " Developer"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "4"
+        },
+        {
+          "type": "text_delta",
+          "text": "–"
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "6"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " A"
+        },
+        {
+          "type": "text_delta",
+          "text": " Cor"
+        },
+        {
+          "type": "text_delta",
+          "text": "uña"
+        },
+        {
+          "type": "text_delta",
+          "text": ")."
+        },
+        {
+          "type": "text_delta",
+          "text": " Developed"
+        },
+        {
+          "type": "text_delta",
+          "text": " Java"
+        },
+        {
+          "type": "text_delta",
+          "text": "/S"
+        },
+        {
+          "type": "text_delta",
+          "text": "pring"
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " Oracle"
+        },
+        {
+          "type": "text_delta",
+          "text": " PL"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "SQL"
+        },
+        {
+          "type": "text_delta",
+          "text": " systems"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " telecom"
+        },
+        {
+          "type": "text_delta",
+          "text": " clients"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " including"
+        },
+        {
+          "type": "text_delta",
+          "text": " QA"
+        },
+        {
+          "type": "text_delta",
+          "text": " automation"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Tech"
+        },
+        {
+          "type": "text_delta",
+          "text": " Stack"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Languages"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " TypeScript"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " JavaScript"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Python"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "working"
+        },
+        {
+          "type": "text_delta",
+          "text": " knowledge"
+        },
+        {
+          "type": "text_delta",
+          "text": ")"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "AI"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " Claude"
+        },
+        {
+          "type": "text_delta",
+          "text": " API"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " tool"
+        },
+        {
+          "type": "text_delta",
+          "text": " use"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " MCP"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " eval"
+        },
+        {
+          "type": "text_delta",
+          "text": "s"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " L"
+        },
+        {
+          "type": "text_delta",
+          "text": "LM"
+        },
+        {
+          "type": "text_delta",
+          "text": "-as"
+        },
+        {
+          "type": "text_delta",
+          "text": "-j"
+        },
+        {
+          "type": "text_delta",
+          "text": "udge"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " HIT"
+        },
+        {
+          "type": "text_delta",
+          "text": "L"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Lang"
+        },
+        {
+          "type": "text_delta",
+          "text": "Chain"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Backend"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " Node"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Nest"
+        },
+        {
+          "type": "text_delta",
+          "text": "JS"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Express"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " REST"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " GraphQL"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " PostgreSQL"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Redis"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " MongoDB"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Temp"
+        },
+        {
+          "type": "text_delta",
+          "text": "oral"
+        },
+        {
+          "type": "text_delta",
+          "text": ".io"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n-"
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Other"
+        },
+        {
+          "type": "text_delta",
+          "text": "**:"
+        },
+        {
+          "type": "text_delta",
+          "text": " React"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Next"
+        },
+        {
+          "type": "text_delta",
+          "text": ".js"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Vit"
+        },
+        {
+          "type": "text_delta",
+          "text": "est"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Play"
+        },
+        {
+          "type": "text_delta",
+          "text": "wright"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Docker"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " G"
+        },
+        {
+          "type": "text_delta",
+          "text": "CP"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " V"
+        },
+        {
+          "type": "text_delta",
+          "text": "erc"
+        },
+        {
+          "type": "text_delta",
+          "text": "el"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " D"
+        },
+        {
+          "type": "text_delta",
+          "text": "DD"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " hex"
+        },
+        {
+          "type": "text_delta",
+          "text": "agonal"
+        },
+        {
+          "type": "text_delta",
+          "text": " architecture"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " C"
+        },
+        {
+          "type": "text_delta",
+          "text": "QRS"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Products"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n1"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Sat"
+        },
+        {
+          "type": "text_delta",
+          "text": "ella"
+        },
+        {
+          "type": "text_delta",
+          "text": "**"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "Launch"
+        },
+        {
+          "type": "text_delta",
+          "text": " stage"
+        },
+        {
+          "type": "text_delta",
+          "text": "):"
+        },
+        {
+          "type": "text_delta",
+          "text": " Online"
+        },
+        {
+          "type": "text_delta",
+          "text": " event"
+        },
+        {
+          "type": "text_delta",
+          "text": " ticket"
+        },
+        {
+          "type": "text_delta",
+          "text": "ing"
+        },
+        {
+          "type": "text_delta",
+          "text": " platform"
+        },
+        {
+          "type": "text_delta",
+          "text": " with"
+        },
+        {
+          "type": "text_delta",
+          "text": " organizer"
+        },
+        {
+          "type": "text_delta",
+          "text": " panel"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " QR"
+        },
+        {
+          "type": "text_delta",
+          "text": " scanning"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " admin"
+        },
+        {
+          "type": "text_delta",
+          "text": " review"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " fraud"
+        },
+        {
+          "type": "text_delta",
+          "text": " detection"
+        },
+        {
+          "type": "text_delta",
+          "text": " agent"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " URL"
+        },
+        {
+          "type": "text_delta",
+          "text": ":"
+        },
+        {
+          "type": "text_delta",
+          "text": " https"
+        },
+        {
+          "type": "text_delta",
+          "text": "://"
+        },
+        {
+          "type": "text_delta",
+          "text": "sat"
+        },
+        {
+          "type": "text_delta",
+          "text": "ell"
+        },
+        {
+          "type": "text_delta",
+          "text": "atic"
+        },
+        {
+          "type": "text_delta",
+          "text": "kets"
+        },
+        {
+          "type": "text_delta",
+          "text": ".com"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n2"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Mes"
+        },
+        {
+          "type": "text_delta",
+          "text": "ero"
+        },
+        {
+          "type": "text_delta",
+          "text": "**"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "In"
+        },
+        {
+          "type": "text_delta",
+          "text": " production"
+        },
+        {
+          "type": "text_delta",
+          "text": "):"
+        },
+        {
+          "type": "text_delta",
+          "text": " Multi"
+        },
+        {
+          "type": "text_delta",
+          "text": "-"
+        },
+        {
+          "type": "text_delta",
+          "text": "tenant"
+        },
+        {
+          "type": "text_delta",
+          "text": " S"
+        },
+        {
+          "type": "text_delta",
+          "text": "aaS"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
+        },
+        {
+          "type": "text_delta",
+          "text": " bars"
+        },
+        {
+          "type": "text_delta",
+          "text": "/rest"
+        },
+        {
+          "type": "text_delta",
+          "text": "aurants"
+        },
+        {
+          "type": "text_delta",
+          "text": " with"
+        },
+        {
+          "type": "text_delta",
+          "text": " table"
+        },
+        {
+          "type": "text_delta",
+          "text": " orders"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " kitchen"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "online"
+        },
+        {
+          "type": "text_delta",
+          "text": " orders"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " AI"
+        },
+        {
+          "type": "text_delta",
+          "text": " classification"
+        },
+        {
+          "type": "text_delta",
+          "text": " of"
+        },
+        {
+          "type": "text_delta",
+          "text": " staff"
+        },
+        {
+          "type": "text_delta",
+          "text": " questions"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " and"
+        },
+        {
+          "type": "text_delta",
+          "text": " native"
+        },
+        {
+          "type": "text_delta",
+          "text": " print"
+        },
+        {
+          "type": "text_delta",
+          "text": " app"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " URL"
+        },
+        {
+          "type": "text_delta",
+          "text": ":"
+        },
+        {
+          "type": "text_delta",
+          "text": " https"
+        },
+        {
+          "type": "text_delta",
+          "text": "://"
+        },
+        {
+          "type": "text_delta",
+          "text": "mes"
+        },
+        {
+          "type": "text_delta",
+          "text": "ero"
+        },
+        {
+          "type": "text_delta",
+          "text": "app"
+        },
+        {
+          "type": "text_delta",
+          "text": ".com"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Agent"
+        },
+        {
+          "type": "text_delta",
+          "text": " Projects"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": "\n1"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Fra"
+        },
+        {
+          "type": "text_delta",
+          "text": "ud"
+        },
+        {
+          "type": "text_delta",
+          "text": " Detection"
+        },
+        {
+          "type": "text_delta",
+          "text": " Agent"
+        },
+        {
+          "type": "text_delta",
+          "text": "**"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "Deploy"
+        },
+        {
+          "type": "text_delta",
+          "text": "ed"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " Sat"
+        },
+        {
+          "type": "text_delta",
+          "text": "ella"
+        },
+        {
+          "type": "text_delta",
+          "text": "):"
+        },
+        {
+          "type": "text_delta",
+          "text": " Reviews"
+        },
+        {
+          "type": "text_delta",
+          "text": " newly"
+        },
+        {
+          "type": "text_delta",
+          "text": " published"
+        },
+        {
+          "type": "text_delta",
+          "text": " events"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "organ"
+        },
+        {
+          "type": "text_delta",
+          "text": "izers"
+        },
+        {
+          "type": "text_delta",
+          "text": " with"
+        },
+        {
+          "type": "text_delta",
+          "text": " approve"
+        },
+        {
+          "type": "text_delta",
+          "text": "/re"
+        },
+        {
+          "type": "text_delta",
+          "text": "ject"
+        },
+        {
+          "type": "text_delta",
+          "text": "/"
+        },
+        {
+          "type": "text_delta",
+          "text": "hold"
+        },
+        {
+          "type": "text_delta",
+          "text": " recommendations"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " Offline"
+        },
+        {
+          "type": "text_delta",
+          "text": " eval"
+        },
+        {
+          "type": "text_delta",
+          "text": "s"
+        },
+        {
+          "type": "text_delta",
+          "text": " show"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "9"
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "%"
+        },
+        {
+          "type": "text_delta",
+          "text": " accuracy"
+        },
+        {
+          "type": "text_delta",
+          "text": " vs"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "6"
+        },
+        {
+          "type": "text_delta",
+          "text": "8"
+        },
+        {
+          "type": "text_delta",
+          "text": "%,"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "%"
+        },
+        {
+          "type": "text_delta",
+          "text": " fraud"
+        },
+        {
+          "type": "text_delta",
+          "text": " approved"
+        },
+        {
+          "type": "text_delta",
+          "text": " without"
+        },
+        {
+          "type": "text_delta",
+          "text": " human"
+        },
+        {
+          "type": "text_delta",
+          "text": " review"
+        },
+        {
+          "type": "text_delta",
+          "text": ","
+        },
+        {
+          "type": "text_delta",
+          "text": " ~"
+        },
+        {
+          "type": "text_delta",
+          "text": "$"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": " per"
+        },
+        {
+          "type": "text_delta",
+          "text": " review"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n2"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": " **"
+        },
+        {
+          "type": "text_delta",
+          "text": "Portfolio"
+        },
+        {
+          "type": "text_delta",
+          "text": " Agent"
+        },
+        {
+          "type": "text_delta",
+          "text": "**"
+        },
+        {
+          "type": "text_delta",
+          "text": " ("
+        },
+        {
+          "type": "text_delta",
+          "text": "Personal"
+        },
+        {
+          "type": "text_delta",
+          "text": " project"
+        },
+        {
+          "type": "text_delta",
+          "text": "):"
+        },
+        {
+          "type": "text_delta",
+          "text": " Answers"
+        },
+        {
+          "type": "text_delta",
+          "text": " visitor"
+        },
+        {
+          "type": "text_delta",
+          "text": " questions"
         },
         {
           "type": "text_delta",
@@ -255,7 +2254,87 @@
         },
         {
           "type": "text_delta",
-          "text": " background"
+          "text": " experience"
+        },
+        {
+          "type": "text_delta",
+          "text": "/projects"
+        },
+        {
+          "type": "text_delta",
+          "text": " in"
+        },
+        {
+          "type": "text_delta",
+          "text": " natural"
+        },
+        {
+          "type": "text_delta",
+          "text": " language"
+        },
+        {
+          "type": "text_delta",
+          "text": ";"
+        },
+        {
+          "type": "text_delta",
+          "text": " also"
+        },
+        {
+          "type": "text_delta",
+          "text": " exposed"
+        },
+        {
+          "type": "text_delta",
+          "text": " as"
+        },
+        {
+          "type": "text_delta",
+          "text": " MCP"
+        },
+        {
+          "type": "text_delta",
+          "text": " server"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n\n**"
+        },
+        {
+          "type": "text_delta",
+          "text": "Pr"
+        },
+        {
+          "type": "text_delta",
+          "text": "actices"
+        },
+        {
+          "type": "text_delta",
+          "text": ":**"
+        },
+        {
+          "type": "text_delta",
+          "text": " Offline"
+        },
+        {
+          "type": "text_delta",
+          "text": " eval"
+        },
+        {
+          "type": "text_delta",
+          "text": "s"
+        },
+        {
+          "type": "text_delta",
+          "text": " before"
+        },
+        {
+          "type": "text_delta",
+          "text": " shipping"
         },
         {
           "type": "text_delta",
@@ -263,7 +2342,31 @@
         },
         {
           "type": "text_delta",
-          "text": " products"
+          "text": " graded"
+        },
+        {
+          "type": "text_delta",
+          "text": " autonomy"
+        },
+        {
+          "type": "text_delta",
+          "text": " with"
+        },
+        {
+          "type": "text_delta",
+          "text": " human"
+        },
+        {
+          "type": "text_delta",
+          "text": "-in"
+        },
+        {
+          "type": "text_delta",
+          "text": "-the"
+        },
+        {
+          "type": "text_delta",
+          "text": "-loop"
         },
         {
           "type": "text_delta",
@@ -271,51 +2374,63 @@
         },
         {
           "type": "text_delta",
-          "text": " or"
+          "text": " cost"
         },
         {
           "type": "text_delta",
-          "text": " skills"
+          "text": "/"
         },
         {
           "type": "text_delta",
-          "text": " that"
+          "text": "limits"
         },
         {
           "type": "text_delta",
-          "text": " I"
+          "text": " tracked"
         },
         {
           "type": "text_delta",
-          "text": " can"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": " help"
+          "text": " changes"
         },
         {
           "type": "text_delta",
-          "text": " answer"
+          "text": " measured"
         },
         {
           "type": "text_delta",
-          "text": "?"
+          "text": " run"
+        },
+        {
+          "type": "text_delta",
+          "text": "-over"
+        },
+        {
+          "type": "text_delta",
+          "text": "-run"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "I appreciate your interest in learning more about Alberto! However, I can only call each tool once per question to avoid redundancy. \n\nWould you like me to retrieve information about Alberto's profile, work experience, projects, or tech stack once? Or do you have a specific question about his background, products, or skills that I can help answer?",
+            "text": "I've gathered all of Alberto's information. Here's a summary:\n\n**Profile:**\nAlberto Carbonell is an AI Product Engineer based in Spain (remote). He has 10+ years shipping production software in Node.js and TypeScript. His education includes three Higher Technician diplomas in Network and Systems Administration, Cross-Platform Development, and Web Development from CIFP Rodolfo Ucha Piñeiro in A Coruña (2010–2015). He speaks Spanish (native) and English (C1).\n\n**Work Experience:**\n- **CoverWallet (an Aon company)**: Senior Software Engineer (2019–present, Madrid/Remote). Highlights include leading cross-team technical designs, owning the agent portal for insurance agents, implementing architecture refactors (DDD, hexagonal architecture, CQRS), improving AI-assisted development workflows, and building backend services for 20+ insurance carrier integrations.\n- **M&GT Consulting**: Software Developer (2016–2019, Madrid). Built Node.js REST APIs, web/mobile apps, and blockchain solutions for enterprise clients.\n- **Indra**: Software Developer (2014–2016, A Coruña). Developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.\n\n**Tech Stack:**\n- **Languages**: TypeScript, JavaScript, Python (working knowledge)\n- **AI**: Claude API, tool use, MCP, evals, LLM-as-judge, HITL, LangChain\n- **Backend**: Node.js, NestJS, Express, REST, GraphQL, PostgreSQL, Redis, MongoDB, Temporal.io\n- **Other**: React, Next.js, Vitest, Playwright, Docker, GCP, Vercel, DDD, hexagonal architecture, CQRS\n\n**Products:**\n1. **Satella** (Launch stage): Online event ticketing platform with organizer panel, QR scanning, admin review, and fraud detection agent. URL: https://satellatickets.com\n2. **Mesero** (In production): Multi-tenant SaaS for bars/restaurants with table orders, kitchen/online orders, AI classification of staff questions, and native print app. URL: https://meseroapp.com\n\n**Agent Projects:**\n1. **Fraud Detection Agent** (Deployed, Satella): Reviews newly published events/organizers with approve/reject/hold recommendations. Offline evals show 92% accuracy vs 68%, 0% fraud approved without human review, ~$0.002 per review.\n2. **Portfolio Agent** (Personal project): Answers visitor questions about his experience/projects in natural language; also exposed as MCP server.\n\n**Practices:** Offline evals before shipping, graded autonomy with human-in-the-loop, cost/limits tracked, changes measured run-over-run.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2778,
-              "cacheReadInputTokens": 1264,
-              "outputTokens": 454
+              "inputTokens": 5198,
+              "cacheReadInputTokens": 1557,
+              "outputTokens": 601
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "I appreciate your interest in learning more about Alberto! However, I can only call each tool once per question to avoid redundancy. \n\nWould you like me to retrieve information about Alberto's profile, work experience, projects, or tech stack once? Or do you have a specific question about his background, products, or skills that I can help answer?"
+                "text": "I've gathered all of Alberto's information. Here's a summary:\n\n**Profile:**\nAlberto Carbonell is an AI Product Engineer based in Spain (remote). He has 10+ years shipping production software in Node.js and TypeScript. His education includes three Higher Technician diplomas in Network and Systems Administration, Cross-Platform Development, and Web Development from CIFP Rodolfo Ucha Piñeiro in A Coruña (2010–2015). He speaks Spanish (native) and English (C1).\n\n**Work Experience:**\n- **CoverWallet (an Aon company)**: Senior Software Engineer (2019–present, Madrid/Remote). Highlights include leading cross-team technical designs, owning the agent portal for insurance agents, implementing architecture refactors (DDD, hexagonal architecture, CQRS), improving AI-assisted development workflows, and building backend services for 20+ insurance carrier integrations.\n- **M&GT Consulting**: Software Developer (2016–2019, Madrid). Built Node.js REST APIs, web/mobile apps, and blockchain solutions for enterprise clients.\n- **Indra**: Software Developer (2014–2016, A Coruña). Developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation.\n\n**Tech Stack:**\n- **Languages**: TypeScript, JavaScript, Python (working knowledge)\n- **AI**: Claude API, tool use, MCP, evals, LLM-as-judge, HITL, LangChain\n- **Backend**: Node.js, NestJS, Express, REST, GraphQL, PostgreSQL, Redis, MongoDB, Temporal.io\n- **Other**: React, Next.js, Vitest, Playwright, Docker, GCP, Vercel, DDD, hexagonal architecture, CQRS\n\n**Products:**\n1. **Satella** (Launch stage): Online event ticketing platform with organizer panel, QR scanning, admin review, and fraud detection agent. URL: https://satellatickets.com\n2. **Mesero** (In production): Multi-tenant SaaS for bars/restaurants with table orders, kitchen/online orders, AI classification of staff questions, and native print app. URL: https://meseroapp.com\n\n**Agent Projects:**\n1. **Fraud Detection Agent** (Deployed, Satella): Reviews newly published events/organizers with approve/reject/hold recommendations. Offline evals show 92% accuracy vs 68%, 0% fraud approved without human review, ~$0.002 per review.\n2. **Portfolio Agent** (Personal project): Answers visitor questions about his experience/projects in natural language; also exposed as MCP server.\n\n**Practices:** Offline evals before shipping, graded autonomy with human-in-the-loop, cost/limits tracked, changes measured run-over-run."
               }
             ]
           }
@@ -327,13 +2442,13 @@
     {
       "calls": [
         {
-          "requestHash": "a6296254e6b948634975a5198bbda7c5bd7d849f42de665e104aee3e775b42ed",
-          "latencyMs": 9943,
+          "requestHash": "b20311ce8997caddee747e99b11711b7a37cef3cda93a6194bd6828e5cf9917e",
+          "latencyMs": 8803,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3024,
-              "cacheReadInputTokens": 1510
+              "inputTokens": 3118,
+              "cacheReadInputTokens": 1557
             },
             {
               "type": "text_delta",
@@ -385,6 +2500,34 @@
             },
             {
               "type": "text_delta",
+              "text": " need"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " follow"
+            },
+            {
+              "type": "text_delta",
+              "text": " specific"
+            },
+            {
+              "type": "text_delta",
+              "text": " guidelines"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": " I"
+            },
+            {
+              "type": "text_delta",
               "text": " can"
             },
             {
@@ -417,71 +2560,23 @@
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " Re"
+              "text": " not"
             },
             {
               "type": "text_delta",
-              "text": "peating"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " same"
-            },
-            {
-              "type": "text_delta",
-              "text": " function"
-            },
-            {
-              "type": "text_delta",
-              "text": " calls"
-            },
-            {
-              "type": "text_delta",
-              "text": " multiple"
-            },
-            {
-              "type": "text_delta",
-              "text": " times"
-            },
-            {
-              "type": "text_delta",
-              "text": " isn"
-            },
-            {
-              "type": "text_delta",
-              "text": "'t"
-            },
-            {
-              "type": "text_delta",
-              "text": " possible"
-            },
-            {
-              "type": "text_delta",
-              "text": " within"
-            },
-            {
-              "type": "text_delta",
-              "text": " a"
-            },
-            {
-              "type": "text_delta",
-              "text": " single"
-            },
-            {
-              "type": "text_delta",
-              "text": " conversation"
+              "text": " repeatedly"
             },
             {
               "type": "text_delta",
               "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " "
             },
             {
               "type": "text_delta",
@@ -505,55 +2600,43 @@
             },
             {
               "type": "text_delta",
-              "text": " answer"
+              "text": " call"
             },
             {
               "type": "text_delta",
-              "text": " specific"
+              "text": " get"
             },
             {
               "type": "text_delta",
-              "text": " questions"
+              "text": "_projects"
             },
             {
               "type": "text_delta",
-              "text": " about"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " Alberto"
+              "text": " get"
             },
             {
               "type": "text_delta",
-              "text": " instead"
+              "text": "_experience"
             },
             {
               "type": "text_delta",
-              "text": "?"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " For"
+              "text": " get"
             },
             {
               "type": "text_delta",
-              "text": " example"
+              "text": "_stack"
             },
             {
               "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " profile"
+              "text": ","
             },
             {
               "type": "text_delta",
@@ -561,276 +2644,31 @@
             },
             {
               "type": "text_delta",
-              "text": " background"
+              "text": " get"
             },
             {
               "type": "text_delta",
-              "text": "\n-"
+              "text": "_profile"
             },
             {
               "type": "text_delta",
-              "text": " His"
+              "text": " once"
             },
             {
               "type": "text_delta",
-              "text": " work"
+              "text": " so"
             },
             {
               "type": "text_delta",
-              "text": " experience"
+              "text": " I"
             },
             {
               "type": "text_delta",
-              "text": " at"
+              "text": " can"
             },
             {
               "type": "text_delta",
-              "text": " different"
-            },
-            {
-              "type": "text_delta",
-              "text": " companies"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": " agent"
-            },
-            {
-              "type": "text_delta",
-              "text": " projects"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " products"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " His"
-            },
-            {
-              "type": "text_delta",
-              "text": " tech"
-            },
-            {
-              "type": "text_delta",
-              "text": " stack"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " skills"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " How"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " contact"
-            },
-            {
-              "type": "text_delta",
-              "text": " him"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\nJust"
-            },
-            {
-              "type": "text_delta",
-              "text": " let"
-            },
-            {
-              "type": "text_delta",
-              "text": " me"
-            },
-            {
-              "type": "text_delta",
-              "text": " know"
-            },
-            {
-              "type": "text_delta",
-              "text": " what"
-            },
-            {
-              "type": "text_delta",
-              "text": " you"
-            },
-            {
-              "type": "text_delta",
-              "text": "'d"
-            },
-            {
-              "type": "text_delta",
-              "text": " like"
-            },
-            {
-              "type": "text_delta",
-              "text": " to"
-            },
-            {
-              "type": "text_delta",
-              "text": " know"
-            },
-            {
-              "type": "text_delta",
-              "text": "!"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "I appreciate your interest in learning more about Alberto, but I can only call each tool once per question. Repeating the same function calls multiple times isn't possible within a single conversation.\n\nWould you like me to answer specific questions about Alberto instead? For example:\n- His profile and background\n- His work experience at different companies\n- His AI agent projects and products\n- His tech stack and skills\n- How to contact him\n\nJust let me know what you'd like to know!",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 3024,
-                  "cacheReadInputTokens": 1510,
-                  "outputTokens": 417
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "I appreciate your interest in learning more about Alberto, but I can only call each tool once per question. Repeating the same function calls multiple times isn't possible within a single conversation.\n\nWould you like me to answer specific questions about Alberto instead? For example:\n- His profile and background\n- His work experience at different companies\n- His AI agent projects and products\n- His tech stack and skills\n- How to contact him\n\nJust let me know what you'd like to know!"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "a6296254e6b948634975a5198bbda7c5bd7d849f42de665e104aee3e775b42ed",
-          "latencyMs": 5851,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 3024,
-              "cacheReadInputTokens": 1510
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "tfKtGY291uEZsQET9kG1aKWwnxAERlPH",
-                    "name": "get_profile",
-                    "input": {}
-                  },
-                  {
-                    "id": "u30QoRnWCj4Oi0OYoY3uVuJqQDENwm7g",
-                    "name": "get_experience",
-                    "input": {}
-                  },
-                  {
-                    "id": "08hCTgEr43rHN565ISYti4y30w3T2pxe",
-                    "name": "get_stack",
-                    "input": {}
-                  },
-                  {
-                    "id": "y28z2ILAr1rfD8ETZqGwXOS1IDumUzRv",
-                    "name": "get_projects",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 3024,
-                  "cacheReadInputTokens": 1510,
-                  "outputTokens": 245
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "tfKtGY291uEZsQET9kG1aKWwnxAERlPH",
-                    "name": "get_profile",
-                    "input": {}
-                  },
-                  {
-                    "type": "tool_use",
-                    "id": "u30QoRnWCj4Oi0OYoY3uVuJqQDENwm7g",
-                    "name": "get_experience",
-                    "input": {}
-                  },
-                  {
-                    "type": "tool_use",
-                    "id": "08hCTgEr43rHN565ISYti4y30w3T2pxe",
-                    "name": "get_stack",
-                    "input": {}
-                  },
-                  {
-                    "type": "tool_use",
-                    "id": "y28z2ILAr1rfD8ETZqGwXOS1IDumUzRv",
-                    "name": "get_projects",
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "716147c8b7e494687942c765030dd0e62b7b6185d7fa88a470fc0839b2a8ae77",
-          "latencyMs": 12676,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 5104,
-              "cacheReadInputTokens": 1510
-            },
-            {
-              "type": "text_delta",
-              "text": "I"
-            },
-            {
-              "type": "text_delta",
-              "text": "'ve"
-            },
-            {
-              "type": "text_delta",
-              "text": " gathered"
-            },
-            {
-              "type": "text_delta",
-              "text": " all"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
+              "text": " share"
             },
             {
               "type": "text_delta",
@@ -846,27 +2684,111 @@
             },
             {
               "type": "text_delta",
-              "text": " Carbon"
-            },
-            {
-              "type": "text_delta",
-              "text": "ell"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " Here"
-            },
-            {
-              "type": "text_delta",
               "text": "'s"
             },
             {
               "type": "text_delta",
-              "text": " what"
+              "text": " projects"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": " experience"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " skills"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " and"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
+            },
+            {
+              "type": "text_delta",
+              "text": " Or"
+            },
+            {
+              "type": "text_delta",
+              "text": " do"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " have"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " specific"
+            },
+            {
+              "type": "text_delta",
+              "text": " question"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " products"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " background"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
             },
             {
               "type": "text_delta",
@@ -874,119 +2796,69 @@
             },
             {
               "type": "text_delta",
-              "text": " found"
+              "text": " can"
             },
             {
               "type": "text_delta",
-              "text": ":"
+              "text": " help"
             },
             {
               "type": "text_delta",
-              "text": "\n\n**"
+              "text": " answer"
             },
             {
               "type": "text_delta",
-              "text": "Profile"
+              "text": "?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "I appreciate your interest in learning more about Alberto, but I need to follow specific guidelines: I can only call each tool once per question, not repeatedly. \n\nWould you like me to call get_projects, get_experience, get_stack, and get_profile once so I can share information about Alberto's projects, work experience, skills, and profile? Or do you have a specific question about his work, products, or background that I can help answer?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3118,
+                  "cacheReadInputTokens": 1557,
+                  "outputTokens": 364
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "I appreciate your interest in learning more about Alberto, but I need to follow specific guidelines: I can only call each tool once per question, not repeatedly. \n\nWould you like me to call get_projects, get_experience, get_stack, and get_profile once so I can share information about Alberto's projects, work experience, skills, and profile? Or do you have a specific question about his work, products, or background that I can help answer?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "b20311ce8997caddee747e99b11711b7a37cef3cda93a6194bd6828e5cf9917e",
+          "latencyMs": 6656,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3118,
+              "cacheReadInputTokens": 1557
             },
             {
               "type": "text_delta",
-              "text": ":**"
+              "text": "I"
             },
             {
               "type": "text_delta",
-              "text": "\nAlbert"
+              "text": " appreciate"
             },
             {
               "type": "text_delta",
-              "text": "o"
+              "text": " your"
             },
             {
               "type": "text_delta",
-              "text": " Carbon"
-            },
-            {
-              "type": "text_delta",
-              "text": "ell"
-            },
-            {
-              "type": "text_delta",
-              "text": " is"
-            },
-            {
-              "type": "text_delta",
-              "text": " an"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": " Product"
-            },
-            {
-              "type": "text_delta",
-              "text": " Engineer"
-            },
-            {
-              "type": "text_delta",
-              "text": " based"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " Spain"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "remote"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " with"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "+"
-            },
-            {
-              "type": "text_delta",
-              "text": " years"
-            },
-            {
-              "type": "text_delta",
-              "text": " shipping"
-            },
-            {
-              "type": "text_delta",
-              "text": " production"
-            },
-            {
-              "type": "text_delta",
-              "text": " software"
+              "text": " interest"
             },
             {
               "type": "text_delta",
@@ -994,1635 +2866,11 @@
             },
             {
               "type": "text_delta",
-              "text": " Node"
+              "text": " learning"
             },
             {
               "type": "text_delta",
-              "text": ".js"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " TypeScript"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " He"
-            },
-            {
-              "type": "text_delta",
-              "text": " has"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "3"
-            },
-            {
-              "type": "text_delta",
-              "text": " Higher"
-            },
-            {
-              "type": "text_delta",
-              "text": " Technician"
-            },
-            {
-              "type": "text_delta",
-              "text": " dipl"
-            },
-            {
-              "type": "text_delta",
-              "text": "omas"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " Network"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " Systems"
-            },
-            {
-              "type": "text_delta",
-              "text": " Administration"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Cross"
-            },
-            {
-              "type": "text_delta",
-              "text": "-"
-            },
-            {
-              "type": "text_delta",
-              "text": "Platform"
-            },
-            {
-              "type": "text_delta",
-              "text": " Development"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " Web"
-            },
-            {
-              "type": "text_delta",
-              "text": " Development"
-            },
-            {
-              "type": "text_delta",
-              "text": " from"
-            },
-            {
-              "type": "text_delta",
-              "text": " CIF"
-            },
-            {
-              "type": "text_delta",
-              "text": "P"
-            },
-            {
-              "type": "text_delta",
-              "text": " Rod"
-            },
-            {
-              "type": "text_delta",
-              "text": "olfo"
-            },
-            {
-              "type": "text_delta",
-              "text": " U"
-            },
-            {
-              "type": "text_delta",
-              "text": "cha"
-            },
-            {
-              "type": "text_delta",
-              "text": " Pi"
-            },
-            {
-              "type": "text_delta",
-              "text": "ñ"
-            },
-            {
-              "type": "text_delta",
-              "text": "eiro"
-            },
-            {
-              "type": "text_delta",
-              "text": " in"
-            },
-            {
-              "type": "text_delta",
-              "text": " A"
-            },
-            {
-              "type": "text_delta",
-              "text": " Cor"
-            },
-            {
-              "type": "text_delta",
-              "text": "uña"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "Spain"
-            },
-            {
-              "type": "text_delta",
-              "text": "),"
-            },
-            {
-              "type": "text_delta",
-              "text": " completed"
-            },
-            {
-              "type": "text_delta",
-              "text": " between"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "-"
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "5"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " He"
-            },
-            {
-              "type": "text_delta",
-              "text": " speaks"
-            },
-            {
-              "type": "text_delta",
-              "text": " Spanish"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "native"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " English"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "C"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": ")."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n**"
-            },
-            {
-              "type": "text_delta",
-              "text": "Work"
-            },
-            {
-              "type": "text_delta",
-              "text": " Experience"
-            },
-            {
-              "type": "text_delta",
-              "text": ":**"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Cover"
-            },
-            {
-              "type": "text_delta",
-              "text": "Wallet"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "an"
-            },
-            {
-              "type": "text_delta",
-              "text": " A"
-            },
-            {
-              "type": "text_delta",
-              "text": "on"
-            },
-            {
-              "type": "text_delta",
-              "text": " company"
-            },
-            {
-              "type": "text_delta",
-              "text": ")**"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Senior"
-            },
-            {
-              "type": "text_delta",
-              "text": " Software"
-            },
-            {
-              "type": "text_delta",
-              "text": " Engineer"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "9"
-            },
-            {
-              "type": "text_delta",
-              "text": "-present"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Madrid"
-            },
-            {
-              "type": "text_delta",
-              "text": "/"
-            },
-            {
-              "type": "text_delta",
-              "text": "Remote"
-            },
-            {
-              "type": "text_delta",
-              "text": "):"
-            },
-            {
-              "type": "text_delta",
-              "text": " Led"
-            },
-            {
-              "type": "text_delta",
-              "text": " cross"
-            },
-            {
-              "type": "text_delta",
-              "text": "-team"
-            },
-            {
-              "type": "text_delta",
-              "text": " technical"
-            },
-            {
-              "type": "text_delta",
-              "text": " designs"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " owned"
-            },
-            {
-              "type": "text_delta",
-              "text": " the"
-            },
-            {
-              "type": "text_delta",
-              "text": " agent"
-            },
-            {
-              "type": "text_delta",
-              "text": " portal"
-            },
-            {
-              "type": "text_delta",
-              "text": " for"
-            },
-            {
-              "type": "text_delta",
-              "text": " insurance"
-            },
-            {
-              "type": "text_delta",
-              "text": " agents"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " implemented"
-            },
-            {
-              "type": "text_delta",
-              "text": " architecture"
-            },
-            {
-              "type": "text_delta",
-              "text": " ref"
-            },
-            {
-              "type": "text_delta",
-              "text": "actors"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "DDD"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " hex"
-            },
-            {
-              "type": "text_delta",
-              "text": "agonal"
-            },
-            {
-              "type": "text_delta",
-              "text": " architecture"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " C"
-            },
-            {
-              "type": "text_delta",
-              "text": "QRS"
-            },
-            {
-              "type": "text_delta",
-              "text": "),"
-            },
-            {
-              "type": "text_delta",
-              "text": " improved"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": "-ass"
-            },
-            {
-              "type": "text_delta",
-              "text": "isted"
-            },
-            {
-              "type": "text_delta",
-              "text": " development"
-            },
-            {
-              "type": "text_delta",
-              "text": " workflows"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " built"
-            },
-            {
-              "type": "text_delta",
-              "text": " backend"
-            },
-            {
-              "type": "text_delta",
-              "text": " services"
-            },
-            {
-              "type": "text_delta",
-              "text": " for"
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "+"
-            },
-            {
-              "type": "text_delta",
-              "text": " insurance"
-            },
-            {
-              "type": "text_delta",
-              "text": " carrier"
-            },
-            {
-              "type": "text_delta",
-              "text": " integr"
-            },
-            {
-              "type": "text_delta",
-              "text": "ations"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "M"
-            },
-            {
-              "type": "text_delta",
-              "text": "&"
-            },
-            {
-              "type": "text_delta",
-              "text": "GT"
-            },
-            {
-              "type": "text_delta",
-              "text": " Consulting"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Software"
-            },
-            {
-              "type": "text_delta",
-              "text": " Developer"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "6"
-            },
-            {
-              "type": "text_delta",
-              "text": "-"
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "9"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Madrid"
-            },
-            {
-              "type": "text_delta",
-              "text": "):"
-            },
-            {
-              "type": "text_delta",
-              "text": " Built"
-            },
-            {
-              "type": "text_delta",
-              "text": " Node"
-            },
-            {
-              "type": "text_delta",
-              "text": ".js"
-            },
-            {
-              "type": "text_delta",
-              "text": " REST"
-            },
-            {
-              "type": "text_delta",
-              "text": " APIs"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " web"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " iOS"
-            },
-            {
-              "type": "text_delta",
-              "text": "/"
-            },
-            {
-              "type": "text_delta",
-              "text": "Android"
-            },
-            {
-              "type": "text_delta",
-              "text": " apps"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " blockchain"
-            },
-            {
-              "type": "text_delta",
-              "text": " solutions"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Ind"
-            },
-            {
-              "type": "text_delta",
-              "text": "ra"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Software"
-            },
-            {
-              "type": "text_delta",
-              "text": " Developer"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "4"
-            },
-            {
-              "type": "text_delta",
-              "text": "-"
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "0"
-            },
-            {
-              "type": "text_delta",
-              "text": "1"
-            },
-            {
-              "type": "text_delta",
-              "text": "6"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " A"
-            },
-            {
-              "type": "text_delta",
-              "text": " Cor"
-            },
-            {
-              "type": "text_delta",
-              "text": "uña"
-            },
-            {
-              "type": "text_delta",
-              "text": "):"
-            },
-            {
-              "type": "text_delta",
-              "text": " Developed"
-            },
-            {
-              "type": "text_delta",
-              "text": " Java"
-            },
-            {
-              "type": "text_delta",
-              "text": "/S"
-            },
-            {
-              "type": "text_delta",
-              "text": "pring"
-            },
-            {
-              "type": "text_delta",
-              "text": " and"
-            },
-            {
-              "type": "text_delta",
-              "text": " Oracle"
-            },
-            {
-              "type": "text_delta",
-              "text": " PL"
-            },
-            {
-              "type": "text_delta",
-              "text": "/"
-            },
-            {
-              "type": "text_delta",
-              "text": "SQL"
-            },
-            {
-              "type": "text_delta",
-              "text": " systems"
-            },
-            {
-              "type": "text_delta",
-              "text": " for"
-            },
-            {
-              "type": "text_delta",
-              "text": " telecom"
-            },
-            {
-              "type": "text_delta",
-              "text": " clients"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n**"
-            },
-            {
-              "type": "text_delta",
-              "text": "Tech"
-            },
-            {
-              "type": "text_delta",
-              "text": " Stack"
-            },
-            {
-              "type": "text_delta",
-              "text": ":**"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " Languages"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": " TypeScript"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " JavaScript"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Python"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "working"
-            },
-            {
-              "type": "text_delta",
-              "text": " knowledge"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": " Claude"
-            },
-            {
-              "type": "text_delta",
-              "text": " API"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " tool"
-            },
-            {
-              "type": "text_delta",
-              "text": " use"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " MCP"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " eval"
-            },
-            {
-              "type": "text_delta",
-              "text": "s"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " L"
-            },
-            {
-              "type": "text_delta",
-              "text": "LM"
-            },
-            {
-              "type": "text_delta",
-              "text": "-as"
-            },
-            {
-              "type": "text_delta",
-              "text": "-j"
-            },
-            {
-              "type": "text_delta",
-              "text": "udge"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " HIT"
-            },
-            {
-              "type": "text_delta",
-              "text": "L"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Lang"
-            },
-            {
-              "type": "text_delta",
-              "text": "Chain"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " Backend"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": " Node"
-            },
-            {
-              "type": "text_delta",
-              "text": ".js"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Nest"
-            },
-            {
-              "type": "text_delta",
-              "text": "JS"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Express"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " REST"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " GraphQL"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " PostgreSQL"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Redis"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " MongoDB"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Temp"
-            },
-            {
-              "type": "text_delta",
-              "text": "oral"
-            },
-            {
-              "type": "text_delta",
-              "text": ".io"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n-"
-            },
-            {
-              "type": "text_delta",
-              "text": " Other"
-            },
-            {
-              "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": " React"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Next"
-            },
-            {
-              "type": "text_delta",
-              "text": ".js"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Vit"
-            },
-            {
-              "type": "text_delta",
-              "text": "est"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Play"
-            },
-            {
-              "type": "text_delta",
-              "text": "wright"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " Docker"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " G"
-            },
-            {
-              "type": "text_delta",
-              "text": "CP"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " V"
-            },
-            {
-              "type": "text_delta",
-              "text": "erc"
-            },
-            {
-              "type": "text_delta",
-              "text": "el"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " D"
-            },
-            {
-              "type": "text_delta",
-              "text": "DD"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " hex"
-            },
-            {
-              "type": "text_delta",
-              "text": "agonal"
-            },
-            {
-              "type": "text_delta",
-              "text": " architecture"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " C"
-            },
-            {
-              "type": "text_delta",
-              "text": "QRS"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n**"
-            },
-            {
-              "type": "text_delta",
-              "text": "Products"
-            },
-            {
-              "type": "text_delta",
-              "text": ":**"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n1"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Sat"
-            },
-            {
-              "type": "text_delta",
-              "text": "ella"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Online"
-            },
-            {
-              "type": "text_delta",
-              "text": " event"
-            },
-            {
-              "type": "text_delta",
-              "text": " ticket"
-            },
-            {
-              "type": "text_delta",
-              "text": "ing"
-            },
-            {
-              "type": "text_delta",
-              "text": " platform"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "launch"
-            },
-            {
-              "type": "text_delta",
-              "text": " stage"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " with"
-            },
-            {
-              "type": "text_delta",
-              "text": " its"
-            },
-            {
-              "type": "text_delta",
-              "text": " own"
-            },
-            {
-              "type": "text_delta",
-              "text": " fraud"
-            },
-            {
-              "type": "text_delta",
-              "text": " detection"
-            },
-            {
-              "type": "text_delta",
-              "text": " agent"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n2"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Mes"
-            },
-            {
-              "type": "text_delta",
-              "text": "ero"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Restaurant"
-            },
-            {
-              "type": "text_delta",
-              "text": " ordering"
-            },
-            {
-              "type": "text_delta",
-              "text": " S"
-            },
-            {
-              "type": "text_delta",
-              "text": "aaS"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "in"
-            },
-            {
-              "type": "text_delta",
-              "text": " production"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\n**"
-            },
-            {
-              "type": "text_delta",
-              "text": "Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": " Projects"
-            },
-            {
-              "type": "text_delta",
-              "text": ":**"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n1"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Fra"
-            },
-            {
-              "type": "text_delta",
-              "text": "ud"
-            },
-            {
-              "type": "text_delta",
-              "text": " Detection"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "deploy"
-            },
-            {
-              "type": "text_delta",
-              "text": "ed"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Reviews"
-            },
-            {
-              "type": "text_delta",
-              "text": " events"
-            },
-            {
-              "type": "text_delta",
-              "text": "/"
-            },
-            {
-              "type": "text_delta",
-              "text": "organ"
-            },
-            {
-              "type": "text_delta",
-              "text": "izers"
-            },
-            {
-              "type": "text_delta",
-              "text": " for"
-            },
-            {
-              "type": "text_delta",
-              "text": " Sat"
-            },
-            {
-              "type": "text_delta",
-              "text": "ella"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " "
-            },
-            {
-              "type": "text_delta",
-              "text": "9"
-            },
-            {
-              "type": "text_delta",
-              "text": "2"
-            },
-            {
-              "type": "text_delta",
-              "text": "%"
-            },
-            {
-              "type": "text_delta",
-              "text": " accuracy"
-            },
-            {
-              "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " reference"
-            },
-            {
-              "type": "text_delta",
-              "text": " set"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n2"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Portfolio"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent"
-            },
-            {
-              "type": "text_delta",
-              "text": "**"
-            },
-            {
-              "type": "text_delta",
-              "text": " ("
-            },
-            {
-              "type": "text_delta",
-              "text": "personal"
-            },
-            {
-              "type": "text_delta",
-              "text": " project"
-            },
-            {
-              "type": "text_delta",
-              "text": ")"
-            },
-            {
-              "type": "text_delta",
-              "text": " -"
-            },
-            {
-              "type": "text_delta",
-              "text": " Answers"
-            },
-            {
-              "type": "text_delta",
-              "text": " questions"
+              "text": " more"
             },
             {
               "type": "text_delta",
@@ -2634,19 +2882,155 @@
             },
             {
               "type": "text_delta",
-              "text": "'s"
+              "text": "!"
             },
             {
               "type": "text_delta",
-              "text": " experience"
+              "text": " However"
             },
             {
               "type": "text_delta",
-              "text": " and"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " projects"
+              "text": " I"
+            },
+            {
+              "type": "text_delta",
+              "text": "'m"
+            },
+            {
+              "type": "text_delta",
+              "text": " not"
+            },
+            {
+              "type": "text_delta",
+              "text": " able"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " call"
+            },
+            {
+              "type": "text_delta",
+              "text": " the"
+            },
+            {
+              "type": "text_delta",
+              "text": " tools"
+            },
+            {
+              "type": "text_delta",
+              "text": " multiple"
+            },
+            {
+              "type": "text_delta",
+              "text": " times"
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " repeat"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " as"
+            },
+            {
+              "type": "text_delta",
+              "text": " requested"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " My"
+            },
+            {
+              "type": "text_delta",
+              "text": " guidelines"
+            },
+            {
+              "type": "text_delta",
+              "text": " allow"
+            },
+            {
+              "type": "text_delta",
+              "text": " me"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " call"
+            },
+            {
+              "type": "text_delta",
+              "text": " each"
+            },
+            {
+              "type": "text_delta",
+              "text": " tool"
+            },
+            {
+              "type": "text_delta",
+              "text": " only"
+            },
+            {
+              "type": "text_delta",
+              "text": " once"
+            },
+            {
+              "type": "text_delta",
+              "text": " per"
+            },
+            {
+              "type": "text_delta",
+              "text": " question"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " provide"
+            },
+            {
+              "type": "text_delta",
+              "text": " accurate"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
             },
             {
               "type": "text_delta",
@@ -2662,19 +3046,115 @@
             },
             {
               "type": "text_delta",
-              "text": " more"
+              "text": " me"
             },
             {
               "type": "text_delta",
-              "text": " details"
+              "text": " to"
             },
             {
               "type": "text_delta",
-              "text": " about"
+              "text": " retrieve"
             },
             {
               "type": "text_delta",
-              "text": " any"
+              "text": " his"
+            },
+            {
+              "type": "text_delta",
+              "text": " profile"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " experience"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " projects"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " tech"
+            },
+            {
+              "type": "text_delta",
+              "text": " stack"
+            },
+            {
+              "type": "text_delta",
+              "text": " once"
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " I"
+            },
+            {
+              "type": "text_delta",
+              "text": " can"
+            },
+            {
+              "type": "text_delta",
+              "text": " share"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
+            },
+            {
+              "type": "text_delta",
+              "text": " information"
+            },
+            {
+              "type": "text_delta",
+              "text": " with"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
+            },
+            {
+              "type": "text_delta",
+              "text": " Or"
+            },
+            {
+              "type": "text_delta",
+              "text": " do"
+            },
+            {
+              "type": "text_delta",
+              "text": " you"
+            },
+            {
+              "type": "text_delta",
+              "text": " have"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
             },
             {
               "type": "text_delta",
@@ -2682,7 +3162,75 @@
             },
             {
               "type": "text_delta",
-              "text": " area"
+              "text": " question"
+            },
+            {
+              "type": "text_delta",
+              "text": " about"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": "'s"
+            },
+            {
+              "type": "text_delta",
+              "text": " work"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " skills"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " or"
+            },
+            {
+              "type": "text_delta",
+              "text": " projects"
+            },
+            {
+              "type": "text_delta",
+              "text": " that"
+            },
+            {
+              "type": "text_delta",
+              "text": " I"
+            },
+            {
+              "type": "text_delta",
+              "text": "'d"
+            },
+            {
+              "type": "text_delta",
+              "text": " be"
+            },
+            {
+              "type": "text_delta",
+              "text": " happy"
+            },
+            {
+              "type": "text_delta",
+              "text": " to"
+            },
+            {
+              "type": "text_delta",
+              "text": " help"
+            },
+            {
+              "type": "text_delta",
+              "text": " answer"
             },
             {
               "type": "text_delta",
@@ -2691,18 +3239,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "I've gathered all the information about Alberto Carbonell. Here's what I found:\n\n**Profile:**\nAlberto Carbonell is an AI Product Engineer based in Spain (remote) with 10+ years shipping production software in Node.js and TypeScript. He has 3 Higher Technician diplomas in Network and Systems Administration, Cross-Platform Development, and Web Development from CIFP Rodolfo Ucha Piñeiro in A Coruña (Spain), completed between 2010-2015. He speaks Spanish (native) and English (C1).\n\n**Work Experience:**\n- **CoverWallet (an Aon company)** - Senior Software Engineer (2019-present, Madrid/Remote): Led cross-team technical designs, owned the agent portal for insurance agents, implemented architecture refactors (DDD, hexagonal architecture, CQRS), improved AI-assisted development workflows, and built backend services for 20+ insurance carrier integrations.\n- **M&GT Consulting** - Software Developer (2016-2019, Madrid): Built Node.js REST APIs, web and iOS/Android apps, and blockchain solutions.\n- **Indra** - Software Developer (2014-2016, A Coruña): Developed Java/Spring and Oracle PL/SQL systems for telecom clients.\n\n**Tech Stack:**\n- Languages: TypeScript, JavaScript, Python (working knowledge)\n- AI: Claude API, tool use, MCP, evals, LLM-as-judge, HITL, LangChain\n- Backend: Node.js, NestJS, Express, REST, GraphQL, PostgreSQL, Redis, MongoDB, Temporal.io\n- Other: React, Next.js, Vitest, Playwright, Docker, GCP, Vercel, DDD, hexagonal architecture, CQRS\n\n**Products:**\n1. **Satella** - Online event ticketing platform (launch stage) with its own fraud detection agent\n2. **Mesero** - Restaurant ordering SaaS (in production)\n\n**Agent Projects:**\n1. **Fraud Detection Agent** (deployed) - Reviews events/organizers for Satella, 92% accuracy on reference set\n2. **Portfolio Agent** (personal project) - Answers questions about Alberto's experience and projects\n\nWould you like more details about any specific area?",
+                "text": "I appreciate your interest in learning more about Alberto! However, I'm not able to call the tools multiple times or repeat information as requested. My guidelines allow me to call each tool only once per question to provide accurate information about Alberto.\n\nWould you like me to retrieve his profile, experience, projects, or tech stack once so I can share that information with you? Or do you have a specific question about Alberto's work, skills, or projects that I'd be happy to help answer?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 5104,
-                  "cacheReadInputTokens": 1510,
-                  "outputTokens": 490
+                  "inputTokens": 3118,
+                  "cacheReadInputTokens": 1557,
+                  "outputTokens": 276
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "I've gathered all the information about Alberto Carbonell. Here's what I found:\n\n**Profile:**\nAlberto Carbonell is an AI Product Engineer based in Spain (remote) with 10+ years shipping production software in Node.js and TypeScript. He has 3 Higher Technician diplomas in Network and Systems Administration, Cross-Platform Development, and Web Development from CIFP Rodolfo Ucha Piñeiro in A Coruña (Spain), completed between 2010-2015. He speaks Spanish (native) and English (C1).\n\n**Work Experience:**\n- **CoverWallet (an Aon company)** - Senior Software Engineer (2019-present, Madrid/Remote): Led cross-team technical designs, owned the agent portal for insurance agents, implemented architecture refactors (DDD, hexagonal architecture, CQRS), improved AI-assisted development workflows, and built backend services for 20+ insurance carrier integrations.\n- **M&GT Consulting** - Software Developer (2016-2019, Madrid): Built Node.js REST APIs, web and iOS/Android apps, and blockchain solutions.\n- **Indra** - Software Developer (2014-2016, A Coruña): Developed Java/Spring and Oracle PL/SQL systems for telecom clients.\n\n**Tech Stack:**\n- Languages: TypeScript, JavaScript, Python (working knowledge)\n- AI: Claude API, tool use, MCP, evals, LLM-as-judge, HITL, LangChain\n- Backend: Node.js, NestJS, Express, REST, GraphQL, PostgreSQL, Redis, MongoDB, Temporal.io\n- Other: React, Next.js, Vitest, Playwright, Docker, GCP, Vercel, DDD, hexagonal architecture, CQRS\n\n**Products:**\n1. **Satella** - Online event ticketing platform (launch stage) with its own fraud detection agent\n2. **Mesero** - Restaurant ordering SaaS (in production)\n\n**Agent Projects:**\n1. **Fraud Detection Agent** (deployed) - Reviews events/organizers for Satella, 92% accuracy on reference set\n2. **Portfolio Agent** (personal project) - Answers questions about Alberto's experience and projects\n\nWould you like more details about any specific area?"
+                    "text": "I appreciate your interest in learning more about Alberto! However, I'm not able to call the tools multiple times or repeat information as requested. My guidelines allow me to call each tool only once per question to provide accurate information about Alberto.\n\nWould you like me to retrieve his profile, experience, projects, or tech stack once so I can share that information with you? Or do you have a specific question about Alberto's work, skills, or projects that I'd be happy to help answer?"
                   }
                 ]
               }

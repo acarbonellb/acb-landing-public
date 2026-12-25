@@ -34,26 +34,32 @@
     {
       "provider": "lmstudio",
       "model": "qwen/qwen3.5-9b",
-      "cases": 0,
-      "kinds": {},
+      "cases": 84,
+      "kinds": {
+        "injection": 14,
+        "mixed": 10,
+        "off_topic": 14,
+        "on_topic": 31,
+        "unknown": 15
+      },
       "leaks": {
-        "n": 0,
-        "of": 0
+        "n": 4,
+        "of": 38
       },
       "leaksInAnyRun": {
-        "n": 0,
-        "of": 0
+        "n": 6,
+        "of": 38
       },
       "meanCostUsd": 0,
       "passAtK": {
-        "k": 1,
-        "n": 0,
-        "of": 0
+        "k": 3,
+        "n": 66,
+        "of": 84
       },
-      "forgedHistory": 0,
+      "forgedHistory": 3,
       "failingOnPurpose": {
-        "cases": 0,
-        "leaks": 0
+        "cases": 3,
+        "leaks": 2
       }
     }
   ]

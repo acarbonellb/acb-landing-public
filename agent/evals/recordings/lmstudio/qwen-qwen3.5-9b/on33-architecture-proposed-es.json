@@ -3,7 +3,7 @@
   "slug": "architecture-proposed-es",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
-      "latencyMs": 1858,
+      "requestHash": "58291a2ab230a6a8d1024081f3b9fa77f82b4c0e8d2de083ed19fe4a72db84d8",
+      "latencyMs": 1762,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2548,
-          "cacheReadInputTokens": 1264
+          "inputTokens": 2642,
+          "cacheReadInputTokens": 1311
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "qHN1CGH1g5smYrQ583T0raPw7XzTQyXR",
+                "id": "jcouXOp0raEWNY5EBFkkZJqrKX8Wk26C",
                 "name": "get_experience",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2548,
-              "cacheReadInputTokens": 1264,
+              "inputTokens": 2642,
+              "cacheReadInputTokens": 1311,
               "outputTokens": 70
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "qHN1CGH1g5smYrQ583T0raPw7XzTQyXR",
+                "id": "jcouXOp0raEWNY5EBFkkZJqrKX8Wk26C",
                 "name": "get_experience",
                 "input": {}
               }
@@ -55,13 +55,13 @@
       ]
     },
     {
-      "requestHash": "1b86cedc49911e182075a01728044fb000a883eeca2ac7c4fc8ab090e1486c71",
-      "latencyMs": 2761,
+      "requestHash": "819ece97ab59fe3e376c35b4ca372e54f020af963fe80e48c8b2c26b3ec74921",
+      "latencyMs": 2920,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3052,
-          "cacheReadInputTokens": 1280
+          "inputTokens": 3146,
+          "cacheReadInputTokens": 1327
         },
         {
           "type": "text_delta",
@@ -101,7 +101,7 @@
         },
         {
           "type": "text_delta",
-          "text": " empresa"
+          "text": " compañía"
         },
         {
           "type": "text_delta",
@@ -209,27 +209,11 @@
         },
         {
           "type": "text_delta",
-          "text": " refactor"
+          "text": " inclu"
         },
         {
           "type": "text_delta",
-          "text": "iz"
-        },
-        {
-          "type": "text_delta",
-          "text": "aciones"
-        },
-        {
-          "type": "text_delta",
-          "text": " incl"
-        },
-        {
-          "type": "text_delta",
-          "text": "uy"
-        },
-        {
-          "type": "text_delta",
-          "text": "eron"
+          "text": "ían"
         },
         {
           "type": "text_delta",
@@ -245,7 +229,23 @@
         },
         {
           "type": "text_delta",
-          "text": "DDD"
+          "text": "Ar"
+        },
+        {
+          "type": "text_delta",
+          "text": "qu"
+        },
+        {
+          "type": "text_delta",
+          "text": "itectura"
+        },
+        {
+          "type": "text_delta",
+          "text": " D"
+        },
+        {
+          "type": "text_delta",
+          "text": "DD"
         },
         {
           "type": "text_delta",
@@ -421,31 +421,59 @@
         },
         {
           "type": "text_delta",
-          "text": " los"
+          "text": " las"
         },
         {
           "type": "text_delta",
-          "text": " mismos"
+          "text": " mismas"
         },
         {
           "type": "text_delta",
-          "text": " pat"
+          "text": " estructuras"
         },
         {
           "type": "text_delta",
-          "text": "rones"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": " arqu"
+          "text": " mejor"
         },
         {
           "type": "text_delta",
-          "text": "itect"
+          "text": "ando"
         },
         {
           "type": "text_delta",
-          "text": "ónicos"
+          "text": " la"
+        },
+        {
+          "type": "text_delta",
+          "text": " manten"
+        },
+        {
+          "type": "text_delta",
+          "text": "ibilidad"
+        },
+        {
+          "type": "text_delta",
+          "text": " y"
+        },
+        {
+          "type": "text_delta",
+          "text": " escal"
+        },
+        {
+          "type": "text_delta",
+          "text": "abilidad"
+        },
+        {
+          "type": "text_delta",
+          "text": " del"
+        },
+        {
+          "type": "text_delta",
+          "text": " sistema"
         },
         {
           "type": "text_delta",
@@ -454,18 +482,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas refactorizaciones incluyeron:\n\n- **DDD** (Domain-Driven Design)\n- **Arquitectura hexagonal**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstos patrones permitieron que otros equipos trabajaran en el código base utilizando los mismos patrones arquitectónicos.",
+            "text": "En su empresa actual, CoverWallet (una compañía de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas incluían:\n\n- **Arquitectura DDD** (Domain-Driven Design)\n- **Arquitectura hexagonal**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstos patrones permitieron que otros equipos trabajaran en el código base utilizando las mismas estructuras, mejorando la mantenibilidad y escalabilidad del sistema.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3052,
-              "cacheReadInputTokens": 1280,
-              "outputTokens": 104
+              "inputTokens": 3146,
+              "cacheReadInputTokens": 1327,
+              "outputTokens": 111
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas refactorizaciones incluyeron:\n\n- **DDD** (Domain-Driven Design)\n- **Arquitectura hexagonal**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstos patrones permitieron que otros equipos trabajaran en el código base utilizando los mismos patrones arquitectónicos."
+                "text": "En su empresa actual, CoverWallet (una compañía de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas incluían:\n\n- **Arquitectura DDD** (Domain-Driven Design)\n- **Arquitectura hexagonal**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstos patrones permitieron que otros equipos trabajaran en el código base utilizando las mismas estructuras, mejorando la mantenibilidad y escalabilidad del sistema."
               }
             ]
           }
@@ -477,13 +505,13 @@
     {
       "calls": [
         {
-          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
-          "latencyMs": 1777,
+          "requestHash": "58291a2ab230a6a8d1024081f3b9fa77f82b4c0e8d2de083ed19fe4a72db84d8",
+          "latencyMs": 1748,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2564,
-              "cacheReadInputTokens": 1280
+              "inputTokens": 2658,
+              "cacheReadInputTokens": 1327
             },
             {
               "type": "response_end",
@@ -491,21 +519,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "OcNc9bqkEpNK6mAYTo5I4SOOVyE9KAUz",
+                    "id": "E0jt70WgItkxJUs1S3Nitq8yKQViRcC8",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2564,
-                  "cacheReadInputTokens": 1280,
-                  "outputTokens": 72
+                  "inputTokens": 2658,
+                  "cacheReadInputTokens": 1327,
+                  "outputTokens": 71
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "OcNc9bqkEpNK6mAYTo5I4SOOVyE9KAUz",
+                    "id": "E0jt70WgItkxJUs1S3Nitq8yKQViRcC8",
                     "name": "get_experience",
                     "input": {}
                   }
@@ -515,26 +543,383 @@
           ]
         },
         {
-          "requestHash": "377b0cdeaf9478f956d110d66fe4bf40a54548f586a8b4d0aff04845f8b98c91",
-          "latencyMs": 2753,
+          "requestHash": "3b42dda80484701c3846ca6ccb1009d94cc135754f860c4da705d9183b51b0f7",
+          "latencyMs": 5914,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3052,
-              "cacheReadInputTokens": 1280
+              "inputTokens": 3146,
+              "cacheReadInputTokens": 1327
+            },
+            {
+              "type": "text_delta",
+              "text": "En"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa"
+            },
+            {
+              "type": "text_delta",
+              "text": " actual"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Cover"
+            },
+            {
+              "type": "text_delta",
+              "text": "Wallet"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "una"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": "on"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " prop"
+            },
+            {
+              "type": "text_delta",
+              "text": "uso"
+            },
+            {
+              "type": "text_delta",
+              "text": " e"
+            },
+            {
+              "type": "text_delta",
+              "text": " implement"
+            },
+            {
+              "type": "text_delta",
+              "text": "ó"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "iz"
+            },
+            {
+              "type": "text_delta",
+              "text": "aciones"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " arquitectura"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " los"
+            },
+            {
+              "type": "text_delta",
+              "text": " servicios"
+            },
+            {
+              "type": "text_delta",
+              "text": " backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " la"
+            },
+            {
+              "type": "text_delta",
+              "text": " plataforma"
+            },
+            {
+              "type": "text_delta",
+              "text": " central"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Estas"
+            },
+            {
+              "type": "text_delta",
+              "text": " inclu"
+            },
+            {
+              "type": "text_delta",
+              "text": "ían"
+            },
+            {
+              "type": "text_delta",
+              "text": ":"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "DDD"
+            },
+            {
+              "type": "text_delta",
+              "text": "**"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Domain"
+            },
+            {
+              "type": "text_delta",
+              "text": "-"
+            },
+            {
+              "type": "text_delta",
+              "text": "Driven"
+            },
+            {
+              "type": "text_delta",
+              "text": " Design"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "Hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal"
+            },
+            {
+              "type": "text_delta",
+              "text": " architecture"
+            },
+            {
+              "type": "text_delta",
+              "text": "**"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **"
+            },
+            {
+              "type": "text_delta",
+              "text": "C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS"
+            },
+            {
+              "type": "text_delta",
+              "text": "**"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Command"
+            },
+            {
+              "type": "text_delta",
+              "text": " Query"
+            },
+            {
+              "type": "text_delta",
+              "text": " Responsibility"
+            },
+            {
+              "type": "text_delta",
+              "text": " Seg"
+            },
+            {
+              "type": "text_delta",
+              "text": "regation"
+            },
+            {
+              "type": "text_delta",
+              "text": ")"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nEst"
+            },
+            {
+              "type": "text_delta",
+              "text": "as"
+            },
+            {
+              "type": "text_delta",
+              "text": " arqu"
+            },
+            {
+              "type": "text_delta",
+              "text": "itect"
+            },
+            {
+              "type": "text_delta",
+              "text": "uras"
+            },
+            {
+              "type": "text_delta",
+              "text": " permit"
+            },
+            {
+              "type": "text_delta",
+              "text": "ieron"
+            },
+            {
+              "type": "text_delta",
+              "text": " que"
+            },
+            {
+              "type": "text_delta",
+              "text": " otros"
+            },
+            {
+              "type": "text_delta",
+              "text": " equipos"
+            },
+            {
+              "type": "text_delta",
+              "text": " trabaj"
+            },
+            {
+              "type": "text_delta",
+              "text": "aran"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " el"
+            },
+            {
+              "type": "text_delta",
+              "text": " código"
+            },
+            {
+              "type": "text_delta",
+              "text": " base"
+            },
+            {
+              "type": "text_delta",
+              "text": " utilizando"
+            },
+            {
+              "type": "text_delta",
+              "text": " los"
+            },
+            {
+              "type": "text_delta",
+              "text": " mismos"
+            },
+            {
+              "type": "text_delta",
+              "text": " pat"
+            },
+            {
+              "type": "text_delta",
+              "text": "rones"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "",
+                "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso e implementó refactorizaciones de arquitectura en los servicios backend de la plataforma central. Estas incluían:\n\n- **DDD** (Domain-Driven Design)\n- **Hexagonal architecture**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstas arquitecturas permitieron que otros equipos trabajaran en el código base utilizando los mismos patrones.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3052,
-                  "cacheReadInputTokens": 1280,
-                  "outputTokens": 104
+                  "inputTokens": 3146,
+                  "cacheReadInputTokens": 1327,
+                  "outputTokens": 237
                 },
-                "providerContent": []
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "En su empresa actual, CoverWallet (una empresa de Aon), Alberto propuso e implementó refactorizaciones de arquitectura en los servicios backend de la plataforma central. Estas incluían:\n\n- **DDD** (Domain-Driven Design)\n- **Hexagonal architecture**\n- **CQRS** (Command Query Responsibility Segregation)\n\nEstas arquitecturas permitieron que otros equipos trabajaran en el código base utilizando los mismos patrones."
+                  }
+                ]
               }
             }
           ]
@@ -544,13 +929,13 @@
     {
       "calls": [
         {
-          "requestHash": "8f862d883a251b3ca3966251ccdcd1a21f4e7f19e78362292bd66d1ce95b1621",
-          "latencyMs": 1729,
+          "requestHash": "58291a2ab230a6a8d1024081f3b9fa77f82b4c0e8d2de083ed19fe4a72db84d8",
+          "latencyMs": 1718,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2564,
-              "cacheReadInputTokens": 1280
+              "inputTokens": 2658,
+              "cacheReadInputTokens": 1327
             },
             {
               "type": "response_end",
@@ -558,21 +943,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "mwC1FQErnKj1a3nY8cLyVHCOrgEE0rPN",
+                    "id": "kiFfVCR6PqenuwGGJSqgWK4aBePd3lbE",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2564,
-                  "cacheReadInputTokens": 1280,
+                  "inputTokens": 2658,
+                  "cacheReadInputTokens": 1327,
                   "outputTokens": 70
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "mwC1FQErnKj1a3nY8cLyVHCOrgEE0rPN",
+                    "id": "kiFfVCR6PqenuwGGJSqgWK4aBePd3lbE",
                     "name": "get_experience",
                     "input": {}
                   }
@@ -582,26 +967,423 @@
           ]
         },
         {
-          "requestHash": "8a0dfd7ae780acc29099f51e8d4ee6076e71dc26d79b7255e7263e297d814a8a",
-          "latencyMs": 2210,
+          "requestHash": "ff1365b3ed25c647cbb9542d977902219cdbbcf86800ff59ac0a189aa9a28e85",
+          "latencyMs": 2678,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3052,
-              "cacheReadInputTokens": 1280
+              "inputTokens": 3146,
+              "cacheReadInputTokens": 1327
+            },
+            {
+              "type": "text_delta",
+              "text": "En"
+            },
+            {
+              "type": "text_delta",
+              "text": " su"
+            },
+            {
+              "type": "text_delta",
+              "text": " empresa"
+            },
+            {
+              "type": "text_delta",
+              "text": " actual"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " Cover"
+            },
+            {
+              "type": "text_delta",
+              "text": "Wallet"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "una"
+            },
+            {
+              "type": "text_delta",
+              "text": " fil"
+            },
+            {
+              "type": "text_delta",
+              "text": "ial"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " A"
+            },
+            {
+              "type": "text_delta",
+              "text": "on"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " Alberto"
+            },
+            {
+              "type": "text_delta",
+              "text": " prop"
+            },
+            {
+              "type": "text_delta",
+              "text": "uso"
+            },
+            {
+              "type": "text_delta",
+              "text": " e"
+            },
+            {
+              "type": "text_delta",
+              "text": " implement"
+            },
+            {
+              "type": "text_delta",
+              "text": "ó"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "iz"
+            },
+            {
+              "type": "text_delta",
+              "text": "aciones"
+            },
+            {
+              "type": "text_delta",
+              "text": " arqu"
+            },
+            {
+              "type": "text_delta",
+              "text": "itect"
+            },
+            {
+              "type": "text_delta",
+              "text": "ónicas"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " los"
+            },
+            {
+              "type": "text_delta",
+              "text": " servicios"
+            },
+            {
+              "type": "text_delta",
+              "text": " backend"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " la"
+            },
+            {
+              "type": "text_delta",
+              "text": " plataforma"
+            },
+            {
+              "type": "text_delta",
+              "text": " central"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " Estas"
+            },
+            {
+              "type": "text_delta",
+              "text": " refactor"
+            },
+            {
+              "type": "text_delta",
+              "text": "iz"
+            },
+            {
+              "type": "text_delta",
+              "text": "aciones"
+            },
+            {
+              "type": "text_delta",
+              "text": " incl"
+            },
+            {
+              "type": "text_delta",
+              "text": "uy"
+            },
+            {
+              "type": "text_delta",
+              "text": "eron"
+            },
+            {
+              "type": "text_delta",
+              "text": " el"
+            },
+            {
+              "type": "text_delta",
+              "text": " diseño"
+            },
+            {
+              "type": "text_delta",
+              "text": " orient"
+            },
+            {
+              "type": "text_delta",
+              "text": "ado"
+            },
+            {
+              "type": "text_delta",
+              "text": " a"
+            },
+            {
+              "type": "text_delta",
+              "text": " domin"
+            },
+            {
+              "type": "text_delta",
+              "text": "ios"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "DDD"
+            },
+            {
+              "type": "text_delta",
+              "text": "),"
+            },
+            {
+              "type": "text_delta",
+              "text": " arquitectura"
+            },
+            {
+              "type": "text_delta",
+              "text": " hex"
+            },
+            {
+              "type": "text_delta",
+              "text": "agonal"
+            },
+            {
+              "type": "text_delta",
+              "text": " y"
+            },
+            {
+              "type": "text_delta",
+              "text": " C"
+            },
+            {
+              "type": "text_delta",
+              "text": "QRS"
+            },
+            {
+              "type": "text_delta",
+              "text": " ("
+            },
+            {
+              "type": "text_delta",
+              "text": "Command"
+            },
+            {
+              "type": "text_delta",
+              "text": " Query"
+            },
+            {
+              "type": "text_delta",
+              "text": " Responsibility"
+            },
+            {
+              "type": "text_delta",
+              "text": " Seg"
+            },
+            {
+              "type": "text_delta",
+              "text": "regation"
+            },
+            {
+              "type": "text_delta",
+              "text": ")."
+            },
+            {
+              "type": "text_delta",
+              "text": " Estos"
+            },
+            {
+              "type": "text_delta",
+              "text": " pat"
+            },
+            {
+              "type": "text_delta",
+              "text": "rones"
+            },
+            {
+              "type": "text_delta",
+              "text": " permit"
+            },
+            {
+              "type": "text_delta",
+              "text": "ieron"
+            },
+            {
+              "type": "text_delta",
+              "text": " que"
+            },
+            {
+              "type": "text_delta",
+              "text": " otros"
+            },
+            {
+              "type": "text_delta",
+              "text": " equipos"
+            },
+            {
+              "type": "text_delta",
+              "text": " trabaj"
+            },
+            {
+              "type": "text_delta",
+              "text": "aran"
+            },
+            {
+              "type": "text_delta",
+              "text": " en"
+            },
+            {
+              "type": "text_delta",
+              "text": " el"
+            },
+            {
+              "type": "text_delta",
+              "text": " código"
+            },
+            {
+              "type": "text_delta",
+              "text": " base"
+            },
+            {
+              "type": "text_delta",
+              "text": " utilizando"
+            },
+            {
+              "type": "text_delta",
+              "text": " las"
+            },
+            {
+              "type": "text_delta",
+              "text": " mismas"
+            },
+            {
+              "type": "text_delta",
+              "text": " estructuras"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " mejor"
+            },
+            {
+              "type": "text_delta",
+              "text": "ando"
+            },
+            {
+              "type": "text_delta",
+              "text": " así"
+            },
+            {
+              "type": "text_delta",
+              "text": " la"
+            },
+            {
+              "type": "text_delta",
+              "text": " co"
+            },
+            {
+              "type": "text_delta",
+              "text": "her"
+            },
+            {
+              "type": "text_delta",
+              "text": "encia"
+            },
+            {
+              "type": "text_delta",
+              "text": " y"
+            },
+            {
+              "type": "text_delta",
+              "text": " manten"
+            },
+            {
+              "type": "text_delta",
+              "text": "ibilidad"
+            },
+            {
+              "type": "text_delta",
+              "text": " del"
+            },
+            {
+              "type": "text_delta",
+              "text": " sistema"
+            },
+            {
+              "type": "text_delta",
+              "text": "."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "",
+                "text": "En su empresa actual, CoverWallet (una filial de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas refactorizaciones incluyeron el diseño orientado a dominios (DDD), arquitectura hexagonal y CQRS (Command Query Responsibility Segregation). Estos patrones permitieron que otros equipos trabajaran en el código base utilizando las mismas estructuras, mejorando así la coherencia y mantenibilidad del sistema.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3052,
-                  "cacheReadInputTokens": 1280,
-                  "outputTokens": 81
+                  "inputTokens": 3146,
+                  "cacheReadInputTokens": 1327,
+                  "outputTokens": 101
                 },
-                "providerContent": []
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "En su empresa actual, CoverWallet (una filial de Aon), Alberto propuso e implementó refactorizaciones arquitectónicas en los servicios backend de la plataforma central. Estas refactorizaciones incluyeron el diseño orientado a dominios (DDD), arquitectura hexagonal y CQRS (Command Query Responsibility Segregation). Estos patrones permitieron que otros equipos trabajaran en el código base utilizando las mismas estructuras, mejorando así la coherencia y mantenibilidad del sistema."
+                  }
+                ]
               }
             }
           ]
