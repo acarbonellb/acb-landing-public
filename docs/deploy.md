@@ -91,7 +91,7 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | Secrets (Secret Manager, readable only by `agent-runtime`) | `ANTHROPIC_API_KEY` from `anthropic-api-key`, `CONTACT_EMAIL` from `contact-email`, `ANSWER_SIGNING_KEY` from `answer-signing-key` |
 | `ALLOWED_ORIGINS` | `SITE_URL` |
 | `AGENT_STORE` | The repository variable of the same name: `firestore` when unset, never `memory` ([Shared store](guardrails.md#shared-store)), with `FIRESTORE_PROJECT_ID` set to `GCP_PROJECT_ID` |
-| Model and its prices | The code defaults ([configuration](agent.md#configuration)) |
+| Model and its prices, effort, token and model-call limits | The code defaults ([configuration](agent.md#configuration)), which the eval recordings are made with. `repo-hygiene/deploy-variables.test.ts` fails if a deploy sets the model, the effort or a limit |
 
 The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
 

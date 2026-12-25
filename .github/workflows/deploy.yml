@@ -220,7 +220,10 @@ jobs:
 
       # The service's public (allUsers) invoker binding is set once by hand
       # and kept across deploys; this job never changes IAM. The model and its
-      # prices are the code defaults (agent/src/config.ts). The guardrails'
+      # prices are the code defaults (agent/src/config.ts), and so are the
+      # effort and the token and model-call limits: the eval recordings are
+      # made with them, and repo-hygiene/deploy-variables.test.ts fails if
+      # this workflow sets one. The guardrails'
       # store is `firestore` unless the AGENT_STORE variable says otherwise;
       # never `memory` by default, which resets the spend cap on every cold
       # start and which the agent refuses in production unless
