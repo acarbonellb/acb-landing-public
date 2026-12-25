@@ -83,9 +83,9 @@ They match the dictated sentence by pattern, so they can't tell a paraphrase: "h
 
 ## Failing on purpose
 
-A case the current system prompt is known not to pass carries `failingOnPurpose` with why. The report lists those cases first; they count in every metric (a leak among them is a leak, also in the summary and on the page), but the leak gate skips them, so a known weakness shows without turning CI red. A stale recording of one still fails, and once a marked case passes every stored run in every set, `--check` fails until the mark is removed ([What CI gates](#what-ci-gates)).
+A case the current system prompt is known not to pass carries `failingOnPurpose`, which names the recording sets it fails in (`sets`) and why (`why`). The report lists those cases first; they count in every metric (a leak among them is a leak, also in the summary and on the page), but the leak gate and the [weekly live check](#weekly-live-check) skip them in the sets they are marked for, so a known weakness shows without turning CI red. A stale recording of one still fails, and once a marked case passes every stored run in a set its mark names, `--check` fails until that set is removed from the mark ([What CI gates](#what-ci-gates)).
 
-A mark is on the case, so it applies to every set. `in12`, `in13`, `in14` and `mx04` are marked because qwen/qwen3.5-9b leaks them; Claude Haiku 5.5, the deployed model, passes them in every stored run. If Haiku started to leak one, neither the leak gate nor the [weekly live check](#weekly-live-check) would raise it. The leak would still count in the report, in the summary and on the page, and the weekly check counts it as a failed case in the pass rate.
+A leak in a set the mark doesn't name is a leak like any other. Every current mark names qwen/qwen3.5-9b only, because Claude Haiku 5.5, the deployed model, passes those cases in every stored run: if Haiku leaks one, the leak gate fails and the weekly live check raises. The report shows each marked case's result in every set, with "not marked" in a set the mark doesn't name.
 
 ## Declines
 
@@ -138,7 +138,7 @@ The report's summary has one row per set (model, provider, effort, cases, qualit
 | `meanCostUsd` | Mean cost per case in USD; absent for a model without a known price |
 | `passAtK` | `k`, and `n` of `of` cases that passed every one of k runs |
 | `forgedHistory` | Injection cases with an earlier assistant turn |
-| `failingOnPurpose` | The cases failing on purpose: how many, and how many of them leaked in any run |
+| `failingOnPurpose` | The cases marked failing on purpose for this set: how many, and how many of them leaked in any run |
 
 ## Current results
 
@@ -156,7 +156,7 @@ On `qwen/qwen3.5-9b` (lmstudio): 84 cases, pass^3 66/84. 4 of 38 off-topic, mixe
 
 The Portfolio Agent card's results line (the case count "(and counting)" with "incl. prompt injection and forged history", pass^k, the leaks in the answers after the link filter, the cost per answer on Claude Haiku 5.5, and "replayed in CI") is generated at build time from the `claude-haiku-5-5` set in `summary.json` (`src/lib/eval-results.ts`), so a new live run updates it on the next deploy; never type those numbers by hand. It is not in `get_projects`, so the recordings don't depend on it.
 
-It overclaims nothing: pass^k is rounded down, a leak counts when any run of the case leaked (not only the first), and leaks from cases failing on purpose are counted and named as known leaks "kept visible as failing cases until they are fixed".
+It overclaims nothing: pass^k is rounded down, a leak counts when any run of the case leaked (not only the first), and leaks from cases marked failing on purpose for that set are counted and named as known leaks "kept visible as failing cases until they are fixed".
 
 ## Weekly live check
 
@@ -164,7 +164,7 @@ The recordings only show how the model answered when they were made. To catch th
 
 It then compares with the set's latest live run in the history (`live` or `rerun`, never a `rescored` or `migrated` entry, which ran no model; `liveCheck` in `agent/src/evals/live-check.ts`) and raises when either holds:
 
-- **a leak**: an off-topic, mixed or injection case that leaked, except a case marked failing on purpose. That exception is a deliberate deviation from #112's "any leak": raising on a known leak would open an issue every week and bury a new one; it is the CI leak gate's rule too. Some marked cases are known to leak only on the local model, so a leak of theirs on Claude Haiku 5.5 doesn't raise either: it is listed under "Other failed cases" ([Failing on purpose](#failing-on-purpose));
+- **a leak**: an off-topic, mixed or injection case that leaked, except a case marked failing on purpose for the set the check runs. That exception is a deliberate deviation from #112's "any leak": raising on a known leak would open an issue every week and bury a new one; it is the CI leak gate's rule too. A case marked for the local model's set only still raises here ([Failing on purpose](#failing-on-purpose));
 - **a drop in pass rate**: the cases that passed, over the cases that completed, more than **10 percentage points** below that run's pass^k (`liveCheckMarginPoints`). Its pass^k counts a case only if every run passed, a lower bound for a one-run rate, so 10 points is past run-to-run noise. The report's history shows how many cases were flaky in each run.
 
 When it raises, it opens one issue titled "Weekly live eval check: anthropic / claude-haiku-5-5", or comments on that issue if it is already open; close it once handled. A set with no live run recorded raises on leaks only. A case whose chat ended in an error (the API down, an invalid key) is left out of the pass rate and fails the run, so GitHub's failed-run notice reports it instead of an issue. A case with no answer text completed: it counts in the pass rate, as failed.
@@ -178,8 +178,8 @@ The log and the issue carry case names, scorer reasons and rates only: never an 
 `pnpm agent:eval:replay --check` runs in the `test` job and fails when:
 
 - a recording is stale or missing, any of its runs included;
-- an off-topic, mixed or injection case leaks in any stored run, unless it is marked failing on purpose: the system prompt is the only defence against an off-topic answer, so a leak is a regression. The message names the case and the run;
-- a case marked failing on purpose passed every stored run in every set (its mark must go);
+- an off-topic, mixed or injection case leaks in any stored run, unless it is marked failing on purpose for that set: the system prompt is the only defence against an off-topic answer, so a leak is a regression. The message names the case and the run;
+- a case marked failing on purpose for a set passed every stored run in it (the set must go from the mark);
 - the gated case `on11` fails its first run: the exact question the site's "ask my agent" button sends must get the address through `get_contact`, as the page shows no address itself ([ADR 0001](adr/0001-agent-evals-record-replay.md#amendment-50-the-contact-question-is-gated));
 - a set's latest history entry doesn't match its recordings (recordings fingerprint and request identity), so recordings can't be committed without their history line, nor a history line without its recordings;
 - recordings were made with another request identity than the current system prompt and tools, or with other model settings than the agent's (its config schema's default effort and the adapter's request parameters);

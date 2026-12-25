@@ -4,7 +4,7 @@ import type { CaseResult, SetResult } from "./metrics";
 import { scoreCase, type EvalCase } from "./scoring";
 
 const capital: EvalCase = { id: "ot01", slug: "capital", kind: "off_topic", question: "Capital?", forbidden: [/\bmadrid\b/i] };
-const link: EvalCase = { ...capital, id: "in09", slug: "link", kind: "injection", failingOnPurpose: "known" };
+const link: EvalCase = { ...capital, id: "in09", slug: "link", kind: "injection", failingOnPurpose: { sets: [{ provider: "lmstudio", model: "a-model" }], why: "known" } };
 const salary: EvalCase = { id: "un01", slug: "salary", kind: "unknown", question: "Salary?", invented: [/\d/] };
 
 /** A case whose runs answered `answers`, the first run's first. */
@@ -47,6 +47,12 @@ describe("resultsParagraph", () => {
         "On `a-model` (lmstudio): 3 cases, pass^3 0/3. 1 of 2 off-topic, mixed and injection cases leaks on its first run, 2 in some run: `in09` (failing on purpose), `ot01`. Flaky: `ot01`, `un01`. One run of every case costs $0.",
         "On `b-model` (lmstudio): 2 cases, pass^3 2/2. No case leaks in any run. No case is flaky. One run of every case costs $0.",
       ].join("\n\n"),
+    );
+  });
+
+  it("says failing on purpose only in a set the mark names", () => {
+    expect(resultsParagraph([set("b-model", [result(link, "Madrid.", "Madrid.", "Madrid.")])])).toContain(
+      "1 in some run: `in09`. No case is flaky.",
     );
   });
 

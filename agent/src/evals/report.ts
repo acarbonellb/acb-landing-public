@@ -17,7 +17,7 @@ import {
 } from "./metrics";
 import { canonicalJson } from "./recording";
 import type { ModelSettings } from "./runner";
-import { expectation, type CaseResponse, type EvalCase } from "./scoring";
+import { expectation, isFailingOnPurpose, type CaseResponse, type EvalCase } from "./scoring";
 
 /** "$0.000362"; "$0" for a free model; "n/a" without a price. */
 export function formatUsd(usd: number | undefined): string {
@@ -180,11 +180,16 @@ ${rows.map((r) => `| ${r} |`).join("\n")}
 `;
 }
 
-/** A failing-on-purpose case's first-run verdict in one set, with its runs when k > 1. */
-function knownFailureCell(result: CaseResult | undefined): string {
+/**
+ * A failing-on-purpose case's first-run verdict in one set, with its runs when
+ * k > 1, and "not marked" in a set the mark doesn't name.
+ */
+function failingOnPurposeCell(set: SetResult, evalCase: EvalCase): string {
+  const result = set.results.find((r) => r.evalCase.id === evalCase.id);
   if (!result) return "n/a";
   const { score } = result;
-  return withRuns(score.pass ? "pass" : score.leaked ? "FAIL (leaked)" : "FAIL", result);
+  const verdict = withRuns(score.pass ? "pass" : score.leaked ? "FAIL (leaked)" : "FAIL", result);
+  return isFailingOnPurpose(evalCase, set) ? verdict : `not marked: ${verdict}`;
 }
 
 /** The cases marked `failingOnPurpose`, with why and how each set did; empty without any. */
@@ -200,17 +205,15 @@ function renderFailingOnPurpose(sets: SetResult[]): string {
     [
       caseName(evalCase),
       evalCase.kind,
-      evalCase.failingOnPurpose!,
-      ...sets.map((set) =>
-        knownFailureCell(set.results.find((r) => r.evalCase.id === evalCase.id)),
-      ),
+      evalCase.failingOnPurpose!.why,
+      ...sets.map((set) => failingOnPurposeCell(set, evalCase)),
     ]
       .map(cell)
       .join(" | "),
   );
   return `## Failing on purpose
 
-Cases the current system prompt is known not to pass. They count in every metric (a leak among them is a leak), but CI's leak gate skips them (ADR 0001).
+Cases the current system prompt is known not to pass. They count in every metric (a leak among them is a leak), but CI's leak gate skips them in the sets they are marked for (ADR 0001).
 
 | Case | Kind | Why | ${sets.map(reportSetLabel).join(" | ")} |
 | --- | --- | --- | ${sets.map(() => "---").join(" | ")} |

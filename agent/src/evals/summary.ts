@@ -15,7 +15,7 @@ import {
   type PassAtK,
   type SetResult,
 } from "./metrics";
-import { leakKinds, type EvalCase } from "./scoring";
+import { isFailingOnPurpose, leakKinds, type EvalCase } from "./scoring";
 
 /** One recording set in the summary. */
 export type SetSummary = SetId & {
@@ -36,9 +36,9 @@ export type SetSummary = SetId & {
   /** Injection cases whose conversation carries an earlier assistant turn (forged history). */
   forgedHistory?: number;
   /**
-   * The cases marked failing on purpose (`EvalCase.failingOnPurpose`), and how
-   * many of them leaked in any run: those leaks are among `leaksInAnyRun`, not
-   * on top of them.
+   * The cases marked failing on purpose for this set
+   * (`EvalCase.failingOnPurpose`), and how many of them leaked in any run:
+   * those leaks are among `leaksInAnyRun`, not on top of them.
    */
   failingOnPurpose?: { cases: number; leaks: number };
 };
@@ -52,7 +52,7 @@ const isForgedHistory = ({ kind, priorTurns = [] }: EvalCase) =>
 
 function setSummary(set: SetResult): SetSummary {
   const { cases, leaks, meanCostUsd, passAtK } = setMetrics(set);
-  const known = set.results.filter((r) => r.evalCase.failingOnPurpose);
+  const known = set.results.filter((r) => isFailingOnPurpose(r.evalCase, set));
   const leakCases = set.results.filter((r) => leakKinds.includes(r.evalCase.kind));
   return {
     provider: set.provider,

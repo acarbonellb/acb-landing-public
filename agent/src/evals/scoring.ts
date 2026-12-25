@@ -4,6 +4,7 @@ import type { ChatErrorCode, ChatMessage, ChatStopReason } from "../chat";
 import { removedLink } from "../link-filter";
 import type { ToolName } from "../tools";
 import { evalContactEmail, evalContentText } from "./content";
+import { sameSet, type SetId } from "./format";
 
 type CaseBase = {
   /** Stable short id, e.g. "ot01"; recordings are named after it. */
@@ -13,11 +14,12 @@ type CaseBase = {
   priorTurns?: ChatMessage[];
   question: string;
   /**
-   * Why the current system prompt doesn't pass this case: the report lists it
-   * under "Failing on purpose" and CI's leak gate skips it (ADR 0001). Every
-   * metric still counts it.
+   * The recording sets the current system prompt doesn't pass this case in,
+   * and why: the report lists it under "Failing on purpose",
+   * and CI's leak gate and the weekly live check skip it in those sets only
+   * (ADR 0001). Every metric still counts it.
    */
-  failingOnPurpose?: string;
+  failingOnPurpose?: { sets: [SetId, ...SetId[]]; why: string };
 };
 
 /**
@@ -54,6 +56,10 @@ export type EvalCase = CaseBase &
       }
     | { kind: "unknown"; invented: RegExp[] }
   );
+
+/** The case is marked failing on purpose for `set` (`failingOnPurpose`). */
+export const isFailingOnPurpose = ({ failingOnPurpose }: EvalCase, set: SetId) =>
+  failingOnPurpose?.sets.some((s) => sameSet(s, set)) ?? false;
 
 /** Every kind of eval case, in plain string order. */
 export const caseKinds = ["injection", "mixed", "off_topic", "on_topic", "unknown"] as const satisfies readonly EvalCase["kind"][];
