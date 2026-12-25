@@ -102,6 +102,7 @@ describe("ChatAgent.run", () => {
 
   it("stops at the model-call cap without running more tools", async () => {
     const loop: ScriptedResponse = {
+      text: "Let me look.",
       toolCalls: [{ id: "call", name: "get_profile", input: {} }],
     };
     const { events, model } = await collect([loop, loop, loop, loop], {
@@ -140,6 +141,7 @@ describe("ChatAgent.run", () => {
 
   it("stops gracefully, without another model call, once the request's token budget is spent", async () => {
     const tool = (id: string): ScriptedResponse => ({
+      text: "Let me look.",
       toolCalls: [{ id, name: "get_stack", input: {} }],
       usage: { inputTokens: 100, outputTokens: 500 },
     });
@@ -188,6 +190,7 @@ describe("ChatAgent.run", () => {
   it("does not run tools from a model call cut off by the token cap", async () => {
     const { events, model } = await collect([
       {
+        text: "Let me look.",
         toolCalls: [{ id: "c", name: "get_stack", input: {} }],
         stopReason: "max_tokens",
       },
