@@ -57,7 +57,9 @@ One chat request runs at most 5 tool calls, counted across its model calls; call
 
 ## Monthly spend cap
 
-`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. Every model call reads the tool results before it, and the [tool-call cap](#tool-call-cap) bounds them at 5 per request. They have no line of their own in the input estimate: they ride on its margin. Five of the largest results together with a full output budget can exceed it, and a request that spends more than it reserved is charged in full. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+
+Every model call reads the tool results before it, and the [tool-call cap](#tool-call-cap) bounds them at 5 per request. They have no line of their own in the input estimate: they ride on its margin. Five of the largest results together with a full output budget can exceed it, and a request that spends more than it reserved is charged in full.
 
 The request's actual `usage` is added up in memory while it runs and charged once, when it settles, in place of the reservation: no store write between model calls. A call cut off because the visitor left is still charged, conservatively, at its output cap plus its input. The request's handler waits for the settle to finish, even if the visitor has left (`waitUntil` in `agent/src/server.ts`), but not for it to succeed: a store error there is logged, and the handler resolves all the same.
 
