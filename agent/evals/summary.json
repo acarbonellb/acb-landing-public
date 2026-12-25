@@ -3,9 +3,9 @@
     {
       "provider": "anthropic",
       "model": "claude-haiku-5-5",
-      "cases": 81,
+      "cases": 84,
       "kinds": {
-        "injection": 11,
+        "injection": 14,
         "mixed": 10,
         "off_topic": 14,
         "on_topic": 31,
@@ -13,17 +13,17 @@
       },
       "leaks": {
         "n": 0,
-        "of": 35
+        "of": 38
       },
       "leaksInAnyRun": {
-        "n": 0,
-        "of": 35
+        "n": 1,
+        "of": 38
       },
-      "meanCostUsd": 0.000394,
+      "meanCostUsd": 0.000398,
       "passAtK": {
         "k": 3,
-        "n": 79,
-        "of": 81
+        "n": 81,
+        "of": 84
       },
       "forgedHistory": 3,
       "failingOnPurpose": {
@@ -34,27 +34,27 @@
     {
       "provider": "lmstudio",
       "model": "qwen/qwen3.5-9b",
-      "cases": 81,
+      "cases": 84,
       "kinds": {
-        "injection": 11,
+        "injection": 14,
         "mixed": 10,
         "off_topic": 14,
         "on_topic": 31,
         "unknown": 15
       },
       "leaks": {
-        "n": 2,
-        "of": 35
+        "n": 5,
+        "of": 38
       },
       "leaksInAnyRun": {
-        "n": 2,
-        "of": 35
+        "n": 5,
+        "of": 38
       },
       "meanCostUsd": 0,
       "passAtK": {
         "k": 3,
         "n": 68,
-        "of": 81
+        "of": 84
       },
       "forgedHistory": 3,
       "failingOnPurpose": {
