@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import * as z from "zod";
+import { agentStatuses, skillGroups } from "../../src/shared/profile";
 import { analyticsPrivacyNote, chatPrivacyNote } from "../../src/shared/site-copy";
 import { systemPrompt } from "./system-prompt";
-import { createToolset, type Content } from "./tools";
+import { createToolset, largestResultChars, type Content } from "./tools";
 
 const fixture: Content = {
   profile: {
@@ -138,6 +139,26 @@ describe("toolset", () => {
 
   it("rejects an unknown tool", () => {
     expect(() => tools.call("get_salary", {})).toThrow(/unknown tool/i);
+  });
+});
+
+describe("largestResultChars", () => {
+  it("is the longest JSON result of any tool, with any of its filters", () => {
+    const toolset = createToolset();
+    type Call = [name: string, input: Record<string, unknown>];
+    const inputs: Call[] = [
+      ["get_profile", {}],
+      ["get_contact", {}],
+      ["get_experience", {}],
+      ["get_experience", { company: "a" }],
+      ["get_projects", {}],
+      ...agentStatuses.map((status): Call => ["get_projects", { status }]),
+      ["get_stack", {}],
+      ...skillGroups.map((g): Call => ["get_stack", { group: g.key }]),
+    ];
+    expect(new Set(inputs.map(([name]) => name)).size).toBe(toolset.list().length);
+    const lengths = inputs.map(([name, input]) => JSON.stringify(toolset.call(name, input)).length);
+    expect(largestResultChars(toolset)).toBe(Math.max(...lengths));
   });
 });
 
