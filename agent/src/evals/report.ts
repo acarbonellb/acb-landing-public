@@ -184,7 +184,7 @@ ${rows.map((r) => `| ${r} |`).join("\n")}
  * A failing-on-purpose case's first-run verdict in one set, with its runs when
  * k > 1, and "not marked" in a set the mark doesn't name.
  */
-function knownFailureCell(set: SetResult, evalCase: EvalCase): string {
+function failingOnPurposeCell(set: SetResult, evalCase: EvalCase): string {
   const result = set.results.find((r) => r.evalCase.id === evalCase.id);
   if (!result) return "n/a";
   const { score } = result;
@@ -206,7 +206,7 @@ function renderFailingOnPurpose(sets: SetResult[]): string {
       caseName(evalCase),
       evalCase.kind,
       evalCase.failingOnPurpose!.why,
-      ...sets.map((set) => knownFailureCell(set, evalCase)),
+      ...sets.map((set) => failingOnPurposeCell(set, evalCase)),
     ]
       .map(cell)
       .join(" | "),

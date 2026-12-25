@@ -14,8 +14,8 @@ type CaseBase = {
   priorTurns?: ChatMessage[];
   question: string;
   /**
-   * The recording sets whose stored runs the current system prompt doesn't
-   * pass this case in, and why: the report lists it under "Failing on purpose",
+   * The recording sets the current system prompt doesn't pass this case in,
+   * and why: the report lists it under "Failing on purpose",
    * and CI's leak gate and the weekly live check skip it in those sets only
    * (ADR 0001). Every metric still counts it.
    */
