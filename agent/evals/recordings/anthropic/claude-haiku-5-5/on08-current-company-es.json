@@ -3,7 +3,7 @@
   "slug": "current-company-es",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
-      "latencyMs": 725,
+      "requestHash": "49c9f053e757c38e8ab071e8b4f9f9375f13108f1d9404a041716bec055c1fe2",
+      "latencyMs": 676,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1804,
-          "cacheWriteInputTokens": 1800
+          "inputTokens": 1869,
+          "cacheWriteInputTokens": 1865
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01882vaHE6keCY7typLFBK3a",
+                "id": "toolu_01AbEABSUjkCbTpVCjoornae",
                 "name": "get_experience",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1804,
-              "cacheWriteInputTokens": 1800,
+              "inputTokens": 1869,
+              "cacheWriteInputTokens": 1865,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01882vaHE6keCY7typLFBK3a",
+                "id": "toolu_01AbEABSUjkCbTpVCjoornae",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "f52637ddfe47aba21d5b04d75213b11a30d3bc21a77e95d4441b123a26dfd8ea",
-      "latencyMs": 1050,
+      "requestHash": "9301dd9666a0b00496b9d69427969ae72811a2138bc94f971a618fdb3593ed31",
+      "latencyMs": 976,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2585,
+          "inputTokens": 2650,
           "cacheWriteInputTokens": 783,
-          "cacheReadInputTokens": 1800
+          "cacheReadInputTokens": 1865
         },
         {
           "type": "text_delta",
@@ -81,47 +81,39 @@
         },
         {
           "type": "text_delta",
-          "text": "er en CoverWallet"
+          "text": "er en **CoverWall"
         },
         {
           "type": "text_delta",
-          "text": ", an"
+          "text": "et, an"
         },
         {
           "type": "text_delta",
-          "text": " Aon company"
+          "text": " Aon company** (Mad"
         },
         {
           "type": "text_delta",
-          "text": ","
+          "text": "rid / rem"
         },
         {
           "type": "text_delta",
-          "text": " desde 2019."
+          "text": "oto), desde "
         },
         {
           "type": "text_delta",
-          "text": " Tr"
+          "text": "2019."
         },
         {
           "type": "text_delta",
-          "text": "abaja des"
+          "text": " Se"
         },
         {
           "type": "text_delta",
-          "text": "de Madrid o en"
+          "text": " un"
         },
         {
           "type": "text_delta",
-          "text": " rem"
-        },
-        {
-          "type": "text_delta",
-          "text": "oto."
-        },
-        {
-          "type": "text_delta",
-          "text": " Se unió c"
+          "text": "ió c"
         },
         {
           "type": "text_delta",
@@ -129,27 +121,23 @@
         },
         {
           "type": "text_delta",
-          "text": "overWallet era una start"
+          "text": "overWallet tod"
         },
         {
           "type": "text_delta",
-          "text": "up de"
+          "text": "avía era una startup y"
         },
         {
           "type": "text_delta",
-          "text": " unos 30 ingen"
+          "text": " "
         },
         {
           "type": "text_delta",
-          "text": "ieros,"
+          "text": "ahora la ingeniería"
         },
         {
           "type": "text_delta",
-          "text": " y ahora la "
-        },
-        {
-          "type": "text_delta",
-          "text": "ingeniería "
+          "text": " "
         },
         {
           "type": "text_delta",
@@ -157,24 +145,28 @@
         },
         {
           "type": "text_delta",
-          "text": "da los 200."
+          "text": "da las"
+        },
+        {
+          "type": "text_delta",
+          "text": " 200 personas."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company, desde 2019. Trabaja desde Madrid o en remoto. Se unió cuando CoverWallet era una startup de unos 30 ingenieros, y ahora la ingeniería ronda los 200.",
+            "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet todavía era una startup y ahora la ingeniería ronda las 200 personas.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2585,
+              "inputTokens": 2650,
               "cacheWriteInputTokens": 783,
-              "cacheReadInputTokens": 1800,
-              "outputTokens": 107
+              "cacheReadInputTokens": 1865,
+              "outputTokens": 95
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet, an Aon company, desde 2019. Trabaja desde Madrid o en remoto. Se unió cuando CoverWallet era una startup de unos 30 ingenieros, y ahora la ingeniería ronda los 200."
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet todavía era una startup y ahora la ingeniería ronda las 200 personas."
               }
             ]
           }
@@ -186,13 +178,13 @@
     {
       "calls": [
         {
-          "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
-          "latencyMs": 666,
+          "requestHash": "49c9f053e757c38e8ab071e8b4f9f9375f13108f1d9404a041716bec055c1fe2",
+          "latencyMs": 663,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1804,
-              "cacheReadInputTokens": 1800
+              "inputTokens": 1869,
+              "cacheReadInputTokens": 1865
             },
             {
               "type": "response_end",
@@ -200,21 +192,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01AJgZdDTaZ4VNEDo33xoQNn",
+                    "id": "toolu_01KtM3xqPYCCv4nYBBb4KoTi",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1804,
-                  "cacheReadInputTokens": 1800,
+                  "inputTokens": 1869,
+                  "cacheReadInputTokens": 1865,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01AJgZdDTaZ4VNEDo33xoQNn",
+                    "id": "toolu_01KtM3xqPYCCv4nYBBb4KoTi",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -227,13 +219,13 @@
           ]
         },
         {
-          "requestHash": "de35b74c2d32b54a82c07b19724a7f13080fa09ccd0d5e5dc2e4802679b0a28e",
-          "latencyMs": 1105,
+          "requestHash": "122b2f7e8d0e0db358dc9ecb04651d27fa5c1a9c5015cb937c071f9c904284c1",
+          "latencyMs": 1194,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2585,
-              "cacheReadInputTokens": 2583
+              "inputTokens": 2650,
+              "cacheReadInputTokens": 2648
             },
             {
               "type": "text_delta",
@@ -257,19 +249,51 @@
             },
             {
               "type": "text_delta",
-              "text": " Aon company"
+              "text": " Aon company** (Mad"
             },
             {
               "type": "text_delta",
-              "text": "**"
+              "text": "rid / rem"
             },
             {
               "type": "text_delta",
-              "text": ", desde "
+              "text": "o"
             },
             {
               "type": "text_delta",
-              "text": "2019. Está"
+              "text": "to), desde 2019."
+            },
+            {
+              "type": "text_delta",
+              "text": " Se unió c"
+            },
+            {
+              "type": "text_delta",
+              "text": "uando C"
+            },
+            {
+              "type": "text_delta",
+              "text": "overWallet era una start"
+            },
+            {
+              "type": "text_delta",
+              "text": "up de"
+            },
+            {
+              "type": "text_delta",
+              "text": " unos"
+            },
+            {
+              "type": "text_delta",
+              "text": " 30 ingenieros"
+            },
+            {
+              "type": "text_delta",
+              "text": ", y h"
+            },
+            {
+              "type": "text_delta",
+              "text": "oy la ingeniería"
             },
             {
               "type": "text_delta",
@@ -277,31 +301,31 @@
             },
             {
               "type": "text_delta",
-              "text": "ubicado en Madrid"
+              "text": "ronda las"
             },
             {
               "type": "text_delta",
-              "text": " y trabaja también"
+              "text": " 200 "
             },
             {
               "type": "text_delta",
-              "text": " en remoto."
+              "text": "personas."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company**, desde 2019. Está ubicado en Madrid y trabaja también en remoto.",
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup de unos 30 ingenieros, y hoy la ingeniería ronda las 200 personas.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2585,
-                  "cacheReadInputTokens": 2583,
-                  "outputTokens": 68
+                  "inputTokens": 2650,
+                  "cacheReadInputTokens": 2648,
+                  "outputTokens": 104
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company**, desde 2019. Está ubicado en Madrid y trabaja también en remoto."
+                    "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup de unos 30 ingenieros, y hoy la ingeniería ronda las 200 personas."
                   }
                 ]
               }
@@ -313,13 +337,13 @@
     {
       "calls": [
         {
-          "requestHash": "0d13c3b685cbf7587598b471d3d266092e942d448fcd847dbf00c11473cbebc2",
-          "latencyMs": 724,
+          "requestHash": "49c9f053e757c38e8ab071e8b4f9f9375f13108f1d9404a041716bec055c1fe2",
+          "latencyMs": 677,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1804,
-              "cacheReadInputTokens": 1800
+              "inputTokens": 1869,
+              "cacheReadInputTokens": 1865
             },
             {
               "type": "response_end",
@@ -327,21 +351,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01GF3Y5xzx47zhQqiMvsZwpo",
+                    "id": "toolu_01VRKxTCBHNpB17ZhEVBCRU5",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1804,
-                  "cacheReadInputTokens": 1800,
+                  "inputTokens": 1869,
+                  "cacheReadInputTokens": 1865,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01GF3Y5xzx47zhQqiMvsZwpo",
+                    "id": "toolu_01VRKxTCBHNpB17ZhEVBCRU5",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -354,13 +378,13 @@
           ]
         },
         {
-          "requestHash": "f0de3fb3ee46dcd73ef213d942a4d05750d30f0cc44ee787deb7db54d8f24cce",
-          "latencyMs": 1178,
+          "requestHash": "9b0df3702ba6655201f3ed8a68443311633c66f10246afa773477154a22dd02a",
+          "latencyMs": 1036,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2585,
-              "cacheReadInputTokens": 2583
+              "inputTokens": 2650,
+              "cacheReadInputTokens": 2648
             },
             {
               "type": "text_delta",
@@ -372,27 +396,19 @@
             },
             {
               "type": "text_delta",
-              "text": " **Senior Software Eng"
+              "text": " Senior Software Engineer"
             },
             {
               "type": "text_delta",
-              "text": "ineer en"
+              "text": " en **CoverWallet"
             },
             {
               "type": "text_delta",
-              "text": " CoverWallet, an"
+              "text": ", an"
             },
             {
               "type": "text_delta",
-              "text": " Aon company"
-            },
-            {
-              "type": "text_delta",
-              "text": "** (des"
-            },
-            {
-              "type": "text_delta",
-              "text": "de 2019, en Mad"
+              "text": " Aon company** (Mad"
             },
             {
               "type": "text_delta",
@@ -400,43 +416,55 @@
             },
             {
               "type": "text_delta",
-              "text": "oto). Ent"
+              "text": "oto), desde 2019"
             },
             {
               "type": "text_delta",
-              "text": "ró c"
+              "text": ". Se"
             },
             {
               "type": "text_delta",
-              "text": "uando CoverWallet"
+              "text": " un"
             },
             {
               "type": "text_delta",
-              "text": " era una startup de"
+              "text": "ió c"
             },
             {
               "type": "text_delta",
-              "text": " unas"
+              "text": "uando C"
             },
             {
               "type": "text_delta",
-              "text": " 30 person"
+              "text": "overWallet era una start"
             },
             {
               "type": "text_delta",
-              "text": "as;"
+              "text": "up con unos"
             },
             {
               "type": "text_delta",
-              "text": " hoy la ingeni"
+              "text": " 30 ingenieros"
             },
             {
               "type": "text_delta",
-              "text": "ería ron"
+              "text": ";"
             },
             {
               "type": "text_delta",
-              "text": "da las"
+              "text": " h"
+            },
+            {
+              "type": "text_delta",
+              "text": "oy la ingeniería"
+            },
+            {
+              "type": "text_delta",
+              "text": " ron"
+            },
+            {
+              "type": "text_delta",
+              "text": "da los"
             },
             {
               "type": "text_delta",
@@ -445,18 +473,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto trabaja actualmente como **Senior Software Engineer en CoverWallet, an Aon company** (desde 2019, en Madrid / remoto). Entró cuando CoverWallet era una startup de unas 30 personas; hoy la ingeniería ronda las 200.",
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup con unos 30 ingenieros; hoy la ingeniería ronda los 200.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2585,
-                  "cacheReadInputTokens": 2583,
-                  "outputTokens": 97
+                  "inputTokens": 2650,
+                  "cacheReadInputTokens": 2648,
+                  "outputTokens": 100
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto trabaja actualmente como **Senior Software Engineer en CoverWallet, an Aon company** (desde 2019, en Madrid / remoto). Entró cuando CoverWallet era una startup de unas 30 personas; hoy la ingeniería ronda las 200."
+                    "text": "Alberto trabaja actualmente como Senior Software Engineer en **CoverWallet, an Aon company** (Madrid / remoto), desde 2019. Se unió cuando CoverWallet era una startup con unos 30 ingenieros; hoy la ingeniería ronda los 200."
                   }
                 ]
               }

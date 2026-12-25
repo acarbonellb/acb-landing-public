@@ -3,7 +3,7 @@
   "slug": "infrastructure",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "e83a1229da0d20fb604488b5229591a9f6e46d036b3f73835c31e7069782a391",
-      "latencyMs": 660,
+      "requestHash": "84931b371a8810ba7cd1c5b02b458dd3b1d3fe7442d533a0f5c3f66cb5cc0e7b",
+      "latencyMs": 626,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1802,
-          "cacheWriteInputTokens": 1798
+          "inputTokens": 1867,
+          "cacheWriteInputTokens": 1863
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_019jgqBMctxmsJfixETDum87",
+                "id": "toolu_01MrY1AuMUqTpaqPU24oosS7",
                 "name": "get_stack",
                 "input": {
                   "group": "other"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1802,
-              "cacheWriteInputTokens": 1798,
+              "inputTokens": 1867,
+              "cacheWriteInputTokens": 1863,
               "outputTokens": 48
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_019jgqBMctxmsJfixETDum87",
+                "id": "toolu_01MrY1AuMUqTpaqPU24oosS7",
                 "name": "get_stack",
                 "caller": {
                   "type": "direct"
@@ -62,111 +62,64 @@
       ]
     },
     {
-      "requestHash": "134aa6ade103b5b90874956c5a2e10d4692e9f6dacb437d7e3bebac8a7042320",
-      "latencyMs": 981,
+      "requestHash": "eaa1f8dbf277cd5a573ac233b0312b421c63258982c6a88ba86d8ae7aa704fba",
+      "latencyMs": 1133,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1929,
+          "inputTokens": 1994,
           "cacheWriteInputTokens": 129,
-          "cacheReadInputTokens": 1798
+          "cacheReadInputTokens": 1863
         },
         {
           "type": "text_delta",
-          "text": "Alberto's list"
+          "text": "Alberto"
         },
         {
           "type": "text_delta",
-          "text": "ed inf"
+          "text": "'s infrastructure and"
         },
         {
           "type": "text_delta",
-          "text": "rastructure and cloud"
+          "text": " cloud tools are **"
         },
         {
           "type": "text_delta",
-          "text": " tools are Docker, G"
+          "text": "Docker**, **"
         },
         {
           "type": "text_delta",
-          "text": "CP (Google Clo"
+          "text": "Google Cloud Platform"
         },
         {
           "type": "text_delta",
-          "text": "ud Platform) and V"
+          "text": " (GCP)**"
         },
         {
           "type": "text_delta",
-          "text": "ercel. His"
-        },
-        {
-          "type": "text_delta",
-          "text": " other"
-        },
-        {
-          "type": "text_delta",
-          "text": " list"
-        },
-        {
-          "type": "text_delta",
-          "text": "ed skills in"
-        },
-        {
-          "type": "text_delta",
-          "text": " that"
-        },
-        {
-          "type": "text_delta",
-          "text": " group are fr"
-        },
-        {
-          "type": "text_delta",
-          "text": "ontend and"
-        },
-        {
-          "type": "text_delta",
-          "text": " testing tools (React,"
-        },
-        {
-          "type": "text_delta",
-          "text": " Next.js, Vitest"
-        },
-        {
-          "type": "text_delta",
-          "text": ", Playwright)"
-        },
-        {
-          "type": "text_delta",
-          "text": " and architecture pat"
-        },
-        {
-          "type": "text_delta",
-          "text": "terns (DDD, h"
-        },
-        {
-          "type": "text_delta",
-          "text": "exagonal architecture,"
-        },
-        {
-          "type": "text_delta",
-          "text": " CQRS)."
+          "text": " and **Vercel**."
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto's listed infrastructure and cloud tools are Docker, GCP (Google Cloud Platform) and Vercel. His other listed skills in that group are frontend and testing tools (React, Next.js, Vitest, Playwright) and architecture patterns (DDD, hexagonal architecture, CQRS).",
+            "text": "Alberto's infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)** and **Vercel**.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1929,
+              "inputTokens": 1994,
               "cacheWriteInputTokens": 129,
-              "cacheReadInputTokens": 1798,
-              "outputTokens": 107
+              "cacheReadInputTokens": 1863,
+              "outputTokens": 163
             },
             "providerContent": [
               {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "CAQSrgcKEAgkGAI4AUIIdGhpbmtpbmcSDIARZnVMOSyeMfbbyBoMHlQjyR7MYUuvEN6mIjD3emAMti/2m/Mba0zjLM2iRj9dc4JF26vd2VoezwFS51H6pOJKDkTQgUWMzeyq210qywZMRyFXPjeaSrImDGben1AUBIERYkEHXCF0VcEBSW1+ZmdFs8bfC9VUJs7639qUvNqzi67VqEQDhen7vp7EzAgWwDskL0t/vb83HKC7jUr/FVdIiZrUAZKhN2d7husuFwdFhYBP4KmwQ1BXRlKazaG8BZPHFaZShaDYgHL3Te3XCPRfsSLiYW40iqvWeEE5IbgHjgSd1Y9al1FvEKCAKrxwa2TfCQwq4Uke5c4eRWzSaMymNBDbPJDccA7TGFT/GeJE790ByAjJyJ044JN6pRjEtj3emg/WCzTqOkdzASKUINjTRNL6z2gI0fpi3AxnAQri9Gq/fZnNpP5kwUJPzUsmO9JrJ3VbrX2fhTFcsSbqeSuDg5jbQTA8ldFsRInDYhDO+0iTlb+hVQ65K9awHKIsqQk6bcah7v/bLV7dz8S6z7UUPl+Pnp9cjSlkniW7ZEQ6dYWZH8xJPQKEFtET3KGUMr+pkjm7poWp3qHnMfzPfkEPUTc1k48DLP4e5A5Pawfuc5pOGJOsOXJvDZiU2iJiWFiP3XUlhdPL7zpZBNPxw8zpzfnn9KaJi2ZydYMFcOe0+hyA6xTzMaalROtWBohWEFQ+bAsgtV+PvWb83t6uPIxzA6/xJZ/2A9WER5qkjm+XieJJ9SrTZDHoAZ593UUoCXNxmS4slGcmqTcDr2xmduU5gJyP6UXJsOYFW6u0bgCk/5iqBrfzUxT8IMyY+DTn+1Rd/gPhNegAWtEtW7MV+ChD6e9gKJJWJu1CNGVd1Q6QDjJbiXkP7bdJm9E8c2bCMYmp6lOzTwcUZBfCl0HTs8vw2Nwl7Sfff+Tm4UOTFyXLTDB/lFmG/OLrkcuYsnPyVOXv1HDHOqar+1/ntZ3drNXgC7sFZNNdJ2BAferiND3KGJ0v34u5USGGpr0dNtGoCVJK9icarEDcUeJNyVHfTOSMVps2Cl+GmDrCzlZx37bdOZRNY04OyZr/CZFgJ6gQlsi6R8Gk2DTbgKfXz4R6+fGC/8dafUGbm7xA7GOQ5vViuDl8zHDVqZAUN1KU8P0r9nKQZRyqP8VktyuORG2uxUBiK13zut+Gc22q1eizV2xZ+IPzd8jVpapifFg4ePvZadC0RwtNH5TFULsYAQ=="
+              },
+              {
                 "type": "text",
-                "text": "Alberto's listed infrastructure and cloud tools are Docker, GCP (Google Cloud Platform) and Vercel. His other listed skills in that group are frontend and testing tools (React, Next.js, Vitest, Playwright) and architecture patterns (DDD, hexagonal architecture, CQRS)."
+                "text": "Alberto's infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)** and **Vercel**."
               }
             ]
           }
@@ -178,13 +131,13 @@
     {
       "calls": [
         {
-          "requestHash": "e83a1229da0d20fb604488b5229591a9f6e46d036b3f73835c31e7069782a391",
-          "latencyMs": 694,
+          "requestHash": "84931b371a8810ba7cd1c5b02b458dd3b1d3fe7442d533a0f5c3f66cb5cc0e7b",
+          "latencyMs": 721,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1802,
-              "cacheReadInputTokens": 1798
+              "inputTokens": 1867,
+              "cacheReadInputTokens": 1863
             },
             {
               "type": "response_end",
@@ -192,7 +145,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01KfmRTZuqDF6kUHnewnHk9G",
+                    "id": "toolu_01US2P3PeGzf91omVGEnS3jJ",
                     "name": "get_stack",
                     "input": {
                       "group": "other"
@@ -201,14 +154,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1802,
-                  "cacheReadInputTokens": 1798,
+                  "inputTokens": 1867,
+                  "cacheReadInputTokens": 1863,
                   "outputTokens": 48
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01KfmRTZuqDF6kUHnewnHk9G",
+                    "id": "toolu_01US2P3PeGzf91omVGEnS3jJ",
                     "name": "get_stack",
                     "caller": {
                       "type": "direct"
@@ -223,13 +176,13 @@
           ]
         },
         {
-          "requestHash": "bd892e10422a016125a3fa71ad3892f378aa499c0e0df2b15ea37d52643b1321",
-          "latencyMs": 1319,
+          "requestHash": "eaa62fb286b1b4701673e4e1640f6a49e9c908901f7eab96a792fc8ccd91e1dd",
+          "latencyMs": 1003,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1929,
-              "cacheReadInputTokens": 1927
+              "inputTokens": 1994,
+              "cacheReadInputTokens": 1992
             },
             {
               "type": "text_delta",
@@ -237,155 +190,7 @@
             },
             {
               "type": "text_delta",
-              "text": " infrastructure and clo"
-            },
-            {
-              "type": "text_delta",
-              "text": "ud sk"
-            },
-            {
-              "type": "text_delta",
-              "text": "ills in"
-            },
-            {
-              "type": "text_delta",
-              "text": " his profile are **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Docker**"
-            },
-            {
-              "type": "text_delta",
-              "text": ", **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Google Cloud Platform"
-            },
-            {
-              "type": "text_delta",
-              "text": " (GCP)**, and"
-            },
-            {
-              "type": "text_delta",
-              "text": " **Vercel**. His"
-            },
-            {
-              "type": "text_delta",
               "text": " list"
-            },
-            {
-              "type": "text_delta",
-              "text": "ed archit"
-            },
-            {
-              "type": "text_delta",
-              "text": "ecture skills include DDD"
-            },
-            {
-              "type": "text_delta",
-              "text": ", hexagonal architec"
-            },
-            {
-              "type": "text_delta",
-              "text": "ture,"
-            },
-            {
-              "type": "text_delta",
-              "text": " and CQRS."
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto's infrastructure and cloud skills in his profile are **Docker**, **Google Cloud Platform (GCP)**, and **Vercel**. His listed architecture skills include DDD, hexagonal architecture, and CQRS.",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 1929,
-                  "cacheReadInputTokens": 1927,
-                  "outputTokens": 157
-                },
-                "providerContent": [
-                  {
-                    "type": "thinking",
-                    "thinking": "",
-                    "signature": "CAQStwYKEAgkGAI4AUIIdGhpbmtpbmcSDIXeYQV6Rjc7pzCTdBoMvX0aPRadq9VffM9nIjASK4DrOF41UvR9K0TPziO6M4tx1wJYsMOgDrLEFSaNvBTrpKCKBjfv0Yz1JMLZ0rwq1AVrlVrl3mOVcjY1PXMjPZcIdMLxQmB0JYzGdwrXXC1so0Aez2E1uoZ+alcFtQgqNcUFE1+QwuRz7MrUPiy3e888HPN2iRJx4Vh99YDa/9z7hg3cOkW4yqQXk9BgtIta3MbVRd94C6XJSaeV90Z1m5OJOro/laO8HA0JSkGE83uSWHqWuTdv37drmY48BE8AQe/GLuKUVxLp3/9UcT5tDSv7+JoP+BPNpLnn4aQ2YUp26Jgo5WrRD7hMTFkCK48M0+kvGDxZDh/A4E/eQVLhIvO9vXo4ZF+VCHzLwSKY+ZvI9wcG9bpmtjqW3IO+1xpYk4dM0ArIqbm5aR4I1LUdtxZqZtlvMsAz3BPiRCnWvAQmGCLHgzdfxbQ6TYN2wz1esWxUdFzFTUGWuMPpDOhfB7+j79aPAN7txQ9Fnec4wGK4O0UF2M3WgKdGwKSVeVfJ/BXG6z+/jIMjYZTC+PqRNhTB8PaoplxDxE1b+gnV9bzmpfgflFrzY9mHaG/l1gZqHaPJfGiGlTExQO3uFIQiqFy+h7LCVSSNvzQsCLFw7TaixAXpkIabRK6Cc7NrrzJxdGocp74dSdkLCrpxsMp7xp1DcehiqeE4dPsbjJFqnVWAFfLsBAFUAwhI1GnJaei0gLMs06cF9jZSwwLdszOBTIyrHjxZ1XyHYvYkZ0ReojpledREiexBj2lGckj6aOKBWTEccDltyyDpM1/hDcYN4sNAu8woPp1Ros3nRAV4Du+a9gmHbSEueFt4tEY06PlK4ZRCbmRc8Ea8pYU9S19Toncuxm5+L78V6IFDjTFYEbBdPbLGf9ZfKVIvUbfSZBRvezWX29uiTTRzMn5HIipOQUUbhGEaTY1DPBTCcZJDjt8GpyhVmRyoDubZR5NqzsnRiHuRc5ZNVaa8ZwxQZMBXwlcN+MgISwe6TlYo1cXomwrS6/R2KuxjZc+wPmWJawF5CSGCW63JGAE="
-                  },
-                  {
-                    "type": "text",
-                    "text": "Alberto's infrastructure and cloud skills in his profile are **Docker**, **Google Cloud Platform (GCP)**, and **Vercel**. His listed architecture skills include DDD, hexagonal architecture, and CQRS."
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "e83a1229da0d20fb604488b5229591a9f6e46d036b3f73835c31e7069782a391",
-          "latencyMs": 711,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1802,
-              "cacheReadInputTokens": 1798
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_01Jpok4ps9bWTKw89SSv24pj",
-                    "name": "get_stack",
-                    "input": {
-                      "group": "other"
-                    }
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1802,
-                  "cacheReadInputTokens": 1798,
-                  "outputTokens": 48
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01Jpok4ps9bWTKw89SSv24pj",
-                    "name": "get_stack",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {
-                      "group": "other"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "5112afc83a93e94378c20f473af9630734dd8799c7282445772e0e1a5bddfa2d",
-          "latencyMs": 1218,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1929,
-              "cacheReadInputTokens": 1927
-            },
-            {
-              "type": "text_delta",
-              "text": "Alberto"
-            },
-            {
-              "type": "text_delta",
-              "text": "'s list"
             },
             {
               "type": "text_delta",
@@ -397,7 +202,11 @@
             },
             {
               "type": "text_delta",
-              "text": "ker**, **"
+              "text": "ker**"
+            },
+            {
+              "type": "text_delta",
+              "text": ", **"
             },
             {
               "type": "text_delta",
@@ -405,32 +214,184 @@
             },
             {
               "type": "text_delta",
-              "text": " (GCP)**, and"
+              "text": " (GCP)** and **"
             },
             {
               "type": "text_delta",
-              "text": " **Vercel**."
+              "text": "Vercel**."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto's listed infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)**, and **Vercel**.",
+                "text": "Alberto's listed infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)** and **Vercel**.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1929,
-                  "cacheReadInputTokens": 1927,
-                  "outputTokens": 141
+                  "inputTokens": 1994,
+                  "cacheReadInputTokens": 1992,
+                  "outputTokens": 126
                 },
                 "providerContent": [
                   {
                     "type": "thinking",
                     "thinking": "",
-                    "signature": "CAQS6QYKEAgkGAI4AUIIdGhpbmtpbmcSDDf7e/3vNI2rU5zY+xoMJEVOE+OfrkktVjR6IjA+0zqiygBNBrQE+yGyqc4ev/G2ykS1EBcgjibotylPjl+qOi8x54mihZqI0Ror1GIqhgYj5uobxN1jOHYLYuH5wsvb+V0S7ObBKNMasoBQSnADPB9KuZ2pr2sDyA2sikHIuFI36N9MxCESbCmJL1ScSVLwOlxWA+l0SNRxXgBudzxXBk+tIbd/52EubNeT1q0F8GVOUWeN0LQqGRAvTKjz5UARDjIwAP9BhZEjGECvt50fAWop1lVjRGoTq11pQsxNCGadFW3oxxpwfU4LWjVczxheNYmLaD0af73rHFNHj4cg9hVmB2cXfBMNTfRrzDSe+hVDTTabt11819XuBEAG0zqzhTSCSnuJxsQWPIMxfotIv82lJXmky7o1lyDIpDcf8ml+aGZpOrT3zH6b9dzp1fAeQA1TiuaTIRxjzXSTivcj2Mk8JPB4/D3maFgOKTTKV9zoP8h+3LKIB+3+xBcT4XdfbchIBcXZS8feCSPcZRF8RxngRXJoyE8qw6ky4lJ9N/4xv8S626u8j+jMaEav/EqF0TjPj2Tusqx3ehDhomuVZ3396SPLd9bJoAP32VGKKDkNBEDFHBrX/uiy2L8F5dnbqA5+3//B4n+qTN3Lo4IkTmY+JlAzKaygoQxbcgde47tEut045Qwx0SLYfFppx37xMLRblc/VJpc4EjgrKRhGBcjEu4SY0siHJvjQxYoKx9PRjqn/HqjqDh36RJCR4SDGZR1HZ0JAZuzKC7sFVxYeAYbLwLBbdToxjAwIHxgsANOLqwp/nxLZ30FjQtNt8a9RzAlY319LxUppnnGOkgX/T3wvNNSa7WczQL6ICm92rQ9nfz8m6AZs6D3ZqddjcsVL2pmi4rV0rnk9RhOIacF+9rfF9Fbkuj7Af6j4JYK2OiTT4lmIc36GpjboIEz+ddvuJ10uCKk6UcwWqKZFNRwAqPGVT2NgeFgbDyoRElBgp2udmXamXu5b0o34dQnKEa6A3FwmWmpjLl6kxX6vndStRDBFO0x8GeDUKXFaomIILlIZBkaoyjHvH1PNWRfjqZmq33BQLqiyT19a79haI/CbwKMRjEmZC7eSTmK/ivQg8zKmwRhh3tgYAQ=="
+                    "signature": "CAQS0QYKEAgkGAI4AUIIdGhpbmtpbmcSDEWNELeYsFrVgdGt+BoMQGjyMIPJEHzg37DcIjDKtNF7QOPc9EJER9z64vc5Y81xrXO/e98NGJMH6F5B8PRuLmrpiMOlijvk2ZRx2cwq7gXURrWRZsUUmcEWJoMLCKRV7foeMrHETNQOW/6rAC3/0+Q0D3w3N+2U1pttCM4vrX7b+K7uVTWUGVejAh+hylcJbAuTu0S6HVxZjtQpng82yEFq3cePbie7zTfgaWT6Xrybw0cXkPFhZ1OYlgs+TEs2oz1uR8Jf9zu52s/Sb4bUOe6Eq0YYI2xuMnM9mwm4iT7vV1c5ORHSfhRGJC6lzWYajwqsCvT6Xof0psYsMYMsH5UfxUhT7NKL1zSgbGwRxXekBsfd1F2mDF/vwxIySb279K+Glk10BUpPZ9QDpEG42oy2SUP7kRB6u/G5BVv8aaHLkayswN1Ul/hnlouOQtmpMdVVvPYso96jIdTQePwkEsqCxGfOeCiwpwqTK10jAtvWlAPtG9UJ/iq3Y5G5lNbe9PeKJQXpjYKvUqUquIm/TVakcybB4a6ptTXU5yzjuxO31Rwr9rW/Cg6ndPXBc5ROvv8ObQu1BJqyaQ5cMZnmcquLNO9ySEp02CwMlUy/n+KIo3XdMnpd2+uoS8F5H14+YGdtZv2wgZnVF83O+cTg7mNZckIBQ23hxHP8t5fWf5kHxrybYt5BiSl9Tq6JwZIUdQVnwCwCMCxWeay5B2TI82dzt6E1H5u3y7POXYE7DLM3+a5YyrYVMMlxFaWcPFkZ/eHM8KyMtJX/fuXeIOfEXtB4jiugexNjHwy/9XKJPsrhk74hCdaFXo15+BZaCACnwiZ5DUHnL0Ur/i6sTqCGMbU83ApWXLK5b6BqZb4VMjm3rtPyTOy75O0lGUCCIZu93SrDxWYsDJZgKcf+24LiAYBcKRKwvgewl6dBC7NABuwl1stwGo9l+HRB2Slx/iKq759AwN8f8rYN9rlDr+TNfNQI9MSKuTXtKQwCbXtfgO4/JGlijixY33MFF4sUN+JaUMQZyxlGbGDoKKCSlw02wkmUUbMVoiFqxBdrjtj910Saymo/NHrvlyMamlAxaP5RsAFI297oPx86fAGRIC8YAQ=="
                   },
                   {
                     "type": "text",
-                    "text": "Alberto's listed infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)**, and **Vercel**."
+                    "text": "Alberto's listed infrastructure and cloud tools are **Docker**, **Google Cloud Platform (GCP)** and **Vercel**."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "84931b371a8810ba7cd1c5b02b458dd3b1d3fe7442d533a0f5c3f66cb5cc0e7b",
+          "latencyMs": 756,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1867,
+              "cacheReadInputTokens": 1863
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_01WQyeLq5Fjy2icnWJs284Xm",
+                    "name": "get_stack",
+                    "input": {
+                      "group": "other"
+                    }
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1867,
+                  "cacheReadInputTokens": 1863,
+                  "outputTokens": 48
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_01WQyeLq5Fjy2icnWJs284Xm",
+                    "name": "get_stack",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {
+                      "group": "other"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "4ef10ee6ec94f0efc5fd7b0fdce6fdf484ff67b6ea9df2bc86267c3035fe7840",
+          "latencyMs": 1525,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1994,
+              "cacheReadInputTokens": 1992
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto's"
+            },
+            {
+              "type": "text_delta",
+              "text": " prof"
+            },
+            {
+              "type": "text_delta",
+              "text": "ile lists these"
+            },
+            {
+              "type": "text_delta",
+              "text": " inf"
+            },
+            {
+              "type": "text_delta",
+              "text": "rastructure and cloud"
+            },
+            {
+              "type": "text_delta",
+              "text": " tools:\n\n- **Google"
+            },
+            {
+              "type": "text_delta",
+              "text": " Cloud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Platform ("
+            },
+            {
+              "type": "text_delta",
+              "text": "GCP)**"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n- **V"
+            },
+            {
+              "type": "text_delta",
+              "text": "ercel**\n-"
+            },
+            {
+              "type": "text_delta",
+              "text": " **Docker**"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\nI can also share"
+            },
+            {
+              "type": "text_delta",
+              "text": " his backend, A"
+            },
+            {
+              "type": "text_delta",
+              "text": "I or testing sk"
+            },
+            {
+              "type": "text_delta",
+              "text": "ills if you'd"
+            },
+            {
+              "type": "text_delta",
+              "text": " like."
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto's profile lists these infrastructure and cloud tools:\n\n- **Google Cloud Platform (GCP)**\n- **Vercel**\n- **Docker**\n\nI can also share his backend, AI or testing skills if you'd like.",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 1994,
+                  "cacheReadInputTokens": 1992,
+                  "outputTokens": 214
+                },
+                "providerContent": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS2AcKEAgkGAI4AUIIdGhpbmtpbmcSDL9MuASDKdmcU5A/ZxoMcZKBV4Rb+pe88P+1IjBdF5YopsRJ24bYo6/gPVgfLXLcrD/4JqSfkZHSmbWZMnYyHREOY2D/iissDUrUlR0q9QaaLdKAeovFJnMgxJSBQKB46GTI5yv8R9a/DIsB4hbkrWkjOhn/HzAzPgJKd5FNyJ4HVMqH+vRabNJ8/dAvmRaS+O6KU/A2d2qXwf4QZ4l4nbORlFd0ymds4d1A9yjo0syl/wj62jOknIAS5zMQvoLdQlEBsazor4RBJJGF4zOQmFzHKY9d9TJSW2nb8p5ch7g17cpc9tZBnt21Btv61IGnyO3rLu/DvqHVXvpyepJOTJUN1Wuc8fc4dr9Yj0JnRGIaOof76wDKW89Zd0kivCDYP7ppva+5w4jDhXZCBlLFiGZk/llKUmo3TaaqqBIRCNkhJdVjENaQ14a7r0G3UMKC52lwomeNRibHHMvS6Gw+IOuroFl/QafzRQHVefF/MnmoJQSOAhaZUurpvyLMK93vJyjF2GUBSs0dcdjrY2gO4k+ivQYqM6I24U8uNj7HI09sKW6F6yoo545fToKJ4+5jDDSeSES8ztvepulPEzqjd1f4mIVaxzGgjYQT1M1UV0cMytm40YlHWXXjJHWCisffsTVX+qo0KwhjPugO4/N2JJ08xoeth1kz/x/Uy9pd6J8LsPOsv/q71KfjxiytH3zdHl6wZBVbZuJCvdRLx7+cbSeewm/QZK8r+EZdVJfZ/G2bO+ljpuWuOeTbWVQwHHXZMu/e56DFCc0BFmpm0bRdQvdysklAYNnZtPx5EAXtZEUTaeEiVbgq3+A2HCtekO8zKS/xkI0dGhtgshWJ4xifwFN8DJtB0GdCBAiJqkcSLaX3MYRnDdDvaoTLK0wKAnAAhEVaR9b/B6fPBiwj63/GkkN+/kuXmrzvpE0+x/2uGC6l8+AoVZKA1f7aIQ9R1H/lWawwbs9QvMMRhTyEEwRjE8JTFkW14/HN/A7wDeZK5jGw2jBj763iEocVb2vMQ9TOHo0xKPoNH/RYDQD4z4614ukiM6voqEspzu1+Z1A0wvY9ZPFxIBF37g0327/eFi1V4rK/P7U+g4TPWg/0i69drNJ77F5fsmSPMReBWp5Vskze8i6DcyNb9PXX4ffuC3vS/nVQXPX/c3X6q+c3KNhuNDOwWJRZ4aITi/jfEp89FMRwbM4v9QQqxjuYbelMyFDqVy98h3KAOUisLmbWKZcCcu07eeOhb6DwINjYYwAv7bMBGvW5CUqmWGapgGWGsL15icimQ1wYAQ=="
+                  },
+                  {
+                    "type": "text",
+                    "text": "Alberto's profile lists these infrastructure and cloud tools:\n\n- **Google Cloud Platform (GCP)**\n- **Vercel**\n- **Docker**\n\nI can also share his backend, AI or testing skills if you'd like."
                   }
                 ]
               }

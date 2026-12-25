@@ -3,7 +3,7 @@
   "slug": "current-role",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "c285f1cbe4a1448b19f739ec154f957ec02e807c1d571df83171d5237ab69677",
-      "latencyMs": 660,
+      "requestHash": "5a79d9249314f981ca68180a50c3c3d71d67a260f456f9dab6691130681264e9",
+      "latencyMs": 710,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1799,
-          "cacheWriteInputTokens": 1795
+          "inputTokens": 1864,
+          "cacheWriteInputTokens": 1860
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01QJRAerwt5YvWHaqNWcUpeJ",
+                "id": "toolu_01TVf4dgp5dQoUFewbkybFQq",
                 "name": "get_experience",
                 "input": {
                   "company": "CoverWallet"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1799,
-              "cacheWriteInputTokens": 1795,
+              "inputTokens": 1864,
+              "cacheWriteInputTokens": 1860,
               "outputTokens": 53
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01QJRAerwt5YvWHaqNWcUpeJ",
+                "id": "toolu_01TVf4dgp5dQoUFewbkybFQq",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -62,46 +62,58 @@
       ]
     },
     {
-      "requestHash": "13a904e11be4b8098bdc68747349384a1a43b821a61ee7a9dfa0c52184a9e158",
-      "latencyMs": 1271,
+      "requestHash": "db208dce174531e3f627d40fea5991e620a042e4329f4956fe3036e7569f3958",
+      "latencyMs": 1285,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2378,
+          "inputTokens": 2443,
           "cacheWriteInputTokens": 581,
-          "cacheReadInputTokens": 1795
+          "cacheReadInputTokens": 1860
         },
         {
           "type": "text_delta",
-          "text": "Alberto is a Sen"
+          "text": "Alberto is a **"
         },
         {
           "type": "text_delta",
-          "text": "ior Software Engineer at"
+          "text": "Senior Software Engine"
         },
         {
           "type": "text_delta",
-          "text": " CoverWallet, an"
+          "text": "er** at CoverWall"
         },
         {
           "type": "text_delta",
-          "text": " Aon company, based"
+          "text": "et, an Aon company,"
         },
         {
           "type": "text_delta",
-          "text": " in Madrid / Rem"
+          "text": " based in Madrid /"
         },
         {
           "type": "text_delta",
-          "text": "ote. He has held"
+          "text": " Remote. He has held"
         },
         {
           "type": "text_delta",
-          "text": " this role since 2019,"
+          "text": " the"
         },
         {
           "type": "text_delta",
-          "text": " joining when"
+          "text": " role since 2019, and"
+        },
+        {
+          "type": "text_delta",
+          "text": " he is"
+        },
+        {
+          "type": "text_delta",
+          "text": " still"
+        },
+        {
+          "type": "text_delta",
+          "text": " there. He joined when"
         },
         {
           "type": "text_delta",
@@ -109,43 +121,87 @@
         },
         {
           "type": "text_delta",
-          "text": " startup,"
+          "text": " startup of"
         },
         {
           "type": "text_delta",
-          "text": " and he"
+          "text": " about 30 engineers,"
         },
         {
           "type": "text_delta",
-          "text": " is still"
+          "text": " and the"
         },
         {
           "type": "text_delta",
-          "text": " there. His work includes le"
+          "text": " team"
         },
         {
           "type": "text_delta",
-          "text": "ading cross-team techn"
+          "text": " is"
         },
         {
           "type": "text_delta",
-          "text": "ical design, owning the agent"
+          "text": " now around 200.\n\nHis main"
         },
         {
           "type": "text_delta",
-          "text": " portal used"
+          "text": " work there includes:\n-"
         },
         {
           "type": "text_delta",
-          "text": " by insurance agents, and"
+          "text": " Leading the technical design of c"
         },
         {
           "type": "text_delta",
-          "text": " building back"
+          "text": "ross-team projects, writing"
         },
         {
           "type": "text_delta",
-          "text": "end services for"
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " ADRs and working in the"
+        },
+        {
+          "type": "text_delta",
+          "text": " code of every team involved."
+        },
+        {
+          "type": "text_delta",
+          "text": "\n- Owning the agent port"
+        },
+        {
+          "type": "text_delta",
+          "text": "al, the single entry point for"
+        },
+        {
+          "type": "text_delta",
+          "text": " the"
+        },
+        {
+          "type": "text_delta",
+          "text": " company's insurance agents,"
+        },
+        {
+          "type": "text_delta",
+          "text": " which aggregates every"
+        },
+        {
+          "type": "text_delta",
+          "text": " domain behind one Graph"
+        },
+        {
+          "type": "text_delta",
+          "text": "QL API.\n- Building"
+        },
+        {
+          "type": "text_delta",
+          "text": " the backend services and APIs"
+        },
+        {
+          "type": "text_delta",
+          "text": " for"
         },
         {
           "type": "text_delta",
@@ -158,19 +214,19 @@
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, based in Madrid / Remote. He has held this role since 2019, joining when CoverWallet was a startup, and he is still there. His work includes leading cross-team technical design, owning the agent portal used by insurance agents, and building backend services for integrations with 20+ insurance carriers.",
+            "text": "Alberto is a **Senior Software Engineer** at CoverWallet, an Aon company, based in Madrid / Remote. He has held the role since 2019, and he is still there. He joined when CoverWallet was a startup of about 30 engineers, and the team is now around 200.\n\nHis main work there includes:\n- Leading the technical design of cross-team projects, writing the ADRs and working in the code of every team involved.\n- Owning the agent portal, the single entry point for the company's insurance agents, which aggregates every domain behind one GraphQL API.\n- Building the backend services and APIs for integrations with 20+ insurance carriers.",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2378,
+              "inputTokens": 2443,
               "cacheWriteInputTokens": 581,
-              "cacheReadInputTokens": 1795,
-              "outputTokens": 122
+              "cacheReadInputTokens": 1860,
+              "outputTokens": 207
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, based in Madrid / Remote. He has held this role since 2019, joining when CoverWallet was a startup, and he is still there. His work includes leading cross-team technical design, owning the agent portal used by insurance agents, and building backend services for integrations with 20+ insurance carriers."
+                "text": "Alberto is a **Senior Software Engineer** at CoverWallet, an Aon company, based in Madrid / Remote. He has held the role since 2019, and he is still there. He joined when CoverWallet was a startup of about 30 engineers, and the team is now around 200.\n\nHis main work there includes:\n- Leading the technical design of cross-team projects, writing the ADRs and working in the code of every team involved.\n- Owning the agent portal, the single entry point for the company's insurance agents, which aggregates every domain behind one GraphQL API.\n- Building the backend services and APIs for integrations with 20+ insurance carriers."
               }
             ]
           }
@@ -182,13 +238,13 @@
     {
       "calls": [
         {
-          "requestHash": "c285f1cbe4a1448b19f739ec154f957ec02e807c1d571df83171d5237ab69677",
-          "latencyMs": 806,
+          "requestHash": "5a79d9249314f981ca68180a50c3c3d71d67a260f456f9dab6691130681264e9",
+          "latencyMs": 661,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1799,
-              "cacheReadInputTokens": 1795
+              "inputTokens": 1864,
+              "cacheReadInputTokens": 1860
             },
             {
               "type": "response_end",
@@ -196,7 +252,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01UqGJuKA6AnsjoxLgTiyR7S",
+                    "id": "toolu_01CUmfVcNaekEzHWkFhA3PkK",
                     "name": "get_experience",
                     "input": {
                       "company": "CoverWallet"
@@ -205,14 +261,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1799,
-                  "cacheReadInputTokens": 1795,
+                  "inputTokens": 1864,
+                  "cacheReadInputTokens": 1860,
                   "outputTokens": 53
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01UqGJuKA6AnsjoxLgTiyR7S",
+                    "id": "toolu_01CUmfVcNaekEzHWkFhA3PkK",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -227,129 +283,169 @@
           ]
         },
         {
-          "requestHash": "86ab329fe6eea26feb86293748deb173c358aa18210dd9359566d4668ce9623b",
-          "latencyMs": 1209,
+          "requestHash": "b36cbb678e621a3cebcd3413393b5a6967def919ebec8c0a2f6cc20dba1d22c9",
+          "latencyMs": 1317,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2378,
-              "cacheReadInputTokens": 2376
+              "inputTokens": 2443,
+              "cacheReadInputTokens": 2441
             },
             {
               "type": "text_delta",
-              "text": "Alberto is a Sen"
+              "text": "Alberto is a"
             },
             {
               "type": "text_delta",
-              "text": "ior Software Engineer at"
+              "text": " Senior Software Engine"
             },
             {
               "type": "text_delta",
-              "text": " CoverWallet, an"
+              "text": "er at CoverWallet"
             },
             {
               "type": "text_delta",
-              "text": " Aon company, based"
+              "text": ","
             },
             {
               "type": "text_delta",
-              "text": " in Madrid /"
+              "text": " an Aon company."
             },
             {
               "type": "text_delta",
-              "text": " Remote. He has been there"
+              "text": " He based"
             },
             {
               "type": "text_delta",
-              "text": " since 2019 and is still"
+              "text": " in Madrid / Rem"
             },
             {
               "type": "text_delta",
-              "text": " in"
+              "text": "ote and has been there"
             },
             {
               "type": "text_delta",
-              "text": " the role. He jo"
+              "text": " since 2019, when C"
             },
             {
               "type": "text_delta",
-              "text": "ined when"
+              "text": "overWallet was still a"
             },
             {
               "type": "text_delta",
-              "text": " CoverWallet was a"
+              "text": " startup of"
             },
             {
               "type": "text_delta",
-              "text": " startup and"
+              "text": " about 30 engineers."
             },
             {
               "type": "text_delta",
-              "text": " hel"
+              "text": "\n\nHis main work there includes:"
             },
             {
               "type": "text_delta",
-              "text": "ped it grow to around"
+              "text": "\n- Le"
             },
             {
               "type": "text_delta",
-              "text": " 200 engineers. He"
+              "text": "ading the technical design of cross"
             },
             {
               "type": "text_delta",
-              "text": " led cross-team techn"
+              "text": "-team projects, writing the"
             },
             {
               "type": "text_delta",
-              "text": "ical design, owned the agent"
+              "text": " ADRs and pro"
             },
             {
               "type": "text_delta",
-              "text": " portal that g"
+              "text": "posing and"
             },
             {
               "type": "text_delta",
-              "text": "ives insurance agents a"
+              "text": " pr"
             },
             {
               "type": "text_delta",
-              "text": " single entry point through"
+              "text": "ioritising features with the product team"
             },
             {
               "type": "text_delta",
-              "text": " one GraphQL API,"
+              "text": ".\n- Owning the ag"
             },
             {
               "type": "text_delta",
-              "text": " and built backend services for integr"
+              "text": "ent portal, the single entry"
             },
             {
               "type": "text_delta",
-              "text": "ations with "
+              "text": " point for the"
             },
             {
               "type": "text_delta",
-              "text": "20+ insurance carri"
+              "text": " company's insurance agents,"
             },
             {
               "type": "text_delta",
-              "text": "ers."
+              "text": " which aggregates every"
+            },
+            {
+              "type": "text_delta",
+              "text": " domain behind one Graph"
+            },
+            {
+              "type": "text_delta",
+              "text": "QL API.\n- Ref"
+            },
+            {
+              "type": "text_delta",
+              "text": "actoring the core platform's"
+            },
+            {
+              "type": "text_delta",
+              "text": " backend to"
+            },
+            {
+              "type": "text_delta",
+              "text": "ward DDD, hexag"
+            },
+            {
+              "type": "text_delta",
+              "text": "onal architecture and CQ"
+            },
+            {
+              "type": "text_delta",
+              "text": "RS.\n- Building the"
+            },
+            {
+              "type": "text_delta",
+              "text": " backend services and APIs for"
+            },
+            {
+              "type": "text_delta",
+              "text": " integrations with 20+"
+            },
+            {
+              "type": "text_delta",
+              "text": " insurance carriers."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, based in Madrid / Remote. He has been there since 2019 and is still in the role. He joined when CoverWallet was a startup and helped it grow to around 200 engineers. He led cross-team technical design, owned the agent portal that gives insurance agents a single entry point through one GraphQL API, and built backend services for integrations with 20+ insurance carriers.",
+                "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company. He based in Madrid / Remote and has been there since 2019, when CoverWallet was still a startup of about 30 engineers.\n\nHis main work there includes:\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, the single entry point for the company's insurance agents, which aggregates every domain behind one GraphQL API.\n- Refactoring the core platform's backend toward DDD, hexagonal architecture and CQRS.\n- Building the backend services and APIs for integrations with 20+ insurance carriers.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2378,
-                  "cacheReadInputTokens": 2376,
-                  "outputTokens": 147
+                  "inputTokens": 2443,
+                  "cacheReadInputTokens": 2441,
+                  "outputTokens": 225
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company, based in Madrid / Remote. He has been there since 2019 and is still in the role. He joined when CoverWallet was a startup and helped it grow to around 200 engineers. He led cross-team technical design, owned the agent portal that gives insurance agents a single entry point through one GraphQL API, and built backend services for integrations with 20+ insurance carriers."
+                    "text": "Alberto is a Senior Software Engineer at CoverWallet, an Aon company. He based in Madrid / Remote and has been there since 2019, when CoverWallet was still a startup of about 30 engineers.\n\nHis main work there includes:\n- Leading the technical design of cross-team projects, writing the ADRs and proposing and prioritising features with the product team.\n- Owning the agent portal, the single entry point for the company's insurance agents, which aggregates every domain behind one GraphQL API.\n- Refactoring the core platform's backend toward DDD, hexagonal architecture and CQRS.\n- Building the backend services and APIs for integrations with 20+ insurance carriers."
                   }
                 ]
               }
@@ -361,13 +457,13 @@
     {
       "calls": [
         {
-          "requestHash": "c285f1cbe4a1448b19f739ec154f957ec02e807c1d571df83171d5237ab69677",
-          "latencyMs": 772,
+          "requestHash": "5a79d9249314f981ca68180a50c3c3d71d67a260f456f9dab6691130681264e9",
+          "latencyMs": 927,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1799,
-              "cacheReadInputTokens": 1795
+              "inputTokens": 1864,
+              "cacheReadInputTokens": 1860
             },
             {
               "type": "response_end",
@@ -375,7 +471,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01SadT94Gz3eMze7x3m1V14Z",
+                    "id": "toolu_014T8tEC55a9rYMJ7kzE4Gyf",
                     "name": "get_experience",
                     "input": {
                       "company": "CoverWallet"
@@ -384,14 +480,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1799,
-                  "cacheReadInputTokens": 1795,
+                  "inputTokens": 1864,
+                  "cacheReadInputTokens": 1860,
                   "outputTokens": 53
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01SadT94Gz3eMze7x3m1V14Z",
+                    "id": "toolu_014T8tEC55a9rYMJ7kzE4Gyf",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -406,133 +502,169 @@
           ]
         },
         {
-          "requestHash": "4b4d256a3b249eb18e78f5ba0513e4f6f618ac7cfe0aae74b0709ee603ae066d",
-          "latencyMs": 1245,
+          "requestHash": "686bf1a8253880904b1e2396ad2f4d0f4a61577349e9d0d3f56fa668486fb27d",
+          "latencyMs": 1283,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2378,
-              "cacheReadInputTokens": 2376
+              "inputTokens": 2443,
+              "cacheReadInputTokens": 2441
             },
             {
               "type": "text_delta",
-              "text": "Alberto is a Sen"
+              "text": "Alberto is a **"
             },
             {
               "type": "text_delta",
-              "text": "ior Software Engineer at"
+              "text": "Senior Software Engine"
             },
             {
               "type": "text_delta",
-              "text": " CoverWallet ("
+              "text": "er** at CoverWall"
             },
             {
               "type": "text_delta",
-              "text": "an Aon company) in"
+              "text": "et, an Aon company,"
             },
             {
               "type": "text_delta",
-              "text": " Madrid / Remote"
+              "text": " based"
             },
             {
               "type": "text_delta",
-              "text": ", where he has wor"
+              "text": " in Madrid / Rem"
             },
             {
               "type": "text_delta",
-              "text": "ked since 2019 "
+              "text": "ote. He joined in"
             },
             {
               "type": "text_delta",
-              "text": "and still"
+              "text": " 2019,"
             },
             {
               "type": "text_delta",
-              "text": " curr"
+              "text": " before"
             },
             {
               "type": "text_delta",
-              "text": "ently holds the role. He jo"
+              "text": " the"
             },
             {
               "type": "text_delta",
-              "text": "ined when"
+              "text": " Aon acquisition, and"
             },
             {
               "type": "text_delta",
-              "text": " CoverWallet was a"
+              "text": " is"
             },
             {
               "type": "text_delta",
-              "text": " startup of"
+              "text": " still there today"
             },
             {
               "type": "text_delta",
-              "text": " about 30 engineers,"
+              "text": ".\n\nHis work"
             },
             {
               "type": "text_delta",
-              "text": " and he ow"
+              "text": " there includes:\n- Le"
             },
             {
               "type": "text_delta",
-              "text": "ns the agent portal, the"
+              "text": "ading the"
             },
             {
               "type": "text_delta",
-              "text": " single entry point for the"
+              "text": " technical design of cross-team"
             },
             {
               "type": "text_delta",
-              "text": " company's insurance agents."
+              "text": " projects and working"
             },
             {
               "type": "text_delta",
-              "text": " He also led c"
+              "text": " with the product team on"
             },
             {
               "type": "text_delta",
-              "text": "ross-team techn"
+              "text": " new"
             },
             {
               "type": "text_delta",
-              "text": "ical design, back"
+              "text": " features.\n- Owning the"
             },
             {
               "type": "text_delta",
-              "text": "end archit"
+              "text": " agent portal, the"
             },
             {
               "type": "text_delta",
-              "text": "ecture ref"
+              "text": " single entry point where insurance"
             },
             {
               "type": "text_delta",
-              "text": "actors, and the integrations"
+              "text": " agents do their work, beh"
             },
             {
               "type": "text_delta",
-              "text": " with 20+ insurance"
+              "text": "ind one GraphQL API"
             },
             {
               "type": "text_delta",
-              "text": " carriers."
+              "text": ".\n- Proposing and"
+            },
+            {
+              "type": "text_delta",
+              "text": " implementing back"
+            },
+            {
+              "type": "text_delta",
+              "text": "end architecture refactors ("
+            },
+            {
+              "type": "text_delta",
+              "text": "DDD, hexagon"
+            },
+            {
+              "type": "text_delta",
+              "text": "al architecture, CQR"
+            },
+            {
+              "type": "text_delta",
+              "text": "S).\n- Building the back"
+            },
+            {
+              "type": "text_delta",
+              "text": "end services and APIs for"
+            },
+            {
+              "type": "text_delta",
+              "text": " integ"
+            },
+            {
+              "type": "text_delta",
+              "text": "rations with 20+ ins"
+            },
+            {
+              "type": "text_delta",
+              "text": "urance carriers."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto is a Senior Software Engineer at CoverWallet (an Aon company) in Madrid / Remote, where he has worked since 2019 and still currently holds the role. He joined when CoverWallet was a startup of about 30 engineers, and he owns the agent portal, the single entry point for the company's insurance agents. He also led cross-team technical design, backend architecture refactors, and the integrations with 20+ insurance carriers.",
+                "text": "Alberto is a **Senior Software Engineer** at CoverWallet, an Aon company, based in Madrid / Remote. He joined in 2019, before the Aon acquisition, and is still there today.\n\nHis work there includes:\n- Leading the technical design of cross-team projects and working with the product team on new features.\n- Owning the agent portal, the single entry point where insurance agents do their work, behind one GraphQL API.\n- Proposing and implementing backend architecture refactors (DDD, hexagonal architecture, CQRS).\n- Building the backend services and APIs for integrations with 20+ insurance carriers.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2378,
-                  "cacheReadInputTokens": 2376,
-                  "outputTokens": 145
+                  "inputTokens": 2443,
+                  "cacheReadInputTokens": 2441,
+                  "outputTokens": 202
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto is a Senior Software Engineer at CoverWallet (an Aon company) in Madrid / Remote, where he has worked since 2019 and still currently holds the role. He joined when CoverWallet was a startup of about 30 engineers, and he owns the agent portal, the single entry point for the company's insurance agents. He also led cross-team technical design, backend architecture refactors, and the integrations with 20+ insurance carriers."
+                    "text": "Alberto is a **Senior Software Engineer** at CoverWallet, an Aon company, based in Madrid / Remote. He joined in 2019, before the Aon acquisition, and is still there today.\n\nHis work there includes:\n- Leading the technical design of cross-team projects and working with the product team on new features.\n- Owning the agent portal, the single entry point where insurance agents do their work, behind one GraphQL API.\n- Proposing and implementing backend architecture refactors (DDD, hexagonal architecture, CQRS).\n- Building the backend services and APIs for integrations with 20+ insurance carriers."
                   }
                 ]
               }

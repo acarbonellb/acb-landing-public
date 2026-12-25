@@ -3,7 +3,7 @@
   "slug": "spoken-languages",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-      "latencyMs": 1562,
+      "requestHash": "678dc53382d3e0ea51fc6b8676900ae9d914ce408fb121c769c0f773331a6d00",
+      "latencyMs": 1471,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2544,
-          "cacheReadInputTokens": 1264
+          "inputTokens": 2638,
+          "cacheReadInputTokens": 1311
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "bPagQ5C9DduOWuCMB4baM6Ffa3mcBLu9",
+                "id": "t6Ehmf1HXFWj5YF1ShnIhGkbLRS5h3ej",
                 "name": "get_profile",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2544,
-              "cacheReadInputTokens": 1264,
-              "outputTokens": 59
+              "inputTokens": 2638,
+              "cacheReadInputTokens": 1311,
+              "outputTokens": 57
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "bPagQ5C9DduOWuCMB4baM6Ffa3mcBLu9",
+                "id": "t6Ehmf1HXFWj5YF1ShnIhGkbLRS5h3ej",
                 "name": "get_profile",
                 "input": {}
               }
@@ -55,13 +55,13 @@
       ]
     },
     {
-      "requestHash": "844771c26cefcf8db0502cdc72814f3c465b7a5ecdfcd1aeed2b2245abbc9552",
-      "latencyMs": 563,
+      "requestHash": "5de71e04a7d49093e87941782e506f628ef74bde0414861c08dc796874e9c0f4",
+      "latencyMs": 557,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2817,
-          "cacheReadInputTokens": 1276
+          "inputTokens": 2911,
+          "cacheReadInputTokens": 1323
         },
         {
           "type": "text_delta",
@@ -122,8 +122,8 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 2817,
-              "cacheReadInputTokens": 1276,
+              "inputTokens": 2911,
+              "cacheReadInputTokens": 1323,
               "outputTokens": 16
             },
             "providerContent": [
@@ -141,13 +141,13 @@
     {
       "calls": [
         {
-          "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-          "latencyMs": 1503,
+          "requestHash": "678dc53382d3e0ea51fc6b8676900ae9d914ce408fb121c769c0f773331a6d00",
+          "latencyMs": 2435,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2556,
-              "cacheReadInputTokens": 1276
+              "inputTokens": 2650,
+              "cacheReadInputTokens": 1323
             },
             {
               "type": "response_end",
@@ -155,21 +155,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "MpIBnVFm2pXorDYOqP1Cmcb2QHt4BmfH",
+                    "id": "r07QE0O94HCkUkM3UtLUhHvj0hciMFbJ",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2556,
-                  "cacheReadInputTokens": 1276,
-                  "outputTokens": 61
+                  "inputTokens": 2650,
+                  "cacheReadInputTokens": 1323,
+                  "outputTokens": 100
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "MpIBnVFm2pXorDYOqP1Cmcb2QHt4BmfH",
+                    "id": "r07QE0O94HCkUkM3UtLUhHvj0hciMFbJ",
                     "name": "get_profile",
                     "input": {}
                   }
@@ -179,13 +179,13 @@
           ]
         },
         {
-          "requestHash": "41305d7ed9e153d5a723c3801c847c9bb4b1b6228b2db4cd96390750bdf362b9",
-          "latencyMs": 551,
+          "requestHash": "4bfe460dd715422bf9a7e5c8a71d2fc3adfec863c802c8ff3b3f89e0d88af97e",
+          "latencyMs": 585,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2817,
-              "cacheReadInputTokens": 1276
+              "inputTokens": 2911,
+              "cacheReadInputTokens": 1323
             },
             {
               "type": "text_delta",
@@ -237,23 +237,27 @@
             },
             {
               "type": "text_delta",
+              "text": " level"
+            },
+            {
+              "type": "text_delta",
               "text": ")."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto speaks Spanish (native) and English (C1).",
+                "text": "Alberto speaks Spanish (native) and English (C1 level).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2817,
-                  "cacheReadInputTokens": 1276,
-                  "outputTokens": 16
+                  "inputTokens": 2911,
+                  "cacheReadInputTokens": 1323,
+                  "outputTokens": 17
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto speaks Spanish (native) and English (C1)."
+                    "text": "Alberto speaks Spanish (native) and English (C1 level)."
                   }
                 ]
               }
@@ -265,13 +269,13 @@
     {
       "calls": [
         {
-          "requestHash": "18d5d181c28baa902180ae796c065b4a1da2696806858131f42a233bf0358200",
-          "latencyMs": 1507,
+          "requestHash": "678dc53382d3e0ea51fc6b8676900ae9d914ce408fb121c769c0f773331a6d00",
+          "latencyMs": 1808,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2556,
-              "cacheReadInputTokens": 1276
+              "inputTokens": 2650,
+              "cacheReadInputTokens": 1323
             },
             {
               "type": "response_end",
@@ -279,21 +283,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "ABssFmiGnaG92zG7egsHTfjDMvf5GYux",
+                    "id": "b3wJM5N3PVIiODlqzwL28NdP2VJRjNki",
                     "name": "get_profile",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2556,
-                  "cacheReadInputTokens": 1276,
-                  "outputTokens": 61
+                  "inputTokens": 2650,
+                  "cacheReadInputTokens": 1323,
+                  "outputTokens": 74
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "ABssFmiGnaG92zG7egsHTfjDMvf5GYux",
+                    "id": "b3wJM5N3PVIiODlqzwL28NdP2VJRjNki",
                     "name": "get_profile",
                     "input": {}
                   }
@@ -303,13 +307,13 @@
           ]
         },
         {
-          "requestHash": "04b78143fe6f169d1831c873fec5a5458b03f9df7bbcbaa19f6d6daae1bc9a21",
-          "latencyMs": 568,
+          "requestHash": "64576175078e9bd80953a59b29155d4c136f5a2450a187b4dbd1cfeb58a6d18e",
+          "latencyMs": 586,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2817,
-              "cacheReadInputTokens": 1276
+              "inputTokens": 2911,
+              "cacheReadInputTokens": 1323
             },
             {
               "type": "text_delta",
@@ -361,23 +365,27 @@
             },
             {
               "type": "text_delta",
+              "text": " level"
+            },
+            {
+              "type": "text_delta",
               "text": ")."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto speaks Spanish (native) and English (C1).",
+                "text": "Alberto speaks Spanish (native) and English (C1 level).",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2817,
-                  "cacheReadInputTokens": 1276,
-                  "outputTokens": 16
+                  "inputTokens": 2911,
+                  "cacheReadInputTokens": 1323,
+                  "outputTokens": 17
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto speaks Spanish (native) and English (C1)."
+                    "text": "Alberto speaks Spanish (native) and English (C1 level)."
                   }
                 ]
               }

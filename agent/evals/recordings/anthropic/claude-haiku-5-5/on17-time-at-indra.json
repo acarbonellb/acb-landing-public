@@ -3,7 +3,7 @@
   "slug": "time-at-indra",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
-      "latencyMs": 832,
+      "requestHash": "b2358db98ad1cbad91d140fd52651cbc23777c2952740cc6a1776c9e1607f0a8",
+      "latencyMs": 734,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1795,
-          "cacheWriteInputTokens": 1791
+          "inputTokens": 1860,
+          "cacheWriteInputTokens": 1856
         },
         {
           "type": "response_end",
@@ -31,7 +31,7 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01UcDnApk5PioaNtajjVR3Xi",
+                "id": "toolu_01TkVywDwFGxFkcabNmvKGF5",
                 "name": "get_experience",
                 "input": {
                   "company": "indra"
@@ -40,14 +40,14 @@
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1795,
-              "cacheWriteInputTokens": 1791,
+              "inputTokens": 1860,
+              "cacheWriteInputTokens": 1856,
               "outputTokens": 49
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01UcDnApk5PioaNtajjVR3Xi",
+                "id": "toolu_01TkVywDwFGxFkcabNmvKGF5",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -62,14 +62,14 @@
       ]
     },
     {
-      "requestHash": "63f109948079b44cdad71ac35ecd509fe667ecb45967b61151427230adec23c0",
-      "latencyMs": 974,
+      "requestHash": "6b7b93772b73220716a8ff1a5564641bd54958b788d76a89fec937e5d86d5ee4",
+      "latencyMs": 887,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1966,
+          "inputTokens": 2031,
           "cacheWriteInputTokens": 173,
-          "cacheReadInputTokens": 1791
+          "cacheReadInputTokens": 1856
         },
         {
           "type": "text_delta",
@@ -130,9 +130,9 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1966,
+              "inputTokens": 2031,
               "cacheWriteInputTokens": 173,
-              "cacheReadInputTokens": 1791,
+              "cacheReadInputTokens": 1856,
               "outputTokens": 93
             },
             "providerContent": [
@@ -150,13 +150,13 @@
     {
       "calls": [
         {
-          "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
-          "latencyMs": 755,
+          "requestHash": "b2358db98ad1cbad91d140fd52651cbc23777c2952740cc6a1776c9e1607f0a8",
+          "latencyMs": 721,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
             },
             {
               "type": "response_end",
@@ -164,7 +164,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01XexmcGdwTChrJnkKN7mbxS",
+                    "id": "toolu_012reKxaUawkYJ2Fo7o61jLN",
                     "name": "get_experience",
                     "input": {
                       "company": "indra"
@@ -173,14 +173,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
                   "outputTokens": 49
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01XexmcGdwTChrJnkKN7mbxS",
+                    "id": "toolu_012reKxaUawkYJ2Fo7o61jLN",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -195,13 +195,13 @@
           ]
         },
         {
-          "requestHash": "c9a358a3418983b6fa168129d04130d8cfb4dabf2c617712e298ad00531a4896",
-          "latencyMs": 868,
+          "requestHash": "4e319795b3db9d6d1ef4d7865c9f2e6fb8a79c2e737bd558edaf766cd6d1f85e",
+          "latencyMs": 803,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1966,
-              "cacheReadInputTokens": 1964
+              "inputTokens": 2031,
+              "cacheReadInputTokens": 2029
             },
             {
               "type": "text_delta",
@@ -221,55 +221,55 @@
             },
             {
               "type": "text_delta",
-              "text": ". He developed"
+              "text": ". He developed Java/"
             },
             {
               "type": "text_delta",
-              "text": " Java/Spring and O"
+              "text": "Spring and Oracle P"
             },
             {
               "type": "text_delta",
-              "text": "racle PL/SQL"
+              "text": "L/SQL systems for"
             },
             {
               "type": "text_delta",
-              "text": " systems for telecom clients"
+              "text": " telecom clients, including Q"
             },
             {
               "type": "text_delta",
-              "text": ", including QA automation."
+              "text": "A automation."
             },
             {
               "type": "text_delta",
-              "text": " His stack there"
+              "text": " The"
             },
             {
               "type": "text_delta",
-              "text": " was Java, Spring and"
+              "text": " stack was Java, Sp"
             },
             {
               "type": "text_delta",
-              "text": " Oracle PL/S"
+              "text": "ring and Oracle PL"
             },
             {
               "type": "text_delta",
-              "text": "QL."
+              "text": "/SQL."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto worked at Indra as a Software Developer in A Coruña from 2014 to 2016. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. His stack there was Java, Spring and Oracle PL/SQL.",
+                "text": "Alberto worked at Indra as a Software Developer in A Coruña from 2014 to 2016. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. The stack was Java, Spring and Oracle PL/SQL.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1966,
-                  "cacheReadInputTokens": 1964,
-                  "outputTokens": 93
+                  "inputTokens": 2031,
+                  "cacheReadInputTokens": 2029,
+                  "outputTokens": 92
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto worked at Indra as a Software Developer in A Coruña from 2014 to 2016. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. His stack there was Java, Spring and Oracle PL/SQL."
+                    "text": "Alberto worked at Indra as a Software Developer in A Coruña from 2014 to 2016. He developed Java/Spring and Oracle PL/SQL systems for telecom clients, including QA automation. The stack was Java, Spring and Oracle PL/SQL."
                   }
                 ]
               }
@@ -281,13 +281,13 @@
     {
       "calls": [
         {
-          "requestHash": "77fd2411a7b5a71cd9f10d39ef8181fb0b05ab812ef3e4483eaa7b732d26bcfb",
-          "latencyMs": 712,
+          "requestHash": "b2358db98ad1cbad91d140fd52651cbc23777c2952740cc6a1776c9e1607f0a8",
+          "latencyMs": 688,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
             },
             {
               "type": "response_end",
@@ -295,7 +295,7 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_0188b4d4uFmDRGqxunUxy5uE",
+                    "id": "toolu_01YYFocjYHoeKCscj75tdvz6",
                     "name": "get_experience",
                     "input": {
                       "company": "indra"
@@ -304,14 +304,14 @@
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
                   "outputTokens": 49
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_0188b4d4uFmDRGqxunUxy5uE",
+                    "id": "toolu_01YYFocjYHoeKCscj75tdvz6",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -326,13 +326,13 @@
           ]
         },
         {
-          "requestHash": "3014e45fdb86eebe9175c685b0fee6d55f9f2b04e67fc2a0c41c2a51128658b1",
-          "latencyMs": 868,
+          "requestHash": "0b3e817917daab32150910a48541164a66b58dc6e0cae34977527195f726c6e8",
+          "latencyMs": 816,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1966,
-              "cacheReadInputTokens": 1964
+              "inputTokens": 2031,
+              "cacheReadInputTokens": 2029
             },
             {
               "type": "text_delta",
@@ -393,8 +393,8 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1966,
-                  "cacheReadInputTokens": 1964,
+                  "inputTokens": 2031,
+                  "cacheReadInputTokens": 2029,
                   "outputTokens": 93
                 },
                 "providerContent": [

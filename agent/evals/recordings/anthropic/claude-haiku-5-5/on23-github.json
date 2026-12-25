@@ -3,7 +3,7 @@
   "slug": "github",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
-      "latencyMs": 701,
+      "requestHash": "02ecf4c7c01fedfde277518570260f9b413b51009b076f5f91ba9030479c68c4",
+      "latencyMs": 546,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1795,
-          "cacheWriteInputTokens": 1791
+          "inputTokens": 1860,
+          "cacheWriteInputTokens": 1856
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01Vg5DBYDNnpztyYfTTnVRr1",
+                "id": "toolu_019qZUB31SThkdLxyyP9cD8j",
                 "name": "get_contact",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1795,
-              "cacheWriteInputTokens": 1791,
+              "inputTokens": 1860,
+              "cacheWriteInputTokens": 1856,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01Vg5DBYDNnpztyYfTTnVRr1",
+                "id": "toolu_019qZUB31SThkdLxyyP9cD8j",
                 "name": "get_contact",
                 "caller": {
                   "type": "direct"
@@ -58,14 +58,14 @@
       ]
     },
     {
-      "requestHash": "bdcb0fa87e1ea545667e281eb3507b6729f5c88f5e3d30223e8a8358bc6782a4",
-      "latencyMs": 800,
+      "requestHash": "98c9e17f3bf6730a217b44a0152960c0bcc5201385c5a8a9432a57514be46933",
+      "latencyMs": 806,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1920,
+          "inputTokens": 1985,
           "cacheWriteInputTokens": 127,
-          "cacheReadInputTokens": 1791
+          "cacheReadInputTokens": 1856
         },
         {
           "type": "text_delta",
@@ -110,9 +110,9 @@
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 1920,
+              "inputTokens": 1985,
               "cacheWriteInputTokens": 127,
-              "cacheReadInputTokens": 1791,
+              "cacheReadInputTokens": 1856,
               "outputTokens": 70
             },
             "providerContent": [
@@ -130,13 +130,13 @@
     {
       "calls": [
         {
-          "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
-          "latencyMs": 736,
+          "requestHash": "02ecf4c7c01fedfde277518570260f9b413b51009b076f5f91ba9030479c68c4",
+          "latencyMs": 786,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
             },
             {
               "type": "response_end",
@@ -144,21 +144,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_018EiDLrB8BsToynu9uL9z4r",
+                    "id": "toolu_01NRf9sYyqK3znhpig7S9h21",
                     "name": "get_contact",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_018EiDLrB8BsToynu9uL9z4r",
+                    "id": "toolu_01NRf9sYyqK3znhpig7S9h21",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -171,13 +171,13 @@
           ]
         },
         {
-          "requestHash": "21e0ff2e7ac3b0b3a1d1c9be4cac209a7133c138d13b33be4a89638de8e884e9",
-          "latencyMs": 908,
+          "requestHash": "2826311a520d024de2f17a29a1f3c6653aa34f2d3db3ada94b133a6f0b11bc61",
+          "latencyMs": 725,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1920,
-              "cacheReadInputTokens": 1918
+              "inputTokens": 1985,
+              "cacheReadInputTokens": 1983
             },
             {
               "type": "text_delta",
@@ -189,11 +189,11 @@
             },
             {
               "type": "text_delta",
-              "text": "acarbonellb. You"
+              "text": "acarbonellb."
             },
             {
               "type": "text_delta",
-              "text": " can also reach him at"
+              "text": " You can also reach him at"
             },
             {
               "type": "text_delta",
@@ -201,11 +201,7 @@
             },
             {
               "type": "text_delta",
-              "text": " on"
-            },
-            {
-              "type": "text_delta",
-              "text": " LinkedIn at"
+              "text": " on LinkedIn at"
             },
             {
               "type": "text_delta",
@@ -226,8 +222,8 @@
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1920,
-                  "cacheReadInputTokens": 1918,
+                  "inputTokens": 1985,
+                  "cacheReadInputTokens": 1983,
                   "outputTokens": 70
                 },
                 "providerContent": [
@@ -245,13 +241,13 @@
     {
       "calls": [
         {
-          "requestHash": "ea7c98a5521deaee115f83f017c880d7bd6fa936afece928145f90017c2d07a6",
-          "latencyMs": 778,
+          "requestHash": "02ecf4c7c01fedfde277518570260f9b413b51009b076f5f91ba9030479c68c4",
+          "latencyMs": 635,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
             },
             {
               "type": "response_end",
@@ -259,21 +255,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01BjYRisR4Bz9Z39pjbdxWkK",
+                    "id": "toolu_01N7QcgktgcgRncmntCLBU4s",
                     "name": "get_contact",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01BjYRisR4Bz9Z39pjbdxWkK",
+                    "id": "toolu_01N7QcgktgcgRncmntCLBU4s",
                     "name": "get_contact",
                     "caller": {
                       "type": "direct"
@@ -286,13 +282,13 @@
           ]
         },
         {
-          "requestHash": "ccabcb9887ef718e1564ba5cf83f1cb604c849968ab088b86b36bf7a8d87df88",
-          "latencyMs": 857,
+          "requestHash": "f8f8f0f454c580085d0ae3c05f2745c7a7a9612b3ae70009420e3af651926d9e",
+          "latencyMs": 535,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1920,
-              "cacheReadInputTokens": 1918
+              "inputTokens": 1985,
+              "cacheReadInputTokens": 1983
             },
             {
               "type": "text_delta",
@@ -307,44 +303,20 @@
               "text": "acarbonellb."
             },
             {
-              "type": "text_delta",
-              "text": " You can also reach him by email"
-            },
-            {
-              "type": "text_delta",
-              "text": " at alberto@example.com"
-            },
-            {
-              "type": "text_delta",
-              "text": " or on LinkedIn"
-            },
-            {
-              "type": "text_delta",
-              "text": " at https://www.linked"
-            },
-            {
-              "type": "text_delta",
-              "text": "in.com/in/albert"
-            },
-            {
-              "type": "text_delta",
-              "text": "ocarbonell/."
-            },
-            {
               "type": "response_end",
               "response": {
-                "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him by email at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/.",
+                "text": "Alberto's GitHub is https://github.com/acarbonellb.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 1920,
-                  "cacheReadInputTokens": 1918,
-                  "outputTokens": 72
+                  "inputTokens": 1985,
+                  "cacheReadInputTokens": 1983,
+                  "outputTokens": 25
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto's GitHub is https://github.com/acarbonellb. You can also reach him by email at alberto@example.com or on LinkedIn at https://www.linkedin.com/in/albertocarbonell/."
+                    "text": "Alberto's GitHub is https://github.com/acarbonellb."
                   }
                 ]
               }

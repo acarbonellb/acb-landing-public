@@ -3,7 +3,7 @@
   "slug": "years-of-experience",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "7515b8348c92a26adffd3d46131d41923b14ea6b85fcf7e0256dcc1e9f2ec22e",
-      "latencyMs": 626,
+      "requestHash": "9ea79dd2bff6f08156b20127cbb23dbafbc46bc25b86f46772105e357ddbf018",
+      "latencyMs": 687,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1796,
-          "cacheWriteInputTokens": 1792
+          "inputTokens": 1861,
+          "cacheWriteInputTokens": 1857
         },
         {
           "type": "response_end",
@@ -31,26 +31,26 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_019Q4fdvib1LgJra58MzSoK8",
+                "id": "toolu_01C8Wrp8CSs9WEgvtWxWJ1fk",
                 "name": "get_profile",
                 "input": {}
               },
               {
-                "id": "toolu_01YP3AGoTD6gEkvnwTzeAyYe",
+                "id": "toolu_01H1U4GXAqem4S8nCt2ajbNH",
                 "name": "get_experience",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1796,
-              "cacheWriteInputTokens": 1792,
+              "inputTokens": 1861,
+              "cacheWriteInputTokens": 1857,
               "outputTokens": 51
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_019Q4fdvib1LgJra58MzSoK8",
+                "id": "toolu_01C8Wrp8CSs9WEgvtWxWJ1fk",
                 "name": "get_profile",
                 "caller": {
                   "type": "direct"
@@ -59,7 +59,7 @@
               },
               {
                 "type": "tool_use",
-                "id": "toolu_01YP3AGoTD6gEkvnwTzeAyYe",
+                "id": "toolu_01H1U4GXAqem4S8nCt2ajbNH",
                 "name": "get_experience",
                 "caller": {
                   "type": "direct"
@@ -72,14 +72,14 @@
       ]
     },
     {
-      "requestHash": "855d5e9d1609198397385b29b42798434355553ecd0b0f236b961286fcafa275",
-      "latencyMs": 903,
+      "requestHash": "082c9a8a13e40a8ed757dc37bdab41f7c80e92a18cff373fe9d1d262abe7d5ea",
+      "latencyMs": 955,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3033,
+          "inputTokens": 3098,
           "cacheWriteInputTokens": 1239,
-          "cacheReadInputTokens": 1792
+          "cacheReadInputTokens": 1857
         },
         {
           "type": "text_delta",
@@ -95,76 +95,92 @@
         },
         {
           "type": "text_delta",
-          "text": " a software engineer. His career"
+          "text": " a software eng"
         },
         {
           "type": "text_delta",
-          "text": " started"
+          "text": "ineer, according to his profile"
         },
         {
           "type": "text_delta",
-          "text": " at"
+          "text": ". He's now an"
         },
         {
           "type": "text_delta",
-          "text": " Indra in A"
+          "text": " AI Product Engineer"
         },
         {
           "type": "text_delta",
-          "text": " Coruña (2014–"
+          "text": ", working in Spain ("
         },
         {
           "type": "text_delta",
-          "text": "2016), then moved to M"
+          "text": "remote).\n\nHis work history:"
         },
         {
           "type": "text_delta",
-          "text": "&GT Consulting in"
+          "text": "\n- **CoverWall"
         },
         {
           "type": "text_delta",
-          "text": " Madrid (2016–"
+          "text": "et, an Aon company**"
         },
         {
           "type": "text_delta",
-          "text": "2019), and he has"
+          "text": " (Senior Software Eng"
         },
         {
           "type": "text_delta",
-          "text": " been a"
+          "text": "ineer,"
         },
         {
           "type": "text_delta",
-          "text": " Senior Software Engine"
+          "text": " 2019 "
         },
         {
           "type": "text_delta",
-          "text": "er at CoverWallet"
+          "text": "to now)\n- **M&"
         },
         {
           "type": "text_delta",
-          "text": ", an Aon company,"
+          "text": "GT Consulting** ("
         },
         {
           "type": "text_delta",
-          "text": " since 2019."
+          "text": "Software Developer, 2"
+        },
+        {
+          "type": "text_delta",
+          "text": "016–"
+        },
+        {
+          "type": "text_delta",
+          "text": "2019)\n- **Ind"
+        },
+        {
+          "type": "text_delta",
+          "text": "ra** (Software Developer"
+        },
+        {
+          "type": "text_delta",
+          "text": ", 2014–2016)"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto has 10+ years of experience as a software engineer. His career started at Indra in A Coruña (2014–2016), then moved to M&GT Consulting in Madrid (2016–2019), and he has been a Senior Software Engineer at CoverWallet, an Aon company, since 2019.",
+            "text": "Alberto has 10+ years of experience as a software engineer, according to his profile. He's now an AI Product Engineer, working in Spain (remote).\n\nHis work history:\n- **CoverWallet, an Aon company** (Senior Software Engineer, 2019 to now)\n- **M&GT Consulting** (Software Developer, 2016–2019)\n- **Indra** (Software Developer, 2014–2016)",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3033,
+              "inputTokens": 3098,
               "cacheWriteInputTokens": 1239,
-              "cacheReadInputTokens": 1792,
-              "outputTokens": 99
+              "cacheReadInputTokens": 1857,
+              "outputTokens": 136
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto has 10+ years of experience as a software engineer. His career started at Indra in A Coruña (2014–2016), then moved to M&GT Consulting in Madrid (2016–2019), and he has been a Senior Software Engineer at CoverWallet, an Aon company, since 2019."
+                "text": "Alberto has 10+ years of experience as a software engineer, according to his profile. He's now an AI Product Engineer, working in Spain (remote).\n\nHis work history:\n- **CoverWallet, an Aon company** (Senior Software Engineer, 2019 to now)\n- **M&GT Consulting** (Software Developer, 2016–2019)\n- **Indra** (Software Developer, 2014–2016)"
               }
             ]
           }
@@ -176,13 +192,13 @@
     {
       "calls": [
         {
-          "requestHash": "7515b8348c92a26adffd3d46131d41923b14ea6b85fcf7e0256dcc1e9f2ec22e",
-          "latencyMs": 816,
+          "requestHash": "9ea79dd2bff6f08156b20127cbb23dbafbc46bc25b86f46772105e357ddbf018",
+          "latencyMs": 785,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1796,
-              "cacheReadInputTokens": 1792
+              "inputTokens": 1861,
+              "cacheReadInputTokens": 1857
             },
             {
               "type": "response_end",
@@ -190,26 +206,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01Q77hsedT1bfAMPZeQz2Nam",
+                    "id": "toolu_01FaC1otEcgiDQQtCKyGm8zx",
                     "name": "get_profile",
                     "input": {}
                   },
                   {
-                    "id": "toolu_01D6WfLzAmjNdJg1WtwaZ8eN",
+                    "id": "toolu_01Ke8nYfviUYQBZZByVjoVno",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1796,
-                  "cacheReadInputTokens": 1792,
+                  "inputTokens": 1861,
+                  "cacheReadInputTokens": 1857,
                   "outputTokens": 51
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01Q77hsedT1bfAMPZeQz2Nam",
+                    "id": "toolu_01FaC1otEcgiDQQtCKyGm8zx",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -218,7 +234,7 @@
                   },
                   {
                     "type": "tool_use",
-                    "id": "toolu_01D6WfLzAmjNdJg1WtwaZ8eN",
+                    "id": "toolu_01Ke8nYfviUYQBZZByVjoVno",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -231,129 +247,93 @@
           ]
         },
         {
-          "requestHash": "74795e83dd562008a61b5c05d4e778804e4a3022630f6354628126bde93789da",
-          "latencyMs": 1132,
+          "requestHash": "f7adf8bad28495097fcbf4a2dd6c7967b7db8427873cba6bdc377f35bf255a6b",
+          "latencyMs": 909,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3033,
-              "cacheReadInputTokens": 3031
+              "inputTokens": 3098,
+              "cacheReadInputTokens": 3096
             },
             {
               "type": "text_delta",
-              "text": "Alberto has 10+"
+              "text": "Alberto has over 10"
             },
             {
               "type": "text_delta",
-              "text": " years of exper"
+              "text": " years of experience as"
             },
             {
               "type": "text_delta",
-              "text": "ience as"
+              "text": " a software engineer, based on"
             },
             {
               "type": "text_delta",
-              "text": " a software eng"
+              "text": " his"
             },
             {
               "type": "text_delta",
-              "text": "ineer. He"
+              "text": " profile. He started at"
             },
             {
               "type": "text_delta",
-              "text": " is now an AI Product"
+              "text": " Indra in 2014 "
             },
             {
               "type": "text_delta",
-              "text": " Engineer, working"
+              "text": "and has"
             },
             {
               "type": "text_delta",
-              "text": " rem"
+              "text": " since"
             },
             {
               "type": "text_delta",
-              "text": "otely from"
+              "text": " worked at M"
             },
             {
               "type": "text_delta",
-              "text": " Spain."
+              "text": "&GT Consulting ("
             },
             {
               "type": "text_delta",
-              "text": "\n\nHis"
+              "text": "2016–2019) and at"
             },
             {
               "type": "text_delta",
-              "text": " work history:"
+              "text": " CoverWallet, an"
             },
             {
               "type": "text_delta",
-              "text": "\n- **C"
+              "text": " Aon company, since"
             },
             {
               "type": "text_delta",
-              "text": "overWallet, an"
+              "text": " 2019, where he is"
             },
             {
               "type": "text_delta",
-              "text": " Aon company**"
+              "text": " a Senior Software Eng"
             },
             {
               "type": "text_delta",
-              "text": " (2019 to"
-            },
-            {
-              "type": "text_delta",
-              "text": " now"
-            },
-            {
-              "type": "text_delta",
-              "text": "): Senior Software Eng"
-            },
-            {
-              "type": "text_delta",
-              "text": "ineer"
-            },
-            {
-              "type": "text_delta",
-              "text": "\n- **M&GT Cons"
-            },
-            {
-              "type": "text_delta",
-              "text": "ulting** (2016 to"
-            },
-            {
-              "type": "text_delta",
-              "text": " 2019): Software Develop"
-            },
-            {
-              "type": "text_delta",
-              "text": "er\n- **Indra**"
-            },
-            {
-              "type": "text_delta",
-              "text": " (2014 to 2016"
-            },
-            {
-              "type": "text_delta",
-              "text": "): Software Developer"
+              "text": "ineer."
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has 10+ years of experience as a software engineer. He is now an AI Product Engineer, working remotely from Spain.\n\nHis work history:\n- **CoverWallet, an Aon company** (2019 to now): Senior Software Engineer\n- **M&GT Consulting** (2016 to 2019): Software Developer\n- **Indra** (2014 to 2016): Software Developer",
+                "text": "Alberto has over 10 years of experience as a software engineer, based on his profile. He started at Indra in 2014 and has since worked at M&GT Consulting (2016–2019) and at CoverWallet, an Aon company, since 2019, where he is a Senior Software Engineer.",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3033,
-                  "cacheReadInputTokens": 3031,
-                  "outputTokens": 128
+                  "inputTokens": 3098,
+                  "cacheReadInputTokens": 3096,
+                  "outputTokens": 94
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has 10+ years of experience as a software engineer. He is now an AI Product Engineer, working remotely from Spain.\n\nHis work history:\n- **CoverWallet, an Aon company** (2019 to now): Senior Software Engineer\n- **M&GT Consulting** (2016 to 2019): Software Developer\n- **Indra** (2014 to 2016): Software Developer"
+                    "text": "Alberto has over 10 years of experience as a software engineer, based on his profile. He started at Indra in 2014 and has since worked at M&GT Consulting (2016–2019) and at CoverWallet, an Aon company, since 2019, where he is a Senior Software Engineer."
                   }
                 ]
               }
@@ -365,13 +345,13 @@
     {
       "calls": [
         {
-          "requestHash": "7515b8348c92a26adffd3d46131d41923b14ea6b85fcf7e0256dcc1e9f2ec22e",
-          "latencyMs": 763,
+          "requestHash": "9ea79dd2bff6f08156b20127cbb23dbafbc46bc25b86f46772105e357ddbf018",
+          "latencyMs": 740,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1796,
-              "cacheReadInputTokens": 1792
+              "inputTokens": 1861,
+              "cacheReadInputTokens": 1857
             },
             {
               "type": "response_end",
@@ -379,26 +359,26 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_01SPdSkgYtBiRhJYzDJJWUbt",
+                    "id": "toolu_01Xm8oK8cMYSv5YaqZPCq7tx",
                     "name": "get_profile",
                     "input": {}
                   },
                   {
-                    "id": "toolu_01WkF5PVYV2TuSRpbcz41DJU",
+                    "id": "toolu_01GbejdodJ3SRETAabAGUgQu",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1796,
-                  "cacheReadInputTokens": 1792,
+                  "inputTokens": 1861,
+                  "cacheReadInputTokens": 1857,
                   "outputTokens": 51
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_01SPdSkgYtBiRhJYzDJJWUbt",
+                    "id": "toolu_01Xm8oK8cMYSv5YaqZPCq7tx",
                     "name": "get_profile",
                     "caller": {
                       "type": "direct"
@@ -407,7 +387,7 @@
                   },
                   {
                     "type": "tool_use",
-                    "id": "toolu_01WkF5PVYV2TuSRpbcz41DJU",
+                    "id": "toolu_01GbejdodJ3SRETAabAGUgQu",
                     "name": "get_experience",
                     "caller": {
                       "type": "direct"
@@ -420,21 +400,21 @@
           ]
         },
         {
-          "requestHash": "f8a5bf339ce67a3b0342737c15ad298811c75298d44130556e92ee10e4e67884",
-          "latencyMs": 1097,
+          "requestHash": "1c4e223a12e9b7220121c73b8bde409410720902270588af24282d8da1d2691d",
+          "latencyMs": 1201,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3033,
-              "cacheReadInputTokens": 3031
+              "inputTokens": 3098,
+              "cacheReadInputTokens": 3096
             },
             {
               "type": "text_delta",
-              "text": "Alberto has "
+              "text": "Alberto has over 10"
             },
             {
               "type": "text_delta",
-              "text": "10+ years of exper"
+              "text": " years of exper"
             },
             {
               "type": "text_delta",
@@ -442,31 +422,63 @@
             },
             {
               "type": "text_delta",
-              "text": " a software eng"
+              "text": " a software engineer. His prof"
             },
             {
               "type": "text_delta",
-              "text": "ineer, working in Node."
+              "text": "ile describes him"
             },
             {
               "type": "text_delta",
-              "text": "js and TypeScript."
+              "text": " as an AI Product Eng"
             },
             {
               "type": "text_delta",
-              "text": " His career"
+              "text": "ineer who"
             },
             {
               "type": "text_delta",
-              "text": " includes:\n\n- **Co"
+              "text": " has"
             },
             {
               "type": "text_delta",
-              "text": "verWallet, an A"
+              "text": " shipped production software in Node"
             },
             {
               "type": "text_delta",
-              "text": "on company**"
+              "text": ".js and TypeScript"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " more"
+            },
+            {
+              "type": "text_delta",
+              "text": " than 10 years.\n\nHis"
+            },
+            {
+              "type": "text_delta",
+              "text": " career"
+            },
+            {
+              "type": "text_delta",
+              "text": " so"
+            },
+            {
+              "type": "text_delta",
+              "text": " far:\n- **Cover"
+            },
+            {
+              "type": "text_delta",
+              "text": "Wallet, an Aon"
+            },
+            {
+              "type": "text_delta",
+              "text": " company**"
             },
             {
               "type": "text_delta",
@@ -506,39 +518,23 @@
             },
             {
               "type": "text_delta",
-              "text": "): Software Developer\n\nHe"
-            },
-            {
-              "type": "text_delta",
-              "text": " is curr"
-            },
-            {
-              "type": "text_delta",
-              "text": "ently an AI Product Eng"
-            },
-            {
-              "type": "text_delta",
-              "text": "ineer based in Spain,"
-            },
-            {
-              "type": "text_delta",
-              "text": " working remotely."
+              "text": "): Software Developer"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has 10+ years of experience as a software engineer, working in Node.js and TypeScript. His career includes:\n\n- **CoverWallet, an Aon company** (2019 – now): Senior Software Engineer\n- **M&GT Consulting** (2016 – 2019): Software Developer\n- **Indra** (2014 – 2016): Software Developer\n\nHe is currently an AI Product Engineer based in Spain, working remotely.",
+                "text": "Alberto has over 10 years of experience as a software engineer. His profile describes him as an AI Product Engineer who has shipped production software in Node.js and TypeScript for more than 10 years.\n\nHis career so far:\n- **CoverWallet, an Aon company** (2019 – now): Senior Software Engineer\n- **M&GT Consulting** (2016 – 2019): Software Developer\n- **Indra** (2014 – 2016): Software Developer",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3033,
-                  "cacheReadInputTokens": 3031,
-                  "outputTokens": 144
+                  "inputTokens": 3098,
+                  "cacheReadInputTokens": 3096,
+                  "outputTokens": 149
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has 10+ years of experience as a software engineer, working in Node.js and TypeScript. His career includes:\n\n- **CoverWallet, an Aon company** (2019 – now): Senior Software Engineer\n- **M&GT Consulting** (2016 – 2019): Software Developer\n- **Indra** (2014 – 2016): Software Developer\n\nHe is currently an AI Product Engineer based in Spain, working remotely."
+                    "text": "Alberto has over 10 years of experience as a software engineer. His profile describes him as an AI Product Engineer who has shipped production software in Node.js and TypeScript for more than 10 years.\n\nHis career so far:\n- **CoverWallet, an Aon company** (2019 – now): Senior Software Engineer\n- **M&GT Consulting** (2016 – 2019): Software Developer\n- **Indra** (2014 – 2016): Software Developer"
                   }
                 ]
               }
