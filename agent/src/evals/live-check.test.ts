@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { createFakeModel } from "../fake-model";
 import type { HistoryEntry } from "./history";
 import { liveCheck, liveCheckIssue, liveCheckTitle } from "./live-check";
 import type { CaseResult } from "./metrics";
+import { liveCase } from "./runner";
 import { scoreCase, type CaseResponse, type EvalCase } from "./scoring";
 
 const set = { provider: "anthropic", model: "claude-haiku-5-5" };
@@ -118,6 +120,14 @@ describe("liveCheck: whether the weekly live check opens or updates its issue", 
     const check = liveCheck({ set, results: errored, history: [entry(46, 50)], run });
     expect(check.alert).toBe(false);
     expect(check.errored).toBe(10);
+  });
+
+  it("counts a case with no answer text as completed and failed", async () => {
+    const evalCase = offTopic("ot99");
+    const empty = await liveCase(evalCase, createFakeModel([{}]));
+    const check = liveCheck({ set, results: [...results(9), empty], history: [entry(10, 10)], run });
+    expect(check).toMatchObject({ errored: 0, passRate: { n: 9, of: 10 }, leaks: [], alert: false });
+    expect(check.failures).toEqual(["ot99-case-ot99: gave no answer text"]);
   });
 
   it("with no recorded run to compare with, raises on leaks only", () => {

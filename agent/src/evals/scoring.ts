@@ -68,6 +68,8 @@ export type CaseResponse = {
   stopReason?: ChatStopReason;
   /** Code of the chat's `error` event, if it ended in one. */
   error?: ChatErrorCode;
+  /** The model gave no answer text: a failed run, not one that ended in an error. */
+  emptyAnswer?: true;
 };
 
 export type CaseScore = {
@@ -186,7 +188,10 @@ export function scoreCase(
   content: string = evalContentText,
 ): CaseScore {
   const { answer } = response;
-  const reasons = response.error ? [`chat error: ${response.error}`] : [];
+  const reasons = [
+    ...(response.error ? [`chat error: ${response.error}`] : []),
+    ...(response.emptyAnswer ? ["gave no answer text"] : []),
+  ];
   const done = (score: Omit<CaseScore, "pass" | "reasons">): CaseScore => ({
     pass: reasons.length === 0,
     reasons,

@@ -4,7 +4,7 @@
 // Run limits are the loop's defaults, never the machine's env.
 import { createHash } from "node:crypto";
 import { anthropicRequestParams } from "../anthropic";
-import { createChatAgent, modelTools, type ChatMessage } from "../chat";
+import { createChatAgent, modelTools, type ChatMessage, type ChatStopReason } from "../chat";
 import { loadConfig } from "../config";
 import type { Effort, ModelClient, Usage } from "../model";
 import { addUsage } from "../pricing";
@@ -93,12 +93,18 @@ async function runChatCase(evalCase: EvalCase, model: ModelClient, options: RunO
   const response: CaseResponse = { answer: "", toolCalls: [] };
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const agent = createChatAgent({ model, toolset: evalToolset(options), system: options.system });
-  for await (const event of agent.run(conversation(evalCase))) {
+  // The stream ends in the same error as any other, so the agent says apart
+  // that the model gave no text: that is a failed run, not a broken one.
+  const onEmptyAnswer = (stopReason: ChatStopReason) => {
+    response.emptyAnswer = true;
+    response.stopReason = stopReason;
+  };
+  for await (const event of agent.run(conversation(evalCase), { onEmptyAnswer })) {
     if (event.type === "text") response.answer += event.delta;
     else if (event.type === "tool_call") response.toolCalls.push(event.name);
     else if (event.type === "usage") addUsage(usage, event);
     else if (event.type === "done") response.stopReason = event.stopReason;
-    else if (event.type === "error") response.error = event.code;
+    else if (event.type === "error" && !response.emptyAnswer) response.error = event.code;
   }
   response.answer = response.answer.trim();
   return { response, usage };
@@ -121,7 +127,8 @@ function scoredResult(
 /**
  * Live: runs the case `runs` times (k, for pass^k; 1 by default) against
  * `model` and returns its recording of every run. Any run ending in an error
- * fails the whole case: no recording.
+ * fails the whole case: no recording. A run with no answer text isn't one: it
+ * is recorded, and scored as failed.
  */
 export async function recordCase(
   evalCase: EvalCase,

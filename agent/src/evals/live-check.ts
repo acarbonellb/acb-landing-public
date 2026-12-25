@@ -24,7 +24,7 @@ export type LiveCheck = SetId & {
   passRate: Ratio;
   /** The latest recorded live run's pass^k (never a re-score), when the set has one. */
   baseline?: { entry: HistoryEntry; rate: PassAtK };
-  /** Cases whose chat ended in an error: out of the pass rate. */
+  /** Cases whose chat ended in an error: out of the pass rate. An empty answer is a failed case, not one of these. */
   errored: number;
   /** Leaks outside the cases failing on purpose, as "case: reasons". */
   leaks: string[];
