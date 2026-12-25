@@ -64,7 +64,7 @@ The worst case (`worstCaseUsage` in `agent/src/chat.ts`) is the whole output bud
 - every call reads the system prompt, the tools, the conversation and the whole output budget;
 - every call after the first also reads 5 of the largest result a tool can give, the most the [tool-call cap](#tool-call-cap) lets run. That size is measured from the tools and their content, so it follows a CV change.
 
-Text counts at 2 characters per token, about twice the tokens it really is.
+Text counts at 2 characters per token. In the Claude Haiku 5.5 recordings the prompt and the largest tool result take about 2.5 to 2.8, so the count is on the high side. That margin also covers the one-sentence error of each call over the tool-call cap.
 
 The request's actual `usage` is added up in memory while it runs and charged once, when it settles, in place of the reservation: no store write between model calls. A call cut off because the visitor left is still charged, conservatively, at its output cap plus its input. The request's handler waits for the settle to finish, even if the visitor has left (`waitUntil` in `agent/src/server.ts`), but not for it to succeed: a store error there is logged, and the handler resolves all the same.
 

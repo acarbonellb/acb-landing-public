@@ -119,7 +119,8 @@ export type ChatAgent = {
    * every model call reading the system prompt, the tools, the conversation
    * and the whole output budget, and every call after the first also reading
    * `maxToolCalls` of the largest result a tool can give. Text is counted at 2
-   * characters per token, about twice the tokens it really is.
+   * characters per token, more tokens than it takes (docs/guardrails.md); the
+   * one-sentence errors of calls over `maxToolCalls` are left to that margin.
    */
   worstCaseUsage(messages: ChatMessage[]): Usage;
   /** Answers the conversation, ending with its new question, as chat events. */
