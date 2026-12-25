@@ -274,7 +274,7 @@ When it fails, GitHub's failed-run email is the notification. The run's log says
 
 | The log says | What to do |
 | --- | --- |
-| An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy |
+| An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy. No answer text: the model answered nothing, so ask again |
 | An `error` event with the code `unavailable` | Claude is overloaded or unreachable, or the [provider's spend limit](guardrails.md#provider-spend-limit) is reached. Look for a `provider_limit` alert, then check Claude's status page |
 | `503` with no reopening time | The chat [closes when the store fails](guardrails.md#when-the-store-fails). Read the `store_error` and `unhandled_error` lines |
 | One of our own limits, after a failed try | It only cost a try. The cause is in the tries before it |

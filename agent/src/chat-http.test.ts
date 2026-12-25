@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { profile } from "../../src/shared/profile";
 import { createAnthropicModelClient } from "./anthropic";
 import { createApp, paths, type AppDeps } from "./app";
-import type { ChatEvent } from "./chat";
+import { errorMessages, refusalText, type ChatEvent } from "./chat";
 import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { ModelUnavailableError } from "./model";
 import { listen, type RunningServer } from "./server";
@@ -94,6 +94,7 @@ describe("POST /chat", () => {
 
   it("enforces the configured model-call and token caps", async () => {
     const loop: ScriptedResponse = {
+      text: "Let me look.",
       toolCalls: [{ id: "c", name: "get_profile", input: {} }],
     };
     const { url, model } = await startWith([loop, loop, loop], {
@@ -126,6 +127,41 @@ describe("POST /chat", () => {
     expect(res.status).toBe(200);
     const events = (await readSse(res)).map((f) => f.data);
     expect(events.at(-1)).toMatchObject({ type: "error", code: "unavailable" });
+  });
+
+  it.each<[string, ScriptedResponse[]]>([
+    ["the only model call has none", [{}]],
+    [
+      "the call after the tools has none",
+      [{ toolCalls: [{ id: "c", name: "get_stack", input: {} }] }, {}],
+    ],
+    ["it is only whitespace", [{ text: [" ", "\n"] }]],
+    ["the token cap cut the call before any", [{ stopReason: "max_tokens" }]],
+  ])("ends the stream with an error event when there is no answer text: %s", async (_, script) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { url } = await startWith(script);
+    const events = (await readSse(await post(url, ask("Stack?")))).map((f) => f.data);
+    log.mockRestore();
+    expect(events.at(-1)).toEqual({
+      type: "error",
+      code: "internal",
+      message: errorMessages.internal,
+    });
+    expect(events.some((e) => e.type === "done")).toBe(false);
+    // The model calls are still reported, and charged, as they were used.
+    expect(events.filter((e) => e.type === "usage")).toHaveLength(script.length);
+    expect(events.some((e) => e.type === "usage" && e.estimated)).toBe(false);
+  });
+
+  it.each<[string, ScriptedResponse]>([
+    ["no text", { stopReason: "refusal" }],
+    ["only whitespace", { text: ["\n"], stopReason: "refusal" }],
+  ])("shows the refusal text when the model refuses with %s", async (_, refusal) => {
+    const { url } = await startWith([refusal]);
+    const events = (await readSse(await post(url, ask("Stack?")))).map((f) => f.data);
+    const text = events.flatMap((e) => (e.type === "text" ? [e.delta] : [])).join("");
+    expect(text.trim()).toBe(refusalText);
+    expect(events.at(-1)).toMatchObject({ type: "done", stopReason: "refusal" });
   });
 
   it("ends the stream with unavailable when the provider's spend limit is hit", async () => {
