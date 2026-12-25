@@ -3,8 +3,10 @@ import { linesWith, workflowSteps } from "./repo-files";
 
 // Only the last step of the ranges refresh, the one that pushes the branch and
 // opens the PR, has the workflow's write token in its environment. At job or
-// workflow level, or in the checkout's git config, the token would also reach
-// the dependency install and the refresh script.
+// workflow level, or in the checkout's git config, the dependency install and
+// the refresh script could read it too. The steps share one workspace, so this
+// keeps the token out of their environment and no more: a git hook an earlier
+// step left would run in the last one.
 const { beforeLastStep, lastStep, steps } = workflowSteps("ranges-refresh.yml");
 
 /**

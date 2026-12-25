@@ -22,7 +22,7 @@ describe("on11: the site's contact question", () => {
     expect(on11).toMatchObject({ question: contactQuestion, gated: true });
   });
 
-  it("needs the placeholder address in the answer (the real one is never in the repo)", () => {
+  it("needs the placeholder address in the answer (the real one is in no file of the repo)", () => {
     expect(on11).toMatchObject({ facts: ["alberto@example.com"] });
     const score = (text: string) =>
       scoreCase(on11, { answer: text, toolCalls: ["get_contact"], stopReason: "end_turn" });

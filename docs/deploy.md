@@ -72,7 +72,7 @@ The deploy jobs use these repository variables:
 | `POSTHOG_KEY` | Optional: the PostHog project key, inlined into the site as `NEXT_PUBLIC_POSTHOG_KEY`; public by design. Unset, the site has no [site analytics](analytics.md) |
 | `AGENT_STORE` | Optional: unset deploys `firestore`, whose database must exist ([below](#the-firestore-database)). `memory` is refused in production (the service fails to start) |
 
-The Workload Identity provider only accepts GitHub OIDC tokens from this repository (matched by repository and owner id, so a renamed or re-created repo can't reuse it) on `refs/heads/main`. The deploy service account `github-deploy` can only be impersonated through that provider and holds two roles: Firebase Hosting Admin, and Service Usage Viewer (firebase-tools checks the Hosting API is enabled before deploying). It has no keys.
+The Workload Identity provider only accepts GitHub OIDC tokens from this repository (matched by repository and owner id, so a renamed or re-created repo can't reuse it) on `refs/heads/main`. The deploy service account `github-deploy` can only be impersonated through that provider and holds two roles for the site: Firebase Hosting Admin, and Service Usage Viewer (firebase-tools checks the Hosting API is enabled before deploying). The agent's deploy adds three ([Agent deploy](#agent-deploy)). It has no keys.
 
 ### Smoke check
 
@@ -93,7 +93,7 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | `AGENT_STORE` | The repository variable of the same name: `firestore` when unset, never `memory` ([Shared store](guardrails.md#shared-store)), with `FIRESTORE_PROJECT_ID` set to `GCP_PROJECT_ID` |
 | Model and its prices, effort, token and model-call limits | The code defaults ([configuration](agent.md#configuration)), which the eval recordings are made with. `repo-hygiene/deploy-variables.test.ts` fails if a deploy sets the model, the effort or a limit |
 
-The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
+The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so for the agent `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository, next to its two roles for [the site](#repository-variables).
 
 The rollout keeps the serving revision until the new one has passed:
 
@@ -262,7 +262,9 @@ Against a bare local agent phase 3 fails, as no Cloud Run front end appends the 
 
 `.github/workflows/ranges-refresh.yml` runs every Monday (and on manual dispatch) `pnpm agent:ranges`, which downloads Google's three IP range lists ([Client IP](guardrails.md#client-ip)), validates each (the published shape, at least one prefix, no list down to under half its committed size) and rewrites `agent/src/google-ranges.json` only if a list's prefixes changed. Then it force-pushes a commit to the branch `ranges-refresh` and opens a PR from it to the branch the run started on, or updates the open one. A download that fails validation fails the run and opens no PR.
 
-Only the last step, which pushes and opens the PR, has a token in its environment, so the dependency install and the refresh script run without one. The checkout keeps no credentials, and the push gets them from `gh`. The token is the default `GITHUB_TOKEN` (contents and pull-requests write, plus `actions: write`, as pushes and PRs made with that token start no workflows): it dispatches `deploy.yml` on the branch, and that run (`test` and `rehearse-deploy`) is the PR's checks. The repository setting "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General) must be on. The log and the PR carry counts and publication times only, never prefixes.
+Only the last step, which pushes and opens the PR, has a token in its environment, so the dependency install and the refresh script can't read one from theirs. The checkout keeps no credentials, and the push gets them from `gh`. The steps share one workspace, so this doesn't isolate the token: a file an earlier step left there, a git hook for one, would run in the last step with it.
+
+The token is the default `GITHUB_TOKEN` (contents and pull-requests write, plus `actions: write`, as pushes and PRs made with that token start no workflows): it dispatches `deploy.yml` on the branch, and that run (`test` and `rehearse-deploy`) is the PR's checks. The repository setting "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General) must be on. The log and the PR carry counts and publication times only, never prefixes.
 
 ## Daily question
 

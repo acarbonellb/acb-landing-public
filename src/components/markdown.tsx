@@ -41,8 +41,8 @@ function blocks(text: string): Block[] {
 // counts at word edges, so "5 * 3" and snake_case stay plain text. A link's
 // URL may hold one level of balanced parentheses. A bare email address's
 // domain must not end in a dot, so a sentence's full stop stays out. A bare
-// URL holds ASCII only, and none starts in a link's target, so half a link
-// stays text while its end streams.
+// URL holds ASCII only, and none starts right after a link's `](`, so half a
+// link stays text while its end streams.
 // The agent's link filter reads a link's end and a bare URL's by the same
 // rules (`labelEnd`, and `authorityChar`, `path` and `trailing`, in
 // `agent/src/link-filter.ts`), so a change to one needs the other.

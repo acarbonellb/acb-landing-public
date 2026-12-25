@@ -366,7 +366,7 @@ describe("get_contact", () => {
     });
   });
 
-  // Local development: CONTACT_EMAIL unset, so no address to give: the repo never holds it.
+  // Local development: CONTACT_EMAIL unset, so no address to give: no file of the repo holds it.
   describe("without a contact email", () => {
     const noEmail = createToolset({ ...fixture, contactEmail: undefined });
     const contact = () => noEmail.list().find((t) => t.name === "get_contact")!;
