@@ -4,7 +4,9 @@ How the site talks to the [agent service](agent.md) over `POST /chat`: the reque
 
 ## The loop behind it
 
-The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result. The answer's text and the tool calls shown go through the [link filter](agent.md#the-link-filter) before they are streamed; the model and the tools get the model's own words unfiltered.
+The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, runs at most 5 [tool calls per request](guardrails.md#tool-call-cap), and returns invalid tool input, or a tool call over that cap, to the model as an error result.
+
+The answer's text and the tool calls shown go through the [link filter](agent.md#the-link-filter) before they are streamed; the model and the tools get the model's own words unfiltered.
 
 ## Request
 

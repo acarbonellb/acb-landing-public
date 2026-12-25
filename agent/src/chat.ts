@@ -51,6 +51,8 @@ export const chatLimits = {
   ...chatRequestLimits,
   /** Most model calls in one chat request (each one after the first reads tool results). */
   maxModelCalls: 5,
+  /** Most tool calls that run in one chat request, counted across its model calls. */
+  maxToolCalls: 5,
   /** Output-token cap per model call (thinking included). */
   maxTokens: 4096,
   /**
@@ -114,8 +116,8 @@ export type ChatAgent = {
    * runs (`spend-cap.ts`). Output is exact: the request's token budget. Input
    * is an estimate: every call re-reads the system prompt, tools and
    * conversation (counted generously at 2 characters per token) plus all
-   * output so far; tool results ride on that margin. Actual usage is charged
-   * afterwards either way.
+   * output so far; tool results, at most `maxToolCalls` of them, ride on that
+   * margin. Actual usage is charged afterwards either way.
    */
   worstCaseUsage(messages: ChatMessage[]): Usage;
   /** Answers the conversation, ending with its new question, as chat events. */
@@ -193,6 +195,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
     | { callNumber: number; maxTokens: number; input?: InputUsage }
     | undefined;
   let lastInputTokens = 0;
+  let toolCallCount = 0;
   // Whether any model call so far wrote text the visitor can see.
   let hasText = false;
   const done = (stopReason: ChatStopReason): ChatRunEvent => {
@@ -252,7 +255,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
             name: links.filter(call.name),
             input: links.filter(call.input),
           };
-          const { result, event } = runTool(toolset, call);
+          const { result, event } = runTool(toolset, call, ++toolCallCount);
           // An error quotes the input the model wrote, which a visitor can dictate.
           if (!result.isError) links.allow(event.output);
           results.push(result);
@@ -322,10 +325,17 @@ const textEvents = (delta: string): ChatRunEvent[] => (delta ? [{ type: "text", 
 function runTool(
   toolset: Toolset,
   call: { id: string; name: string; input: unknown },
+  /** Which tool call of the chat request this is, from 1. */
+  toolCallNumber: number,
 ): { result: ToolResult; event: Extract<ChatRunEvent, { type: "tool_result" }> } {
   let output: unknown;
   let isError = false;
   try {
+    if (toolCallNumber > chatLimits.maxToolCalls) {
+      throw new ToolInputError(
+        `Not run: at most ${chatLimits.maxToolCalls} tool calls per question. Answer with the results you already have.`,
+      );
+    }
     output = toolset.call(call.name, call.input);
   } catch (error) {
     if (!(error instanceof ToolInputError)) throw error;
