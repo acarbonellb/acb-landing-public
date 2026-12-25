@@ -223,6 +223,37 @@ describe("POST /chat", () => {
     });
   });
 
+  describe("content type", () => {
+    it.each([
+      ["text/plain", "text/plain"],
+      ["a form", "application/x-www-form-urlencoded"],
+      ["text/plain that mentions JSON in a parameter", "text/plain; a=application/json"],
+    ])("refuses a body sent as %s with 415 and never calls the model", async (_, contentType) => {
+      const { url, model } = await startWith([]);
+      const res = await post(url, ask("Hi"), { "Content-Type": contentType });
+      expect(res.status).toBe(415);
+      expect(await res.json()).toEqual({
+        error: { code: "invalid_request", message: expect.stringContaining("application/json") },
+      });
+      expect(model.requests).toHaveLength(0);
+    });
+
+    it("refuses a body with no content type", async () => {
+      const { url, model } = await startWith([]);
+      const body = new Blob([JSON.stringify(ask("Hi"))]);
+      const res = await fetch(new URL(paths.chat, url), { method: "POST", body });
+      expect(res.status).toBe(415);
+      expect(model.requests).toHaveLength(0);
+    });
+
+    it("accepts JSON with a charset, in any case", async () => {
+      const { url } = await startWith([{ text: "Hi." }]);
+      const res = await post(url, ask("Hi"), { "Content-Type": "Application/JSON; charset=utf-8" });
+      expect(res.status).toBe(200);
+      await res.text();
+    });
+  });
+
   it("answers 503 unavailable when no model is configured", async () => {
     const url = await start({ modelClient: null });
     const res = await post(url, ask("Hi"));
@@ -257,11 +288,26 @@ describe("POST /chat", () => {
       expect(res.headers.get("access-control-allow-methods")).toMatch(/POST/);
     });
 
-    it("does not allow other origins", async () => {
-      const { url } = await startWith([{ text: "Hi." }], { allowedOrigins });
-      const res = await post(url, ask("Hi"), { Origin: "https://evil.example" });
+    it.each([
+      ["another site", "https://evil.example"],
+      ["a site whose origin starts like an allowed one", "https://albertocarbonell.dev.evil.example"],
+      ["a sandboxed page", "null"],
+    ])("refuses %s with 403 and never calls the model", async (_, origin) => {
+      const { url, model } = await startWith([], { allowedOrigins });
+      const res = await post(url, ask("Hi"), { Origin: origin });
+      expect(res.status).toBe(403);
       expect(res.headers.get("access-control-allow-origin")).toBeNull();
-      await res.text();
+      expect(await res.json()).toEqual({
+        error: { code: "invalid_request", message: expect.stringContaining("site") },
+      });
+      expect(model.requests).toHaveLength(0);
+    });
+
+    it("answers a request with no Origin, as a script sends it", async () => {
+      const { url } = await startWith([{ text: "Hi." }], { allowedOrigins });
+      const res = await post(url, ask("Hi"));
+      expect(res.status).toBe(200);
+      expect((await readSse(res)).at(-1)?.event).toBe("done");
     });
   });
 });

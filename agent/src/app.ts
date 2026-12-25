@@ -48,6 +48,8 @@ export const httpErrorMessages = {
   /** The deep health check failed; its reason is in the logs, not the answer. */
   unhealthy: "The agent isn't ready to serve.",
   mcpMethod: "Method not allowed. This server only answers POST.",
+  notJson: "The request's content type must be application/json.",
+  otherOrigin: "The chat only answers requests from its own site.",
   unsignedAnswer:
     "An earlier answer in this conversation is missing its signature or was changed, so the agent can't continue it. Reload the page to start a new conversation.",
   dailyBudget:
@@ -118,7 +120,7 @@ export type AppDeps = {
 
 const jsonError = (
   c: Context,
-  status: 400 | 413 | 429 | 503,
+  status: 400 | 403 | 413 | 415 | 429 | 503,
   error: HttpErrorBody["error"],
 ) => c.json<HttpErrorBody>({ error }, status);
 
@@ -212,12 +214,16 @@ function waitUntil(c: Context, work: Promise<unknown>) {
 
 /**
  * Logs a chat request the usage stats don't record: refused as invalid
- * (`400`, `413`), or failed closed on a store error (`503`). Every other one
+ * (`400`, `403`, `413`, `415`), or failed closed on a store error (`503`). Every other one
  * is logged as it's recorded (`usage.ts`).
  */
-function logUnrecordedChat(status: 400 | 413 | 503) {
+function logUnrecordedChat(status: 400 | 403 | 413 | 415 | 503) {
   logChatRequest({ outcome: `http_${status}` });
 }
+
+/** Whether the request declares a JSON body; parameters such as a charset are fine. */
+const isJson = (c: Context) =>
+  c.req.header("Content-Type")?.split(";")[0].trim().toLowerCase() === "application/json";
 
 /**
  * The conversation in the body, as the chat agent reads it and with its
@@ -389,7 +395,8 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   // The chat spends model tokens, so only the site's own origins may call it
-  // from a browser.
+  // from a browser. CORS alone only hides the answer from another site's page:
+  // the content type and `Origin` checks below are what refuse its request.
   app.use(
     paths.chat,
     cors({
@@ -407,6 +414,20 @@ export function createApp(deps: AppDeps): Hono {
     markChatStart,
     // Counted before anything else, so invalid requests count too.
     rateLimit(chatRateLimiter, rateLimitKey, refuseChatRateLimited),
+    // A page on another site can send any other content type without a preflight.
+    async (c, next) => {
+      if (isJson(c)) return next();
+      logUnrecordedChat(415);
+      return jsonError(c, 415, { code: "invalid_request", message: httpErrorMessages.notJson });
+    },
+    // Browsers always send `Origin` on a cross-origin POST. Scripts may leave it
+    // out, or forge it: this keeps other sites' pages out and authenticates nobody.
+    async (c, next) => {
+      const origin = c.req.header("Origin");
+      if (origin === undefined || allowedOrigins.includes(origin)) return next();
+      logUnrecordedChat(403);
+      return jsonError(c, 403, { code: "invalid_request", message: httpErrorMessages.otherOrigin });
+    },
     bodyLimit({
       maxSize: maxChatBodyBytes,
       onError: (c) => {
