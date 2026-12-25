@@ -7,6 +7,7 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 | [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (5), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
 | [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
 | [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
+| [Tool-call cap](#tool-call-cap) | `/chat` | `chatLimits.maxToolCalls` in `agent/src/chat.ts` (5), not an environment variable | The request | The call doesn't run and the model gets an error result; the request goes on |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
 | [Daily budget](#daily-budget) | `/chat`, all clients together | A tenth of `MONTHLY_SPEND_CAP_USD` ($0.40 per UTC day) | The store | `503 daily_budget_reached` until midnight UTC |
 | [Monthly spend cap](#monthly-spend-cap) | `/chat` | `MONTHLY_SPEND_CAP_USD` ($4 per UTC month) | The store | `503 unavailable` |
@@ -28,7 +29,7 @@ A fixed one-minute window per route (`agent/src/rate-limit.ts`), counted separat
 
 A second one-minute window per route counts the requests the per-IP limit lets through (on `/chat`, only the valid ones), under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
 
-`/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap with the daily budget. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
+`/chat` counts in this order: per-IP limit, content type (`415`), `Origin` (`403`), body size, body validation, the [answer signatures](chat-contract.md#signed-answers), global ceiling, daily quota, spend cap with the daily budget. So a request refused as invalid (`400`, `403`, `413`, `415`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
 
 ## Rate limits are per instance
 
@@ -50,9 +51,15 @@ The client IP, or its `/64` prefix for IPv6 (`rateLimitKeyFor`), so rotating add
 
 One output-token budget (`AGENT_MAX_REQUEST_TOKENS`) shared by all the model calls of a request; when it runs out the request ends with `stopReason: "max_tokens"`.
 
+## Tool-call cap
+
+One chat request runs at most 5 tool calls, counted across its model calls; calls with invalid input count too, and identical calls aren't deduplicated. A call over the cap doesn't run: the model gets an error result, as with invalid input, and can still answer.
+
 ## Monthly spend cap
 
 `agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+
+Every model call reads the tool results before it, and the [tool-call cap](#tool-call-cap) bounds them at 5 per request. They have no line of their own in the input estimate: they ride on its margin. Five of the largest results together with a full output budget can exceed it, and a request that spends more than it reserved is charged in full.
 
 The request's actual `usage` is added up in memory while it runs and charged once, when it settles, in place of the reservation: no store write between model calls. A call cut off because the visitor left is still charged, conservatively, at its output cap plus its input. The request's handler waits for the settle to finish, even if the visitor has left (`waitUntil` in `agent/src/server.ts`), but not for it to succeed: a store error there is logged, and the handler resolves all the same.
 
@@ -124,7 +131,7 @@ Every store change reads the document, then commits it (`agent/src/firestore.ts`
 | `/chat` that runs | 4 | 4 | Daily quota and spend cap (with the daily budget, in the same document), each once to reserve and once to settle, whatever the number of model calls; its usage joins the next batch. Checked: `agent/src/spend-writes-http.test.ts` |
 | `/chat` refused by the spend cap or the daily budget (`503`) | 2 | 3 | The daily quota's reserve and settle; the refused reservation on the month's document is a read only |
 | `/chat` refused by the daily quota (`429`) | 0 | 1 | The quota's refused reservation |
-| `/chat` refused by a rate limit or ceiling, invalid (`400`, `413`), or with no model (`503`); `/mcp` | 0 | 0 | Counted in the next usage batch, if at all |
+| `/chat` refused by a rate limit or ceiling, invalid (`400`, `403`, `413`, `415`), or with no model (`503`); `/mcp` | 0 | 0 | Counted in the next usage batch, if at all |
 | Usage batch | 1 | 1 | Every chat and MCP request counted since the last batch, written inside the first request that records usage 10 s after the last batch, so at most 8,640 a day ([Usage stats](usage-stats.md#batching)). Once a week per instance it also reads the previous week's document |
 | `/stats` within 10 s of its last read | 0 | 0 | Answered from the in-memory snapshot ([`GET /stats`](usage-stats.md#get-stats)) |
 | `/stats` that finds its snapshot stale | 0 or 1 | 2 or 3 | It writes the waiting batch first, if one is waiting, then reads this week's and last week's documents; calls arriving meanwhile share that read. At most one every 10 s, so at most 8,640 a day whatever the ceiling. A failed read isn't kept, so while the store fails each call let through tries again |

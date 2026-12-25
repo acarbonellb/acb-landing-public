@@ -231,6 +231,18 @@ describe("Experience", () => {
     expect(screen.getByText("Corresponded with Babbage.")).toBeInTheDocument();
   });
 
+  it("names each details button by the role and company it opens", () => {
+    render(<Experience roles={roles} />);
+
+    const names = [
+      "git show abc1234 Lead Analyst at Analytical Engines",
+      "git show def5678 Correspondent at Royal Society",
+    ];
+    expect(screen.getAllByRole("button")).toEqual(
+      names.map((name) => screen.getByRole("button", { name })),
+    );
+  });
+
   it("marks only the first role as HEAD", () => {
     render(<Experience roles={roles} />);
 

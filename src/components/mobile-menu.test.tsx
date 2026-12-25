@@ -15,8 +15,10 @@ const items = [
   { href: "#contact", label: "contact" },
 ];
 
+// The name starts with the visible text, so voice control finds the button by
+// what is on screen (WCAG 2.5.3).
 function menuButton() {
-  return screen.getByRole("button", { name: "Section menu" });
+  return screen.getByRole("button", { name: ": ls section menu" });
 }
 
 // A tap as iOS Safari handles it: the tapped link never takes focus, and unless

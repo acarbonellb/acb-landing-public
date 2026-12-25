@@ -4,11 +4,13 @@ How the site talks to the [agent service](agent.md) over `POST /chat`: the reque
 
 ## The loop behind it
 
-The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, and returns invalid tool input to the model as an error result. The answer's text and the tool calls shown go through the [link filter](agent.md#the-link-filter) before they are streamed; the model and the tools get the model's own words unfiltered.
+The model client is an injected interface (`agent/src/model.ts`): production uses Claude (`agent/src/anthropic.ts`), tests use a scripted fake (`agent/src/fake-model.ts`), and other providers can be added behind the same interface. The loop (`agent/src/chat.ts`) keeps the agent on topic and grounded in the tools through its system prompt, caps output tokens per model call and per request (one budget shared by all the request's calls) and model calls per request, runs at most 5 [tool calls per request](guardrails.md#tool-call-cap), and returns invalid tool input, or a tool call over that cap, to the model as an error result.
+
+The answer's text and the tool calls shown go through the [link filter](agent.md#the-link-filter) before they are streamed; the model and the tools get the model's own words unfiltered.
 
 ## Request
 
-`POST /chat` with `Content-Type: application/json`, a `ChatRequest`. The conversation is stateless: the browser sends what it shows, ending with the new question, and each earlier answer with the `signature` its `done` event carried (see [Signed answers](#signed-answers)).
+`POST /chat` with `Content-Type: application/json`, a `ChatRequest`. A request with an `Origin` header must come from an [allowed origin](agent.md#configuration); one without it, such as a script's, is accepted. That keeps other sites' pages from asking through their visitors' browsers. It isn't authentication, as a script can send any header. The conversation is stateless: the browser sends what it shows, ending with the new question, and each earlier answer with the `signature` its `done` event carried (see [Signed answers](#signed-answers)).
 
 ```json
 { "messages": [
@@ -28,12 +30,14 @@ Anyone can send the header, and not being counted is all it gives them: the rate
 
 ## Errors before streaming
 
-JSON, an `HttpErrorBody` (what each code adds is documented on the type):
+JSON, an `HttpErrorBody` (what each code adds is documented on the type). The checks run in the order listed in [Guardrails](guardrails.md#global-ceilings), and the first that fails answers:
 
 | Status | `code` | When |
 | --- | --- | --- |
 | 400 | `invalid_request` | Not JSON or fails validation (`message` says why), or an earlier answer is unsigned, doesn't match its signature or is out of its place (`message` says so and to reload the page) |
+| 403 | `invalid_request` | The `Origin` header is present and isn't an allowed origin |
 | 413 | `invalid_request` | Body too large |
+| 415 | `invalid_request` | The content type isn't `application/json` |
 | 429 | `rate_limited` | Too many requests from this IP, or its daily spend quota is used up. `Retry-After` is exposed to the browser via CORS |
 | 503 | `unavailable` | No model configured, or the monthly spend cap is reached (then `message` says so and `resetsAt` says when the chat reopens) |
 | 503 | `daily_budget_reached` | All visitors together have spent the [daily budget](guardrails.md#daily-budget), so the chat is closed for today. `resetsAt` is the next midnight UTC. If the spend cap is reached too, the answer is its `unavailable` |
@@ -60,9 +64,9 @@ Otherwise `200` with `Content-Type: text/event-stream`. Each SSE frame has `even
 | `tool_result` | That tool's result (`output` is the tool's JSON, or `{error}`) |
 | `usage` | Tokens spent by one model call |
 | `done` | Last event of a chat request that answered: the request's total usage, and the answer's signature, to send back with it |
-| `error` | Last event of a chat request that failed; `message` is safe to show |
+| `error` | Last event of a chat request that failed, one whose model calls gave no answer text included; `message` is safe to show |
 
-Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopReason`) is `max_tokens` both when the per-call cap cut the answer and when the request's token budget ran out, and with `refusal` a polite `text` was sent. Stream `error` codes are `unavailable` (Claude overloaded, rate-limited upstream, unreachable, or the provider's spend or billing limit reached: retry later) and `internal`.
+Every stream ends with exactly one `done` or `error`. `stopReason` (`ChatStopReason`) is `max_tokens` both when the per-call cap cut the answer and when the request's token budget ran out, and with `refusal` a polite `text` was sent. Stream `error` codes are `unavailable` (Claude overloaded, rate-limited upstream, unreachable, or the provider's spend or billing limit reached: retry later) and `internal` (anything else, an answer with no text included).
 
 ## Signed answers
 
