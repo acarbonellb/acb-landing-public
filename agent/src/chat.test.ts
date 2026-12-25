@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { profile } from "../../src/shared/profile";
 import {
+  chatLimits,
   chatRequestSchema,
   createChatAgent,
   errorMessages,
@@ -9,7 +10,9 @@ import {
   type ChatLimits,
 } from "./chat";
 import { createFakeModel, type ScriptedResponse } from "./fake-model";
-import { ModelUnavailableError } from "./model";
+import { loadConfig } from "./config";
+import { ModelUnavailableError, type ModelRequest, type ToolCall } from "./model";
+import { worstCaseCostUsd } from "./pricing";
 import { systemPrompt } from "./system-prompt";
 import { createToolset } from "./tools";
 
@@ -102,6 +105,7 @@ describe("ChatAgent.run", () => {
 
   it("stops at the model-call cap without running more tools", async () => {
     const loop: ScriptedResponse = {
+      text: "Let me look.",
       toolCalls: [{ id: "call", name: "get_profile", input: {} }],
     };
     const { events, model } = await collect([loop, loop, loop, loop], {
@@ -140,6 +144,7 @@ describe("ChatAgent.run", () => {
 
   it("stops gracefully, without another model call, once the request's token budget is spent", async () => {
     const tool = (id: string): ScriptedResponse => ({
+      text: "Let me look.",
       toolCalls: [{ id, name: "get_stack", input: {} }],
       usage: { inputTokens: 100, outputTokens: 500 },
     });
@@ -188,6 +193,7 @@ describe("ChatAgent.run", () => {
   it("does not run tools from a model call cut off by the token cap", async () => {
     const { events, model } = await collect([
       {
+        text: "Let me look.",
         toolCalls: [{ id: "c", name: "get_stack", input: {} }],
         stopReason: "max_tokens",
       },
@@ -270,6 +276,21 @@ describe("ChatAgent.run", () => {
     ]);
   });
 
+  it("tells a caller that asks that the run failed for having no answer text, and ends in the same error", async () => {
+    const run = async (script: ScriptedResponse[]) => {
+      const empty: string[] = [];
+      const events: ChatRunEvent[] = [];
+      const agent = createChatAgent({ model: createFakeModel(script), toolset: createToolset() });
+      const onEmptyAnswer = (stopReason: string) => empty.push(stopReason);
+      for await (const e of agent.run([{ role: "user", content: "Stack?" }], { onEmptyAnswer })) events.push(e);
+      return { empty, last: events.at(-1) };
+    };
+    const last = { type: "error", code: "internal", message: errorMessages.internal };
+    expect(await run([{ text: " " }])).toEqual({ empty: ["end_turn"], last });
+    expect(await run([{ error: new Error("boom") }])).toEqual({ empty: [], last });
+    expect((await run([{ text: "TypeScript." }])).empty).toEqual([]);
+  });
+
   it("ends with an unavailable error when the model can't be reached", async () => {
     const { events } = await collect([
       { text: "Partial", error: new ModelUnavailableError("overloaded") },
@@ -318,6 +339,74 @@ describe("the chat agent", () => {
     });
     for await (const event of custom.run(messages)) void event;
     expect(model.requests[0].system).toBe(customPrompt);
+  });
+
+  /** A request's input at 2 characters per token, plus the output already written. */
+  function inputTokensOf({ system, tools, messages }: ModelRequest, outputBefore: number) {
+    const chars = messages.map((m) =>
+      m.role === "tool_results"
+        ? m.results.reduce((sum, r) => sum + r.output.length, 0)
+        : m.role === "user"
+          ? m.text.length
+          : 0,
+    );
+    const total = system.length + JSON.stringify(tools).length + chars.reduce((a, b) => a + b, 0);
+    return Math.ceil(total / 2) + outputBefore;
+  }
+
+  /** A full run: every model call allowed, the whole output budget and `toolCalls` in the first call. */
+  async function maximalRun(toolCalls: ToolCall[]) {
+    const outputs = [4096, 1024, 1024, 1024, 1024];
+    const model = createFakeModel(
+      outputs.map((outputTokens, i) => (request: ModelRequest) => ({
+        text: "Let me look.",
+        toolCalls: i === 0 ? toolCalls : i < 4 ? [{ id: `more${i}`, name: "get_projects", input: {} }] : [],
+        usage: {
+          inputTokens: inputTokensOf(request, outputs.slice(0, i).reduce((a, b) => a + b, 0)),
+          outputTokens,
+        },
+      })),
+    );
+    const agent = createChatAgent({ model, toolset: createToolset() });
+    const events: ChatRunEvent[] = [];
+    for await (const event of agent.run(messages)) events.push(event);
+    const last = events.at(-1);
+    if (last?.type !== "done") throw new Error("the run failed");
+    return { spent: last.usage, worstCase: agent.worstCaseUsage(messages), model };
+  }
+
+  it("reserves enough for 5 of the largest tool results and the full output budget", async () => {
+    const calls = [1, 2, 3, 4, 5].map((n) => ({ id: `c${n}`, name: "get_projects", input: {} }));
+    const { spent, worstCase, model } = await maximalRun(calls);
+    expect(model.requests).toHaveLength(5);
+    expect(spent.outputTokens).toBe(8192);
+    expect(worstCase.outputTokens).toBe(8192);
+    expect(spent.inputTokens).toBeLessThanOrEqual(worstCase.inputTokens);
+  });
+
+  it("reserves enough for tool errors too, however much input they quote", async () => {
+    const calls = [1, 2, 3, 4, 5].map((n) => ({
+      id: `c${n}`,
+      name: "get_contact",
+      input: { ["\u0001".repeat(20_000)]: n },
+    }));
+    const { spent, worstCase } = await maximalRun(calls);
+    expect(spent.inputTokens).toBeLessThanOrEqual(worstCase.inputTokens);
+  });
+
+  it("fits a maximal request in the default daily quota and daily budget", () => {
+    const { guardrails } = loadConfig({});
+    const agent = createChatAgent({ model: createFakeModel([]), toolset: createToolset() });
+    const longest = Array.from({ length: chatLimits.maxMessages - 1 }, (_, i) => ({
+      role: i % 2 ? ("assistant" as const) : ("user" as const),
+      content: "x".repeat(chatLimits.maxMessageChars),
+    }));
+    const cost = worstCaseCostUsd(agent.worstCaseUsage(longest), guardrails.pricing);
+    // The figure docs/guardrails.md gives, and the smallest spend cap it advises (10 times it).
+    expect(cost).toBeGreaterThan(0.025);
+    expect(cost).toBeLessThan(0.03);
+    expect(cost).toBeLessThan(guardrails.dailyQuotaUsd);
+    expect(cost).toBeLessThan(guardrails.monthlySpendCapUsd / 10);
   });
 });
 

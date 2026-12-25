@@ -9,7 +9,7 @@ test.describe("mobile navigation menu", () => {
   }) => {
     await page.goto("/");
 
-    const menu = page.getByRole("button", { name: "Section menu" });
+    const menu = page.getByRole("button", { name: ": ls section menu" });
     await expect(menu).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeHidden();
 
@@ -32,7 +32,7 @@ test.describe("mobile navigation menu", () => {
     const scrollY = await page.evaluate(() => window.scrollY);
     expect(scrollY).toBeGreaterThan(0);
 
-    const menu = page.getByRole("button", { name: "Section menu" });
+    const menu = page.getByRole("button", { name: ": ls section menu" });
     await (hasTouch ? menu.tap() : menu.click());
     await expect(
       page.getByRole("navigation", { name: "Sections" }).getByRole("link").first(),
@@ -44,7 +44,7 @@ test.describe("mobile navigation menu", () => {
   test("is operable from the keyboard", async ({ page }) => {
     await page.goto("/");
 
-    const menu = page.getByRole("button", { name: "Section menu" });
+    const menu = page.getByRole("button", { name: ": ls section menu" });
     await menu.focus();
     await page.keyboard.press("Enter");
     const nav = page.getByRole("navigation", { name: "Sections" });
@@ -69,7 +69,7 @@ test.describe("at desktop width", () => {
       page.getByRole("navigation", { name: "Sections" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Section menu" }),
+      page.getByRole("button", { name: ": ls section menu" }),
     ).toBeHidden();
   });
 });

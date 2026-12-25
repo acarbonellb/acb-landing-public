@@ -75,14 +75,17 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
       <button
         ref={buttonRef}
         type="button"
-        aria-label="Section menu"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
         className="flex items-center gap-1.5 rounded border border-border bg-bg-dark px-2.5 py-1 text-xs text-fg-dark transition-colors hover:border-blue hover:text-fg aria-expanded:border-blue aria-expanded:text-fg"
       >
-        <span className="text-comment">:</span>
-        <span className="text-cyan">ls</span>
+        {/* The name is the visible text plus what it opens, so voice control
+            finds the button by what is on screen. The spaces separate the
+            words in the name; a flex container doesn't draw them. */}
+        <span className="text-comment">:</span>{" "}
+        <span className="text-cyan">ls</span>{" "}
+        <span className="sr-only">section menu</span>
         <span aria-hidden className="text-comment">
           {open ? "▴" : "▾"}
         </span>

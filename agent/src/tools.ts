@@ -318,6 +318,14 @@ export type Toolset = {
   call(name: string, args: unknown): Record<string, unknown>;
 };
 
+/**
+ * The length of the longest result, as JSON, that any tool gives. Every tool's
+ * input is optional filters that only narrow its result, so its longest is the
+ * one with no input. A tool that needed one would throw here.
+ */
+export const largestResultChars = (toolset: Toolset): number =>
+  Math.max(0, ...toolset.list().map((t) => JSON.stringify(t.run(t.inputSchema.parse({}))).length));
+
 export function createToolset(content: Content = siteContent): Toolset {
   const tools = buildTools(content);
   const byName = new Map<string, ToolDefinition>(

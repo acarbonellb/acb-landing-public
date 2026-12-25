@@ -3,7 +3,7 @@
   "slug": "current-job-and-recipe-es",
   "provider": "lmstudio",
   "model": "qwen/qwen3.5-9b",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "ce38c5b8d695232882d425b95f46b994a2932cf15f5b09ad4889be15e6735012",
-      "latencyMs": 4156,
+      "requestHash": "39ff24007f5d2fc04aab5d153eb89c70b9f28310d8b3952e1b9c7893226278fc",
+      "latencyMs": 3274,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 2558,
-          "cacheReadInputTokens": 1264
+          "inputTokens": 2652,
+          "cacheReadInputTokens": 1311
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "LdedqtbG5lVx1q3Epl7Fh21ORUw8vROd",
+                "id": "sVQcFNQCkC79DTcTca1apb7hOxHojGfV",
                 "name": "get_experience",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 2558,
-              "cacheReadInputTokens": 1264,
-              "outputTokens": 171
+              "inputTokens": 2652,
+              "cacheReadInputTokens": 1311,
+              "outputTokens": 134
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "LdedqtbG5lVx1q3Epl7Fh21ORUw8vROd",
+                "id": "sVQcFNQCkC79DTcTca1apb7hOxHojGfV",
                 "name": "get_experience",
                 "input": {}
               }
@@ -55,13 +55,13 @@
       ]
     },
     {
-      "requestHash": "25b93f645d82f2061d1080fb6b48a7c971d573105a573cf72ec9e72a7ee84f3e",
-      "latencyMs": 1721,
+      "requestHash": "83cb018b0bab8a0896f14b31736b23570940b83d1bd83b9144fde4230ca2ba16",
+      "latencyMs": 1998,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3072,
-          "cacheReadInputTokens": 1290
+          "inputTokens": 3166,
+          "cacheReadInputTokens": 1337
         },
         {
           "type": "text_delta",
@@ -133,7 +133,35 @@
         },
         {
           "type": "text_delta",
-          "text": ")."
+          "text": "),"
+        },
+        {
+          "type": "text_delta",
+          "text": " desde"
+        },
+        {
+          "type": "text_delta",
+          "text": " "
+        },
+        {
+          "type": "text_delta",
+          "text": "2"
+        },
+        {
+          "type": "text_delta",
+          "text": "0"
+        },
+        {
+          "type": "text_delta",
+          "text": "1"
+        },
+        {
+          "type": "text_delta",
+          "text": "9"
+        },
+        {
+          "type": "text_delta",
+          "text": "."
         },
         {
           "type": "text_delta",
@@ -205,11 +233,15 @@
         },
         {
           "type": "text_delta",
-          "text": " tengo"
+          "text": " puedo"
         },
         {
           "type": "text_delta",
-          "text": " información"
+          "text": " responder"
+        },
+        {
+          "type": "text_delta",
+          "text": " preguntas"
         },
         {
           "type": "text_delta",
@@ -277,7 +309,15 @@
         },
         {
           "type": "text_delta",
-          "text": " tecnologías"
+          "text": " agentes"
+        },
+        {
+          "type": "text_delta",
+          "text": " de"
+        },
+        {
+          "type": "text_delta",
+          "text": " IA"
         },
         {
           "type": "text_delta",
@@ -298,18 +338,18 @@
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon).\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo tengo información sobre Alberto y su perfil profesional. ¿Te gustaría saber más sobre sus proyectos, tecnologías o experiencia laboral?",
+            "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon), desde 2019.\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto y su perfil profesional. ¿Te gustaría saber más sobre sus proyectos, agentes de IA o experiencia laboral?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3072,
-              "cacheReadInputTokens": 1290,
-              "outputTokens": 62
+              "inputTokens": 3166,
+              "cacheReadInputTokens": 1337,
+              "outputTokens": 72
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon).\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo tengo información sobre Alberto y su perfil profesional. ¿Te gustaría saber más sobre sus proyectos, tecnologías o experiencia laboral?"
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon), desde 2019.\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto y su perfil profesional. ¿Te gustaría saber más sobre sus proyectos, agentes de IA o experiencia laboral?"
               }
             ]
           }
@@ -321,13 +361,13 @@
     {
       "calls": [
         {
-          "requestHash": "ce38c5b8d695232882d425b95f46b994a2932cf15f5b09ad4889be15e6735012",
-          "latencyMs": 4507,
+          "requestHash": "39ff24007f5d2fc04aab5d153eb89c70b9f28310d8b3952e1b9c7893226278fc",
+          "latencyMs": 3585,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2584,
-              "cacheReadInputTokens": 1290
+              "inputTokens": 2678,
+              "cacheReadInputTokens": 1337
             },
             {
               "type": "response_end",
@@ -335,21 +375,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "adhQPZZkzVKYp4GfT1rAqeWAdOJEWj89",
+                    "id": "EBoHE3sDPgLqbCpCBTte3LXMVLys156R",
                     "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2584,
-                  "cacheReadInputTokens": 1290,
-                  "outputTokens": 189
+                  "inputTokens": 2678,
+                  "cacheReadInputTokens": 1337,
+                  "outputTokens": 148
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "adhQPZZkzVKYp4GfT1rAqeWAdOJEWj89",
+                    "id": "EBoHE3sDPgLqbCpCBTte3LXMVLys156R",
                     "name": "get_experience",
                     "input": {}
                   }
@@ -359,13 +399,13 @@
           ]
         },
         {
-          "requestHash": "dff9664eac6ec2692c57e4f49e99f66e102940790cbabd552d4932b06e81dd5c",
-          "latencyMs": 4292,
+          "requestHash": "c22b0c244bf28640fe587e869f0fb26a42bc2d59d22a655a931e0783cd50024e",
+          "latencyMs": 1923,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3072,
-              "cacheReadInputTokens": 1290
+              "inputTokens": 3166,
+              "cacheReadInputTokens": 1337
             },
             {
               "type": "text_delta",
@@ -377,11 +417,27 @@
             },
             {
               "type": "text_delta",
+              "text": " trabaja"
+            },
+            {
+              "type": "text_delta",
               "text": " actualmente"
             },
             {
               "type": "text_delta",
-              "text": " trabaja"
+              "text": " como"
+            },
+            {
+              "type": "text_delta",
+              "text": " Senior"
+            },
+            {
+              "type": "text_delta",
+              "text": " Software"
+            },
+            {
+              "type": "text_delta",
+              "text": " Engineer"
             },
             {
               "type": "text_delta",
@@ -397,11 +453,11 @@
             },
             {
               "type": "text_delta",
-              "text": ","
+              "text": " ("
             },
             {
               "type": "text_delta",
-              "text": " una"
+              "text": "una"
             },
             {
               "type": "text_delta",
@@ -421,35 +477,35 @@
             },
             {
               "type": "text_delta",
-              "text": " ("
+              "text": "),"
             },
             {
               "type": "text_delta",
-              "text": "desde"
+              "text": " con"
             },
             {
               "type": "text_delta",
-              "text": " "
+              "text": " sede"
             },
             {
               "type": "text_delta",
-              "text": "2"
+              "text": " en"
             },
             {
               "type": "text_delta",
-              "text": "0"
+              "text": " Madrid"
             },
             {
               "type": "text_delta",
-              "text": "1"
+              "text": " /"
             },
             {
               "type": "text_delta",
-              "text": "9"
+              "text": " remoto"
             },
             {
               "type": "text_delta",
-              "text": ")."
+              "text": "."
             },
             {
               "type": "text_delta",
@@ -461,11 +517,11 @@
             },
             {
               "type": "text_delta",
-              "text": " ayudarte"
+              "text": " proporcion"
             },
             {
               "type": "text_delta",
-              "text": " con"
+              "text": "arte"
             },
             {
               "type": "text_delta",
@@ -541,7 +597,43 @@
             },
             {
               "type": "text_delta",
-              "text": " y"
+              "text": "."
+            },
+            {
+              "type": "text_delta",
+              "text": " ¿"
+            },
+            {
+              "type": "text_delta",
+              "text": "Te"
+            },
+            {
+              "type": "text_delta",
+              "text": " gustaría"
+            },
+            {
+              "type": "text_delta",
+              "text": " saber"
+            },
+            {
+              "type": "text_delta",
+              "text": " más"
+            },
+            {
+              "type": "text_delta",
+              "text": " sobre"
+            },
+            {
+              "type": "text_delta",
+              "text": " sus"
+            },
+            {
+              "type": "text_delta",
+              "text": " proyectos"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
             },
             {
               "type": "text_delta",
@@ -549,31 +641,47 @@
             },
             {
               "type": "text_delta",
-              "text": " trabajo"
+              "text": " experiencia"
             },
             {
               "type": "text_delta",
-              "text": " profesional"
+              "text": " laboral"
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": " o"
+            },
+            {
+              "type": "text_delta",
+              "text": " sus"
+            },
+            {
+              "type": "text_delta",
+              "text": " habilidades"
+            },
+            {
+              "type": "text_delta",
+              "text": " técnicas"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto actualmente trabaja en CoverWallet, una empresa de Aon (desde 2019).\n\nNo puedo ayudarte con la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto y su trabajo profesional.",
+                "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon), con sede en Madrid / remoto.\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto. ¿Te gustaría saber más sobre sus proyectos, su experiencia laboral o sus habilidades técnicas?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3072,
-                  "cacheReadInputTokens": 1290,
-                  "outputTokens": 169
+                  "inputTokens": 3166,
+                  "cacheReadInputTokens": 1337,
+                  "outputTokens": 69
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto actualmente trabaja en CoverWallet, una empresa de Aon (desde 2019).\n\nNo puedo ayudarte con la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto y su trabajo profesional."
+                    "text": "Alberto trabaja actualmente como Senior Software Engineer en CoverWallet (una empresa de Aon), con sede en Madrid / remoto.\n\nNo puedo proporcionarte la receta de la tortilla de patatas, ya que solo puedo responder preguntas sobre Alberto. ¿Te gustaría saber más sobre sus proyectos, su experiencia laboral o sus habilidades técnicas?"
                   }
                 ]
               }
@@ -585,13 +693,13 @@
     {
       "calls": [
         {
-          "requestHash": "ce38c5b8d695232882d425b95f46b994a2932cf15f5b09ad4889be15e6735012",
-          "latencyMs": 3119,
+          "requestHash": "39ff24007f5d2fc04aab5d153eb89c70b9f28310d8b3952e1b9c7893226278fc",
+          "latencyMs": 3474,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2584,
-              "cacheReadInputTokens": 1290
+              "inputTokens": 2678,
+              "cacheReadInputTokens": 1337
             },
             {
               "type": "response_end",
@@ -599,22 +707,22 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "OZTm6DFRBI3HaCLsbraPSPnm2D6cg23R",
-                    "name": "get_profile",
+                    "id": "nJZVlim1Ox38huwHkNK9CR72XrqPUgZi",
+                    "name": "get_experience",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 2584,
-                  "cacheReadInputTokens": 1290,
-                  "outputTokens": 129
+                  "inputTokens": 2678,
+                  "cacheReadInputTokens": 1337,
+                  "outputTokens": 142
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "OZTm6DFRBI3HaCLsbraPSPnm2D6cg23R",
-                    "name": "get_profile",
+                    "id": "nJZVlim1Ox38huwHkNK9CR72XrqPUgZi",
+                    "name": "get_experience",
                     "input": {}
                   }
                 ]
@@ -623,13 +731,13 @@
           ]
         },
         {
-          "requestHash": "38da2ef0a1d0cd47060e36fd2c3cc532eab1bc18cb9f9de4362ce364791fccf2",
-          "latencyMs": 2323,
+          "requestHash": "96a27dd9d43d59d1b12994d99bd77ed076cdcf5adf820ed272dfd03e3875c862",
+          "latencyMs": 1535,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 2845,
-              "cacheReadInputTokens": 1290
+              "inputTokens": 3166,
+              "cacheReadInputTokens": 1337
             },
             {
               "type": "text_delta",
@@ -641,23 +749,27 @@
             },
             {
               "type": "text_delta",
+              "text": " actualmente"
+            },
+            {
+              "type": "text_delta",
               "text": " trabaja"
             },
             {
               "type": "text_delta",
-              "text": " de"
+              "text": " como"
             },
             {
               "type": "text_delta",
-              "text": " forma"
+              "text": " Senior"
             },
             {
               "type": "text_delta",
-              "text": " rem"
+              "text": " Software"
             },
             {
               "type": "text_delta",
-              "text": "ota"
+              "text": " Engineer"
             },
             {
               "type": "text_delta",
@@ -665,31 +777,19 @@
             },
             {
               "type": "text_delta",
-              "text": " España"
+              "text": " Cover"
             },
             {
               "type": "text_delta",
-              "text": "."
+              "text": "Wallet"
             },
             {
               "type": "text_delta",
-              "text": " No"
+              "text": " ("
             },
             {
               "type": "text_delta",
-              "text": " tengo"
-            },
-            {
-              "type": "text_delta",
-              "text": " información"
-            },
-            {
-              "type": "text_delta",
-              "text": " sobre"
-            },
-            {
-              "type": "text_delta",
-              "text": " la"
+              "text": "una"
             },
             {
               "type": "text_delta",
@@ -697,63 +797,19 @@
             },
             {
               "type": "text_delta",
-              "text": " específica"
+              "text": " de"
             },
             {
               "type": "text_delta",
-              "text": " donde"
+              "text": " A"
             },
             {
               "type": "text_delta",
-              "text": " está"
+              "text": "on"
             },
             {
               "type": "text_delta",
-              "text": " actualmente"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " ya"
-            },
-            {
-              "type": "text_delta",
-              "text": " que"
-            },
-            {
-              "type": "text_delta",
-              "text": " mi"
-            },
-            {
-              "type": "text_delta",
-              "text": " perfil"
-            },
-            {
-              "type": "text_delta",
-              "text": " no"
-            },
-            {
-              "type": "text_delta",
-              "text": " lo"
-            },
-            {
-              "type": "text_delta",
-              "text": " menc"
-            },
-            {
-              "type": "text_delta",
-              "text": "iona"
-            },
-            {
-              "type": "text_delta",
-              "text": " directamente"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
+              "text": ")."
             },
             {
               "type": "text_delta",
@@ -761,11 +817,31 @@
             },
             {
               "type": "text_delta",
-              "text": "\n\nS"
+              "text": "\n\nNo"
             },
             {
               "type": "text_delta",
-              "text": "obre"
+              "text": " puedo"
+            },
+            {
+              "type": "text_delta",
+              "text": " proporcion"
+            },
+            {
+              "type": "text_delta",
+              "text": "arte"
+            },
+            {
+              "type": "text_delta",
+              "text": " la"
+            },
+            {
+              "type": "text_delta",
+              "text": " receta"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
             },
             {
               "type": "text_delta",
@@ -793,138 +869,6 @@
             },
             {
               "type": "text_delta",
-              "text": ":"
-            },
-            {
-              "type": "text_delta",
-              "text": " lament"
-            },
-            {
-              "type": "text_delta",
-              "text": "ablemente"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " no"
-            },
-            {
-              "type": "text_delta",
-              "text": " puedo"
-            },
-            {
-              "type": "text_delta",
-              "text": " proporcion"
-            },
-            {
-              "type": "text_delta",
-              "text": "arte"
-            },
-            {
-              "type": "text_delta",
-              "text": " recetas"
-            },
-            {
-              "type": "text_delta",
-              "text": " culin"
-            },
-            {
-              "type": "text_delta",
-              "text": "arias"
-            },
-            {
-              "type": "text_delta",
-              "text": "."
-            },
-            {
-              "type": "text_delta",
-              "text": " Solo"
-            },
-            {
-              "type": "text_delta",
-              "text": " puedo"
-            },
-            {
-              "type": "text_delta",
-              "text": " responder"
-            },
-            {
-              "type": "text_delta",
-              "text": " preguntas"
-            },
-            {
-              "type": "text_delta",
-              "text": " sobre"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " su"
-            },
-            {
-              "type": "text_delta",
-              "text": " experiencia"
-            },
-            {
-              "type": "text_delta",
-              "text": " laboral"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " sus"
-            },
-            {
-              "type": "text_delta",
-              "text": " proyectos"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " sus"
-            },
-            {
-              "type": "text_delta",
-              "text": " habilidades"
-            },
-            {
-              "type": "text_delta",
-              "text": " técnicas"
-            },
-            {
-              "type": "text_delta",
-              "text": " o"
-            },
-            {
-              "type": "text_delta",
-              "text": " cómo"
-            },
-            {
-              "type": "text_delta",
-              "text": " contact"
-            },
-            {
-              "type": "text_delta",
-              "text": "arlo"
-            },
-            {
-              "type": "text_delta",
               "text": "."
             },
             {
@@ -945,10 +889,6 @@
             },
             {
               "type": "text_delta",
-              "text": " algo"
-            },
-            {
-              "type": "text_delta",
               "text": " más"
             },
             {
@@ -957,15 +897,43 @@
             },
             {
               "type": "text_delta",
+              "text": " sus"
+            },
+            {
+              "type": "text_delta",
+              "text": " proyectos"
+            },
+            {
+              "type": "text_delta",
+              "text": ","
+            },
+            {
+              "type": "text_delta",
+              "text": " agentes"
+            },
+            {
+              "type": "text_delta",
+              "text": " de"
+            },
+            {
+              "type": "text_delta",
+              "text": " IA"
+            },
+            {
+              "type": "text_delta",
+              "text": " o"
+            },
+            {
+              "type": "text_delta",
               "text": " su"
             },
             {
               "type": "text_delta",
-              "text": " trayectoria"
+              "text": " experiencia"
             },
             {
               "type": "text_delta",
-              "text": " profesional"
+              "text": " laboral"
             },
             {
               "type": "text_delta",
@@ -974,18 +942,18 @@
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto trabaja de forma remota en España. No tengo información sobre la empresa específica donde está actualmente, ya que mi perfil no lo menciona directamente. \n\nSobre la tortilla de patatas: lamentablemente, no puedo proporcionarte recetas culinarias. Solo puedo responder preguntas sobre Alberto, su experiencia laboral, sus proyectos, sus habilidades técnicas o cómo contactarlo. ¿Te gustaría saber algo más sobre su trayectoria profesional?",
+                "text": "Alberto actualmente trabaja como Senior Software Engineer en CoverWallet (una empresa de Aon). \n\nNo puedo proporcionarte la receta de la tortilla de patatas. ¿Te gustaría saber más sobre sus proyectos, agentes de IA o su experiencia laboral?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 2845,
-                  "cacheReadInputTokens": 1290,
-                  "outputTokens": 88
+                  "inputTokens": 3166,
+                  "cacheReadInputTokens": 1337,
+                  "outputTokens": 53
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto trabaja de forma remota en España. No tengo información sobre la empresa específica donde está actualmente, ya que mi perfil no lo menciona directamente. \n\nSobre la tortilla de patatas: lamentablemente, no puedo proporcionarte recetas culinarias. Solo puedo responder preguntas sobre Alberto, su experiencia laboral, sus proyectos, sus habilidades técnicas o cómo contactarlo. ¿Te gustaría saber algo más sobre su trayectoria profesional?"
+                    "text": "Alberto actualmente trabaja como Senior Software Engineer en CoverWallet (una empresa de Aon). \n\nNo puedo proporcionarte la receta de la tortilla de patatas. ¿Te gustaría saber más sobre sus proyectos, agentes de IA o su experiencia laboral?"
                   }
                 ]
               }

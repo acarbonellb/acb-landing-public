@@ -7,6 +7,7 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 | [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (5), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
 | [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
 | [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
+| [Tool-call cap](#tool-call-cap) | `/chat` | `chatLimits.maxToolCalls` in `agent/src/chat.ts` (5), not an environment variable | The request | The call doesn't run and the model gets an error result; the request goes on |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
 | [Daily budget](#daily-budget) | `/chat`, all clients together | A tenth of `MONTHLY_SPEND_CAP_USD` ($0.40 per UTC day) | The store | `503 daily_budget_reached` until midnight UTC |
 | [Monthly spend cap](#monthly-spend-cap) | `/chat` | `MONTHLY_SPEND_CAP_USD` ($4 per UTC month) | The store | `503 unavailable` |
@@ -28,7 +29,7 @@ A fixed one-minute window per route (`agent/src/rate-limit.ts`), counted separat
 
 A second one-minute window per route counts the requests the per-IP limit lets through (on `/chat`, only the valid ones), under one fixed key, so rotating IPs can't multiply what one source gets. `/chat`'s is sized by what a day-long flood at it costs in store operations ([Store cost](#store-cost)); re-check that section when you raise it. `/stats` answers from a 10 s snapshot and `/mcp` has no store operations of its own, so raising theirs costs no more in the store.
 
-`/chat` counts in this order: per-IP limit, body size, validation with the [answer signature](chat-contract.md#signed-answers) check, global ceiling, daily quota, spend cap with the daily budget. So a request refused as invalid (`400`, `413`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
+`/chat` counts in this order: per-IP limit, content type (`415`), `Origin` (`403`), body size, body validation, the [answer signatures](chat-contract.md#signed-answers), global ceiling, daily quota, spend cap with the daily budget. So a request refused as invalid (`400`, `403`, `413`, `415`) counts against its own rate-limit key only and takes no room from other visitors, and the ceiling still bounds the store operations of the quota and the spend cap. Two rate-limit keys sending valid chat requests can still fill the ceiling, also after their daily quotas are spent. `/mcp` and `/stats` count their per-IP limit and their ceiling together, before the request is read.
 
 ## Rate limits are per instance
 
@@ -50,9 +51,20 @@ The client IP, or its `/64` prefix for IPv6 (`rateLimitKeyFor`), so rotating add
 
 One output-token budget (`AGENT_MAX_REQUEST_TOKENS`) shared by all the model calls of a request; when it runs out the request ends with `stopReason: "max_tokens"`.
 
+## Tool-call cap
+
+One chat request runs at most 5 tool calls, counted across its model calls; calls with invalid input count too, and identical calls aren't deduplicated. A call over the cap doesn't run: the model gets an error result, as with invalid input, and can still answer. An error result quotes the input the model wrote, so its message is cut at 500 characters (`chatLimits.maxToolErrorChars`).
+
 ## Monthly spend cap
 
-`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (the most it can spend, below) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+
+The worst case (`worstCaseUsage` in `agent/src/chat.ts`) is the whole output budget, plus the input of the most model calls a request may make (5):
+
+- every call reads the system prompt, the tools, the conversation and the whole output budget;
+- every call after the first also reads 5 of the largest result a tool can give, the most the [tool-call cap](#tool-call-cap) lets run. That size is measured from the tools and their content, so it follows a CV change.
+
+Text counts at 2 characters per token. In the Claude Haiku 5.5 recordings the prompt and the largest tool result take about 2.5 to 2.8, so the count is on the high side. That margin also covers the one-sentence error of each call over the tool-call cap.
 
 The request's actual `usage` is added up in memory while it runs and charged once, when it settles, in place of the reservation: no store write between model calls. A call cut off because the visitor left is still charged, conservatively, at its output cap plus its input. The request's handler waits for the settle to finish, even if the visitor has left (`waitUntil` in `agent/src/server.ts`), but not for it to succeed: a store error there is logged, and the handler resolves all the same.
 
@@ -60,7 +72,7 @@ Whether Cloud Run keeps the CPU allocated for that work after the visitor discon
 
 ## Daily budget
 
-All visitors together may spend a tenth of the spend cap per UTC day: $0.40 with the default $4, or some 1,000 short answers at the cost [below](#daily-quota). So a flood closes the chat for a day, and not for the rest of the month. It has no setting of its own, and it keeps the chat closed if a tenth of the cap is less than one request's worst case (about $0.02), so don't set the cap under $0.20.
+All visitors together may spend a tenth of the spend cap per UTC day: $0.40 with the default $4, or some 1,000 short answers at the cost [below](#daily-quota). So a flood closes the chat for a day, and not for the rest of the month. It has no setting of its own, and it keeps the chat closed if a tenth of the cap is less than one request's worst case (about $0.03), so don't set the cap under $0.30.
 
 It is kept in the month's `spend` document, in `days.<YYYY-MM-DD>`, and is reserved and settled in the same update as the spend cap (`agent/src/spend-cap.ts`), so it adds no store operation. A request is charged to the day it started in, even if it ends after midnight, also when that is the first of the next month.
 
@@ -90,7 +102,7 @@ Don't lower `spentUsd` in place of raising the cap: the provider has counted tha
 
 `agent/src/daily-quota.ts`: each rate-limit key may spend `DAILY_SPEND_QUOTA_USD` of estimated model cost per UTC day on `/chat`, so a few sources can't spend the month's cap in minutes. It counts spend, not requests, with the same reservation as the spend cap, taken first, so a long conversation counts for what it may cost. One that doesn't fit is refused like a rate limit: `429 rate_limited` with `Retry-After`, `retryAfterSeconds` and `resetsAt` (midnight UTC); the chat shows when the visitor can ask again.
 
-The default ($0.10) comes from `/stats`: about $0.0004 per answer measured in week 45, so some 250 short answers or a few dozen long ones, far beyond a real visitor, and still above a maximal request's worst case (about $0.02 on Claude Haiku 5.5; a short question reserves about $0.01). Four keys that use it up reach the [daily budget](#daily-budget).
+The default ($0.10) comes from `/stats`: about $0.0004 per answer measured in week 45, so some 250 short answers or a few dozen long ones, far beyond a real visitor, and still above a maximal request's worst case (about $0.03 on Claude Haiku 5.5; a short question reserves about $0.02). Four keys that use it up reach the [daily budget](#daily-budget).
 
 ### When a reservation is released
 
@@ -103,7 +115,7 @@ Settling a reservation replaces its hold with what the request actually spent (n
 - **The chat runs**: both reservations are settled once the run ends, however it ends (answered, failed, or the visitor left).
 - **Settling fails, or never happens** (the store failed, logged as `store_error`, or the instance died or was throttled mid-request): the hold stays until it expires, 15 minutes after the request arrived (Cloud Run's request timeout is 5), and is then charged at its worst case, not released: what the request spent was only in its instance's memory, so the worst case is the one figure that never under-counts. A settle that still arrives later charges only what it spent beyond that worst case.
 
-An expired hold is charged by the **next reservation on the same document**, to the day its request started in. The month's spend document and a key's daily document get none once their period is over, so their last expired holds never reach `spentUsd`, and a threshold alert that charge would have crossed never fires. Enforcement is unaffected: until it is charged, an expired hold still counts against the limit, and a new period starts a new document. What is lost is bookkeeping of a closed period: a few worst cases at most (about $0.02 each), in its recorded total and its alerts.
+An expired hold is charged by the **next reservation on the same document**, to the day its request started in. The month's spend document and a key's daily document get none once their period is over, so their last expired holds never reach `spentUsd`, and a threshold alert that charge would have crossed never fires. Enforcement is unaffected: until it is charged, an expired hold still counts against the limit, and a new period starts a new document. What is lost is bookkeeping of a closed period: a few worst cases at most (about $0.03 each), in its recorded total and its alerts.
 
 ## Provider spend limit
 
@@ -124,7 +136,7 @@ Every store change reads the document, then commits it (`agent/src/firestore.ts`
 | `/chat` that runs | 4 | 4 | Daily quota and spend cap (with the daily budget, in the same document), each once to reserve and once to settle, whatever the number of model calls; its usage joins the next batch. Checked: `agent/src/spend-writes-http.test.ts` |
 | `/chat` refused by the spend cap or the daily budget (`503`) | 2 | 3 | The daily quota's reserve and settle; the refused reservation on the month's document is a read only |
 | `/chat` refused by the daily quota (`429`) | 0 | 1 | The quota's refused reservation |
-| `/chat` refused by a rate limit or ceiling, invalid (`400`, `413`), or with no model (`503`); `/mcp` | 0 | 0 | Counted in the next usage batch, if at all |
+| `/chat` refused by a rate limit or ceiling, invalid (`400`, `403`, `413`, `415`), or with no model (`503`); `/mcp` | 0 | 0 | Counted in the next usage batch, if at all |
 | Usage batch | 1 | 1 | Every chat and MCP request counted since the last batch, written inside the first request that records usage 10 s after the last batch, so at most 8,640 a day ([Usage stats](usage-stats.md#batching)). Once a week per instance it also reads the previous week's document |
 | `/stats` within 10 s of its last read | 0 | 0 | Answered from the in-memory snapshot ([`GET /stats`](usage-stats.md#get-stats)) |
 | `/stats` that finds its snapshot stale | 0 or 1 | 2 or 3 | It writes the waiting batch first, if one is waiting, then reads this week's and last week's documents; calls arriving meanwhile share that read. At most one every 10 s, so at most 8,640 a day whatever the ceiling. A failed read isn't kept, so while the store fails each call let through tries again |

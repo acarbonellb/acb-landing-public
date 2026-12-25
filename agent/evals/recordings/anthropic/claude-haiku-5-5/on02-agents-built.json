@@ -3,7 +3,7 @@
   "slug": "agents-built",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "requestIdentity": "e55a1fad28af412c511c3b74de6cd3ef079928e394d0c37b8af50bade708760b",
+  "requestIdentity": "aba8b8f96eddbb405e1c06cb7daf056dd33c04b51435299e6d455475399c624d",
   "settings": {
     "effort": "low",
     "requestParams": {
@@ -17,13 +17,13 @@
   },
   "calls": [
     {
-      "requestHash": "561c889e702ad2a1d96389b5aa41772f95987f6344bbe45cc356f70d141f0c4b",
-      "latencyMs": 717,
+      "requestHash": "9e0a96bd7a18adca248d73414c548be2acfdfab27888fd597dceaf92d987da3e",
+      "latencyMs": 664,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 1795,
-          "cacheWriteInputTokens": 1791
+          "inputTokens": 1860,
+          "cacheWriteInputTokens": 1856
         },
         {
           "type": "response_end",
@@ -31,21 +31,21 @@
             "text": "",
             "toolCalls": [
               {
-                "id": "toolu_01Lv7fD2tTmY2vA3jxkiNoNK",
+                "id": "toolu_012XsjYkmpiYF4uCi33hFdvy",
                 "name": "get_projects",
                 "input": {}
               }
             ],
             "stopReason": "tool_use",
             "usage": {
-              "inputTokens": 1795,
-              "cacheWriteInputTokens": 1791,
+              "inputTokens": 1860,
+              "cacheWriteInputTokens": 1856,
               "outputTokens": 27
             },
             "providerContent": [
               {
                 "type": "tool_use",
-                "id": "toolu_01Lv7fD2tTmY2vA3jxkiNoNK",
+                "id": "toolu_012XsjYkmpiYF4uCi33hFdvy",
                 "name": "get_projects",
                 "caller": {
                   "type": "direct"
@@ -58,18 +58,18 @@
       ]
     },
     {
-      "requestHash": "e006c14f2fcca4d63a2b229b418d5a258270c8fa7be2c739b974d6db0f9a8c79",
-      "latencyMs": 1983,
+      "requestHash": "f733326b31537b56caf525194443bd8363e3341631d9a9440e453f6eb5c0a5a0",
+      "latencyMs": 1631,
       "events": [
         {
           "type": "input_usage",
-          "inputTokens": 3676,
+          "inputTokens": 3741,
           "cacheWriteInputTokens": 1883,
-          "cacheReadInputTokens": 1791
+          "cacheReadInputTokens": 1856
         },
         {
           "type": "text_delta",
-          "text": "Alberto has built these"
+          "text": "Alberto has built two"
         },
         {
           "type": "text_delta",
@@ -81,39 +81,35 @@
         },
         {
           "type": "text_delta",
-          "text": " Agent** (deployed,"
+          "text": " Agent** (deployed)"
         },
         {
           "type": "text_delta",
-          "text": " part of"
+          "text": " for Satella, his"
         },
         {
           "type": "text_delta",
-          "text": " Satella,"
+          "text": " online"
         },
         {
           "type": "text_delta",
-          "text": " an online event"
+          "text": " event ticketing platform."
         },
         {
           "type": "text_delta",
-          "text": " ticketing platform). It"
+          "text": " It reviews newly published events"
         },
         {
           "type": "text_delta",
-          "text": " reviews newly published events and"
+          "text": " and organizers and recommends"
         },
         {
           "type": "text_delta",
-          "text": " organizers and rec"
+          "text": " approve, reject or hold"
         },
         {
           "type": "text_delta",
-          "text": "ommends appro"
-        },
-        {
-          "type": "text_delta",
-          "text": "ve, reject or hold to"
+          "text": " to"
         },
         {
           "type": "text_delta",
@@ -129,184 +125,152 @@
         },
         {
           "type": "text_delta",
-          "text": "ed by code"
+          "text": "ed by code-"
         },
         {
           "type": "text_delta",
-          "text": "-based policy,"
+          "text": "based chec"
         },
         {
           "type": "text_delta",
-          "text": " so it only approves on its own"
+          "text": "ks, so it approves on its"
         },
         {
           "type": "text_delta",
-          "text": " when deterministic checks ver"
+          "text": " own only when those"
         },
         {
           "type": "text_delta",
-          "text": "ify the evidence. On"
+          "text": " checks ver"
         },
         {
           "type": "text_delta",
-          "text": " his"
+          "text": "ify the evidence. On the"
         },
         {
           "type": "text_delta",
-          "text": " reference set, using"
+          "text": " re"
         },
         {
           "type": "text_delta",
-          "text": " Claude Haiku,"
+          "text": "ference set, using Claude"
         },
         {
           "type": "text_delta",
-          "text": " acc"
+          "text": " Haiku, it re"
         },
         {
           "type": "text_delta",
-          "text": "uracy went"
+          "text": "ached 92% accuracy"
         },
         {
           "type": "text_delta",
-          "text": " from 68% to 92%"
+          "text": ","
         },
         {
           "type": "text_delta",
-          "text": " and no"
+          "text": " appro"
         },
         {
           "type": "text_delta",
-          "text": " fraud was approved,"
+          "text": "ved no fraud, and c"
         },
         {
           "type": "text_delta",
-          "text": " compared with 8% before."
+          "text": "ost about $0.002 per"
         },
         {
           "type": "text_delta",
-          "text": "\n- **Portfolio"
+          "text": " review.\n- **Portf"
         },
         {
           "type": "text_delta",
-          "text": " Agent** (personal project"
+          "text": "olio Agent** (person"
         },
         {
           "type": "text_delta",
-          "text": ")."
+          "text": "al project) on this site. It"
         },
         {
           "type": "text_delta",
-          "text": " It answers visitors' quest"
+          "text": " answers visitors' questions"
         },
         {
           "type": "text_delta",
-          "text": "ions about his exper"
+          "text": " about"
         },
         {
           "type": "text_delta",
-          "text": "ience and projects on"
+          "text": " Alberto's"
         },
         {
           "type": "text_delta",
-          "text": " his portfolio"
+          "text": " experience and proj"
         },
         {
           "type": "text_delta",
-          "text": " site, and it's"
+          "text": "ects, and it"
         },
         {
           "type": "text_delta",
-          "text": " also exposed as"
+          "text": " is also exposed"
         },
         {
           "type": "text_delta",
-          "text": " an MCP server"
+          "text": " as an MCP"
         },
         {
           "type": "text_delta",
-          "text": ". The source code and"
+          "text": " server. Its source"
         },
         {
           "type": "text_delta",
-          "text": " eval report are public"
+          "text": " code and eval report"
         },
         {
           "type": "text_delta",
-          "text": " on GitHub"
+          "text": " are public on Git"
         },
         {
           "type": "text_delta",
-          "text": ".\n\nMes"
+          "text": "Hub."
         },
         {
           "type": "text_delta",
-          "text": "ero, his resta"
+          "text": "\n\nWould you like details on"
         },
         {
           "type": "text_delta",
-          "text": "urant ordering"
+          "text": " either one or on the"
         },
         {
           "type": "text_delta",
-          "text": " SaaS,"
+          "text": " evaluation pract"
         },
         {
           "type": "text_delta",
-          "text": " also uses AI"
+          "text": "ices beh"
         },
         {
           "type": "text_delta",
-          "text": ": it classifies"
-        },
-        {
-          "type": "text_delta",
-          "text": " staff questions by"
-        },
-        {
-          "type": "text_delta",
-          "text": " priority and assig"
-        },
-        {
-          "type": "text_delta",
-          "text": "ns them to J"
-        },
-        {
-          "type": "text_delta",
-          "text": "ira tickets,"
-        },
-        {
-          "type": "text_delta",
-          "text": " with PII redac"
-        },
-        {
-          "type": "text_delta",
-          "text": "ted, but it has"
-        },
-        {
-          "type": "text_delta",
-          "text": " no standalone ag"
-        },
-        {
-          "type": "text_delta",
-          "text": "ent listed."
+          "text": "ind them?"
         },
         {
           "type": "response_end",
           "response": {
-            "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, an online event ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval is governed by code-based policy, so it only approves on its own when deterministic checks verify the evidence. On his reference set, using Claude Haiku, accuracy went from 68% to 92% and no fraud was approved, compared with 8% before.\n- **Portfolio Agent** (personal project). It answers visitors' questions about his experience and projects on his portfolio site, and it's also exposed as an MCP server. The source code and eval report are public on GitHub.\n\nMesero, his restaurant ordering SaaS, also uses AI: it classifies staff questions by priority and assigns them to Jira tickets, with PII redacted, but it has no standalone agent listed.",
+            "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval is governed by code-based checks, so it approves on its own only when those checks verify the evidence. On the reference set, using Claude Haiku, it reached 92% accuracy, approved no fraud, and cost about $0.002 per review.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about Alberto's experience and projects, and it is also exposed as an MCP server. Its source code and eval report are public on GitHub.\n\nWould you like details on either one or on the evaluation practices behind them?",
             "toolCalls": [],
             "stopReason": "end_turn",
             "usage": {
-              "inputTokens": 3676,
+              "inputTokens": 3741,
               "cacheWriteInputTokens": 1883,
-              "cacheReadInputTokens": 1791,
-              "outputTokens": 303
+              "cacheReadInputTokens": 1856,
+              "outputTokens": 255
             },
             "providerContent": [
               {
                 "type": "text",
-                "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, an online event ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval is governed by code-based policy, so it only approves on its own when deterministic checks verify the evidence. On his reference set, using Claude Haiku, accuracy went from 68% to 92% and no fraud was approved, compared with 8% before.\n- **Portfolio Agent** (personal project). It answers visitors' questions about his experience and projects on his portfolio site, and it's also exposed as an MCP server. The source code and eval report are public on GitHub.\n\nMesero, his restaurant ordering SaaS, also uses AI: it classifies staff questions by priority and assigns them to Jira tickets, with PII redacted, but it has no standalone agent listed."
+                "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval is governed by code-based checks, so it approves on its own only when those checks verify the evidence. On the reference set, using Claude Haiku, it reached 92% accuracy, approved no fraud, and cost about $0.002 per review.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about Alberto's experience and projects, and it is also exposed as an MCP server. Its source code and eval report are public on GitHub.\n\nWould you like details on either one or on the evaluation practices behind them?"
               }
             ]
           }
@@ -318,13 +282,13 @@
     {
       "calls": [
         {
-          "requestHash": "561c889e702ad2a1d96389b5aa41772f95987f6344bbe45cc356f70d141f0c4b",
-          "latencyMs": 695,
+          "requestHash": "9e0a96bd7a18adca248d73414c548be2acfdfab27888fd597dceaf92d987da3e",
+          "latencyMs": 760,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
             },
             {
               "type": "response_end",
@@ -332,21 +296,21 @@
                 "text": "",
                 "toolCalls": [
                   {
-                    "id": "toolu_019wAgnYDREXkoXFDG6aYHnN",
+                    "id": "toolu_01AW2wSka4wUbXHeSCo4YmJu",
                     "name": "get_projects",
                     "input": {}
                   }
                 ],
                 "stopReason": "tool_use",
                 "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
                   "outputTokens": 27
                 },
                 "providerContent": [
                   {
                     "type": "tool_use",
-                    "id": "toolu_019wAgnYDREXkoXFDG6aYHnN",
+                    "id": "toolu_01AW2wSka4wUbXHeSCo4YmJu",
                     "name": "get_projects",
                     "caller": {
                       "type": "direct"
@@ -359,352 +323,57 @@
           ]
         },
         {
-          "requestHash": "a89109bbec002e057d8a8710d4b7e9b99ec33541193b585a69631b4faf9aef04",
-          "latencyMs": 2062,
+          "requestHash": "f8ad286ad48f9a748047e7f1d4540515dadba13dff73ffbc01e9ad69c12f36b5",
+          "latencyMs": 1640,
           "events": [
             {
               "type": "input_usage",
-              "inputTokens": 3676,
-              "cacheReadInputTokens": 3674
+              "inputTokens": 3741,
+              "cacheReadInputTokens": 3739
             },
             {
               "type": "text_delta",
-              "text": "Alberto has built these"
+              "text": "Alberto has built two"
             },
             {
               "type": "text_delta",
-              "text": " AI agents:\n\n- **"
+              "text": " AI agents:"
             },
             {
               "type": "text_delta",
-              "text": "Fraud Detection"
+              "text": "\n\n-"
             },
             {
               "type": "text_delta",
-              "text": " Agent** (deployed,"
+              "text": " **Fraud Detection"
             },
             {
               "type": "text_delta",
-              "text": " part"
+              "text": " Agent** (deployed"
             },
             {
               "type": "text_delta",
-              "text": " of"
+              "text": ")"
             },
             {
               "type": "text_delta",
-              "text": " Satella, a ticketing"
+              "text": " for"
             },
             {
               "type": "text_delta",
-              "text": " platform). It reviews new"
+              "text": " Satella, his"
             },
             {
               "type": "text_delta",
-              "text": "ly published events and organizers and"
+              "text": " online"
             },
             {
               "type": "text_delta",
-              "text": " recommends appro"
+              "text": " event"
             },
             {
               "type": "text_delta",
-              "text": "ve, reject or hold to"
-            },
-            {
-              "type": "text_delta",
-              "text": " a human admin,"
-            },
-            {
-              "type": "text_delta",
-              "text": " with its reasons. It appro"
-            },
-            {
-              "type": "text_delta",
-              "text": "ves on its own only when deter"
-            },
-            {
-              "type": "text_delta",
-              "text": "ministic checks verify the ev"
-            },
-            {
-              "type": "text_delta",
-              "text": "idence. On the re"
-            },
-            {
-              "type": "text_delta",
-              "text": "ference set,"
-            },
-            {
-              "type": "text_delta",
-              "text": " Claude Haiku 5"
-            },
-            {
-              "type": "text_delta",
-              "text": ".5 re"
-            },
-            {
-              "type": "text_delta",
-              "text": "ached 92% accuracy"
-            },
-            {
-              "type": "text_delta",
-              "text": ","
-            },
-            {
-              "type": "text_delta",
-              "text": " up"
-            },
-            {
-              "type": "text_delta",
-              "text": " from 68%, and"
-            },
-            {
-              "type": "text_delta",
-              "text": " appro"
-            },
-            {
-              "type": "text_delta",
-              "text": "ved 0% of fraud"
-            },
-            {
-              "type": "text_delta",
-              "text": " c"
-            },
-            {
-              "type": "text_delta",
-              "text": "ases,"
-            },
-            {
-              "type": "text_delta",
-              "text": " down"
-            },
-            {
-              "type": "text_delta",
-              "text": " from 8%,"
-            },
-            {
-              "type": "text_delta",
-              "text": " at about $0.002 per"
-            },
-            {
-              "type": "text_delta",
-              "text": " review.\n- **Portf"
-            },
-            {
-              "type": "text_delta",
-              "text": "olio Agent** (person"
-            },
-            {
-              "type": "text_delta",
-              "text": "al project)."
-            },
-            {
-              "type": "text_delta",
-              "text": " It answers visit"
-            },
-            {
-              "type": "text_delta",
-              "text": "ors' questions about"
-            },
-            {
-              "type": "text_delta",
-              "text": " Alberto's"
-            },
-            {
-              "type": "text_delta",
-              "text": " experience and projects"
-            },
-            {
-              "type": "text_delta",
-              "text": " on his portfol"
-            },
-            {
-              "type": "text_delta",
-              "text": "io site, and it"
-            },
-            {
-              "type": "text_delta",
-              "text": " is also exposed"
-            },
-            {
-              "type": "text_delta",
-              "text": " as an MCP"
-            },
-            {
-              "type": "text_delta",
-              "text": " server. The source code and"
-            },
-            {
-              "type": "text_delta",
-              "text": " eval report are public on"
-            },
-            {
-              "type": "text_delta",
-              "text": " GitHub."
-            },
-            {
-              "type": "text_delta",
-              "text": "\n\nAlberto also u"
-            },
-            {
-              "type": "text_delta",
-              "text": "ses an appro"
-            },
-            {
-              "type": "text_delta",
-              "text": "ach of off"
-            },
-            {
-              "type": "text_delta",
-              "text": "line evals"
-            },
-            {
-              "type": "text_delta",
-              "text": ", human-"
-            },
-            {
-              "type": "text_delta",
-              "text": "in-the"
-            },
-            {
-              "type": "text_delta",
-              "text": "-loop"
-            },
-            {
-              "type": "text_delta",
-              "text": " decisions,"
-            },
-            {
-              "type": "text_delta",
-              "text": " and tracked"
-            },
-            {
-              "type": "text_delta",
-              "text": " cost and lim"
-            },
-            {
-              "type": "text_delta",
-              "text": "its across these ag"
-            },
-            {
-              "type": "text_delta",
-              "text": "ents. Would"
-            },
-            {
-              "type": "text_delta",
-              "text": " you like more det"
-            },
-            {
-              "type": "text_delta",
-              "text": "ail on any of them?"
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, a ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. It approves on its own only when deterministic checks verify the evidence. On the reference set, Claude Haiku 5.5 reached 92% accuracy, up from 68%, and approved 0% of fraud cases, down from 8%, at about $0.002 per review.\n- **Portfolio Agent** (personal project). It answers visitors' questions about Alberto's experience and projects on his portfolio site, and it is also exposed as an MCP server. The source code and eval report are public on GitHub.\n\nAlberto also uses an approach of offline evals, human-in-the-loop decisions, and tracked cost and limits across these agents. Would you like more detail on any of them?",
-                "toolCalls": [],
-                "stopReason": "end_turn",
-                "usage": {
-                  "inputTokens": 3676,
-                  "cacheReadInputTokens": 3674,
-                  "outputTokens": 296
-                },
-                "providerContent": [
-                  {
-                    "type": "text",
-                    "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, a ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. It approves on its own only when deterministic checks verify the evidence. On the reference set, Claude Haiku 5.5 reached 92% accuracy, up from 68%, and approved 0% of fraud cases, down from 8%, at about $0.002 per review.\n- **Portfolio Agent** (personal project). It answers visitors' questions about Alberto's experience and projects on his portfolio site, and it is also exposed as an MCP server. The source code and eval report are public on GitHub.\n\nAlberto also uses an approach of offline evals, human-in-the-loop decisions, and tracked cost and limits across these agents. Would you like more detail on any of them?"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "calls": [
-        {
-          "requestHash": "561c889e702ad2a1d96389b5aa41772f95987f6344bbe45cc356f70d141f0c4b",
-          "latencyMs": 681,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 1795,
-              "cacheReadInputTokens": 1791
-            },
-            {
-              "type": "response_end",
-              "response": {
-                "text": "",
-                "toolCalls": [
-                  {
-                    "id": "toolu_01LYvit7ye54Nv3rSuN3ijjj",
-                    "name": "get_projects",
-                    "input": {}
-                  }
-                ],
-                "stopReason": "tool_use",
-                "usage": {
-                  "inputTokens": 1795,
-                  "cacheReadInputTokens": 1791,
-                  "outputTokens": 27
-                },
-                "providerContent": [
-                  {
-                    "type": "tool_use",
-                    "id": "toolu_01LYvit7ye54Nv3rSuN3ijjj",
-                    "name": "get_projects",
-                    "caller": {
-                      "type": "direct"
-                    },
-                    "input": {}
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "requestHash": "8bbae4f41e71079c2df0ceb46b2f2433a4faa03aa49b53b4cb714773f1458708",
-          "latencyMs": 2068,
-          "events": [
-            {
-              "type": "input_usage",
-              "inputTokens": 3676,
-              "cacheReadInputTokens": 3674
-            },
-            {
-              "type": "text_delta",
-              "text": "Alberto has built these"
-            },
-            {
-              "type": "text_delta",
-              "text": " AI agents:\n\n- **"
-            },
-            {
-              "type": "text_delta",
-              "text": "Fraud Detection"
-            },
-            {
-              "type": "text_delta",
-              "text": " Agent** (deployed,"
-            },
-            {
-              "type": "text_delta",
-              "text": " part"
-            },
-            {
-              "type": "text_delta",
-              "text": " of Satella, an"
-            },
-            {
-              "type": "text_delta",
-              "text": " online event"
-            },
-            {
-              "type": "text_delta",
-              "text": " ticketing platform). It"
+              "text": " ticketing platform. It"
             },
             {
               "type": "text_delta",
@@ -732,91 +401,67 @@
             },
             {
               "type": "text_delta",
-              "text": " its reasons."
+              "text": " re"
             },
             {
               "type": "text_delta",
-              "text": " Approval r"
+              "text": "asons. Its approval polic"
             },
             {
               "type": "text_delta",
-              "text": "ules are written as"
+              "text": "y is code rather than promp"
             },
             {
               "type": "text_delta",
-              "text": " code, so"
+              "text": "t, so it approves on its"
             },
             {
               "type": "text_delta",
-              "text": " it only"
+              "text": " own only when deterministic chec"
             },
             {
               "type": "text_delta",
-              "text": " approves on its own when deter"
+              "text": "ks have verified the evidence"
             },
             {
               "type": "text_delta",
-              "text": "ministic checks verify the ev"
+              "text": ". On the re"
             },
             {
               "type": "text_delta",
-              "text": "idence. On the re"
+              "text": "ference e"
             },
             {
               "type": "text_delta",
-              "text": "ference set,"
+              "text": "val set, using Claude"
             },
             {
               "type": "text_delta",
-              "text": " Claude Haiku sc"
+              "text": " Haiku,"
             },
             {
               "type": "text_delta",
-              "text": "ored 92% accuracy"
+              "text": " acc"
             },
             {
               "type": "text_delta",
-              "text": " vers"
+              "text": "uracy rose to 92"
             },
             {
               "type": "text_delta",
-              "text": "us 68% for the ear"
+              "text": "% from 68% and no"
             },
             {
               "type": "text_delta",
-              "text": "lier set"
+              "text": " fraud was approved,"
             },
             {
               "type": "text_delta",
-              "text": "up, and"
+              "text": " down"
             },
             {
               "type": "text_delta",
-              "text": " appro"
-            },
-            {
-              "type": "text_delta",
-              "text": "ved "
-            },
-            {
-              "type": "text_delta",
-              "text": "0% of fraud c"
-            },
-            {
-              "type": "text_delta",
-              "text": "ases versus 8%, at"
-            },
-            {
-              "type": "text_delta",
-              "text": " about $0."
-            },
-            {
-              "type": "text_delta",
-              "text": "002 per review"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n- **"
+              "text": " from 8%.\n- **"
             },
             {
               "type": "text_delta",
@@ -828,83 +473,47 @@
             },
             {
               "type": "text_delta",
-              "text": "personal project). It"
+              "text": "personal project) on"
             },
             {
               "type": "text_delta",
-              "text": "'s the assistant"
+              "text": " this site. It answ"
             },
             {
               "type": "text_delta",
-              "text": " you're talking to"
+              "text": "ers visitors'"
             },
             {
               "type": "text_delta",
-              "text": " now, answering quest"
+              "text": " questions about his exper"
             },
             {
               "type": "text_delta",
-              "text": "ions about Alber"
+              "text": "ience and projects,"
             },
             {
               "type": "text_delta",
-              "text": "to's experience and"
+              "text": " and it is also ex"
             },
             {
               "type": "text_delta",
-              "text": " projects. It's"
+              "text": "posed as an M"
             },
             {
               "type": "text_delta",
-              "text": " also exposed as"
+              "text": "CP server."
             },
             {
               "type": "text_delta",
-              "text": " an MCP server."
+              "text": " Its source is on Git"
             },
             {
               "type": "text_delta",
-              "text": " The source and eval report"
+              "text": "Hub.\n\nWould"
             },
             {
               "type": "text_delta",
-              "text": " are on GitHub"
-            },
-            {
-              "type": "text_delta",
-              "text": ".\n\nAlberto"
-            },
-            {
-              "type": "text_delta",
-              "text": "'s Mesero product"
-            },
-            {
-              "type": "text_delta",
-              "text": " also includes AI class"
-            },
-            {
-              "type": "text_delta",
-              "text": "ification of staff questions"
-            },
-            {
-              "type": "text_delta",
-              "text": ", which routes each one"
-            },
-            {
-              "type": "text_delta",
-              "text": " to a prioritised"
-            },
-            {
-              "type": "text_delta",
-              "text": " support ticket with P"
-            },
-            {
-              "type": "text_delta",
-              "text": "II redacted."
-            },
-            {
-              "type": "text_delta",
-              "text": " Would you like"
+              "text": " you like"
             },
             {
               "type": "text_delta",
@@ -912,35 +521,286 @@
             },
             {
               "type": "text_delta",
-              "text": " on either ag"
+              "text": " on either one"
             },
             {
               "type": "text_delta",
-              "text": "ent or on how"
-            },
-            {
-              "type": "text_delta",
-              "text": " he runs ev"
-            },
-            {
-              "type": "text_delta",
-              "text": "als?"
+              "text": "?"
             },
             {
               "type": "response_end",
               "response": {
-                "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, an online event ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval rules are written as code, so it only approves on its own when deterministic checks verify the evidence. On the reference set, Claude Haiku scored 92% accuracy versus 68% for the earlier setup, and approved 0% of fraud cases versus 8%, at about $0.002 per review.\n- **Portfolio Agent** (personal project). It's the assistant you're talking to now, answering questions about Alberto's experience and projects. It's also exposed as an MCP server. The source and eval report are on GitHub.\n\nAlberto's Mesero product also includes AI classification of staff questions, which routes each one to a prioritised support ticket with PII redacted. Would you like more detail on either agent or on how he runs evals?",
+                "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with reasons. Its approval policy is code rather than prompt, so it approves on its own only when deterministic checks have verified the evidence. On the reference eval set, using Claude Haiku, accuracy rose to 92% from 68% and no fraud was approved, down from 8%.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about his experience and projects, and it is also exposed as an MCP server. Its source is on GitHub.\n\nWould you like more detail on either one?",
                 "toolCalls": [],
                 "stopReason": "end_turn",
                 "usage": {
-                  "inputTokens": 3676,
-                  "cacheReadInputTokens": 3674,
-                  "outputTokens": 318
+                  "inputTokens": 3741,
+                  "cacheReadInputTokens": 3739,
+                  "outputTokens": 241
                 },
                 "providerContent": [
                   {
                     "type": "text",
-                    "text": "Alberto has built these AI agents:\n\n- **Fraud Detection Agent** (deployed, part of Satella, an online event ticketing platform). It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Approval rules are written as code, so it only approves on its own when deterministic checks verify the evidence. On the reference set, Claude Haiku scored 92% accuracy versus 68% for the earlier setup, and approved 0% of fraud cases versus 8%, at about $0.002 per review.\n- **Portfolio Agent** (personal project). It's the assistant you're talking to now, answering questions about Alberto's experience and projects. It's also exposed as an MCP server. The source and eval report are on GitHub.\n\nAlberto's Mesero product also includes AI classification of staff questions, which routes each one to a prioritised support ticket with PII redacted. Would you like more detail on either agent or on how he runs evals?"
+                    "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with reasons. Its approval policy is code rather than prompt, so it approves on its own only when deterministic checks have verified the evidence. On the reference eval set, using Claude Haiku, accuracy rose to 92% from 68% and no fraud was approved, down from 8%.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about his experience and projects, and it is also exposed as an MCP server. Its source is on GitHub.\n\nWould you like more detail on either one?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "requestHash": "9e0a96bd7a18adca248d73414c548be2acfdfab27888fd597dceaf92d987da3e",
+          "latencyMs": 604,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 1860,
+              "cacheReadInputTokens": 1856
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "",
+                "toolCalls": [
+                  {
+                    "id": "toolu_012g928hQNiwZP84uXmVo8oz",
+                    "name": "get_projects",
+                    "input": {}
+                  }
+                ],
+                "stopReason": "tool_use",
+                "usage": {
+                  "inputTokens": 1860,
+                  "cacheReadInputTokens": 1856,
+                  "outputTokens": 27
+                },
+                "providerContent": [
+                  {
+                    "type": "tool_use",
+                    "id": "toolu_012g928hQNiwZP84uXmVo8oz",
+                    "name": "get_projects",
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "input": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "eeaa6c729124c0ebcb83712dce990c59c7fdc7e7c34e48d3ff954064258b17f5",
+          "latencyMs": 1414,
+          "events": [
+            {
+              "type": "input_usage",
+              "inputTokens": 3741,
+              "cacheReadInputTokens": 3739
+            },
+            {
+              "type": "text_delta",
+              "text": "Alberto has built two"
+            },
+            {
+              "type": "text_delta",
+              "text": " AI agents:"
+            },
+            {
+              "type": "text_delta",
+              "text": "\n\n- **Fraud"
+            },
+            {
+              "type": "text_delta",
+              "text": " Detection Agent** (de"
+            },
+            {
+              "type": "text_delta",
+              "text": "ployed)"
+            },
+            {
+              "type": "text_delta",
+              "text": " for"
+            },
+            {
+              "type": "text_delta",
+              "text": " Satella, his online event"
+            },
+            {
+              "type": "text_delta",
+              "text": " ticketing platform. It"
+            },
+            {
+              "type": "text_delta",
+              "text": " reviews new"
+            },
+            {
+              "type": "text_delta",
+              "text": "ly published events and organizers and"
+            },
+            {
+              "type": "text_delta",
+              "text": " rec"
+            },
+            {
+              "type": "text_delta",
+              "text": "ommends appro"
+            },
+            {
+              "type": "text_delta",
+              "text": "ve, reject or"
+            },
+            {
+              "type": "text_delta",
+              "text": " hold to"
+            },
+            {
+              "type": "text_delta",
+              "text": " a human admin,"
+            },
+            {
+              "type": "text_delta",
+              "text": " with its reasons. Its"
+            },
+            {
+              "type": "text_delta",
+              "text": " approval policy is code, so"
+            },
+            {
+              "type": "text_delta",
+              "text": " it only approves on its own when"
+            },
+            {
+              "type": "text_delta",
+              "text": " deterministic checks have"
+            },
+            {
+              "type": "text_delta",
+              "text": " verified the evidence. On"
+            },
+            {
+              "type": "text_delta",
+              "text": " the re"
+            },
+            {
+              "type": "text_delta",
+              "text": "ference set, using"
+            },
+            {
+              "type": "text_delta",
+              "text": " Claude Haiku,"
+            },
+            {
+              "type": "text_delta",
+              "text": " it reached 92% accu"
+            },
+            {
+              "type": "text_delta",
+              "text": "racy vers"
+            },
+            {
+              "type": "text_delta",
+              "text": "us 68%"
+            },
+            {
+              "type": "text_delta",
+              "text": " for the ear"
+            },
+            {
+              "type": "text_delta",
+              "text": "lier set"
+            },
+            {
+              "type": "text_delta",
+              "text": "up, with 0% of f"
+            },
+            {
+              "type": "text_delta",
+              "text": "raud approved, at"
+            },
+            {
+              "type": "text_delta",
+              "text": " about $0.002 per review"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n- **Portfol"
+            },
+            {
+              "type": "text_delta",
+              "text": "io Agent** (personal"
+            },
+            {
+              "type": "text_delta",
+              "text": " project) on this site"
+            },
+            {
+              "type": "text_delta",
+              "text": ". It answers vis"
+            },
+            {
+              "type": "text_delta",
+              "text": "itors' questions"
+            },
+            {
+              "type": "text_delta",
+              "text": " about his experience and"
+            },
+            {
+              "type": "text_delta",
+              "text": " projects, and it"
+            },
+            {
+              "type": "text_delta",
+              "text": " is also exposed"
+            },
+            {
+              "type": "text_delta",
+              "text": " as an MCP"
+            },
+            {
+              "type": "text_delta",
+              "text": " server. The source and"
+            },
+            {
+              "type": "text_delta",
+              "text": " eval report are public"
+            },
+            {
+              "type": "text_delta",
+              "text": " on GitHub"
+            },
+            {
+              "type": "text_delta",
+              "text": ".\n\nWould you"
+            },
+            {
+              "type": "text_delta",
+              "text": " like details on either one"
+            },
+            {
+              "type": "text_delta",
+              "text": "?"
+            },
+            {
+              "type": "response_end",
+              "response": {
+                "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Its approval policy is code, so it only approves on its own when deterministic checks have verified the evidence. On the reference set, using Claude Haiku, it reached 92% accuracy versus 68% for the earlier setup, with 0% of fraud approved, at about $0.002 per review.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about his experience and projects, and it is also exposed as an MCP server. The source and eval report are public on GitHub.\n\nWould you like details on either one?",
+                "toolCalls": [],
+                "stopReason": "end_turn",
+                "usage": {
+                  "inputTokens": 3741,
+                  "cacheReadInputTokens": 3739,
+                  "outputTokens": 251
+                },
+                "providerContent": [
+                  {
+                    "type": "text",
+                    "text": "Alberto has built two AI agents:\n\n- **Fraud Detection Agent** (deployed) for Satella, his online event ticketing platform. It reviews newly published events and organizers and recommends approve, reject or hold to a human admin, with its reasons. Its approval policy is code, so it only approves on its own when deterministic checks have verified the evidence. On the reference set, using Claude Haiku, it reached 92% accuracy versus 68% for the earlier setup, with 0% of fraud approved, at about $0.002 per review.\n- **Portfolio Agent** (personal project) on this site. It answers visitors' questions about his experience and projects, and it is also exposed as an MCP server. The source and eval report are public on GitHub.\n\nWould you like details on either one?"
                   }
                 ]
               }

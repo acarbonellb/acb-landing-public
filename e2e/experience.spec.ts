@@ -10,7 +10,9 @@ test.describe("experience diff details", () => {
   }) => {
     await page.goto("/");
 
-    const show = page.getByRole("button", { name: "git show a1f3c9e" });
+    const show = page.getByRole("button", {
+      name: "git show a1f3c9e Senior Software Engineer at CoverWallet, an Aon company",
+    });
     const highlight = page.getByText("Owned the agent portal", { exact: false });
 
     await expect(show).toHaveAttribute("aria-expanded", "false");

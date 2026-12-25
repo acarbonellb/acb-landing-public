@@ -91,7 +91,7 @@ The `deploy-agent` job takes the tested bundle, builds the image and deploys it 
 | Secrets (Secret Manager, readable only by `agent-runtime`) | `ANTHROPIC_API_KEY` from `anthropic-api-key`, `CONTACT_EMAIL` from `contact-email`, `ANSWER_SIGNING_KEY` from `answer-signing-key` |
 | `ALLOWED_ORIGINS` | `SITE_URL` |
 | `AGENT_STORE` | The repository variable of the same name: `firestore` when unset, never `memory` ([Shared store](guardrails.md#shared-store)), with `FIRESTORE_PROJECT_ID` set to `GCP_PROJECT_ID` |
-| Model and its prices | The code defaults ([configuration](agent.md#configuration)) |
+| Model and its prices, effort, token and model-call limits | The code defaults ([configuration](agent.md#configuration)), which the eval recordings are made with. `repo-hygiene/deploy-variables.test.ts` fails if a deploy sets the model, the effort or a limit |
 
 The contact address is in no file of the repo tree and in no GitHub variable. The deploy's smoke check gets it in the answer of `get_contact` and never prints it, as the Actions logs are public. The public (`allUsers`) invoker binding was set once by hand; deploys never change IAM, so `github-deploy` only has Cloud Run Developer, Service Account User on `agent-runtime` and Artifact Registry Writer on the `agent` repository.
 
@@ -274,7 +274,7 @@ When it fails, GitHub's failed-run email is the notification. The run's log says
 
 | The log says | What to do |
 | --- | --- |
-| An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy |
+| An `error` event with the code `internal` | Read the live revision's `chat_failed` line ([Request events](logs-and-alerts.md#request-events)). A wrong key: [rotate it](#rotating-the-anthropic-key). A retired model id: change the default model and deploy. No answer text: the model answered nothing, so ask again |
 | An `error` event with the code `unavailable` | Claude is overloaded or unreachable, or the [provider's spend limit](guardrails.md#provider-spend-limit) is reached. Look for a `provider_limit` alert, then check Claude's status page |
 | `503` with no reopening time | The chat [closes when the store fails](guardrails.md#when-the-store-fails). Read the `store_error` and `unhandled_error` lines |
 | One of our own limits, after a failed try | It only cost a try. The cause is in the tries before it |

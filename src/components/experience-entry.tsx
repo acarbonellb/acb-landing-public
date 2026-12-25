@@ -47,7 +47,10 @@ export function ExperienceEntry({ role, head }: { role: Role; head: boolean }) {
         <span aria-hidden className="text-green">
           {open ? "−" : "+"}
         </span>
-        <span>{`git show ${role.hash}`}</span>
+        {/* Tells the buttons apart in a list. The space only separates the
+            words in the name; a flex container doesn't draw it. */}
+        <span>{`git show ${role.hash}`}</span>{" "}
+        <span className="sr-only">{`${role.role} at ${role.company}`}</span>
       </TerminalButton>
 
       <div

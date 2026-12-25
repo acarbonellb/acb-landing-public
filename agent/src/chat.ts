@@ -26,7 +26,7 @@ import { createLinkFilter } from "./link-filter";
 import { describeError, logEvent } from "./log";
 import { addUsage } from "./pricing";
 import { systemPrompt } from "./system-prompt";
-import { ToolInputError, type Toolset } from "./tools";
+import { largestResultChars, ToolInputError, type Toolset } from "./tools";
 
 // The wire contract lives in one module shared with the site.
 export type { ChatErrorCode, ChatEvent, ChatMessage, ChatStopReason };
@@ -51,6 +51,8 @@ export const chatLimits = {
   ...chatRequestLimits,
   /** Most model calls in one chat request (each one after the first reads tool results). */
   maxModelCalls: 5,
+  /** Most tool calls that run in one chat request, counted across its model calls. */
+  maxToolCalls: 5,
   /** Output-token cap per model call (thinking included). */
   maxTokens: 4096,
   /**
@@ -58,6 +60,8 @@ export const chatLimits = {
    * each call gets min(maxTokens, what's left).
    */
   maxRequestTokens: 8192,
+  /** Characters of a tool error's message, which quotes the input the model wrote. */
+  maxToolErrorChars: 500,
 };
 
 const content = z.string().trim().min(1).max(chatLimits.maxMessageChars);
@@ -111,16 +115,34 @@ export type ChatAgentOptions = {
 export type ChatAgent = {
   /**
    * The most one request can spend, reserved against the spend cap before it
-   * runs (`spend-cap.ts`). Output is exact: the request's token budget. Input
-   * is an estimate: every call re-reads the system prompt, tools and
-   * conversation (counted generously at 2 characters per token) plus all
-   * output so far; tool results ride on that margin. Actual usage is charged
-   * afterwards either way.
+   * runs (`spend-cap.ts`). Output is the request's token budget. Input is
+   * every model call reading the system prompt, the tools, the conversation
+   * and the whole output budget, and every call after the first also reading
+   * `maxToolCalls` of the largest result a tool can give. Text is counted at 2
+   * characters per token, more tokens than it takes (docs/guardrails.md); the
+   * one-sentence errors of calls over `maxToolCalls` are left to that margin.
    */
   worstCaseUsage(messages: ChatMessage[]): Usage;
   /** Answers the conversation, ending with its new question, as chat events. */
-  run(messages: ChatMessage[], options?: { signal?: AbortSignal }): AsyncGenerator<ChatRunEvent>;
+  run(messages: ChatMessage[], options?: ChatRunOptions): AsyncGenerator<ChatRunEvent>;
 };
+
+export type ChatRunOptions = {
+  signal?: AbortSignal;
+  /**
+   * Called when the run fails because the model gave no answer text, before
+   * the `error` event, which is the same as any internal error's. The eval
+   * runner uses it to score such a run; nothing of it reaches the stream.
+   */
+  onEmptyAnswer?: (stopReason: ChatStopReason) => void;
+};
+
+/** The model gave no answer text: a failed request, so the page shows its error notice. */
+class EmptyAnswerError extends Error {
+  constructor(readonly stopReason: ChatStopReason) {
+    super(`The model gave no answer text (stop reason: ${stopReason})`);
+  }
+}
 
 export function createChatAgent({
   model,
@@ -135,18 +157,22 @@ export function createChatAgent({
   };
   const tools = modelTools(toolset);
   const fixedPromptChars = system.length + JSON.stringify(tools).length;
+  const toolResultsChars =
+    chatLimits.maxToolCalls * Math.max(largestResultChars(toolset), largestErrorChars);
   return {
     worstCaseUsage(messages) {
       const promptChars =
         fixedPromptChars + messages.reduce((sum, m) => sum + m.content.length, 0);
       const perCallInput = Math.ceil(promptChars / 2) + resolved.maxRequestTokens;
       return {
-        inputTokens: resolved.maxModelCalls * perCallInput,
+        inputTokens:
+          resolved.maxModelCalls * perCallInput +
+          (resolved.maxModelCalls - 1) * Math.ceil(toolResultsChars / 2),
         outputTokens: resolved.maxRequestTokens,
       };
     },
-    run(messages, { signal } = {}) {
-      return runChat({ model, toolset, tools, system, ...resolved, messages, signal });
+    run(messages, options = {}) {
+      return runChat({ model, toolset, tools, system, ...resolved, messages, ...options });
     },
   };
 }
@@ -170,13 +196,12 @@ export function modelTools(toolset: Toolset): ModelTool[] {
 }
 
 /** One run of the loop, with everything the agent resolved once. */
-type ChatRun = ChatLimits & {
+type ChatRun = ChatLimits & ChatRunOptions & {
   model: ModelClient;
   toolset: Toolset;
   tools: ModelTool[];
   system: string;
   messages: ChatMessage[];
-  signal?: AbortSignal;
 };
 
 async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
@@ -193,6 +218,12 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
     | { callNumber: number; maxTokens: number; input?: InputUsage }
     | undefined;
   let lastInputTokens = 0;
+  let toolCallCount = 0;
+  // Whether any model call so far wrote text the visitor can see.
+  let hasText = false;
+  const requireAnswerText = (stopReason: ChatStopReason) => {
+    if (!hasText) throw new EmptyAnswerError(stopReason);
+  };
   // Every text of the model's goes through it, and so do the tool calls the
   // page prints. The tools and the model itself get the model's own words
   // unfiltered, so the filter changes no request.
@@ -217,7 +248,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
         if (event.type === "input_usage") {
           inFlight.input = inputOf(event);
         } else if (event.type === "text_delta") {
-          streamed = true;
+          if (event.text.trim()) streamed = hasText = true;
           yield* textEvents(links.push(event.text));
         } else {
           response = event.response;
@@ -245,7 +276,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
             name: links.filter(call.name),
             input: links.filter(call.input),
           };
-          const { result, event } = runTool(toolset, call);
+          const { result, event } = runTool(toolset, call, ++toolCallCount);
           // An error quotes the input the model wrote, which a visitor can dictate.
           if (!result.isError) links.allow(event.output);
           results.push(result);
@@ -256,15 +287,18 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
 
       if (!wantsTools) {
         if (response.stopReason === "refusal" && !streamed) {
+          hasText = true;
           yield { type: "text", delta: refusalText };
         }
         const stopReason: ChatStopReason =
           response.stopReason === "tool_use" ? "end_turn" : response.stopReason;
+        requireAnswerText(stopReason);
         yield { type: "done", stopReason, usage: total };
         return;
       }
       if (!canRunTools) {
-        const stopReason = budgetLeft ? "max_iterations" : "max_tokens";
+        const stopReason: ChatStopReason = budgetLeft ? "max_iterations" : "max_tokens";
+        requireAnswerText(stopReason);
         yield { type: "done", stopReason, usage: total };
         return;
       }
@@ -297,6 +331,7 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
       };
     }
     if (signal?.aborted) return;
+    if (error instanceof EmptyAnswerError) options.onEmptyAnswer?.(error.stopReason);
     const code: ChatErrorCode =
       error instanceof ModelUnavailableError ? "unavailable" : "internal";
     if (code === "internal") {
@@ -312,18 +347,33 @@ async function* runChat(options: ChatRun): AsyncGenerator<ChatRunEvent> {
 /** `delta` as a text event; none when the link filter is holding it all back. */
 const textEvents = (delta: string): ChatRunEvent[] => (delta ? [{ type: "text", delta }] : []);
 
+/** A tool error as the model reads it, its message cut at `maxToolErrorChars`. */
+const toolError = (message: string) => ({ error: message.slice(0, chatLimits.maxToolErrorChars) });
+
+/** The longest a tool error gets as JSON, where a control character takes six. */
+const largestErrorChars = JSON.stringify(
+  toolError("\0".repeat(chatLimits.maxToolErrorChars)),
+).length;
+
 function runTool(
   toolset: Toolset,
   call: { id: string; name: string; input: unknown },
+  /** Which tool call of the chat request this is, from 1. */
+  toolCallNumber: number,
 ): { result: ToolResult; event: Extract<ChatRunEvent, { type: "tool_result" }> } {
   let output: unknown;
   let isError = false;
   try {
+    if (toolCallNumber > chatLimits.maxToolCalls) {
+      throw new ToolInputError(
+        `Not run: at most ${chatLimits.maxToolCalls} tool calls per question. Answer with the results you already have.`,
+      );
+    }
     output = toolset.call(call.name, call.input);
   } catch (error) {
     if (!(error instanceof ToolInputError)) throw error;
     isError = true;
-    output = { error: error.message };
+    output = toolError(error.message);
   }
   return {
     result: { callId: call.id, output: JSON.stringify(output), isError },

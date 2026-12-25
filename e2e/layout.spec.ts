@@ -106,8 +106,8 @@ test.describe("at 375px width", () => {
 
   test("the open section menu fits the header", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Section menu" }).click();
-    await expect(page.getByRole("button", { name: "Section menu" })).toHaveAttribute(
+    await page.getByRole("button", { name: ": ls section menu" }).click();
+    await expect(page.getByRole("button", { name: ": ls section menu" })).toHaveAttribute(
       "aria-expanded",
       "true",
     );

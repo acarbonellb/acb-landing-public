@@ -42,11 +42,14 @@ export type ChatRecord = {
 };
 
 /**
- * What a `chat_request` line can report: a usage outcome, or a request the
- * usage stats don't record (malformed `http_400`, oversized `http_413`; a
- * store failure's `http_503` is a usage outcome already).
+ * The statuses of a chat request refused as invalid, which the usage stats
+ * don't record: malformed (400), from another site's page (403), oversized
+ * (413) or not sent as JSON (415).
  */
-export type ChatRequestOutcome = ChatOutcome | "http_400" | "http_413";
+export type InvalidChatStatus = 400 | 403 | 413 | 415;
+
+/** What a `chat_request` line can report: a usage outcome, or a request refused as invalid. */
+export type ChatRequestOutcome = ChatOutcome | `http_${InvalidChatStatus}`;
 
 /** The fields of one `chat_request` line (docs/logs-and-alerts.md). */
 type ChatRequestLog = {

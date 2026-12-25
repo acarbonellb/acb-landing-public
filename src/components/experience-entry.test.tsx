@@ -17,7 +17,9 @@ const role: Role = {
 };
 
 function toggle() {
-  return screen.getByRole("button", { name: /git show abc1234/ });
+  return screen.getByRole("button", {
+    name: "git show abc1234 Lead Analyst at Analytical Engines",
+  });
 }
 
 describe("ExperienceEntry", () => {
