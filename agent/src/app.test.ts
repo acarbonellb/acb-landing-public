@@ -15,7 +15,7 @@ import { listen, type RunningServer } from "./server";
 import { testAppDeps } from "./test-deps";
 import { createToolset, siteContent } from "./tools";
 
-// A placeholder: the repo is public, so the real address is never in it.
+// A placeholder: the repo is public, so no file of it holds the real address.
 const contactEmail = "ada@example.com";
 
 async function connectClient(baseUrl: string) {

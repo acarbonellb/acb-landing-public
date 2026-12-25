@@ -87,10 +87,7 @@ export type AppDeps = {
   chatLimits: ChatLimits;
   /** Signs the chat's answers and checks the earlier ones a request sends back. */
   answerSigner: AnswerSigner;
-  /**
-   * Per-IP limits: in the shared store when `AGENT_STORE` selects one, else
-   * in memory, per instance (`rate-limit.ts`).
-   */
+  /** Per-IP limits: always in memory, per instance (`rate-limit.ts`). */
   chatRateLimiter: RateLimiter;
   /**
    * The chat's global ceiling, apart from its per-IP limit: the route counts

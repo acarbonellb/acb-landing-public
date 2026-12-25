@@ -6,7 +6,7 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 | --- | --- | --- | --- | --- |
 | [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (5), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
 | [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
-| [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
+| [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"`, or with an `internal` error if no answer text was written |
 | [Tool-call cap](#tool-call-cap) | `/chat` | `chatLimits.maxToolCalls` in `agent/src/chat.ts` (5), not an environment variable | The request | The call doesn't run and the model gets an error result; the request goes on |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
 | [Daily budget](#daily-budget) | `/chat`, all clients together | A tenth of `MONTHLY_SPEND_CAP_USD` ($0.40 per UTC day) | The store | `503 daily_budget_reached` until midnight UTC |
@@ -49,7 +49,7 @@ The client IP, or its `/64` prefix for IPv6 (`rateLimitKeyFor`), so rotating add
 
 ## Per-request token cap
 
-One output-token budget (`AGENT_MAX_REQUEST_TOKENS`) shared by all the model calls of a request; when it runs out the request ends with `stopReason: "max_tokens"`.
+One output-token budget (`AGENT_MAX_REQUEST_TOKENS`) shared by all the model calls of a request; when it runs out the request ends with `stopReason: "max_tokens"`, or with an `internal` error if no model call wrote any answer text.
 
 ## Tool-call cap
 

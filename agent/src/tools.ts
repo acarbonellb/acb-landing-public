@@ -29,7 +29,7 @@ export type Content = {
   education: Education[];
   languages: SpokenLanguage[];
   /**
-   * The address `get_contact` gives out. Not in the public repo: production
+   * The address `get_contact` gives out. In no file of the repo: production
    * reads it from `CONTACT_EMAIL` (`config.ts`, wired in `compose.ts`); without it there's no email.
    */
   contactEmail?: string;

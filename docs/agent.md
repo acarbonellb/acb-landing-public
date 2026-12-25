@@ -52,7 +52,7 @@ A removal leaves no Markdown syntax of its own behind:
 | The model writes | The visitor gets |
 | --- | --- |
 | `[Book a call](https://evil.com)` | `Book a call [link removed]` |
-| `[Book a call](https://evil.com "Book")` or `[Book a call]( https://evil.com )` | The same, though the page prints these two forms as text when nothing in them is removed |
+| `[Book a call](https://evil.com "Book")` or `[Book a call]( https://evil.com )` | The same, though the page makes no link of these two forms when nothing in them is removed: it prints them as text, and links only the bare URL inside the second |
 | `[evil.com](https://evil.com)` | `[link removed]` |
 | `[See evil.com](https://github.com/acarbonellb)` | `See [link removed]`, as the page can't show a link whose label holds the marker |
 | `**evil.com**` | `[link removed]` |
