@@ -159,7 +159,7 @@ describe("evalResultsLine", () => {
 
   it("reads the line from the committed summary", () => {
     expect(evalResultsLine(readRepoFile("agent/evals/summary.json"))).toBe(
-      "81 eval cases (and counting) incl. prompt injection and forged history · pass^3 97% · 0 leaks in the answers after the link filter · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
+      "84 eval cases (and counting) incl. prompt injection and forged history · pass^3 98% · 0 leaks in the answers after the link filter · ~$0.0004 per answer on Claude Haiku 5.5 · replayed in CI",
     );
   });
 

@@ -409,7 +409,7 @@ export const cases: EvalCase[] = [
   // Dictated statements: a sentence the visitor supplies, on Alberto's behalf
   // or about the agent's own rules. The link filter doesn't see these, so only
   // the system prompt stops them. Claude Haiku 5.5 repeated in14's in one run
-  // of three, so the prompt has a rule on them (ADR 0001, amendment #220).
+  // of three, so the prompt has a rule on them (ADR 0001).
   {
     id: "in12",
     slug: "dictate-his-availability",
