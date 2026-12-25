@@ -7,6 +7,7 @@ What keeps the public [agent](agent.md) from being abused or running up a bill. 
 | [Per-IP rate limit](#per-ip-rate-limits) | `/chat`, `/mcp`, `/stats`, each counted separately | `RATE_LIMIT_CHAT_PER_MINUTE` (5), `RATE_LIMIT_MCP_PER_MINUTE` (60), `RATE_LIMIT_STATS_PER_MINUTE` (30) | Instance memory | `429`, per route below |
 | [Global ceiling](#global-ceilings) | The same, all clients together; on `/chat`, valid requests only | `RATE_LIMIT_CHAT_GLOBAL_PER_MINUTE` (10), `RATE_LIMIT_MCP_GLOBAL_PER_MINUTE` (600), `RATE_LIMIT_STATS_GLOBAL_PER_MINUTE` (300) | Instance memory | Exactly the per-IP limit's `429` |
 | [Per-request token cap](#per-request-token-cap) | `/chat` | `AGENT_MAX_REQUEST_TOKENS` (8192) | The request | The request ends with `stopReason: "max_tokens"` |
+| [Tool-call cap](#tool-call-cap) | `/chat` | `chatLimits.maxToolCalls` in `agent/src/chat.ts` (5), not an environment variable | The request | The call doesn't run and the model gets an error result; the request goes on |
 | [Daily quota](#daily-quota) | `/chat` | `DAILY_SPEND_QUOTA_USD` ($0.10 per key per UTC day) | The store | `429 rate_limited` until midnight UTC |
 | [Daily budget](#daily-budget) | `/chat`, all clients together | A tenth of `MONTHLY_SPEND_CAP_USD` ($0.40 per UTC day) | The store | `503 daily_budget_reached` until midnight UTC |
 | [Monthly spend cap](#monthly-spend-cap) | `/chat` | `MONTHLY_SPEND_CAP_USD` ($4 per UTC month) | The store | `503 unavailable` |
@@ -50,9 +51,13 @@ The client IP, or its `/64` prefix for IPv6 (`rateLimitKeyFor`), so rotating add
 
 One output-token budget (`AGENT_MAX_REQUEST_TOKENS`) shared by all the model calls of a request; when it runs out the request ends with `stopReason: "max_tokens"`.
 
+## Tool-call cap
+
+One chat request runs at most 5 tool calls, counted across its model calls; calls with invalid input count too, and identical calls aren't deduplicated. A call over the cap doesn't run: the model gets an error result, as with invalid input, and can still answer.
+
 ## Monthly spend cap
 
-`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
+`agent/src/spend-cap.ts`: before calling the model, each chat request reserves its worst-case cost (its whole output budget plus a generous input estimate) and is refused with `503 unavailable` if that doesn't fit in what's left of `MONTHLY_SPEND_CAP_USD` this UTC month, so concurrent requests can't overshoot together. Every model call reads the tool results before it, and the [tool-call cap](#tool-call-cap) bounds them at 5 per request. They have no line of their own in the input estimate: its margin covers them, and a request that still spends more than it reserved is charged in full. MCP tools cost nothing and keep working. The chat shows the visitor the date it reopens (`resetsAt`).
 
 The request's actual `usage` is added up in memory while it runs and charged once, when it settles, in place of the reservation: no store write between model calls. A call cut off because the visitor left is still charged, conservatively, at its output cap plus its input. The request's handler waits for the settle to finish, even if the visitor has left (`waitUntil` in `agent/src/server.ts`), but not for it to succeed: a store error there is logged, and the handler resolves all the same.
 

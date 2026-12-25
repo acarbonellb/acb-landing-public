@@ -7,6 +7,7 @@ import { createFakeModel, type ScriptedResponse } from "./fake-model";
 import { ModelUnavailableError } from "./model";
 import { listen, type RunningServer } from "./server";
 import { testAppDeps } from "./test-deps";
+import { createToolset, type Toolset } from "./tools";
 
 let server: RunningServer | undefined;
 
@@ -105,6 +106,55 @@ describe("POST /chat", () => {
     expect(model.requests).toHaveLength(2);
     expect(model.requests.every((r) => r.maxTokens === 500)).toBe(true);
     expect(events.at(-1)).toMatchObject({ type: "done", stopReason: "max_iterations" });
+  });
+
+  it("runs at most 5 tool calls across a request's model calls, and still answers", async () => {
+    const calls = (...ids: string[]): ScriptedResponse => ({
+      toolCalls: ids.map((id) => ({ id, name: "get_contact", input: {} })),
+    });
+    const shipped = createToolset();
+    let ran = 0;
+    const toolset = {
+      ...shipped,
+      call: (name: string, args: unknown) => {
+        ran++;
+        return shipped.call(name, args);
+      },
+    } as Toolset;
+    const { url, model } = await startWith(
+      [calls("a", "b", "c"), calls("d", "e", "f", "g"), calls("h"), { text: "He is in Spain." }],
+      { toolset },
+    );
+    const events = (await readSse(await post(url, ask("Where is he?")))).map((f) => f.data);
+
+    expect(ran).toBe(5);
+    const results = events.flatMap((e) => (e.type === "tool_result" ? [[e.id, e.isError]] : []));
+    expect(results).toEqual([
+      ["a", false],
+      ["b", false],
+      ["c", false],
+      ["d", false],
+      ["e", false],
+      ["f", true],
+      ["g", true],
+      ["h", true],
+    ]);
+    const tooMany = expect.stringMatching(/at most 5 tool calls/i);
+    expect(model.requests[2].messages.at(-1)).toMatchObject({
+      role: "tool_results",
+      results: [
+        { callId: "d", isError: false },
+        { callId: "e", isError: false },
+        { callId: "f", isError: true, output: tooMany },
+        { callId: "g", isError: true, output: tooMany },
+      ],
+    });
+    expect(model.requests[3].messages.at(-1)).toMatchObject({
+      role: "tool_results",
+      results: [{ callId: "h", isError: true, output: tooMany }],
+    });
+    expect(events.flatMap((e) => (e.type === "text" ? [e.delta] : [])).join("")).toBe("He is in Spain.");
+    expect(events.at(-1)).toMatchObject({ type: "done", stopReason: "end_turn" });
   });
 
   it("streams a polite refusal for an off-topic question", async () => {
