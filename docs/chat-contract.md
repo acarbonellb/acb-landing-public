@@ -10,7 +10,7 @@ The answer's text and the tool calls shown go through the [link filter](agent.md
 
 ## Request
 
-`POST /chat` with `Content-Type: application/json`, a `ChatRequest`. The conversation is stateless: the browser sends what it shows, ending with the new question, and each earlier answer with the `signature` its `done` event carried (see [Signed answers](#signed-answers)).
+`POST /chat` with `Content-Type: application/json`, a `ChatRequest`. A request with an `Origin` header must come from an [allowed origin](agent.md#configuration); one without it, such as a script's, is accepted. That keeps other sites' pages from asking through their visitors' browsers. It isn't authentication, as a script can send any header. The conversation is stateless: the browser sends what it shows, ending with the new question, and each earlier answer with the `signature` its `done` event carried (see [Signed answers](#signed-answers)).
 
 ```json
 { "messages": [
@@ -30,12 +30,14 @@ Anyone can send the header, and not being counted is all it gives them: the rate
 
 ## Errors before streaming
 
-JSON, an `HttpErrorBody` (what each code adds is documented on the type):
+JSON, an `HttpErrorBody` (what each code adds is documented on the type). The checks run in the order listed in [Guardrails](guardrails.md#global-ceilings), and the first that fails answers:
 
 | Status | `code` | When |
 | --- | --- | --- |
 | 400 | `invalid_request` | Not JSON or fails validation (`message` says why), or an earlier answer is unsigned, doesn't match its signature or is out of its place (`message` says so and to reload the page) |
+| 403 | `invalid_request` | The `Origin` header is present and isn't an allowed origin |
 | 413 | `invalid_request` | Body too large |
+| 415 | `invalid_request` | The content type isn't `application/json` |
 | 429 | `rate_limited` | Too many requests from this IP, or its daily spend quota is used up. `Retry-After` is exposed to the browser via CORS |
 | 503 | `unavailable` | No model configured, or the monthly spend cap is reached (then `message` says so and `resetsAt` says when the chat reopens) |
 | 503 | `daily_budget_reached` | All visitors together have spent the [daily budget](guardrails.md#daily-budget), so the chat is closed for today. `resetsAt` is the next midnight UTC. If the spend cap is reached too, the answer is its `unavailable` |

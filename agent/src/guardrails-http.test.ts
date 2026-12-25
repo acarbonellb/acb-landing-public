@@ -26,10 +26,10 @@ async function start(deps: Partial<AppDeps>) {
 
 const origin = "https://albertocarbonell.dev";
 
-function postChat(url: string, ip: string, body: string) {
+function postChat(url: string, ip: string, body: string, headers: Record<string, string> = {}) {
   return fetch(new URL(paths.chat, url), {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Forwarded-For": ip, Origin: origin },
+    headers: { "Content-Type": "application/json", "X-Forwarded-For": ip, Origin: origin, ...headers },
     body,
   });
 }
@@ -39,8 +39,24 @@ function chat(url: string, ip = "203.0.113.7") {
   return postChat(url, ip, JSON.stringify({ messages }));
 }
 
-/** Chat bodies the route refuses, with the status each gets. */
-const invalidChats = [
+const validBody = JSON.stringify({ messages: [{ role: "user", content: "Who is Alberto?" }] });
+const oversizedBody = "x".repeat(maxChatBodyBytes + 1);
+const fromAnotherSite = { Origin: "https://evil.example" };
+
+/**
+ * Chat requests the route refuses, with the status each gets. One wrong in two
+ * ways gets the status of the check that comes first.
+ */
+const invalidChats: { kind: string; body: string; headers?: Record<string, string>; status: number }[] = [
+  { kind: "sent as text/plain", body: validBody, headers: { "Content-Type": "text/plain" }, status: 415 },
+  {
+    kind: "sent as text/plain from another site",
+    body: validBody,
+    headers: { "Content-Type": "text/plain", ...fromAnotherSite },
+    status: 415,
+  },
+  { kind: "from another site", body: validBody, headers: fromAnotherSite, status: 403 },
+  { kind: "over the size limit from another site", body: oversizedBody, headers: fromAnotherSite, status: 403 },
   { kind: "with an empty body", body: "", status: 400 },
   { kind: "without messages", body: '{"messages":[]}', status: 400 },
   {
@@ -54,7 +70,7 @@ const invalidChats = [
     }),
     status: 400,
   },
-  { kind: "with a body over the size limit", body: "x".repeat(maxChatBodyBytes + 1), status: 413 },
+  { kind: "with a body over the size limit", body: oversizedBody, status: 413 },
 ];
 
 async function mcpClient(url: string, ip = "203.0.113.7") {
@@ -152,8 +168,8 @@ describe("invalid chat requests", () => {
       ...guardrails({ RATE_LIMIT_CHAT_PER_MINUTE: String(invalidChats.length) }),
     });
 
-    for (const { body, status } of invalidChats) {
-      expect((await postChat(url, "198.51.100.1", body)).status).toBe(status);
+    for (const { body, headers, status } of invalidChats) {
+      expect((await postChat(url, "198.51.100.1", body, headers)).status).toBe(status);
     }
     const res = await postChat(url, "198.51.100.1", invalidChats[0]!.body);
 
@@ -362,7 +378,7 @@ describe("global rate-limit ceilings", () => {
 
   // Ten of one kind, as many as the ceiling: each check that refuses a request
   // has to run before the ceiling counts it.
-  it.each(invalidChats)("leaves /chat's ceiling to another key after ten requests $kind from one", async ({ body, status }) => {
+  it.each(invalidChats)("leaves /chat's ceiling to another key after ten requests $kind from one", async ({ body, headers, status }) => {
     // A per-key limit of 10, so it's the order that keeps the ceiling free.
     const url = await start({
       modelClient: createFakeModel([{ text: "Hi." }]),
@@ -370,7 +386,7 @@ describe("global rate-limit ceilings", () => {
     });
 
     for (let i = 0; i < 10; i++) {
-      expect((await postChat(url, "198.51.100.1", body)).status).toBe(status);
+      expect((await postChat(url, "198.51.100.1", body, headers)).status).toBe(status);
     }
 
     const res = await chat(url, "198.51.100.2");

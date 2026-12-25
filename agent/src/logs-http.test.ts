@@ -105,22 +105,32 @@ describe("the chat request log line", () => {
   });
 
   it("logs one line for a request refused before streaming, or malformed", async () => {
-    const url = await start({ chatRateLimiter: createMemoryRateLimiter({ limit: 2, windowMs: 60_000 }) });
+    const url = await start({ chatRateLimiter: createMemoryRateLimiter({ limit: 4, windowMs: 60_000 }) });
 
     const malformed = await fetch(new URL(paths.chat, url), {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: origin },
       body: "{",
     });
+    const notJson = await chat(url, undefined, { "Content-Type": "text/plain" });
+    const otherSite = await chat(url, undefined, { Origin: "https://evil.example" });
     await chat(url); // the fake model has nothing scripted: an internal error
     const refused = await chat(url);
 
     expect(malformed.status).toBe(400);
+    expect(notJson.status).toBe(415);
+    expect(otherSite.status).toBe(403);
     expect(refused.status).toBe(429);
     const lines = loggedEvents("chat_request");
-    expect(lines.map((line) => line.outcome)).toEqual(["http_400", "error:internal", "http_429"]);
+    expect(lines.map((line) => line.outcome)).toEqual([
+      "http_400",
+      "http_415",
+      "http_403",
+      "error:internal",
+      "http_429",
+    ]);
     expect(lines[0]).toMatchObject({ requestId: malformed.headers.get("x-request-id"), modelCalls: 0 });
-    expect(lines[2]).toMatchObject({
+    expect(lines[4]).toMatchObject({
       requestId: refused.requestId,
       inputTokens: 0,
       outputTokens: 0,
